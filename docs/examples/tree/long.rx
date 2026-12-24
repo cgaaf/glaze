@@ -1,0 +1,28 @@
+import { TreeRoot, TreeItem, TreeItemToggle } from "../../../src/glaze/tree.rx"
+import { createTree } from "../../../src/bisque/tree/tree.rx"
+import { createVirtualRows, virtualRow, VirtualRows, VirtualRow } from "../../../src/bisque/primitives/virtual-rows.rx"
+
+component Row(props: { virtual: VirtualRows, row: VirtualRow }) {
+  place = virtualRow(props.virtual, props.row)
+  <TreeItem class="min-h-0 py-0" row={props.row.item} style={place.style}><TreeItemToggle />{props.row.item.label}</TreeItem>
+}
+
+export default component TreeLong() {
+  // 100 shelves of 100 books, all open.
+  shelves = ",".repeat(99).split(",").map((_, shelf) => ({
+    key: `${shelf}`,
+    label: `Shelf ${shelf + 1}`,
+    children: ",".repeat(99).split(",").map((_, book) => ({ key: `${shelf}.${book}`, label: `Book ${shelf * 100 + book + 1}` })),
+  }))
+  tree = createTree(shelves, { defaultExpanded: shelves.map((shelf) => shelf.key) })
+  virtual = createVirtualRows(tree.rows, { rowHeight: 32, keep: tree.focus.index })
+  rows key key = virtual.rows
+  <div class="grid min-w-0 gap-3">
+    <TreeRoot class="h-72 w-64 max-w-full" tree={tree} aria-label="Library" {...virtual.scroller}>
+      <div role="presentation" {...virtual.content}>
+        {for row in rows { <Row virtual={virtual} row={row} /> }}
+      </div>
+    </TreeRoot>
+    <p class="text-sm text-muted-foreground">{tree.rows.length} rows, {rows.length} rendered</p>
+  </div>
+}

@@ -4,17 +4,20 @@ import {
   SortableItem as BaseSortableItem,
   SortableHandle as BaseSortableHandle,
 } from "../bisque/sortable/sortable.rx"
+import { createSafeProps, guardProps } from "../bisque/internal/props.js"
 
 export component SortableGroup(props: Parameters<typeof BaseSortableGroup>[0]) {
-  // Keep fallible controlled values separate from the spread of element attributes.
-  attributes = props catch (error) => ({})
-  <BaseSortableGroup {...attributes} value={props.value} disabled={props.disabled} data-glaze="sortable-group">{props.children}</BaseSortableGroup>
+  // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
+  safe: Parameters<typeof BaseSortableGroup>[0] = createSafeProps()
+  _safe = guardProps(safe, props, [], [])
+  <BaseSortableGroup {...safe} data-glaze="sortable-group">{props.children}</BaseSortableGroup>
 }
 
 export component SortableRoot(props: Parameters<typeof BaseSortableRoot>[0]) {
-  // Keep fallible controlled values separate from the spread of element attributes.
-  attributes = props catch (error) => ({})
-  <BaseSortableRoot {...attributes} value={props.value} disabled={props.disabled} data-glaze="sortable-root">{props.children}</BaseSortableRoot>
+  // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
+  safe: Parameters<typeof BaseSortableRoot>[0] = createSafeProps()
+  _safe = guardProps(safe, props, [], [])
+  <BaseSortableRoot {...safe} data-glaze="sortable-root">{props.children}</BaseSortableRoot>
 }
 
 export component SortableItem(props: Parameters<typeof BaseSortableItem>[0]) {

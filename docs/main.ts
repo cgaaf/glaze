@@ -216,9 +216,10 @@ if (component && Object.hasOwn(families, component)) {
     directory();
 } else if (page === "overview") {
   main.innerHTML = overview();
+  const [demo, tokens] = await Promise.all([import("./overview.rx"), import("./studio-tokens.rx")]);
   await Promise.all([
-    mount(await import("./overview.rx"), document.querySelector("#demo")!),
-    mount(await import("./studio-tokens.rx"), document.querySelector("#studio-tokens")!),
+    mount(demo, document.querySelector("#demo")!),
+    mount(tokens, document.querySelector("#studio-tokens")!),
   ]);
 } else {
   main.innerHTML = page === "installation" ? installation() : theming();

@@ -1,6 +1,6 @@
 # Glaze
 
-Glaze is a styled component library for ReactiveScript. It adds Tailwind CSS styles, semantic theme tokens, Geist and Lucide icons to all 51 Bisque component families. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning.
+Glaze is a styled component library for ReactiveScript. It adds Tailwind CSS styles, semantic theme tokens, Geist and Lucide icons to all 52 Bisque component families. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning.
 
 ## Documentation
 
@@ -16,12 +16,14 @@ Every component page includes live examples with copyable ReactiveScript source 
 Glaze currently installs from a local package. Run `pnpm pack` in this repository, then run these commands in a ReactiveScript app, substituting the path to the resulting tarball.
 
 ```sh
-pnpm add /path/to/glaze-ui-0.1.0.tgz @reactivescript/runtime solid-js @solidjs/web
+pnpm add /path/to/glaze-ui-0.1.0.tgz @reactivescript/runtime solid-js@2.0.4 @solidjs/web@2.0.4 @solidjs/signals@2.0.4
 pnpm add -D @reactivescript/compiler @reactivescript/language-server @solidjs/vite-plugin vite tailwindcss @tailwindcss/vite
 pnpm exec glaze copy src/ui
 ```
 
-The installer writes editable source to `src/ui/glaze` and its pinned Bisque dependency to `src/ui/bisque`. It requires a new destination. To upgrade, copy to a fresh directory and compare or merge your edits. ReactiveScript 0.3.1 resolves these modules by relative path.
+The installer writes editable source to `src/ui/glaze` and its pinned Bisque dependency to `src/ui/bisque`. It requires a new destination. To upgrade, copy to a fresh directory and compare or merge your edits. ReactiveScript 0.4 resolves these modules by relative path.
+
+Solid is held at 2.0.4: ReactiveScript 0.4.0 doesn't recognise the stores of Solid 2.0.5 and later, and an `effect` over a list or an object then stops running. `@solidjs/signals` is named because `solid-js` would bring a newer one.
 
 Enable both `tailwind()` from `@tailwindcss/vite` and `solid()` from `@solidjs/vite-plugin` in Vite. Import a stylesheet containing both imports below from your application entry.
 

@@ -2,13 +2,15 @@ import {
   RadioGroup as BaseRadioGroup,
   RadioRoot as BaseRadioRoot,
 } from "../bisque/radio/radio.rx"
+import { createSafeProps, guardProps } from "../bisque/internal/props.js"
 
 // A row of segments of which one is always chosen: a radio group drawn as a segmented track. It picks a value; to
 // switch between panels of content, use Tabs. The arrow keys move and select, and it submits its value with a form.
 export component SegmentedControlRoot(props: Parameters<typeof BaseRadioGroup>[0]) {
-  // Keep fallible controlled values separate from the spread of element attributes.
-  attributes = props catch (error) => ({})
-  <BaseRadioGroup {...attributes} value={props.value} disabled={props.disabled} data-glaze="segmented-control-root">{props.children}</BaseRadioGroup>
+  // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
+  safe: Parameters<typeof BaseRadioGroup>[0] = createSafeProps()
+  _safe = guardProps(safe, props, [], [])
+  <BaseRadioGroup {...safe} data-glaze="segmented-control-root">{props.children}</BaseRadioGroup>
 }
 
 // One segment. Its children are the visible label and name the radio, which is hidden inside it.

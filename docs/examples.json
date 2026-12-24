@@ -682,5 +682,17 @@
       "title": "Explaining an unavailable action",
       "description": "Focus or hover the export control to see why it is unavailable. The explanation is also visible beside the control."
     }
+  ],
+  "tree": [
+    {
+      "id": "multiple",
+      "title": "Selecting several teams",
+      "description": "Hold Ctrl or Command to add an item and Shift to select a range. Items stay selected while their branch is closed."
+    },
+    {
+      "id": "long",
+      "title": "Rendering only the rows in view",
+      "description": "The tree holds 10,100 rows and renders the few you can see. The arrow keys, Home, End and typing still reach all of them."
+    }
   ]
 }

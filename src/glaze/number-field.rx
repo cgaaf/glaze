@@ -7,11 +7,13 @@ import {
   NumberFieldScrubArea as BaseNumberFieldScrubArea,
   NumberFieldScrubAreaCursor as BaseNumberFieldScrubAreaCursor,
 } from "../bisque/number-field/number-field.rx"
+import { createSafeProps, guardProps } from "../bisque/internal/props.js"
 
 export component NumberFieldRoot(props: Parameters<typeof BaseNumberFieldRoot>[0]) {
-  // Keep fallible controlled values separate from the spread of element attributes.
-  attributes = props catch (error) => ({})
-  <BaseNumberFieldRoot {...attributes} value={props.value} disabled={props.disabled} readOnly={props.readOnly} data-glaze="number-field-root">{props.children}</BaseNumberFieldRoot>
+  // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
+  safe: Parameters<typeof BaseNumberFieldRoot>[0] = createSafeProps()
+  _safe = guardProps(safe, props, [], [])
+  <BaseNumberFieldRoot {...safe} data-glaze="number-field-root">{props.children}</BaseNumberFieldRoot>
 }
 
 export component NumberFieldGroup(props: Parameters<typeof BaseNumberFieldGroup>[0]) {

@@ -9,7 +9,7 @@ import plumTheme from "../snippets/plum-theme.css.txt?highlighted";
 export const families: Record<string, { name: string; description: string }> = catalog;
 export const groups: Record<string, string[]> = {
   "Inputs & forms":
-    "button checkbox checkbox-group combobox autocomplete field fieldset file-upload form input listbox number-field otp-field radio segmented-control select slider switch tags-input toggle toggle-group".split(
+    "button checkbox checkbox-group combobox autocomplete field fieldset file-upload form input listbox number-field otp-field radio segmented-control select slider switch tags-input toggle toggle-group tree".split(
       " ",
     ),
   Navigation:
@@ -115,7 +115,7 @@ export function installation() {
     codeBlock(appStylesheet, "app.css") +
     `<h2>Use a component</h2>` +
     codeBlock(appComponent, "src/app.rx") +
-    `<p>Both Glaze and Bisque live in <code translate="no">src/ui</code> so relative ReactiveScript imports resolve. To upgrade, copy a new version to a fresh directory and merge your changes.</p></article>`
+    `<p>Both Glaze and Bisque live in <code translate="no">src/ui</code> so relative ReactiveScript imports resolve. To upgrade, copy a new version to a fresh directory and merge your changes.</p><p>Keep the three Solid packages at 2.0.4. ReactiveScript 0.4.0 doesn’t recognise the stores of later versions, and effects over lists and objects stop running.</p></article>`
   );
 }
 export function theming() {
