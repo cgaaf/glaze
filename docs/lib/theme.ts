@@ -8,11 +8,19 @@ function themeCss() {
   const names = [
     "--primary",
     "--primary-foreground",
-    "--muted",
+    "--accent",
+    "--accent-foreground",
+    "--glow-1",
+    "--glow-2",
+    "--glow-3",
     "--radius",
     "--glaze-font",
     "--glaze-shadow",
   ];
+  // A finish is four numbers. Matte is the library default, so they are written out only for another finish,
+  // or when the translucency was adjusted.
+  if (root.dataset.glazeFinish || root.style.getPropertyValue("--translucency"))
+    names.push("--tint-strength", "--translucency", "--wash", "--sheen");
   if (root.dataset.glazeDensity) names.push("--spacing");
   return `:root {\n${names.map((name) => `  ${name}: ${style.getPropertyValue(name).trim()};`).join("\n")}\n}`;
 }

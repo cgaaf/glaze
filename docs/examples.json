@@ -54,6 +54,21 @@
   ],
   "button": [
     {
+      "id": "variants",
+      "title": "Choosing an emphasis and a tone",
+      "description": "Press each variant, loudest to quietest. The second row keeps the same emphasis in the destructive tone. Tab through it to see the focus ring take the tone’s color."
+    },
+    {
+      "id": "destructive",
+      "title": "Removing things at the right volume",
+      "description": "Remove a member with the ghost icon button, revoke every invite with the outline button, or leave the team. Restore puts everything back."
+    },
+    {
+      "id": "sizes",
+      "title": "Sizing an action to its place",
+      "description": "Compare the four heights. Each has an icon-only square of the same height, so a labeled action and an icon action line up."
+    },
+    {
       "id": "loading",
       "title": "Keeping focus while saving",
       "description": "Activate Save draft with the keyboard. The button keeps focus and ignores additional presses until the save finishes."
@@ -551,6 +566,28 @@
       "description": "Activate the backup switch by its label. Each setting has a description, and the second field disables its switch."
     }
   ],
+  "table": [
+    {
+      "id": "filters",
+      "title": "Filtering by column",
+      "description": "Type in a column's filter to keep the rows that match. Filters combine, and Clear filters empties every input."
+    },
+    {
+      "id": "columns",
+      "title": "Resizing and pinning columns",
+      "description": "Drag a header's edge to resize its column, or focus the edge and use the arrow keys. Pin a column with its pin button, then scroll the table sideways."
+    },
+    {
+      "id": "grouped",
+      "title": "Grouping rows with totals",
+      "description": "Choose what to group by. Each group's row counts its tasks and adds up their hours; open a group to see its rows."
+    },
+    {
+      "id": "server",
+      "title": "Sorting and paging on a server",
+      "description": "Sort a column or change the page. The header and the pager respond at once, and the rows dim until the server answers."
+    }
+  ],
   "table-of-contents": [
     {
       "id": "current",
@@ -585,6 +622,18 @@
       "id": "form",
       "title": "Submitting and resetting tags",
       "description": "Try saving an empty ingredient list, then add tags and submit. Reset restores the field to its initial state."
+    }
+  ],
+  "thinking-orb": [
+    {
+      "id": "conversation",
+      "title": "Reporting progress in a conversation",
+      "description": "Ask the question. The status names each step as the reply is put together, and a screen reader announces each one."
+    },
+    {
+      "id": "tones",
+      "title": "Choosing a tone and a size",
+      "description": "`mono` draws in the text color, so it takes any color you give it. `spectrum` blends the palette's three glow hues. Change the palette in Theme to see both follow."
     }
   ],
   "time-field": [
@@ -693,6 +742,25 @@
       "id": "long",
       "title": "Rendering only the rows in view",
       "description": "The tree holds 10,100 rows and renders the few you can see. The arrow keys, Home, End and typing still reach all of them."
+    }
+  ],
+  "voice-glow": [
+    {
+      "id": "processing",
+      "title": "Showing each stage of a turn",
+      "description": "Step through a voice turn. The light follows the level while listening and speaking, and sweeps from side to side while the reply is worked out."
+    }
+  ],
+  "voice-ring": [
+    {
+      "id": "microphone",
+      "title": "Following a microphone",
+      "description": "Start listening and allow the microphone. The ring opens with your voice, and the text beside it reports a refused microphone."
+    },
+    {
+      "id": "tones",
+      "title": "Choosing a tone and a size",
+      "description": "The ring takes the palette's glow hues, or the text color with `mono`. Each size keeps the same proportions."
     }
   ]
 }
