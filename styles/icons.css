@@ -359,3 +359,27 @@
 [data-glaze="icon"][data-icon="bell"] {
   --glaze-icon: url("./icons/bell.svg");
 }
+[data-glaze="icon"][data-icon="mic"] {
+  --glaze-icon: url("./icons/mic.svg");
+}
+[data-glaze="icon"][data-icon="arrow-up"] {
+  --glaze-icon: url("./icons/arrow-up.svg");
+}
+[data-glaze="icon"][data-icon="square"] {
+  --glaze-icon: url("./icons/square.svg");
+}
+[data-glaze="icon"][data-icon="trash-2"] {
+  --glaze-icon: url("./icons/trash-2.svg");
+}
+[data-glaze="icon"][data-icon="log-out"] {
+  --glaze-icon: url("./icons/log-out.svg");
+}
+[data-glaze="icon"][data-icon="pencil"] {
+  --glaze-icon: url("./icons/pencil.svg");
+}
+[data-glaze="icon"][data-icon="arrow-down"] {
+  --glaze-icon: url("./icons/arrow-down.svg");
+}
+[data-glaze="icon"][data-icon="pin"] {
+  --glaze-icon: url("./icons/pin.svg");
+}

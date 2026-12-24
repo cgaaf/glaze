@@ -163,6 +163,10 @@
     "name": "Switch",
     "description": "A native checkbox with the switch role, for a setting that is on or off."
   },
+  "table": {
+    "name": "Table",
+    "description": "A data table on a native table element: sorting, filtering, selection, paging, column sizing and grouping, with TanStack Table keeping the state."
+  },
   "table-of-contents": {
     "name": "Table of Contents",
     "description": "A list of links to a document's sections that marks the one being read."
@@ -174,6 +178,10 @@
   "tags-input": {
     "name": "Tags Input",
     "description": "A text input that turns what is typed into a list of removable tags."
+  },
+  "thinking-orb": {
+    "name": "Thinking Orb",
+    "description": "A sphere of dots that shows what an assistant is doing while you wait."
   },
   "time-field": {
     "name": "Time Field",
@@ -210,5 +218,13 @@
   "tree": {
     "name": "Tree",
     "description": "Nested items to open, close and select from, such as files in folders."
+  },
+  "voice-glow": {
+    "name": "Voice Glow",
+    "description": "A surface whose bottom edge lights up with a voice."
+  },
+  "voice-ring": {
+    "name": "Voice Ring",
+    "description": "A ring of light that follows a voice while it listens, speaks or works."
   }
 }
