@@ -1,0 +1,25 @@
+import { Button } from "../../../src/glaze/button.rx"
+import { TreeRoot, TreeItem, TreeItemToggle } from "../../../src/glaze/tree.rx"
+import { createTree } from "../../../src/bisque/tree/tree.rx"
+
+export default component TreeMultiple() {
+  teams = [
+    { key: "design", label: "Design", children: [{ key: "brand", label: "Brand" }, { key: "product", label: "Product" }] },
+    { key: "engineering", label: "Engineering", children: [{ key: "web", label: "Web" }, { key: "mobile", label: "Mobile" }, { key: "platform", label: "Platform" }] },
+    { key: "support", label: "Support", children: [{ key: "billing", label: "Billing" }, { key: "onboarding", label: "Onboarding" }] },
+  ]
+  tree = createTree(teams, { multiple: true, defaultExpanded: ["design"], defaultValue: ["brand"] })
+  rows key key = tree.rows
+  <div class="grid min-w-0 gap-3">
+    <div class="flex flex-wrap gap-2">
+      <Button variant="outline" size="sm" onClick={() => { tree.setExpanded(teams.map((team) => team.key)) }}>Expand all</Button>
+      <Button variant="outline" size="sm" onClick={() => { tree.setExpanded([]) }}>Collapse all</Button>
+    </div>
+    <TreeRoot class="w-64 max-w-full" tree={tree} aria-label="Teams">
+      {for row in rows {
+        <TreeItem row={row}><TreeItemToggle />{row.label}</TreeItem>
+      }}
+    </TreeRoot>
+    <p class="text-sm text-muted-foreground">{tree.selection.value.length} selected</p>
+  </div>
+}

@@ -206,5 +206,9 @@
   "tooltip": {
     "name": "Tooltip",
     "description": "A short label that appears when a button is hovered or focused."
+  },
+  "tree": {
+    "name": "Tree",
+    "description": "Nested items to open, close and select from, such as files in folders."
   }
 }

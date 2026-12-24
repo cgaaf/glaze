@@ -1,0 +1,24 @@
+import { TreeRoot, TreeItem, TreeItemToggle } from "../../src/glaze/tree.rx"
+import { createTree } from "../../src/bisque/tree/tree.rx"
+
+export default component Example() {
+  files = [
+    { key: "recipes", label: "Recipes", children: [
+      { key: "bread", label: "Bread", children: [{ key: "sourdough", label: "Sourdough.md" }, { key: "focaccia", label: "Focaccia.md" }] },
+      { key: "soups", label: "Soups", children: [{ key: "minestrone", label: "Minestrone.md" }] },
+      { key: "pancakes", label: "Pancakes.md" },
+    ] },
+    { key: "photos", label: "Photos", children: [{ key: "kitchen", label: "Kitchen.jpg" }, { key: "market", label: "Market.jpg" }] },
+    { key: "archive", label: "Archive", disabled: true, children: [] },
+    { key: "shopping", label: "Shopping list.txt" },
+  ]
+  tree = createTree(files, { defaultExpanded: ["recipes", "bread"], defaultValue: ["sourdough"] })
+  rows key key = tree.rows
+  <div class="grid max-w-full">
+    <TreeRoot class="w-64 max-w-full" tree={tree} aria-label="Files">
+      {for row in rows {
+        <TreeItem row={row}><TreeItemToggle />{row.label}</TreeItem>
+      }}
+    </TreeRoot>
+  </div>
+}

@@ -1,0 +1,17 @@
+import {
+  TreeRoot as BaseTreeRoot,
+  TreeItem as BaseTreeItem,
+  TreeItemToggle as BaseTreeItemToggle,
+} from "../bisque/tree/tree.rx"
+
+export component TreeRoot(props: Parameters<typeof BaseTreeRoot>[0]) {
+  <BaseTreeRoot {...props} data-glaze="tree-root">{props.children}</BaseTreeRoot>
+}
+
+export component TreeItem(props: Parameters<typeof BaseTreeItem>[0]) {
+  <BaseTreeItem {...props} data-glaze="tree-item">{props.children}</BaseTreeItem>
+}
+
+export component TreeItemToggle(props: Parameters<typeof BaseTreeItemToggle>[0]) {
+  <BaseTreeItemToggle {...props} data-glaze="tree-item-toggle">{props.children}</BaseTreeItemToggle>
+}

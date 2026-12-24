@@ -2,12 +2,14 @@ import {
   CheckboxRoot as BaseCheckboxRoot,
   CheckboxIndicator as BaseCheckboxIndicator,
 } from "../bisque/checkbox/checkbox.rx"
+import { createSafeProps, guardProps } from "../bisque/internal/props.js"
 
 export component CheckboxRoot(props: Parameters<typeof BaseCheckboxRoot>[0]) {
-  // Keep fallible controlled values separate from the spread of element attributes.
-  attributes = props catch (error) => ({})
+  // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
+  safe: Parameters<typeof BaseCheckboxRoot>[0] = createSafeProps()
+  _safe = guardProps(safe, props, [], [])
   <span data-glaze="checkbox-shell">
-    <BaseCheckboxRoot {...attributes} checked={props.checked} disabled={props.disabled} indeterminate={props.indeterminate} data-glaze="checkbox-root">{props.children}</BaseCheckboxRoot>
+    <BaseCheckboxRoot {...safe} data-glaze="checkbox-root">{props.children}</BaseCheckboxRoot>
   </span>
 }
 

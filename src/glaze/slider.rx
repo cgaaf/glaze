@@ -6,11 +6,13 @@ import {
   SliderValue as BaseSliderValue,
   SliderThumb as BaseSliderThumb,
 } from "../bisque/slider/slider.rx"
+import { createSafeProps, guardProps } from "../bisque/internal/props.js"
 
 export component SliderRoot(props: Parameters<typeof BaseSliderRoot>[0]) {
-  // Keep fallible controlled values separate from the spread of element attributes.
-  attributes = props catch (error) => ({})
-  <BaseSliderRoot {...attributes} value={props.value} disabled={props.disabled} data-glaze="slider-root">{props.children}</BaseSliderRoot>
+  // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
+  safe: Parameters<typeof BaseSliderRoot>[0] = createSafeProps()
+  _safe = guardProps(safe, props, [], [])
+  <BaseSliderRoot {...safe} data-glaze="slider-root">{props.children}</BaseSliderRoot>
 }
 
 export component SliderControl(props: Parameters<typeof BaseSliderControl>[0]) {

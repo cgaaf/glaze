@@ -2,12 +2,14 @@ import {
   SwitchRoot as BaseSwitchRoot,
   SwitchThumb as BaseSwitchThumb,
 } from "../bisque/switch/switch.rx"
+import { createSafeProps, guardProps } from "../bisque/internal/props.js"
 
 export component SwitchRoot(props: Parameters<typeof BaseSwitchRoot>[0]) {
-  // Keep fallible controlled values separate from the spread of element attributes.
-  attributes = props catch (error) => ({})
+  // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
+  safe: Parameters<typeof BaseSwitchRoot>[0] = createSafeProps()
+  _safe = guardProps(safe, props, [], [])
   <span data-glaze="switch-shell">
-    <BaseSwitchRoot {...attributes} checked={props.checked} disabled={props.disabled} data-glaze="switch-root">{props.children}</BaseSwitchRoot>
+    <BaseSwitchRoot {...safe} data-glaze="switch-root">{props.children}</BaseSwitchRoot>
   </span>
 }
 

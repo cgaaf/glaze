@@ -180,6 +180,14 @@
   background: currentColor;
   mask: url("./icons/chevron-right.svg") center/contain no-repeat;
 }
+[data-glaze="tree-item-toggle"]:empty::after {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: url("./icons/chevron-right.svg") center/contain no-repeat;
+}
 [data-glaze="context-menu-submenu-trigger"]:empty::after {
   content: "";
   display: inline-block;

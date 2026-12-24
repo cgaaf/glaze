@@ -10,7 +10,7 @@ Glaze is Bisque with styles. Bisque is the headless layer: each part renders one
 ARIA, keyboard and focus behavior. Glaze wraps every Bisque part under the same name and adds Tailwind CSS
 styles, semantic theme tokens, the Geist font and Lucide icons. So a Glaze app needs no component CSS of its own:
 compose the parts, pick variants, and let the theme tokens do the coloring. Both are experimental, like
-ReactiveScript 0.3: trust the copied source over memory.
+ReactiveScript 0.4: trust the copied source over memory.
 
 ## Find the part before writing it
 
@@ -42,22 +42,26 @@ ReactiveScript 0.3: trust the copied source over memory.
 
 ## Setup
 
-ReactiveScript 0.3 resolves an `.rx` import only by relative path, so the library is copied into the app. Glaze
+ReactiveScript 0.4 resolves an `.rx` import only by relative path, so the library is copied into the app. Glaze
 isn't on npm and currently installs from a local tarball made with `pnpm pack` in the Glaze repository. Never
 `pnpm dlx glaze-ui`: that would run whatever the registry serves under the name.
 
 ```bash
-pnpm add /path/to/glaze-ui-0.1.0.tgz @reactivescript/runtime solid-js @solidjs/web
+pnpm add /path/to/glaze-ui-0.1.0.tgz @reactivescript/runtime solid-js@2.0.4 @solidjs/web@2.0.4 @solidjs/signals@2.0.4
 pnpm add -D @reactivescript/compiler @reactivescript/language-server @solidjs/vite-plugin vite tailwindcss @tailwindcss/vite
 pnpm exec glaze copy src/ui
 ```
 
+- Keep all three Solid packages at 2.0.4. ReactiveScript 0.4.0 doesn't recognise the stores of 2.0.5 and later: an
+  `effect` over a list or an object stops running, with no error. Without `@solidjs/signals`, pnpm picks a newer one.
 - The copy writes `src/ui/glaze` (the styled parts) and `src/ui/bisque` (the pinned headless layer they wrap).
 - Import parts from the Glaze family file by a path relative to the importing file:
   `import { DialogRoot, DialogTrigger, DialogPopup } from "./ui/glaze/dialog.rx"`. Glaze files are flat, one per
   family. Bisque's are nested, `./ui/bisque/dialog/dialog.rx`.
 - Import parts from `glaze`, never from `bisque`: a Bisque part is the same part without its styles. Import from
   the Bisque tree only what Glaze doesn't wrap: contexts, types and the behavior (props) functions.
+  `createTree`, which holds the state of a Tree, is one: `./ui/bisque/tree/tree.rx`. So are the primitives for a list
+  of your own, `createSelection`, `createListFocus` and `createVirtualRows`, in `./ui/bisque/primitives`.
 - Enable both `tailwind()` from `@tailwindcss/vite` and `solid()` from `@solidjs/vite-plugin` in Vite, and import
   a stylesheet from the app's entry that holds both lines, in this order:
 

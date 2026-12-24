@@ -43,9 +43,9 @@ export default component DialogServer() {
               <Button variant="outline" type="button" onClick={() => { refresh project }}>Retry</Button>
             </DialogFooter>
           } {
-            <p class="mt-1 mb-4 text-sm text-muted-foreground">{project?.edited ?? ""}</p>
+            <p class="mt-1 mb-4 text-sm text-muted-foreground">Now called {project?.name ?? ""}. {project?.edited ?? ""}.</p>
             <form onSubmit={(event) => { event.preventDefault(); save() }}>
-              <Input class="w-full" aria-label="Name" required placeholder={project?.name ?? "" catch (error) => ""} value={draft} onValueChange={(next) => { draft := next }} />
+              <Input class="w-full" aria-label="Name" required placeholder="New name" value={draft} onValueChange={(next) => { draft := next }} />
               <p class="mt-2 text-sm text-destructive" role="alert">{failure}</p>
               <DialogFooter>
                 <DialogClose variant="ghost">Cancel</DialogClose>

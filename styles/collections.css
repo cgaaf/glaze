@@ -61,7 +61,8 @@
   [data-glaze="autocomplete-popup"],
   [data-glaze="menu-popup"],
   [data-glaze="context-menu-popup"],
-  [data-glaze="listbox-root"]
+  [data-glaze="listbox-root"],
+  [data-glaze="tree-root"]
 ) {
   @apply min-w-40 overflow-auto rounded-panel border border-border bg-card p-1 text-sm text-foreground;
   max-block-size: min(24rem, 55dvh);
@@ -80,6 +81,7 @@
 :is(
   [data-glaze="select-item"],
   [data-glaze="listbox-item"],
+  [data-glaze="tree-item"],
   [data-glaze="combobox-item"],
   [data-glaze="autocomplete-item"],
   [data-glaze="menu-item"],
@@ -160,6 +162,26 @@
     &[aria-selected="true"] {
       background-color: color-mix(in oklab, var(--primary) 12%, transparent);
     }
+  }
+}
+/* The rows of a tree are one flat list: the indent comes from the level each one carries. */
+[data-glaze="tree-item"] {
+  @apply gap-1;
+  padding-inline-start: calc((var(--tree-item-level) - 1) * var(--spacing) * 5 + var(--spacing));
+  /* Without a check, a selected item needs a fill that hover and focus don't override. */
+  &[aria-selected="true"] {
+    background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+  }
+}
+/* An item with nothing to open keeps the space, so labels line up. */
+[data-glaze="tree-item-toggle"] {
+  @apply inline-flex size-5 shrink-0 items-center justify-center text-muted-foreground;
+  transition: rotate 160ms;
+  &:not([data-branch]) {
+    visibility: hidden;
+  }
+  &[data-expanded] {
+    rotate: 90deg;
   }
 }
 /* Pin the check to the trailing edge. Selection never moves the option label. */

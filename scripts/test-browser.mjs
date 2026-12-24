@@ -261,6 +261,34 @@ try {
     await page.locator('[data-glaze="sortable-item"]').first().innerText(),
     /Water the plants/,
   );
+  await visit("?component=tree");
+  // The arrow keys open, enter, leave and close a branch; a press on its toggle opens it without selecting it.
+  const treeItem = (name) => demo.getByRole("treeitem", { name, exact: true });
+  await treeItem("Soups").click();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  assert.equal(
+    await treeItem("Minestrone.md").evaluate((el) => el === document.activeElement),
+    true,
+  );
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await treeItem("Minestrone.md").waitFor({ state: "detached" });
+  await treeItem("Photos").locator('[data-glaze="tree-item-toggle"]').click();
+  await treeItem("Kitchen.jpg").waitFor();
+  assert.equal(await treeItem("Photos").getAttribute("aria-selected"), "false");
+  const indents = [];
+  for (const name of ["Recipes", "Bread", "Sourdough.md"])
+    indents.push(
+      await treeItem(name).evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft)),
+    );
+  assert.ok(indents[0] < indents[1] && indents[1] < indents[2]);
+  // The last of 10,100 rows is one key away, and few rows are ever rendered.
+  const longTree = page.locator("#demo-long");
+  await longTree.getByRole("treeitem").first().click();
+  await page.keyboard.press("End");
+  await longTree.getByRole("treeitem", { name: "Book 10000", exact: true }).waitFor();
+  assert.ok((await longTree.getByRole("treeitem").count()) < 40);
   await visit("?component=pagination");
   await demo.getByRole("link", { name: "Page 7", exact: true }).click();
   await page.reload();

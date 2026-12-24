@@ -3,11 +3,13 @@ import {
   RadioRoot as BaseRadioRoot,
   RadioIndicator as BaseRadioIndicator,
 } from "../bisque/radio/radio.rx"
+import { createSafeProps, guardProps } from "../bisque/internal/props.js"
 
 export component RadioGroup(props: Parameters<typeof BaseRadioGroup>[0]) {
-  // Keep fallible controlled values separate from the spread of element attributes.
-  attributes = props catch (error) => ({})
-  <BaseRadioGroup {...attributes} value={props.value} disabled={props.disabled} data-glaze="radio-group">{props.children}</BaseRadioGroup>
+  // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
+  safe: Parameters<typeof BaseRadioGroup>[0] = createSafeProps()
+  _safe = guardProps(safe, props, [], [])
+  <BaseRadioGroup {...safe} data-glaze="radio-group">{props.children}</BaseRadioGroup>
 }
 
 export component RadioRoot(props: Parameters<typeof BaseRadioRoot>[0]) {
