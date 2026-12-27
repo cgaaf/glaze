@@ -1,0 +1,69 @@
+import { createTable } from "../../../src/bisque/internal/table.js"
+import { DataTable } from "../../../src/glaze/data-table.rx"
+import { TableToolbar } from "../../../src/glaze/data-table-tools.rx"
+import { SegmentedControlRoot, SegmentedControlItem } from "../../../src/glaze/segmented-control.rx"
+import { Button } from "../../../src/glaze/button.rx"
+
+styles = <style>
+  .all {
+    margin-inline-start: auto;
+  }
+</style>
+
+export default component DataTableGrouped() {
+  tasks = [
+    { id: "t1", title: "Mix celadon batch", area: "Glaze room", priority: "High", hours: 6 },
+    { id: "t2", title: "Sieve wood ash", area: "Glaze room", priority: "Low", hours: 2 },
+    { id: "t3", title: "Test tiles, cone 6", area: "Glaze room", priority: "Medium", hours: 12 },
+    { id: "t4", title: "Load the gas kiln", area: "Kiln yard", priority: "High", hours: 9 },
+    { id: "t5", title: "Replace thermocouple", area: "Kiln yard", priority: "High", hours: 4 },
+    { id: "t6", title: "Wash kiln shelves", area: "Kiln yard", priority: "Medium", hours: 7 },
+    { id: "t7", title: "Reclaim trimmings", area: "Clay store", priority: "Medium", hours: 5 },
+    { id: "t8", title: "Wedge porcelain", area: "Clay store", priority: "Low", hours: 3 },
+  ]
+  // `aggregate` is what a group's row shows in the column: how many tasks, and their hours added up. `footer: true` is
+  // the same over every row.
+  table = createTable({
+    rows: tasks,
+    columns: [
+      { key: "area", header: "Area", footer: "All areas" },
+      { key: "priority", header: "Priority" },
+      { key: "title", header: "Task", aggregate: "count", footer: true, text: (value, task) => task == undefined ? `${value} ${value == 1 ? "task" : "tasks"}` : value },
+      { key: "hours", header: "Hours", align: "end", aggregate: "sum", footer: true },
+    ],
+    defaultState: { group: ["area"], expanded: ["area:Glaze room"] },
+  })
+  group = table.state.group.join(",")
+  open = table.state.expanded == true
+
+  action groupBy(value: string | null) {
+    table.set("group", value == null || value == "none" ? [] : value.split(","))
+  }
+
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 42rem;
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <TableToolbar>
+      <span class="note" id="table-group-by">Group by</span>
+      <SegmentedControlRoot aria-labelledby="table-group-by" value={group == "" ? "none" : group} onValueChange={groupBy}>
+        <SegmentedControlItem value="area">Area</SegmentedControlItem>
+        <SegmentedControlItem value="priority">Priority</SegmentedControlItem>
+        <SegmentedControlItem value="area,priority">Both</SegmentedControlItem>
+        <SegmentedControlItem value="none">Nothing</SegmentedControlItem>
+      </SegmentedControlRoot>
+      <Button class={styles["all"]} variant="ghost" size="sm" disabled={group == ""} onClick={() => { table.set("expanded", open ? [] : true) }}>
+        {open ? "Collapse all" : "Expand all"}
+      </Button>
+    </TableToolbar>
+    <DataTable table={table} aria-label="Studio tasks" />
+  </div>
+}

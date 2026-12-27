@@ -23,18 +23,20 @@ ReactiveScript 0.4: trust the copied source over memory.
    are in the adjacent Bisque source, `<copy>/bisque/<family>/<family>.rx`.
 4. Glaze adds only these, which have no Bisque counterpart:
 
-| Addition                                                             | File                              | What it is                                                                               |
-| -------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
-| `Icon`                                                               | `icon.rx`                         | A decorative Lucide icon, chosen by `name`.                                              |
-| `InputGroup`                                                         | `input-group.rx`                  | Wraps a Combobox or Autocomplete input with its trigger or clear button.                 |
-| `SegmentedControlRoot`, `SegmentedControlItem`                       | `segmented-control.rx`            | A radio group drawn as a segmented track. It picks a value; to switch panels, use Tabs.  |
-| `DialogFooter`, `AlertDialogFooter`, `DrawerFooter`, `PopoverFooter` | In each family's file             | The row of actions that ends a popup.                                                    |
-| `Textarea`                                                           | `input.rx`                        | A multi-line text field that grows with its content.                                     |
-| `TableRoot`                                                          | `table.rx`                        | The `<table>` in a frame that scrolls sideways. See [Table](#table).                     |
-| `ThinkingOrb`, `ThinkingStatus`                                      | `thinking-orb.rx`                 | A dot-sphere busy indicator for an assistant, and a pill with the orb and a status line. |
-| `VoiceRing`                                                          | `voice-ring.rx`                   | A ring of light that follows a voice level. See [AI and voice](#ai-and-voice).           |
-| `VoiceGlow`                                                          | `voice-glow.rx`                   | A surface whose bottom edge lights up with a voice level.                                |
-| `variant` and `size`                                                 | On every part that draws a button | The shared emphasis and size scale. See [Actions](#actions-variant-and-size).            |
+| Addition                                                             | File                              | What it is                                                                                  |
+| -------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------- |
+| `Icon`                                                               | `icon.rx`                         | A decorative Lucide icon, chosen by `name`.                                                 |
+| `InputGroup`                                                         | `input-group.rx`                  | Wraps a Combobox or Autocomplete input with its trigger or clear button.                    |
+| `SegmentedControlRoot`, `SegmentedControlItem`                       | `segmented-control.rx`            | A radio group drawn as a segmented track. It picks a value; to switch panels, use Tabs.     |
+| `DialogFooter`, `AlertDialogFooter`, `DrawerFooter`, `PopoverFooter` | In each family's file             | The row of actions that ends a popup.                                                       |
+| `Textarea`                                                           | `input.rx`                        | A multi-line text field that grows with its content.                                        |
+| `Table`                                                              | `table.rx`                        | A simple table: a styled `<table>` that you write plain elements in. See [Tables](#tables). |
+| `DataTable`, `TableHead`                                             | `data-table.rx`                   | A whole data table, and its header alone. Bisque's Table parts are in this file too.        |
+| `TableToolbar`, `TableColumnMenu`, `TablePagination`                 | `data-table-tools.rx`             | The line above a data table, a menu of its columns, and its row count and pages.            |
+| `ThinkingOrb`, `ThinkingStatus`                                      | `thinking-orb.rx`                 | A dot-sphere busy indicator for an assistant, and a pill with the orb and a status line.    |
+| `VoiceRing`                                                          | `voice-ring.rx`                   | A ring of light that follows a voice level. See [AI and voice](#ai-and-voice).              |
+| `VoiceGlow`                                                          | `voice-glow.rx`                   | A surface whose bottom edge lights up with a voice level.                                   |
+| `variant` and `size`                                                 | On every part that draws a button | The shared emphasis and size scale. See [Actions](#actions-variant-and-size).               |
 
 5. As in Bisque there is no Portal, Positioner, Backdrop or focus-trap part. The top layer, `::backdrop`, `inert`
    and CSS anchor positioning do that work.
@@ -197,58 +199,65 @@ export default component Assistant() {
 - All three take their colors from the theme. Don't set colors on them except through `class="text-primary"`
   with `tone="mono"`, or the `--glow-1`, `--glow-2` and `--glow-3` tokens.
 
-## Table
+## Tables
 
-Table is the one family that needs another package, and `glaze copy` leaves it out of an app that doesn't have
-it: `pnpm add @tanstack/table-core`, then copy to a new directory. Its state is TanStack Table 9's headless
-core; `createTable` from `<copy>/bisque/internal/table.js` makes the table object, and TanStack Table's docs are
-the reference for its options and methods.
+Two tables with one look. Take `Table` for rows that are only read, and `DataTable` once something sorts, filters,
+selects, groups, pages or scrolls through more than a few hundred rows.
+
+`Table` styles the elements inside it, so there are no parts for a row or a cell:
+
+```rx
+<Table aria-label="Orders">
+  <thead><tr><th scope="col">Order</th><th scope="col" data-align="end">Total</th></tr></thead>
+  <tbody>
+    {for order in orders {
+      <tr><th scope="row">{order.id}</th><td data-align="end">{order.total}</td></tr>
+    }}
+  </tbody>
+</Table>
+```
+
+`DataTable` takes the table that `createTable` makes, and writes the header, the rows, the footer and the empty line:
 
 ```rx
 import { createTable } from "./ui/bisque/internal/table.js"
-import { TableRoot, TableColumnHeader, TableSortTrigger, TableRow, TableCell } from "./ui/glaze/table.rx"
+import { DataTable, TableSearch } from "./ui/glaze/data-table.rx"
+import { TableToolbar, TableColumnMenu, TablePagination } from "./ui/glaze/data-table-tools.rx"
 
-export component People(props: { people: Person[] }) {
-  columns = [{ accessorKey: "name", header: "Name" }, { accessorKey: "team", header: "Team" }]
-  table = createTable({ data: props.people, columns: columns, getRowId: row => row.id })
-  ids = table.getRowModel().rows.map(row => row.id)
-  <TableRoot aria-label="People">
-    <thead>
-      <tr>
-        {for header in table.getFlatHeaders() {
-          <TableColumnHeader header={header}>
-            <TableSortTrigger column={header.column}>{header.column.columnDef.header}</TableSortTrigger>
-          </TableColumnHeader>
-        }}
-      </tr>
-    </thead>
-    <tbody>
-      {for id in ids {
-        row = table.getRow(id)
-        <TableRow row={row}>
-          {for cell in row.getVisibleCells() {
-            <TableCell cell={cell}>{cell.getValue()}</TableCell>
-          }}
-        </TableRow>
-      }}
-    </tbody>
-  </TableRoot>
+export component Orders(props: { orders: Order[] }) {
+  table = createTable({
+    rows: props.orders,
+    columns: [
+      { id: "select", width: 44, sort: false, hide: false, search: false },
+      { key: "id", header: "Order", hide: false },
+      { key: "total", header: "Total", align: "end", text: total => total.toFixed(2) },
+    ],
+    defaultState: { pageSize: 20 },
+  })
+  <TableToolbar><TableSearch table={table} aria-label="Search orders" /><TableColumnMenu table={table} /></TableToolbar>
+  <DataTable table={table} rowHeader="id" aria-label="Orders" />
+  <TablePagination table={table} />
 }
 ```
 
-- There is no context: each part takes the row, column, header or cell it is about as a prop. `<thead>`,
-  `<tbody>` and `<tr>` are plain elements, styled inside `TableRoot`.
-- Loop over row ids, as above, not over the row objects, so a row keeps its element when the data changes.
-- Column definitions hold values, never markup: branch on `cell.column.id` for a cell with markup of its own.
-- An `on…Change` option receives the new value, never an updater function. Hold controlled state in a `source`.
-- Never put a table, row, column or cell in a `source` or a keyed equation (`x key id = …`).
-- `TableSortTrigger` draws its own arrow and `TableExpandTrigger` its own chevron. `TableSelectRow`,
-  `TableSelectAll` and `TableColumnToggle` are Glaze checkboxes, the filters are Glaze inputs, and
-  `TablePagination` is a Glaze `PaginationRoot`: put Pagination's parts inside it.
-- For resizing, pass `layout="fixed"` to `TableRoot` and put a `TableColumnResizer` in each header. A pinned
-  column sticks by itself; pinning state needs both sides, `columnPinning: { start: ["name"], end: [] }`.
-- The examples are `node_modules/glaze-ui/docs/examples/table.rx` and the files in
-  `node_modules/glaze-ui/docs/examples/table/`.
+- The options, the state and the methods are described where they are declared, `<copy>/bisque/internal/impl/table.ts`.
+  `table.state` is plain data, `table.set("sort", …)` writes it, and a server's table passes `state`, `on…Change` and
+  `manual`. A handler written in the call can't assign to a `source`: declare it as an `action`.
+- For cells with markup of your own, write the rows as `DataTable`'s children: loop over `table.rows` and
+  `table.columns`, with `<TableRow row={row}>` and `<td {...tableCell(column)}>` (`tableCell` is in
+  `<copy>/bisque/table/table.rx`), and branch on `column.id`. Don't make a component for every cell.
+- A column with the id `select` holds the checkboxes. `footer: true` on a column shows its total.
+- More than a few hundred rows: `window={createTableWindow(table, { rowHeight: 44 })}`. Set `--table-height`, and loop
+  over `window.rows` if you write the rows.
+- `resizable` gives each column a handle. With a width on every column the table is as wide as they are; leave one
+  without to fill the place.
+- Style through variables on the table or around it: `--row-height`, `--cell-padding`, `--table-height`,
+  `--table-header-fill`, `--table-row-hover`, `--table-row-selected`, and `--row-fill` on a row (stripes:
+  `tbody tr:nth-child(even) { --row-fill: var(--muted) }`). To hide a column in a narrow place, use a container query:
+  its cells in a data table all carry `data-column`.
+- Never put a table, row or column in a `source` or a keyed equation (`x key id = …`).
+- The examples are `node_modules/glaze-ui/docs/examples/table.rx`, `node_modules/glaze-ui/docs/examples/data-table.rx`
+  and the files in `node_modules/glaze-ui/docs/examples/data-table/`.
 
 ## Theme tokens
 

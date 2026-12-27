@@ -25,7 +25,9 @@ export const groups: Record<string, string[]> = {
       " ",
     ),
   "Display & layout":
-    "avatar meter progress scroll-area separator sortable splitter table toast".split(" "),
+    "avatar data-table meter progress scroll-area separator sortable splitter table toast".split(
+      " ",
+    ),
   "AI & voice": "thinking-orb voice-glow voice-ring".split(" "),
 };
 export function escape(text: string) {

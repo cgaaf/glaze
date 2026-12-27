@@ -1,0 +1,48 @@
+import { Table } from "../../../src/glaze/table.rx"
+
+export default component TableNarrow() {
+  classes = [
+    { name: "Wheel throwing", day: "Monday", room: "Studio A", teacher: "Ines Varga", places: 4 },
+    { name: "Hand building", day: "Tuesday", room: "Studio B", teacher: "Tomas Lind", places: 0 },
+    { name: "Glaze chemistry", day: "Thursday", room: "Glaze room", teacher: "Ada Moreau", places: 7 },
+    { name: "Raku evening", day: "Friday", room: "Kiln yard", teacher: "Tomas Lind", places: 2 },
+  ]
+
+  // The place the table is in decides, not the window: a sidebar is narrow on a wide screen too.
+  <style>
+    .place {
+      container-type: inline-size;
+      width: 100%;
+      max-width: 42rem;
+    }
+    .extra {
+      @container (width < 32rem) {
+        display: none;
+      }
+    }
+  </style>
+  <div class="place">
+    <Table aria-label="Classes this week">
+      <thead>
+        <tr>
+          <th scope="col">Class</th>
+          <th scope="col">Day</th>
+          <th scope="col" class="extra">Room</th>
+          <th scope="col" class="extra">Teacher</th>
+          <th scope="col" data-align="end">Places</th>
+        </tr>
+      </thead>
+      <tbody>
+        {for item in classes {
+          <tr>
+            <th scope="row">{item.name}</th>
+            <td>{item.day}</td>
+            <td class="extra">{item.room}</td>
+            <td class="extra">{item.teacher}</td>
+            <td data-align="end">{item.places == 0 ? "Full" : item.places}</td>
+          </tr>
+        }}
+      </tbody>
+    </Table>
+  </div>
+}

@@ -1,0 +1,41 @@
+import { createTable, createTableWindow } from "../../../src/bisque/internal/table.js"
+import { DataTable, TableSearch } from "../../../src/glaze/data-table.rx"
+import { TableToolbar } from "../../../src/glaze/data-table-tools.rx"
+import { makeReadings } from "../../lib/readings.js"
+
+export default component DataTableScrolling() {
+  readings = makeReadings()
+  table = createTable({
+    rows: readings,
+    columns: [
+      { key: "id", header: "No.", width: 96, align: "end", search: false },
+      { key: "kiln", header: "Kiln", width: 150 },
+      { key: "day", header: "Day", width: 130 },
+      { key: "peak", header: "Peak °C", align: "end", sortFirst: "desc", search: false },
+      { key: "hours", header: "Hours", align: "end", sortFirst: "desc", search: false, text: hours => hours.toFixed(1) },
+    ],
+  })
+  // Only the rows in view are in the page. `rowHeight` is what most rows have.
+  window = createTableWindow(table, { rowHeight: 32 })
+
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 42rem;
+      --table-height: 24rem;
+    }
+    .note {
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+  <div class="stack">
+    <TableToolbar>
+      <TableSearch table={table} placeholder="Kiln or day…" aria-label="Search readings" />
+      <output class="note">{`${table.count.toLocaleString()} readings`}</output>
+    </TableToolbar>
+    <DataTable table={table} window={window} size="sm" empty="No reading matches." aria-label="Kiln readings" />
+  </div>
+}

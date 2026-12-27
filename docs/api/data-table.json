@@ -1,0 +1,486 @@
+{
+  "family": "data-table",
+  "parts": [
+    {
+      "name": "DataTable",
+      "element": "table",
+      "description": "A Glaze part with no Bisque equivalent: the whole data table. It writes the header, the rows, the pinned rows, a footer when a column has a `footer` (`true` shows the column's total), and a line for no rows. A column with the id `select` holds checkboxes. For cells with markup of your own, write the rows as its children: loop over `table.rows`, or `window.rows`. Attributes go to the `<table>`.",
+      "props": [
+        {
+          "name": "table",
+          "type": "TableInstance",
+          "default": null,
+          "required": true,
+          "description": "The table, from `createTable`."
+        },
+        {
+          "name": "window",
+          "type": "TableWindowInstance",
+          "default": null,
+          "required": false,
+          "description": "From `createTableWindow`: only the rows in view are rendered. The table scrolls at its `--table-height`; for the page to scroll it instead, set `--table-height: none` and `--table-overflow: clip`."
+        },
+        {
+          "name": "resizable",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether columns can be resized."
+        },
+        {
+          "name": "rowHeader",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The id of the column that names each row. Its cells are row headers, and a row's checkbox is labelled by it."
+        },
+        {
+          "name": "selectAll",
+          "type": "\"all\" | \"page\"",
+          "default": "\"all\"",
+          "required": false,
+          "description": "What the box in the header of a column with the id `select` stands for: every row that passes the filters, or those on the page."
+        },
+        {
+          "name": "empty",
+          "type": "string",
+          "default": "\"No rows\"",
+          "required": false,
+          "description": "Shown when there are no rows."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\"",
+          "default": "\"default\"",
+          "required": false,
+          "description": "How much room the rows have. For anything between, set `--row-height` and `--cell-padding`."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TableToolbar",
+      "element": "div",
+      "description": "A Glaze part with no Bisque equivalent, from `data-table-tools.rx`: the line above a table, for its search, its filters and its actions.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TableColumnMenu",
+      "element": "button",
+      "description": "A Glaze part with no Bisque equivalent, from `data-table-tools.rx`: a menu that shows and hides columns. It takes the props of MenuTrigger.",
+      "props": [
+        {
+          "name": "table",
+          "type": "TableInstance",
+          "default": null,
+          "required": true,
+          "description": "The table."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Columns\"",
+          "required": false,
+          "description": "The button's text."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TablePagination",
+      "element": "div",
+      "description": "A Glaze part with no Bisque equivalent, from `data-table-tools.rx`: the line under a table, with how many rows it has and its pages. Children go between the two.",
+      "props": [
+        {
+          "name": "table",
+          "type": "TableInstance",
+          "default": null,
+          "required": true,
+          "description": "The table."
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "What the line says, read out when it changes. By default, how many rows there are and how many are selected."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TableRoot",
+      "element": "table",
+      "description": "The `<table>`, inside a frame that scrolls. DataTable is this with everything in it: use it for a table laid out by hand. Attributes go to the `<table>`.",
+      "props": [
+        {
+          "name": "table",
+          "type": "TableInstance",
+          "default": null,
+          "required": true,
+          "description": "The table, from `createTable`."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\"",
+          "default": "\"default\"",
+          "required": false,
+          "description": "How much room the rows have. For anything between, set `--row-height` and `--cell-padding`."
+        },
+        {
+          "name": "layout",
+          "type": "\"auto\" | \"fixed\"",
+          "default": "\"auto\"",
+          "required": false,
+          "description": "How columns get their widths. `auto`: from what is in them. `fixed`: from the table's state, with a TableColumnGroup. A column without a width shares what the others leave; when all of them have one, the table is as wide as they are."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TableHead",
+      "element": "thead",
+      "description": "A Glaze part with no Bisque equivalent: the table's whole `<thead>`. A line for each level of headings, a sort trigger for each column that can be sorted, and a select-all box in a column with the id `select`. Children go after the lines.",
+      "props": [
+        {
+          "name": "table",
+          "type": "TableInstance",
+          "default": null,
+          "required": true,
+          "description": "The table."
+        },
+        {
+          "name": "resizable",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether each column that can be resized gets a handle."
+        },
+        {
+          "name": "selectAll",
+          "type": "\"all\" | \"page\"",
+          "default": "\"all\"",
+          "required": false,
+          "description": "What the box in the header of a column with the id `select` stands for: every row that passes the filters, or those on the page."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TableColumnGroup",
+      "element": "colgroup",
+      "description": "A `<colgroup>` that gives the columns their widths, which is all it takes with `table-layout: fixed`. A column without a width shares what the others leave.",
+      "props": [
+        {
+          "name": "table",
+          "type": "TableInstance",
+          "default": null,
+          "required": true,
+          "description": "The table."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-column",
+          "description": "On each `<col>`: the column's id."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "TableHeader",
+      "element": null,
+      "description": "A header cell, a `<th>`: a column's own, with `aria-sort` while it is sorted, or a heading over several columns.",
+      "props": [
+        {
+          "name": "cell",
+          "type": "TableHeaderCell",
+          "default": null,
+          "required": true,
+          "description": "The cell: one of `line.cells`, for a line of `table.headers`."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-align",
+          "description": "The column's `align`: `start`, `center` or `end`."
+        },
+        {
+          "name": "data-column",
+          "description": "The column's id."
+        },
+        {
+          "name": "data-edge",
+          "description": "Present on the pinned column that the others scroll under."
+        },
+        {
+          "name": "data-pinned",
+          "description": "`start` or `end` while the column is pinned."
+        },
+        {
+          "name": "data-resizing",
+          "description": "Present while the column is being resized."
+        },
+        {
+          "name": "data-sorted",
+          "description": "`asc` or `desc` while the column is sorted."
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--column-offset",
+          "description": "On a pinned column: its distance from the edge it is pinned to."
+        }
+      ]
+    },
+    {
+      "name": "TableSortTrigger",
+      "element": "button",
+      "description": "A button that sorts by its column: ascending, descending, then not at all. With Shift held it adds the column to the sort. Disabled for a column that can't be sorted. Put it in the column's TableHeader. It draws the arrow itself.",
+      "props": [
+        {
+          "name": "column",
+          "type": "TableColumnInstance",
+          "default": null,
+          "required": true,
+          "description": "The column to sort by."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-disabled",
+          "description": "Present when the column can't be sorted."
+        },
+        {
+          "name": "data-sort-place",
+          "description": "Its place among the sorted columns, from 1, while there are several."
+        },
+        {
+          "name": "data-sorted",
+          "description": "`asc` or `desc` while the column is sorted."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "TableColumnResizer",
+      "element": "span",
+      "description": "A handle that resizes its column by dragging; Escape puts the width back. It is a focusable `separator` whose value is the width: the arrow keys resize by 10 pixels (50 with Shift), Home and End go to the smallest and largest width, and Enter or a double click fits the column to its cells. Give it an `aria-label` that names the column.",
+      "props": [
+        {
+          "name": "column",
+          "type": "TableColumnInstance",
+          "default": null,
+          "required": true,
+          "description": "The column to resize."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-disabled",
+          "description": "Present when the column can't be resized."
+        },
+        {
+          "name": "data-resizing",
+          "description": "Present while the column is being resized."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "TableBody",
+      "element": "tbody",
+      "description": "A `<tbody>` that renders the rows in view and keeps the height of the others. Put the rows of `window.rows` in it. A table that renders all its rows can have a plain `<tbody>`.",
+      "props": [
+        {
+          "name": "window",
+          "type": "TableWindowInstance",
+          "default": null,
+          "required": true,
+          "description": "What `createTableWindow` returns."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TableRow",
+      "element": null,
+      "description": "A body row, a `<tr>`, with its state as `data-*` attributes to style by.",
+      "props": [
+        {
+          "name": "row",
+          "type": "TableRowInstance",
+          "default": null,
+          "required": true,
+          "description": "The row: one of `table.rows`, or of a window's."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-depth",
+          "description": "How deep the row is under groups and parents; absent at the top."
+        },
+        {
+          "name": "data-expanded",
+          "description": "Present while the row is open."
+        },
+        {
+          "name": "data-group",
+          "description": "Present on a group's row."
+        },
+        {
+          "name": "data-pinned",
+          "description": "`top` or `bottom` while the row is pinned."
+        },
+        {
+          "name": "data-row",
+          "description": "The row's id."
+        },
+        {
+          "name": "data-selected",
+          "description": "Present while the row is selected."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "TableSelectRow",
+      "element": "input",
+      "description": "A native checkbox that selects its row and what is under it. Shift with a press selects every row from the last one pressed to this one. Mixed while only some of what is under it is selected, disabled for a row that can't be selected. Labelled \"Select row\": pass an `aria-label` that names the row.",
+      "props": [
+        {
+          "name": "row",
+          "type": "TableRowInstance",
+          "default": null,
+          "required": true,
+          "description": "The row to select."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TableSelectAll",
+      "element": "input",
+      "description": "A native checkbox that selects every row that passes the filters, or every row on the page: checked when all are selected, mixed when some are. Labelled \"Select all rows\".",
+      "props": [
+        {
+          "name": "table",
+          "type": "TableInstance",
+          "default": null,
+          "required": true,
+          "description": "The table."
+        },
+        {
+          "name": "scope",
+          "type": "\"all\" | \"page\"",
+          "default": "\"all\"",
+          "required": false,
+          "description": "Which rows the box stands for: `all`, or those on the `page`."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TableExpandTrigger",
+      "element": "button",
+      "description": "A button that shows and hides what is under its row: children, a group's rows, or details the app renders while `row.expanded`. It carries `aria-expanded`, and is disabled for a row with nothing under it. It draws the chevron itself, and steps in by the row's depth.",
+      "props": [
+        {
+          "name": "row",
+          "type": "TableRowInstance",
+          "default": null,
+          "required": true,
+          "description": "The row to open."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-disabled",
+          "description": "Present when the row has nothing to show."
+        },
+        {
+          "name": "data-expanded",
+          "description": "Present while the row is open."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "TableColumnFilter",
+      "element": "input",
+      "description": "A text input that filters by its column. Empty means no filter. Disabled for a column that can't be filtered.",
+      "props": [
+        {
+          "name": "column",
+          "type": "TableColumnInstance",
+          "default": null,
+          "required": true,
+          "description": "The column to filter by."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-filtered",
+          "description": "Present while the column has a filter."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "TableSearch",
+      "element": "input",
+      "description": "A search input over every column that allows it: rows are kept that have each of its words in some column.",
+      "props": [
+        {
+          "name": "table",
+          "type": "TableInstance",
+          "default": null,
+          "required": true,
+          "description": "The table."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-filtered",
+          "description": "Present while there is a search."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "TableColumnToggle",
+      "element": "input",
+      "description": "A native checkbox that shows and hides its column. Disabled for a column that can't be hidden. Label it with the column's name.",
+      "props": [
+        {
+          "name": "column",
+          "type": "TableColumnInstance",
+          "default": null,
+          "required": true,
+          "description": "The column to show and hide."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-disabled",
+          "description": "Present when the part is disabled."
+        },
+        {
+          "name": "data-pressed",
+          "description": "Present when pressed."
+        }
+      ],
+      "cssVariables": []
+    }
+  ]
+}

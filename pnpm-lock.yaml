@@ -172,6 +172,9 @@ importers:
       '@fontsource-variable/geist':
         specifier: 5.3.1
         version: 5.3.1
+      '@tanstack/table-core':
+        specifier: ^9.3.1
+        version: 9.3.1
     devDependencies:
       '@reactivescript/compiler':
         specifier: 0.4.0
@@ -191,15 +194,12 @@ importers:
       '@solidjs/web':
         specifier: 2.0.4
         version: 2.0.4(solid-js@2.0.4)
-      '@tanstack/table-core':
-        specifier: 9.3.1
-        version: 9.3.1
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
       bisque-ui:
-        specifier: github:cgaaf/bisque#6023280876a65a613153055aabfc5f33637e4ada
-        version: https://codeload.github.com/cgaaf/bisque/tar.gz/6023280876a65a613153055aabfc5f33637e4ada(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(@tanstack/table-core@9.3.1)(solid-js@2.0.4)
+        specifier: github:cgaaf/bisque#70bfa3d52dc824c09c4c7a59f8561ddc5d7ba8ec
+        version: https://codeload.github.com/cgaaf/bisque/tar.gz/70bfa3d52dc824c09c4c7a59f8561ddc5d7ba8ec(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
       lucide-static:
         specifier: 1.95.0
         version: 1.95.0
@@ -871,19 +871,15 @@ packages:
       typescript:
         optional: true
 
-  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/6023280876a65a613153055aabfc5f33637e4ada:
-    resolution: {gitHosted: true, integrity: sha512-x1u6AXEr3ScBodXWrE+dotuEqtH9ZVYsF0qiAMINZ2S81+MC7EmgZxnTGpafPtepOO2ziFPFXiheIPPTZW90FQ==, tarball: https://codeload.github.com/cgaaf/bisque/tar.gz/6023280876a65a613153055aabfc5f33637e4ada}
+  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/70bfa3d52dc824c09c4c7a59f8561ddc5d7ba8ec:
+    resolution: {gitHosted: true, integrity: sha512-hntafbzL+hNX1ajXaGWibrWq6PRe6LZPeoyJR5bY/5HdTJgX6EQ+H8QbmYd4BHogYP7OAXND/uQGm/dVmMf/dg==, tarball: https://codeload.github.com/cgaaf/bisque/tar.gz/70bfa3d52dc824c09c4c7a59f8561ddc5d7ba8ec}
     version: 0.0.0
     hasBin: true
     peerDependencies:
       '@reactivescript/runtime': ^0.4.0
       '@solidjs/signals': 2.0.4
       '@solidjs/web': '>=2.0.0-rc.23 <2.0.5'
-      '@tanstack/table-core': ^9.3.1
       solid-js: '>=2.0.0-rc.23 <2.0.5'
-    peerDependenciesMeta:
-      '@tanstack/table-core':
-        optional: true
 
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
@@ -1768,14 +1764,12 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/6023280876a65a613153055aabfc5f33637e4ada(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(@tanstack/table-core@9.3.1)(solid-js@2.0.4):
+  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/70bfa3d52dc824c09c4c7a59f8561ddc5d7ba8ec(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4):
     dependencies:
       '@reactivescript/runtime': 0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
       '@solidjs/signals': 2.0.4
       '@solidjs/web': 2.0.4(solid-js@2.0.4)
       solid-js: 2.0.4
-    optionalDependencies:
-      '@tanstack/table-core': 9.3.1
 
   ccount@2.0.1: {}
 

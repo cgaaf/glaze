@@ -161,6 +161,43 @@
       "description": "Open the menu by pointer or keyboard. Its checkbox controls whether the file list includes hidden files."
     }
   ],
+  "data-table": [
+    {
+      "id": "scrolling",
+      "title": "A hundred thousand rows",
+      "description": "Only the rows in view are in the page. Scroll, sort or search: each takes a frame or two, whatever the number of rows."
+    },
+    {
+      "id": "filters",
+      "title": "Filtering by column",
+      "description": "Type to filter by name, and pick surfaces. Each choice counts the rows it would show, given the other filters."
+    },
+    {
+      "id": "columns",
+      "title": "Resizing, pinning and hiding columns",
+      "description": "Drag a header's edge to resize its column, or focus the edge and use the arrow keys. A double click fits the column to its cells. The first column is pinned: scroll the table sideways."
+    },
+    {
+      "id": "grouped",
+      "title": "Grouping rows with totals",
+      "description": "Choose what to group by. Each group's row counts its tasks and adds up their hours, and the footer does the same for all of them."
+    },
+    {
+      "id": "details",
+      "title": "Rows that open",
+      "description": "A row's details are a row of their own, which the app writes while the row is open."
+    },
+    {
+      "id": "cells",
+      "title": "Selecting cells",
+      "description": "Drag over cells, or use the arrow keys with Shift, then copy: the selection pastes into a spreadsheet as cells."
+    },
+    {
+      "id": "server",
+      "title": "Sorting and paging on a server",
+      "description": "Sort a column or change the page. The header and the pages respond at once, and the rows dim until the server answers."
+    }
+  ],
   "date-field": [
     {
       "id": "locales",
@@ -566,33 +603,23 @@
       "description": "Activate the backup switch by its label. Each setting has a description, and the second field disables its switch."
     }
   ],
-  "table": [
-    {
-      "id": "filters",
-      "title": "Filtering by column",
-      "description": "Type in a column's filter to keep the rows that match. Filters combine, and Clear filters empties every input."
-    },
-    {
-      "id": "columns",
-      "title": "Resizing and pinning columns",
-      "description": "Drag a header's edge to resize its column, or focus the edge and use the arrow keys. Pin a column with its pin button, then scroll the table sideways."
-    },
-    {
-      "id": "grouped",
-      "title": "Grouping rows with totals",
-      "description": "Choose what to group by. Each group's row counts its tasks and adds up their hours; open a group to see its rows."
-    },
-    {
-      "id": "server",
-      "title": "Sorting and paging on a server",
-      "description": "Sort a column or change the page. The header and the pager respond at once, and the rows dim until the server answers."
-    }
-  ],
   "table-of-contents": [
     {
       "id": "current",
       "title": "Reporting the current section",
       "description": "Scroll the article or follow one of its links. The reading label follows the active section in this scroll container."
+    }
+  ],
+  "table": [
+    {
+      "id": "totals",
+      "title": "Totals and a caption",
+      "description": "A footer for the totals and a caption under the table. `size=\"sm\"` puts the rows closer together."
+    },
+    {
+      "id": "narrow",
+      "title": "Fewer columns when narrow",
+      "description": "A container query hides the columns that can be missed. The rest scrolls sideways when there still isn't room."
     }
   ],
   "tabs": [

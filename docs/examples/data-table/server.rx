@@ -1,0 +1,47 @@
+import { createTable } from "../../../src/bisque/internal/table.js"
+import { DataTable } from "../../../src/glaze/data-table.rx"
+import { TablePagination } from "../../../src/glaze/data-table-tools.rx"
+import { loadOrders } from "../../lib/orders-server.js"
+
+type Sort = { id: string; desc: boolean }
+
+export default component DataTableServer() {
+  // The app holds the state, and the request is a question of it.
+  source sort: Sort[] := []
+  source page := 1
+  order = sort.length == 0 ? "" : `${sort[0].desc ? "-" : ""}${sort[0].id}`
+  answer = (await loadOrders(order, page, 5) -> { rows: [], total: 0 }) catch (e) => ({ rows: [], total: 0 })
+
+  action setSort(next: Sort[]) { sort := next }
+  action setPage(next: number) { page := next }
+
+  table = createTable({
+    rows: answer.rows,
+    columns: [
+      { key: "id", header: "Order" },
+      { key: "customer", header: "Customer" },
+      { key: "total", header: "Total", align: "end", text: total => `$${total.toFixed(2)}` },
+    ],
+    // These steps are the server's: the table shows the rows as they come. It doesn't fetch anything.
+    manual: ["sort", "page"],
+    rowCount: answer.total,
+    state: { sort: sort, page: page, pageSize: 5 },
+    onSortChange: setSort,
+    onPageChange: setPage,
+  })
+  // The rows dim while the next answer is on its way; the header and the pages have already moved.
+  waiting = pending? answer
+
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 34rem;
+    }
+  </style>
+  <div class="stack">
+    <DataTable table={table} rowHeader="id" empty="Loading orders…" aria-label="Orders from the server" aria-busy={waiting ? "true" : "false"} />
+    <TablePagination table={table} summary={`${answer.total} orders`} />
+  </div>
+}

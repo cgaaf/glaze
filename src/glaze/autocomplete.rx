@@ -15,7 +15,7 @@ import {
   AutocompleteArrow as BaseAutocompleteArrow,
 } from "../bisque/autocomplete/autocomplete.rx"
 import { iconButtonStyles } from "./internal/icon-button.rx"
-import { inputStyles } from "./input.rx"
+import { inputStyles } from "./internal/input.rx"
 import { itemStyles } from "./internal/item.rx"
 import { popupStyles } from "./internal/popup.rx"
 

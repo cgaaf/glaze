@@ -1,0 +1,50 @@
+import { createTable } from "../../../src/bisque/internal/table.js"
+import { tableCell, TableColumnDef } from "../../../src/bisque/table/table.rx"
+import { DataTable, TableRow, TableExpandTrigger } from "../../../src/glaze/data-table.rx"
+
+export default component DataTableDetails() {
+  jobs = [
+    { id: "j1", name: "Bisque load", kiln: "Front kiln", pieces: 42, note: "Mostly mugs. The top shelf ran 15 degrees cooler, so the bowls went to the middle." },
+    { id: "j2", name: "Celadon tests", kiln: "Test kiln", pieces: 12, note: "Three thicknesses of the new batch on porcelain and on stoneware." },
+    { id: "j3", name: "Soda firing", kiln: "Gas kiln", pieces: 31, note: "Soda goes in at cone 9. Wadding on every piece, and nothing glossy near the bag wall." },
+  ]
+  columns: TableColumnDef[] = [
+    { key: "name", header: "Firing" },
+    { key: "kiln", header: "Kiln" },
+    { key: "pieces", header: "Pieces", align: "end" },
+  ]
+  // Every row opens. What it shows is a row of its own after it, with the row's id in `data-details`.
+  table = createTable({ rows: jobs, columns: columns, canExpand: job => true })
+
+  <style>
+    .stack {
+      width: 100%;
+      max-width: 38rem;
+    }
+    .details {
+      max-width: 34rem;
+      color: var(--muted-foreground);
+      white-space: normal;
+    }
+  </style>
+  <div class="stack">
+    <DataTable table={table} aria-label="Firings this week">
+      {for row in table.rows {
+        <TableRow row={row}>
+          {for column in table.columns {
+            <td {...tableCell(column)}>
+              {if column.id == "name" {
+                <TableExpandTrigger row={row}>{row.data.name}</TableExpandTrigger>
+              } else {
+                {column.text(row)}
+              }}
+            </td>
+          }}
+        </TableRow>
+        {if row.expanded {
+          <tr data-details={row.id}><td class="details" colspan={table.columns.length}>{row.data.note}</td></tr>
+        }}
+      }}
+    </DataTable>
+  </div>
+}

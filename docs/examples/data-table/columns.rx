@@ -1,0 +1,43 @@
+import { createTable } from "../../../src/bisque/internal/table.js"
+import { DataTable } from "../../../src/glaze/data-table.rx"
+import { TableToolbar, TableColumnMenu } from "../../../src/glaze/data-table-tools.rx"
+import { Button } from "../../../src/glaze/button.rx"
+
+export default component DataTableColumns() {
+  firings = [
+    { id: "f1", kiln: "Front kiln", program: "Bisque 04", clay: "Stoneware", cone: "04", peak: 1060, hours: 9.5, pieces: 42 },
+    { id: "f2", kiln: "Front kiln", program: "Glaze 6", clay: "Stoneware", cone: "6", peak: 1222, hours: 11, pieces: 38 },
+    { id: "f3", kiln: "Gas kiln", program: "Reduction 10", clay: "Porcelain", cone: "10", peak: 1285, hours: 14.5, pieces: 26 },
+    { id: "f4", kiln: "Test kiln", program: "Glaze tests", clay: "Porcelain", cone: "6", peak: 1222, hours: 7, pieces: 12 },
+    { id: "f5", kiln: "Gas kiln", program: "Soda firing", clay: "Stoneware", cone: "10", peak: 1290, hours: 16, pieces: 31 },
+    { id: "f6", kiln: "Raku kiln", program: "Raku", clay: "Raku body", cone: "06", peak: 1000, hours: 1.5, pieces: 9 },
+  ]
+  table = createTable({
+    rows: firings,
+    columns: [
+      { key: "kiln", header: "Kiln", width: 140, minWidth: 110, maxWidth: 280, pin: "start", hide: false },
+      { key: "program", header: "Program", width: 160 },
+      { key: "clay", header: "Clay", width: 130 },
+      { key: "cone", header: "Cone", width: 90, align: "end" },
+      { key: "peak", header: "Peak °C", width: 120, align: "end" },
+      { key: "hours", header: "Hours", width: 100, align: "end" },
+      { key: "pieces", header: "Pieces", width: 100, align: "end" },
+    ],
+  })
+
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 36rem;
+    }
+  </style>
+  <div class="stack">
+    <DataTable table={table} resizable rowHeader="kiln" aria-label="Firings" />
+    <TableToolbar>
+      <TableColumnMenu table={table} size="sm" />
+      <Button variant="ghost" size="sm" onClick={() => { table.reset() }}>Reset columns</Button>
+    </TableToolbar>
+  </div>
+}

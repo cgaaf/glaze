@@ -1,0 +1,46 @@
+import { createTable, createTableCells } from "../../../src/bisque/internal/table.js"
+import { tableCell, tableGrid, tableGridCell, TableColumnDef } from "../../../src/bisque/table/table.rx"
+import { DataTable, TableRow } from "../../../src/glaze/data-table.rx"
+
+export default component DataTableCells() {
+  weights = [
+    { id: "w1", glaze: "Celadon", feldspar: 40, silica: 28, whiting: 18, kaolin: 14 },
+    { id: "w2", glaze: "Tenmoku", feldspar: 45, silica: 25, whiting: 17, kaolin: 13 },
+    { id: "w3", glaze: "Chun", feldspar: 38, silica: 31, whiting: 20, kaolin: 11 },
+    { id: "w4", glaze: "Oatmeal", feldspar: 50, silica: 12, whiting: 16, kaolin: 22 },
+    { id: "w5", glaze: "Ash green", feldspar: 35, silica: 20, whiting: 30, kaolin: 15 },
+  ]
+  columns: TableColumnDef[] = [
+    { key: "glaze", header: "Glaze" },
+    { key: "feldspar", header: "Feldspar", align: "end" },
+    { key: "silica", header: "Silica", align: "end" },
+    { key: "whiting", header: "Whiting", align: "end" },
+    { key: "kaolin", header: "Kaolin", align: "end" },
+  ]
+  table = createTable({ rows: weights, columns: columns })
+  cells = createTableCells(table, {})
+
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 38rem;
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <DataTable table={table} {...tableGrid(cells)} aria-label="Parts by weight">
+      {for row in table.rows {
+        <TableRow row={row}>
+          {for column in table.columns {
+            <td {...tableCell(column)} {...tableGridCell(cells, row, column)}>{column.text(row)}</td>
+          }}
+        </TableRow>
+      }}
+    </DataTable>
+    <output class="note">{cells.count > 1 ? `${cells.count} cells selected` : "Drag over cells, or use the arrow keys with Shift"}</output>
+  </div>
+}

@@ -6,7 +6,7 @@ import {
   FieldValidity as BaseFieldValidity,
   FieldControl as BaseFieldControl,
 } from "../bisque/field/field.rx"
-import { inputStyles } from "./input.rx"
+import { inputStyles } from "./internal/input.rx"
 
 styles = <style>
   @layer glaze {

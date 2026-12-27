@@ -1,0 +1,39 @@
+import { Table } from "../../../src/glaze/table.rx"
+
+export default component TableTotals() {
+  materials = [
+    { name: "Porcelain", bags: 6, price: 31.5 },
+    { name: "Stoneware, speckled", bags: 10, price: 22 },
+    { name: "Raku body", bags: 3, price: 26.75 },
+    { name: "Feldspar", bags: 2, price: 18.4 },
+  ]
+  total = materials.reduce((sum, m) => sum + m.bags * m.price, 0)
+
+  <Table size="sm">
+    <caption>Clay and materials ordered in November.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Material</th>
+        <th scope="col" data-align="end">Bags</th>
+        <th scope="col" data-align="end">Price</th>
+        <th scope="col" data-align="end">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      {for material in materials {
+        <tr>
+          <th scope="row">{material.name}</th>
+          <td data-align="end">{material.bags}</td>
+          <td data-align="end">{material.price.toFixed(2)}</td>
+          <td data-align="end">{(material.bags * material.price).toFixed(2)}</td>
+        </tr>
+      }}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row" colspan="3">Total</th>
+        <td data-align="end">{total.toFixed(2)}</td>
+      </tr>
+    </tfoot>
+  </Table>
+}

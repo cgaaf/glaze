@@ -8,7 +8,7 @@ import {
   TagsInputClear as BaseTagsInputClear,
 } from "../bisque/tags-input/tags-input.rx"
 import { iconButtonStyles } from "./internal/icon-button.rx"
-import { inputStyles } from "./input.rx"
+import { inputStyles } from "./internal/input.rx"
 import { tagStyles } from "./internal/tag.rx"
 
 styles = <style>
