@@ -12,6 +12,6 @@
     "allowImportingTsExtensions": true,
     "types": ["vite/client"]
   },
-  "include": ["src/**/*.rx", "docs/**/*.rx"],
+  "include": ["src/**/*.rx", "docs/**/*.rx", "bench/*.rx"],
   "exclude": ["**/*.d.rx"]
 }
