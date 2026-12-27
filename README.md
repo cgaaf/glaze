@@ -91,7 +91,7 @@ Every part keeps its Bisque name, so `DialogTrigger` in Bisque is `DialogTrigger
 - **Size and shape.** Controls are 2.25rem tall: 1.5rem at `size="xs"`, 1.75rem at `size="sm"` and 2.75rem at `size="lg"`, each with an icon-only square (`icon-xs`, `icon-sm`, `icon`, `icon-lg`). Controls use `--radius` and surfaces use a slightly larger radius derived from it.
 - **Spacing.** Leave 0.5rem between a label and its control, 1rem between fields, and 1.25rem above a footer.
 - **Focus.** Text fields draw a solid 2px `--ring` outline over their border, so they keep their footprint. Everything else gets a 2px `--ring` outline, 2px away.
-- **Motion.** A dialog scales up slightly and sharpens as it opens while the page behind blurs and dims lightly. A drawer slides in from its edge. Anchored popups move a few pixels from their anchor. Under `prefers-reduced-motion` nothing moves.
+- **Motion.** A dialog scales up slightly and sharpens as it opens while the page behind blurs and dims lightly. A drawer slides in from its edge. Anchored popups move a few pixels from their anchor. What you add, remove and reorder glides in a `MotionRoot`. Under `prefers-reduced-motion` nothing moves.
 - **Surfaces.** What floats (dialogs, drawers, popovers, menus, toasts) is made of `--glass`. Controls and panels are filled with `--surface`. Both are the card color at an opacity the finish sets, so in matte they are solid.
 - **Color.** `--primary` marks the main action and what is selected. `--accent` is for status and secondary marks: a meter, today in a calendar. The three glow hues color the thinking orb, the voice ring and glow, and the wash.
 - **Disabled.** 55% opacity and a not-allowed cursor.

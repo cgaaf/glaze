@@ -51,7 +51,7 @@ export checkStyles = <style>
       pointer-events: none;
       transition:
         opacity var(--duration-fast),
-        scale var(--duration-fast),
+        scale var(--duration-slow) var(--ease-spring),
         visibility var(--duration-fast) allow-discrete;
       /* The box draws the mark then. Hidden, it doesn't animate either, which counts in a long table. */
       &:empty {
@@ -85,7 +85,7 @@ export checkboxStyles = <style>
         scale: 0.6;
         transition:
           opacity var(--duration-fast),
-          scale var(--duration-fast);
+          scale var(--duration-slow) var(--ease-spring);
       }
       &:checked::before,
       &:indeterminate::before {
@@ -125,7 +125,7 @@ export radioStyles = <style>
         border-radius: var(--radius-full);
         background-color: var(--primary-foreground);
         scale: 0;
-        transition: scale var(--duration-fast);
+        transition: scale var(--duration-slow) var(--ease-spring);
       }
       &:checked::before {
         scale: 1;

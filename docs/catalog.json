@@ -103,6 +103,10 @@
     "name": "Meter",
     "description": "A measurement within a known range, such as disk usage or a battery level."
   },
+  "motion": {
+    "name": "Motion",
+    "description": "Smooth movement for what is added, removed and rearranged."
+  },
   "navigation-menu": {
     "name": "Navigation Menu",
     "description": "A site's main links, with panels of more links that open from it."

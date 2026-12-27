@@ -194,7 +194,8 @@ The same few rules hold in every family. Match them in the markup you write arou
   Everything else gets a 2px `--ring` outline, 2px away. Don't remove outlines or draw your own.
 - **Motion.** A dialog scales up slightly and sharpens as it opens while the page behind blurs and dims lightly.
   A drawer slides in from its edge. Anchored popups move a few pixels from their anchor. Under
-  `prefers-reduced-motion` nothing moves. All of it is built in; add none.
+  `prefers-reduced-motion` nothing moves. All of it is built in. For what the app itself adds, removes or
+  reorders, use `MotionRoot`.
 - **Disabled.** 55% opacity and a not-allowed cursor.
 - **Scrollbars.** Any part that scrolls shows a thin scrollbar colored by `--scrollbar-thumb` and
   `--scrollbar-track`. Parts that show scrolling another way hide it: the scroll area draws its own, and time
@@ -377,6 +378,9 @@ There is no Survey or Report component: they are a form of fields and a page of 
   several, `ShareBar` for one answer each on a scale, `Chart` for something over time.
 - Name a chart with `aria-label` and end it with `<div class="glaze-sr-only"><ChartTable /></div>`. A series keeps its color through
   a filter if it has a `color`, such as `var(--chart-2)`; without one it goes by its place.
+- What changes places goes directly in a `MotionRoot`, as in these examples: `change={[visited, other]}` for questions that
+  come and go, `effect="forward"` or `"back"` for one question at a time. The marks and verdicts of a question move by
+  themselves.
 - Leave a group with few answers out on the server, not in the page.
 
 ## Theme tokens

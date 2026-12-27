@@ -4,6 +4,8 @@ import { BarListRoot, BarListItem } from "../../../src/glaze/bar-list.rx"
 import { Button } from "../../../src/glaze/button.rx"
 import { CardRoot, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "../../../src/glaze/card.rx"
 import { FieldRoot, FieldLabel } from "../../../src/glaze/field.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+import { MotionRoot, MotionEffect, motionRoot } from "../../../src/glaze/motion.rx"
 import { ProgressRoot, ProgressTrack, ProgressIndicator } from "../../../src/glaze/progress.rx"
 import { QuestionRoot, QuestionChoice, QuestionControl, QuestionLabel, QuestionRuleOut, QuestionVerdict } from "../../../src/glaze/question.rx"
 import { quizQuestions, quizTopics } from "../../lib/quiz.js"
@@ -16,6 +18,7 @@ export default component Quiz() {
   source at := 0
   source answers: Answer[] | undefined := undefined
   source done: boolean := false
+  source direction: MotionEffect := "forward"
   current = questions[at]
   given = answers?.find((each) => each.id == current.id)
   chosen = given?.chosen ?? []
@@ -24,10 +27,20 @@ export default component Quiz() {
   right = questions.filter((each) => matchesAnswer(answers?.find((one) => one.id == each.id)?.chosen ?? [], each.answer))
   action keep(next: string[], checked: boolean) { answers := [...(answers ?? []).filter((each) => each.id != current.id), { id: current.id, chosen: next, checked: checked }] }
   action choose(next: string[]) { keep(next, false) }
-  action goOn() { if (!isChecked) { keep(chosen, true) } else if (at < questions.length - 1) { at := at + 1 } else { done := true } }
-  action back() { at := at - 1 }
+  // The buttons that go on and back are never removed or natively disabled: the focus stays on them.
+  action goOn() {
+    if (!isChecked) { keep(chosen, true) } else if (at < questions.length - 1) {
+      direction := "forward"
+      at := at + 1
+    } else { done := true }
+  }
+  action back() {
+    direction := "back"
+    at := at - 1
+  }
   action review() { at := 0; done := false }
   action restart() { at := 0; answers := undefined; done := false }
+  card = motionRoot(done, "swap")
   <style>
     .stack {
       display: grid;
@@ -42,6 +55,27 @@ export default component Quiz() {
       margin: 0;
       color: var(--muted-foreground);
     }
+    /* The number that changed comes up into its place, and so does what is said of an answer. */
+    .count {
+      display: inline-block;
+      transition:
+        opacity var(--duration-slow),
+        translate var(--duration-slow) var(--ease-spring);
+      @starting-style {
+        opacity: 0;
+        translate: 0 0.6em;
+      }
+    }
+    .said {
+      display: block;
+      transition:
+        opacity var(--duration-slow) var(--duration-slow),
+        translate var(--duration-slow) var(--duration-slow) var(--ease-enter);
+      @starting-style {
+        opacity: 0;
+        translate: 0 var(--enter-distance);
+      }
+    }
     .back {
       margin-inline-end: auto;
     }
@@ -53,6 +87,44 @@ export default component Quiz() {
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
     }
+    /* A mark for each question. They land one after the other. */
+    .marks {
+      display: flex;
+      gap: calc(var(--spacing) * 2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      > li {
+        display: grid;
+        place-items: center;
+        width: calc(var(--spacing) * 8);
+        height: calc(var(--spacing) * 8);
+        border-radius: var(--radius-full);
+        background-color: var(--muted);
+        color: var(--muted-foreground);
+        transition:
+          opacity var(--duration-fast),
+          scale calc(var(--duration-slow) * 1.5) var(--ease-spring);
+        transition-delay: calc(var(--duration-fast) * sibling-index());
+        &[data-right] {
+          background-color: var(--success-soft);
+          color: var(--success);
+        }
+        @starting-style {
+          opacity: 0;
+          scale: 0.3;
+        }
+      }
+      /* All of them: a wave goes through once they are there. */
+      &[data-all] > li {
+        animation: hop calc(var(--duration-slow) * 1.5) calc(var(--duration-fast) * 8 + var(--duration-fast) * 0.6 * sibling-index()) var(--ease-move);
+      }
+    }
+    @keyframes hop {
+      40% {
+        transform: translateY(calc(var(--enter-slide) * -0.6));
+      }
+    }
     .of {
       color: var(--muted-foreground);
       font-size: var(--text-base);
@@ -60,7 +132,7 @@ export default component Quiz() {
       letter-spacing: 0;
     }
   </style>
-  <CardRoot style="inline-size: min(100%, 36rem)">
+  <CardRoot {...card} style="inline-size: min(100%, 36rem)">
     {if done {
       <CardHeader>
         <CardTitle>Your score</CardTitle>
@@ -69,6 +141,12 @@ export default component Quiz() {
       <CardContent>
         <div class="stack">
           <p class="score" role="status">{right.length} <span class="of">of {questions.length}</span></p>
+          <ol class="marks" data-all={right.length == questions.length ? "" : undefined} aria-label="Question by question">
+            {for question in questions {
+              isGood = right.includes(question)
+              <li data-right={isGood ? "" : undefined}><Icon name={isGood ? "check" : "x"} /><span class="glaze-sr-only">{isGood ? "Right" : "Wrong"}</span></li>
+            }}
+          </ol>
           <BarListRoot aria-label="By topic">
             {for topic in quizTopics() {
               all = questions.filter((each) => each.topic == topic)
@@ -85,32 +163,33 @@ export default component Quiz() {
     } else {
       <CardHeader>
         <CardTitle>Tuesday pub quiz</CardTitle>
-        <CardDescription>Question {at + 1} of {questions.length}</CardDescription>
+        <CardDescription>Question {for number in [at + 1] { <span class="count">{number}</span> }} of {questions.length}</CardDescription>
         <CardAction><Badge>{current.topic}</Badge></CardAction>
       </CardHeader>
       <CardContent>
         <div class="stack">
           <ProgressRoot aria-label="Progress" value={(answers ?? []).filter((each) => each.checked).length} max={questions.length}><ProgressTrack><ProgressIndicator /></ProgressTrack></ProgressRoot>
-          {for question in [current] {
-            <FieldRoot>
-              <FieldLabel><span class="question">{question.text}</span></FieldLabel>
-              <QuestionRoot marks="letters" multiple={question.answer.length > 1} value={chosen} onValueChange={choose} answer={isChecked ? question.answer : undefined}>
-                {for choice in question.choices {
-                  <QuestionChoice value={choice}>
-                    <QuestionControl />
-                    <QuestionLabel>{choice}</QuestionLabel>
-                    <QuestionVerdict />
-                    <QuestionRuleOut />
-                  </QuestionChoice>
-                }}
-              </QuestionRoot>
-            </FieldRoot>
-          }}
-          <p class="why" role="status">{if isChecked { <b>{isRight ? "Right." : "Not quite."}</b> {" "}{current.why} }}</p>
+          <MotionRoot change={at} effect={direction}>
+            {for question in [current] {
+              <FieldRoot>
+                <FieldLabel><span class="question">{question.text}</span></FieldLabel>
+                <QuestionRoot marks="letters" multiple={question.answer.length > 1} value={chosen} onValueChange={choose} answer={isChecked ? question.answer : undefined}>
+                  {for choice in question.choices {
+                    <QuestionChoice value={choice}>
+                      <QuestionControl />
+                      <QuestionLabel>{choice}</QuestionLabel>
+                      <QuestionVerdict />
+                      <QuestionRuleOut />
+                    </QuestionChoice>
+                  }}
+                </QuestionRoot>
+              </FieldRoot>
+            }}
+          </MotionRoot>
+          <p class="why" role="status">{if isChecked { <span class="said"><b>{isRight ? "Right." : "Not quite."}</b> {" "}{current.why}</span> }}</p>
         </div>
       </CardContent>
       <CardFooter>
-        // One button for each place, never removed or natively disabled: the focus stays on it.
         <div class="back"><Button variant="ghost" focusableWhenDisabled disabled={at == 0} onClick={back}>Back</Button></div>
         <Button focusableWhenDisabled disabled={chosen.length == 0} onClick={goOn}>{!isChecked ? "Check answer" : at == questions.length - 1 ? "See your score" : "Next question"}</Button>
       </CardFooter>

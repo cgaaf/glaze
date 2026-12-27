@@ -4,12 +4,20 @@ import { CardRoot, CardHeader, CardTitle, CardDescription, CardContent } from ".
 import { FieldRoot, FieldLabel, FieldDescription } from "../../../src/glaze/field.rx"
 import { Icon } from "../../../src/glaze/icon.rx"
 import { Input } from "../../../src/glaze/input.rx"
+import { MotionRoot, motionRoot } from "../../../src/glaze/motion.rx"
 import { NativeSelect } from "../../../src/glaze/native-select.rx"
 import { QuestionRoot, QuestionChoice, QuestionControl, QuestionLabel } from "../../../src/glaze/question.rx"
 import { Scale } from "../../../src/glaze/scale.rx"
 import { SortableRoot, SortableItem, SortableHandle } from "../../../src/glaze/sortable.rx"
 import { SwitchRoot, SwitchThumb } from "../../../src/glaze/switch.rx"
 import { Textarea } from "../../../src/glaze/textarea.rx"
+
+styles = <style>
+  .questions {
+    display: grid;
+    gap: calc(var(--spacing) * 6);
+  }
+</style>
 
 type Item = { id: string; text: string; kind: string; options: string; required: boolean }
 
@@ -46,9 +54,19 @@ export default component SurveyBuilder() {
     { id: "q3", text: "What should we read next?", kind: "text", options: "Yes\nNo", required: false },
   ]
   source count := 3
+  // What the two lists are laid out by: which questions, in which order, of which kind. In the preview it is the key
+  // too, so a question of another kind is a new one, which takes the place of the old.
+  shape = items.map((item) => `${item.id} ${item.kind}`)
+  // A row that is dropped is in its place already: the rows move by themselves only for what the buttons do.
+  source presses := 0
+  rows = motionRoot([presses, items.map((item) => item.kind).toSorted()], "list")
   order = items.map((item) => item.id)
   action change(id: string, part: Partial<Item>) { items := items.map((item) => item.id == id ? { ...item, ...part } : item) }
   action arrange(next: string[]) { items := next.flatMap((id) => items.filter((item) => item.id == id)) }
+  action step(id: string, by: number) {
+    presses := presses + 1
+    arrange(moveInOrder(order, id, order.indexOf(id) + by))
+  }
   action remove(id: string) { items := items.filter((item) => item.id != id) }
   action add() {
     let next = count + 1
@@ -96,10 +114,6 @@ export default component SurveyBuilder() {
     .actions {
       display: flex;
     }
-    .questions {
-      display: grid;
-      gap: calc(var(--spacing) * 6);
-    }
     .none {
       margin: 0;
       color: var(--muted-foreground);
@@ -108,7 +122,7 @@ export default component SurveyBuilder() {
   <div class="builder">
     <div class="column">
       <h3 class="title">Questions</h3>
-      <SortableRoot aria-label="Questions" value={order} onValueChange={arrange}>
+      <SortableRoot {...rows} aria-label="Questions" value={order} onValueChange={arrange}>
         {for id in order {
           item = items.find((each) => each.id == id)
           at = order.indexOf(id)
@@ -130,8 +144,8 @@ export default component SurveyBuilder() {
                 </div>
                 <label class="option"><SwitchRoot checked={item?.required ?? false} onCheckedChange={(required) => { change(id, { required: required }) }}><SwitchThumb /></SwitchRoot>Required</label>
                 <div class="actions">
-                  <Button variant="ghost" size="icon-sm" disabled={at == 0} aria-label={`Move question ${at + 1} up`} onClick={() => { arrange(moveInOrder(order, id, at - 1)) }}><Icon name="arrow-up" /></Button>
-                  <Button variant="ghost" size="icon-sm" disabled={at == order.length - 1} aria-label={`Move question ${at + 1} down`} onClick={() => { arrange(moveInOrder(order, id, at + 1)) }}><Icon name="arrow-down" /></Button>
+                  <Button variant="ghost" size="icon-sm" disabled={at == 0} aria-label={`Move question ${at + 1} up`} onClick={() => { step(id, -1) }}><Icon name="arrow-up" /></Button>
+                  <Button variant="ghost" size="icon-sm" disabled={at == order.length - 1} aria-label={`Move question ${at + 1} down`} onClick={() => { step(id, 1) }}><Icon name="arrow-down" /></Button>
                   <Button variant="ghost" size="icon-sm" aria-label={`Remove question ${at + 1}`} onClick={() => { remove(id) }}><Icon name="trash-2" /></Button>
                 </div>
               </div>
@@ -147,13 +161,13 @@ export default component SurveyBuilder() {
         <CardDescription>What people will see. Try it.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div class="questions">
-          {for id in order {
-            item = items.find((each) => each.id == id)
+        <MotionRoot class={styles["questions"]} change={shape}>
+          {for key in shape {
+            item = items.find((each) => key == `${each.id} ${each.kind}`)
             {if item != undefined { <Preview item={item} /> }}
           }}
           {if items.length == 0 { <p class="none">No questions yet.</p> }}
-        </div>
+        </MotionRoot>
       </CardContent>
     </CardRoot>
   </div>

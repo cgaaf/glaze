@@ -28,7 +28,7 @@ export const groups: Record<string, string[]> = {
       " ",
     ),
   "Display & layout":
-    "alert avatar badge bar-list card carousel chart data-table description-list empty item meter page-header progress scroll-area section separator share-bar skeleton sortable spinner splitter stat table timeline toast waterfall".split(
+    "alert avatar badge bar-list card carousel chart data-table description-list empty item meter motion page-header progress scroll-area section separator share-bar skeleton sortable spinner splitter stat table timeline toast waterfall".split(
       " ",
     ),
   "AI & voice": "thinking-orb voice-glow voice-ring".split(" "),
@@ -200,8 +200,10 @@ export function theming() {
       "--duration-exit, --duration-fast, --duration-base, --duration-slow":
         "A layer leaving, a change of color, a small move, and a dialog or a drawer.",
       "--ease-enter, --ease-exit, --ease-move": "How an entrance, an exit and a move ease.",
+      "--ease-spring, --ease-shake": "How a mark lands, and how a wrong answer’s shakes its head.",
       "--enter-scale, --enter-blur, --enter-distance, --enter-slide":
         "What an entering layer comes from.",
+      "--press-scale": "The size of a mark while it is pressed.",
       "--scrollbar-thumb, --scrollbar-track": "Scrollbar colors.",
       "--icon-check, --icon-chevron-down, …":
         "An image per icon. Set one to replace an icon everywhere.",

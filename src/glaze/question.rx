@@ -39,6 +39,21 @@ styles = <style>
       line-height: var(--leading-sm);
       counter-increment: glaze-answer;
       transition: background-color var(--duration-fast);
+      /* The verdict's color comes in from the mark, clipped by the card. */
+      isolation: isolate;
+      overflow: clip;
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: color-mix(in oklab, var(--verdict, transparent) 10%, var(--surface));
+        translate: -101% 0;
+        pointer-events: none;
+      }
+      &:global(:dir(rtl))::before {
+        translate: 101% 0;
+      }
       &:hover {
         background-color: var(--muted);
       }
@@ -67,10 +82,16 @@ styles = <style>
       }
       &[data-verdict][class] {
         border-color: var(--verdict);
-        background-color: color-mix(in oklab, var(--verdict) 10%, var(--surface));
+        background-color: var(--surface);
+        &::before {
+          translate: 0 0;
+          transition: translate calc(var(--duration-slow) * 1.5) var(--reveal-delay, 0s) var(--ease-enter);
+        }
       }
-      /* A right answer that was not chosen is outlined, so that it differs from one that was by more than its words. */
+      /* A right answer that was not chosen is outlined, so that it differs from one that was by more than its words. It
+         is shown after what was chosen, which is what one looks at first. */
       &[data-verdict="missed"][class] {
+        --reveal-delay: var(--duration-slow);
         border-style: dashed;
       }
       @media (forced-colors: active) {
@@ -81,6 +102,11 @@ styles = <style>
     }
     .glaze-question-control {
       flex: none;
+      transition: scale var(--duration-slow) var(--ease-spring);
+      /* Pressed in, and let go. */
+      :global(:not([data-readonly]) > :not([data-disabled]):has(> :is(.glaze-question-label, .glaze-question-control):active)) > & {
+        scale: var(--press-scale);
+      }
       &:focus-visible {
         outline: none;
       }
@@ -105,6 +131,10 @@ styles = <style>
           background-color: var(--primary);
           color: var(--primary-foreground);
         }
+        :global([data-verdict="incorrect"]) > & {
+          rotate: 360deg;
+          transition: rotate calc(var(--duration-slow) * 1.75) var(--ease-shake);
+        }
       }
       :global([data-verdict][class]) > & {
         border-color: var(--verdict);
@@ -117,7 +147,17 @@ styles = <style>
       flex: 1;
       min-width: 0;
       overflow-wrap: anywhere;
+      text-decoration: line-through transparent;
       cursor: pointer;
+      transition:
+        color var(--duration-fast),
+        text-decoration-color var(--duration-fast);
+      /* Where every line is drawn in the color of the text. */
+      @media (forced-colors: active) {
+        :global(:not([data-ruled-out])) > & {
+          text-decoration-line: none;
+        }
+      }
       &::after {
         content: "";
         position: absolute;
@@ -126,7 +166,7 @@ styles = <style>
       }
       :global([data-ruled-out]) > & {
         color: var(--muted-foreground);
-        text-decoration-line: line-through;
+        text-decoration-color: currentcolor;
       }
       :global([data-disabled]) > & {
         cursor: not-allowed;
@@ -154,15 +194,28 @@ styles = <style>
       font-size: var(--text-xs);
       line-height: var(--leading-xs);
       font-weight: var(--weight-medium);
+      transition: opacity var(--duration-slow) var(--reveal-delay, 0s);
+      @starting-style {
+        opacity: 0;
+        &::before {
+          scale: 0;
+        }
+      }
       &::before {
         content: "";
         width: var(--icon-size);
         height: var(--icon-size);
         background-color: currentcolor;
         mask: var(--icon-check) center / contain no-repeat;
+        transition: scale calc(var(--duration-slow) * 1.5) var(--reveal-delay, 0s) var(--ease-spring);
       }
       &[data-verdict="incorrect"]::before {
         mask-image: var(--icon-x);
+      }
+      /* In a question that comes in with its answer shown there is nothing to reveal. */
+      :global([data-entering]) &,
+      :global([data-entering]) &::before {
+        transition: none;
       }
     }
   }

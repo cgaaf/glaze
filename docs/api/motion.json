@@ -1,0 +1,33 @@
+{
+  "family": "motion",
+  "parts": [
+    {
+      "name": "MotionRoot",
+      "element": "div",
+      "description": "Holds the children that come, go and change places, directly in it. A new child has `data-entering` until its entrance ends, and one that was removed is kept with `data-ending-style` until its exit does. Where another part holds the children, such as a CardRoot or a SortableRoot, spread `motionRoot(change, effect)` on that.",
+      "props": [
+        {
+          "name": "change",
+          "type": "unknown",
+          "default": null,
+          "required": true,
+          "description": "What the children depend on: a value, or a list of several. They move when it changes, and at no other time."
+        },
+        {
+          "name": "effect",
+          "type": "\"list\" | \"swap\" | \"forward\" | \"back\"",
+          "default": "\"list\"",
+          "required": false,
+          "description": "`list`: a child opens and closes in its place. `swap`: one thing takes the place of another. `forward` and `back`: the same, from the side of the next or the previous step."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-effect",
+          "description": "The `effect`."
+        }
+      ],
+      "cssVariables": []
+    }
+  ]
+}

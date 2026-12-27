@@ -3,11 +3,18 @@ import { CardRoot, CardHeader, CardTitle, CardDescription, CardContent, CardFoot
 import { EmptyRoot, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions } from "../../../src/glaze/empty.rx"
 import { FieldRoot, FieldLabel, FieldDescription, FieldError } from "../../../src/glaze/field.rx"
 import { Form } from "../../../src/glaze/form.rx"
-import { Icon } from "../../../src/glaze/icon.rx"
 import { Input } from "../../../src/glaze/input.rx"
+import { MotionRoot, motionRoot } from "../../../src/glaze/motion.rx"
 import { QuestionRoot, QuestionChoice, QuestionControl, QuestionLabel } from "../../../src/glaze/question.rx"
 import { Scale, ScaleGridRoot, ScaleGridRow } from "../../../src/glaze/scale.rx"
 import { Textarea } from "../../../src/glaze/textarea.rx"
+
+styles = <style>
+  .questions {
+    display: grid;
+    gap: calc(var(--spacing) * 7);
+  }
+</style>
 
 component Choices(props: { options: string[] }) {
   {for text in props.options {
@@ -17,6 +24,7 @@ component Choices(props: { options: string[] }) {
 
 // Every question is a field of one form, which finds the first that is missing on sending. A question that depends on
 // another is only rendered when it applies: it is then neither required nor sent.
+// MotionRoot is told what these depend on, and moves the others when one comes or goes.
 export default component Survey() {
   source came: string[] | undefined := undefined
   source heard: string[] | undefined := undefined
@@ -28,13 +36,10 @@ export default component Survey() {
   isOther = heard?.includes("Something else") ?? false
   needed = [came?.[0] != undefined, heard?.[0] != undefined, ...(visited ? [overall != ""] : []), ...(isOther ? [other.trim() != ""] : [])]
   answered = needed.filter((each) => each).length
+  card = motionRoot(sent, "swap")
   action send() { sent := true }
   action restart() { sent := false; came := undefined; heard := undefined; other := ""; overall := ""; rated := {} }
   <style>
-    .questions {
-      display: grid;
-      gap: calc(var(--spacing) * 7);
-    }
     .title {
       margin: 0 0 calc(var(--spacing) * 2);
       font-size: var(--text-sm);
@@ -46,15 +51,48 @@ export default component Survey() {
       color: var(--muted-foreground);
       font-size: var(--text-sm);
     }
+    /* The number that changed comes up into its place. */
+    .count {
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+      transition:
+        opacity var(--duration-slow),
+        translate var(--duration-slow) var(--ease-spring);
+      @starting-style {
+        opacity: 0;
+        translate: 0 0.6em;
+      }
+    }
+    /* A check that is drawn: the circle first. */
+    .drawn {
+      width: calc(var(--spacing) * 6);
+      height: calc(var(--spacing) * 6);
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      > * {
+        stroke-dasharray: 1 1.2;
+        transition: stroke-dashoffset calc(var(--duration-slow) * 2) var(--duration-slow) var(--ease-move);
+        @starting-style {
+          stroke-dashoffset: 1.1;
+        }
+      }
+      > path {
+        transition-duration: var(--duration-slow);
+        transition-delay: calc(var(--duration-slow) * 2.5);
+      }
+    }
     .quiet {
       color: var(--muted-foreground);
       font-weight: 400;
     }
   </style>
-  <CardRoot style="inline-size: min(100%, 40rem)">
+  <CardRoot {...card} style="inline-size: min(100%, 40rem)">
     {if sent {
       <EmptyRoot role="status">
-        <EmptyMedia><Icon name="circle-check" /></EmptyMedia>
+        <EmptyMedia><svg class="drawn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1" transform="rotate(-90 12 12)" /><path d="m8 12.5 2.7 2.7L16 9.5" pathLength="1" /></svg></EmptyMedia>
         <EmptyTitle>Thank you</EmptyTitle>
         <EmptyDescription>Your answers help plan next year's festival.</EmptyDescription>
         <EmptyActions><Button variant="outline" onClick={restart}>Start again</Button></EmptyActions>
@@ -66,7 +104,7 @@ export default component Survey() {
           <CardDescription>Two minutes, and nobody sees your name.</CardDescription>
         </CardHeader>
         <CardContent>
-          <div class="questions">
+          <MotionRoot class={styles["questions"]} change={[visited, isOther]}>
             <FieldRoot name="came">
               <FieldLabel>Did you come this year?</FieldLabel>
               <QuestionRoot orientation="horizontal" required value={came ?? []} onValueChange={(next) => { came := next }}><Choices options={["Yes", "No"]} /></QuestionRoot>
@@ -109,10 +147,10 @@ export default component Survey() {
               <FieldLabel>What should be different next year? <span class="quiet">Optional</span></FieldLabel>
               <Textarea rows={3} />
             </FieldRoot>
-          </div>
+          </MotionRoot>
         </CardContent>
         <CardFooter>
-          <span class="left">{answered} of {needed.length} needed</span>
+          <span class="left">{for count in [answered] { <span class="count">{count}</span> }} of {for count in [needed.length] { <span class="count">{count}</span> }} needed</span>
           <Button type="submit">Send answers</Button>
         </CardFooter>
       </Form>

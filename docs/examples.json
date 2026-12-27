@@ -381,6 +381,13 @@
       "description": "Format disk usage in gigabytes and supply an accessible value that includes the total capacity."
     }
   ],
+  "motion": [
+    {
+      "id": "steps",
+      "title": "One step after the other",
+      "description": "The next step comes from the side it lies on, and the card takes the height it needs."
+    }
+  ],
   "navigation-menu": [
     {
       "id": "server",
