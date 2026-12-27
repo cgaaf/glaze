@@ -1,7 +1,13 @@
 import { PopoverRoot, PopoverTrigger, PopoverPopup, PopoverTitle, PopoverDescription } from "../../../src/glaze/popover.rx"
 
 export default component PopoverOpenOnHover() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <PopoverRoot>
       <PopoverTrigger openOnHover delay={200}>Shipping</PopoverTrigger>
       <PopoverPopup sideOffset={8}>

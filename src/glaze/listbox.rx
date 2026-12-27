@@ -6,27 +6,58 @@ import {
   ListboxGroup as BaseListboxGroup,
   ListboxGroupLabel as BaseListboxGroupLabel,
 } from "../bisque/listbox/listbox.rx"
+import { itemStyles } from "./internal/item.rx"
+
+styles = <style>
+  @layer glaze {
+    /* A listbox sits in the page, so it is a surface and not glass. */
+    .glaze-listbox-root {
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-panel);
+      background-color: var(--surface);
+      /* A horizontal one is a row of segments. It has no trailing check, so its items drop the reserved end padding
+         and center their labels. */
+      &[data-orientation="horizontal"] {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing);
+        width: fit-content;
+        min-width: 0;
+        max-width: 100%;
+        > .glaze-listbox-item {
+          justify-content: center;
+          min-width: calc(var(--spacing) * 10);
+          padding-inline: calc(var(--spacing) * 3);
+        }
+        /* Without a check, the selected segment needs a fill that hover and focus don't override. */
+        > .glaze-listbox-item[aria-selected="true"] {
+          background-color: var(--primary-soft);
+        }
+      }
+    }
+  }
+</style>
 
 export component ListboxRoot(props: Parameters<typeof BaseListboxRoot>[0]) {
-  <BaseListboxRoot {...props} data-glaze="listbox-root">{props.children}</BaseListboxRoot>
+  <BaseListboxRoot {...props} class={[itemStyles["glaze-list"], styles["glaze-listbox-root"], props.class]}>{props.children}</BaseListboxRoot>
 }
 
 export component ListboxItem(props: Parameters<typeof BaseListboxItem>[0]) {
-  <BaseListboxItem {...props} data-glaze="listbox-item">{props.children}</BaseListboxItem>
+  <BaseListboxItem {...props} class={[itemStyles["glaze-item"], itemStyles["glaze-item-option"], styles["glaze-listbox-item"], props.class]}>{props.children}</BaseListboxItem>
 }
 
 export component ListboxItemText(props: Parameters<typeof BaseListboxItemText>[0]) {
-  <BaseListboxItemText {...props} data-glaze="listbox-item-text">{props.children}</BaseListboxItemText>
+  <BaseListboxItemText {...props} class={["glaze-listbox-item-text", props.class]}>{props.children}</BaseListboxItemText>
 }
 
 export component ListboxItemIndicator(props: Parameters<typeof BaseListboxItemIndicator>[0]) {
-  <BaseListboxItemIndicator {...props} data-glaze="listbox-item-indicator">{props.children}</BaseListboxItemIndicator>
+  <BaseListboxItemIndicator {...props} class={["glaze-glyph", itemStyles["glaze-item-indicator"], "glaze-listbox-item-indicator", props.class]}>{props.children}</BaseListboxItemIndicator>
 }
 
 export component ListboxGroup(props: Parameters<typeof BaseListboxGroup>[0]) {
-  <BaseListboxGroup {...props} data-glaze="listbox-group">{props.children}</BaseListboxGroup>
+  <BaseListboxGroup {...props} class={["glaze-listbox-group", props.class]}>{props.children}</BaseListboxGroup>
 }
 
 export component ListboxGroupLabel(props: Parameters<typeof BaseListboxGroupLabel>[0]) {
-  <BaseListboxGroupLabel {...props} data-glaze="listbox-group-label">{props.children}</BaseListboxGroupLabel>
+  <BaseListboxGroupLabel {...props} class={[itemStyles["glaze-group-label"], "glaze-listbox-group-label", props.class]}>{props.children}</BaseListboxGroupLabel>
 }

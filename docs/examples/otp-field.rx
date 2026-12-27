@@ -1,21 +1,38 @@
 import { OTPFieldRoot, OTPFieldInput, OTPFieldSeparator } from "../../src/glaze/otp-field.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
-    <label class="text-sm font-medium" for="otp-field-hero">Verification code</label>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .row {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <label class="label" for="otp-field-hero">Verification code</label>
     <OTPFieldRoot id="otp-field-hero" length={6}>
-      <div class="inline-flex items-center gap-1">
+      <div class="row">
         <OTPFieldInput />
         <OTPFieldInput aria-label="Digit 2 of 6" />
         <OTPFieldInput aria-label="Digit 3 of 6" />
       </div>
       <OTPFieldSeparator />
-      <div class="inline-flex items-center gap-1">
+      <div class="row">
         <OTPFieldInput aria-label="Digit 4 of 6" />
         <OTPFieldInput aria-label="Digit 5 of 6" />
         <OTPFieldInput aria-label="Digit 6 of 6" />
       </div>
     </OTPFieldRoot>
-    <p class="text-sm text-muted-foreground">Enter the 6-digit code we sent you.</p>
+    <p class="note">Enter the 6-digit code we sent you.</p>
   </div>
 }

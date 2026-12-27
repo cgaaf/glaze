@@ -7,6 +7,8 @@ import appComponent from "../snippets/app.rx.txt?highlighted";
 import themeAttribute from "../snippets/theme-attribute.html.txt?highlighted";
 import plumTheme from "../snippets/plum-theme.css.txt?highlighted";
 import finishAttribute from "../snippets/finish.css.txt?highlighted";
+import dials from "../snippets/dials.css.txt?highlighted";
+import adjustPart from "../snippets/adjust-part.css.txt?highlighted";
 export const families: Record<string, { name: string; description: string }> = catalog;
 export const groups: Record<string, string[]> = {
   "Inputs & forms":
@@ -34,7 +36,7 @@ export function escape(text: string) {
     .replaceAll('"', "&quot;");
 }
 export function icon(name: string) {
-  return `<span data-glaze="icon" data-icon="${name}" aria-hidden="true"></span>`;
+  return `<span class="glaze-icon" style="--icon:var(--icon-${name})" aria-hidden="true"></span>`;
 }
 export function heading(section: string, title: string, description: string) {
   return `<div class="breadcrumb"><a href="?">Docs</a>${icon("chevron-right")}${escape(section)}</div><h1>${escape(title)}</h1><p class="lede">${escape(description)}</p>`;
@@ -60,7 +62,7 @@ export function codeFiles(files: CodeFile[], className = "") {
         `<pre id="${id}-panel-${index}" data-label="${escape(file.label)}"${files.length > 1 ? ` role="tabpanel" aria-labelledby="${id}-tab-${index}"` : ""}${index ? " hidden" : ""}><code translate="no">${file.html}</code></pre>`,
     )
     .join("");
-  return `<div class="code-block ${className}"><div class="code-head">${name}<button class="code-copy" data-copy aria-label="Copy ${escape(files[0].label)}" title="Copy">${icon("copy")}${icon("check")}</button><span class="visually-hidden" role="status"></span></div><div class="code-body">${panels}</div><button class="code-expand" aria-expanded="false" hidden><span></span>${icon("chevron-down")}</button></div>`;
+  return `<div class="code-block ${className}"><div class="code-head">${name}<button class="code-copy" data-copy aria-label="Copy ${escape(files[0].label)}" title="Copy">${icon("copy")}${icon("check")}</button><span class="glaze-sr-only" role="status"></span></div><div class="code-body">${panels}</div><button class="code-expand" aria-expanded="false" hidden><span></span>${icon("chevron-down")}</button></div>`;
 }
 export function codeBlock(html: string, label: string, className = "") {
   return codeFiles([{ label, html }], className);
@@ -81,9 +83,9 @@ export function overview() {
     heading(
       "Overview",
       "Component library",
-      "Styled, accessible components for ReactiveScript. Built on Bisque, with Tailwind CSS and a theme you can make your own.",
+      "Styled, accessible components for ReactiveScript. Built on Bisque, with a theme you can make your own.",
     ) +
-    `<div class="intro-actions"><a data-glaze="button" data-variant="default" href="?page=installation">Get started ${icon("arrow-right")}</a><a href="#components" class="browse-link">Browse components</a></div></header>
+    `<div class="intro-actions"><a class="start-link" href="?page=installation">Get started ${icon("arrow-right")}</a><a href="#components" class="browse-link">Browse components</a></div></header>
     <section class="studio" id="studio"><div class="studio-heading"><h2>Theme studio</h2><span>${icon("swatch-book")} 8 palettes, 3 finishes</span></div>
     <div class="studio-body"><div class="samples"><div class="sample-fan" role="group" aria-label="Select a theme palette">${Object.entries(
       themes,
@@ -135,11 +137,13 @@ export function theming() {
       )
       .join("")}</div>` +
     codeBlock(themeAttribute, "HTML") +
-    `<h2>Choose a finish</h2><p>The finish is a second choice, independent of the palette: how much color and glass the surfaces carry. <strong>Matte</strong>, the default, keeps every surface solid. <strong>Satin</strong> turns what floats (menus, popovers, dialogs, toasts) into glass you can see through, adds a soft wash of the palette behind the page and a light sheen on the primary action. <strong>Gloss</strong> lets controls and panels show the page too, and gives primary actions a glow. Under reduced transparency, increased contrast or forced colors, every finish is solid, including numbers of your own.</p><p>A finish is four numbers. Set <code translate="no">data-glaze-finish</code> for a preset, or set the numbers yourself. One of them, <code translate="no">--translucency</code>, is a dial from 0 to 1 for how see-through the surfaces are, and works with any finish: matte with a little glass is <code translate="no">--translucency: 0.3</code>. The glass thins and blurs together as it rises, and past 0.6 controls and panels start to show the page. Try it with Translucency in the <a href="?#studio">theme studio</a>. The <code translate="no">glass</code> utility gives your own floating surfaces the same treatment, and <code translate="no">wash</code> paints the ambient color on the element that holds the page background.</p>` +
+    `<h2>Choose a finish</h2><p>The finish is a second choice, independent of the palette: how much color and glass the surfaces carry. <strong>Matte</strong>, the default, keeps every surface solid. <strong>Satin</strong> turns what floats (menus, popovers, dialogs, toasts) into glass you can see through, adds a soft wash of the palette behind the page and a light sheen on the primary action. <strong>Gloss</strong> lets controls and panels show the page too, and gives primary actions a glow. Under reduced transparency, increased contrast or forced colors, every finish is solid, including numbers of your own.</p><p>A finish is four numbers. Set <code translate="no">data-glaze-finish</code> for a preset, or set the numbers yourself. One of them, <code translate="no">--translucency</code>, is a dial from 0 to 1 for how see-through the surfaces are, and works with any finish: matte with a little glass is <code translate="no">--translucency: 0.3</code>. The glass thins and blurs together as it rises, and past 0.6 controls and panels start to show the page. Try it with Translucency in the <a href="?#studio">theme studio</a>. The <code translate="no">glaze-glass</code> class gives your own floating surfaces the same treatment, and <code translate="no">glaze-wash</code> paints the ambient color on the element that holds the page background.</p>` +
     codeBlock(finishAttribute, "app.css") +
     `<h2>Define your own theme</h2><p>Apply a theme attribute to the page or a containing element. Define both appearances with CSS <code translate="no">light-dark()</code>. A palette that sets only <code translate="no">--primary</code> works: the accent, the glow hues and the tint of the neutrals follow it until you set them. That holds for a rule on <code translate="no">data-glaze-theme</code>. A page with no theme attribute is Porcelain, so changing <code translate="no">--primary</code> on a bare <code translate="no">:root</code> keeps Porcelain's blue accent and glow: name your theme, or set those too.</p>` +
     codeBlock(plumTheme, "app.css") +
-    `<h2>Semantic tokens</h2><dl class="tokens">${Object.entries({
+    `<h2>Turn the dials</h2><p>Four numbers reshape the whole app, because the rest of the theme is worked out from them. Everything they move can also be set on its own: <code translate="no">--radius</code> rounds every corner, <code translate="no">--radius-panel</code> only those of panels.</p>` +
+    codeBlock(dials, "app.css") +
+    `<h2>Theme variables</h2><dl class="tokens">${Object.entries({
       "--primary, --primary-foreground": "Selected controls and primary actions.",
       "--accent, --accent-foreground":
         "A second hue for status and secondary marks: a meter, today in a calendar. Defaults to the primary.",
@@ -158,14 +162,48 @@ export function theming() {
         "What floating layers are made of: the card at an opacity, blurring what is behind it.",
       "--wash, --sheen":
         "The strength of the page's ambient color, and of the highlight on the primary action.",
-      "--ring, --destructive": "Keyboard focus, error messages, and destructive actions.",
-      "--radius, --glaze-font, --glaze-shadow": "Corner radius, font stack, and overlay elevation.",
-      "--spacing":
-        "Tailwind’s spacing unit. Component sizes and gaps are multiples of it, so it sets density.",
+      "--ring, --ring-width, --ring-offset": "The color, width and distance of the focus ring.",
+      "--destructive, --success, --warning, --info":
+        "Status. Each has a -foreground for text on it and a -soft fill for text in it.",
+      "--primary-hover, --destructive-hover": "The color of a filled control under the pointer.",
+      "--primary-gradient, --primary-shadow": "The sheen on the primary action, and its glow.",
+      "--radius": "The corner of a control. The next three follow it.",
+      "--radius-control, --radius-panel, --radius-mark, --radius-full":
+        "Controls, panels and popups, checkboxes, and pills.",
+      "--spacing": "The unit of density. Every size and gap below is a multiple of it.",
+      "--control-height, --control-padding, --control-gap":
+        "Buttons and fields. The first two also come as -xs, -sm and -lg.",
+      "--item-height, --item-padding, --list-padding":
+        "Items of menus and lists, and the room around them.",
+      "--row-height, --cell-padding": "Table rows and cells.",
+      "--panel-padding, --popup-padding":
+        "Inside a panel in the page, and inside a layer above it.",
+      "--field-gap, --form-gap, --footer-gap":
+        "Between a label and its field, between fields, and above a row of actions.",
+      "--border-width, --icon-size":
+        "The line around a control or a panel, and the size of an icon.",
+      "--font, --font-mono": "The font stacks.",
+      "--text-xs, --text-sm, --text-base": "Type sizes. Each has a --leading- to match.",
+      "--weight-medium, --weight-semibold": "Font weights.",
+      "--shadow, --shadow-raised":
+        "The shadow under what floats, and under a control raised from its track.",
+      "--backdrop, --backdrop-blur": "What a dialog or a drawer puts over the page.",
+      "--disabled-opacity": "How far a disabled control fades.",
+      "--motion": "Speed. 0 is still, 2 takes twice as long. The durations follow it.",
+      "--duration-exit, --duration-fast, --duration-base, --duration-slow":
+        "A layer leaving, a change of color, a small move, and a dialog or a drawer.",
+      "--ease-enter, --ease-exit, --ease-move": "How an entrance, an exit and a move ease.",
+      "--enter-scale, --enter-blur, --enter-distance, --enter-slide":
+        "What an entering layer comes from.",
+      "--scrollbar-thumb, --scrollbar-track": "Scrollbar colors.",
+      "--icon-check, --icon-chevron-down, …":
+        "An image per icon. Set one to replace an icon everywhere.",
     })
       .map(([name, desc]) => `<dt><code translate="no">${name}</code></dt><dd>${desc}</dd>`)
       .join(
         "",
-      )}</dl><p>The neutrals, the surface and the glass are mixed from the palette and the finish, so set palette tokens on <code translate="no">:root</code> or an element with <code translate="no">data-glaze-theme</code>, and finish tokens on <code translate="no">:root</code> or an element with <code translate="no">data-glaze-finish</code>. To take one out of the mix, set it directly: <code translate="no">--background: white</code>.</p><p>Each rendered part exposes a <code translate="no">data-glaze</code> attribute. Component rules use Tailwind’s components layer, so utility classes on a part can override its defaults.</p></article>`
+      )}</dl><p>The neutrals, the surface and the glass are mixed from the palette and the finish, so set palette tokens on <code translate="no">:root</code> or an element with <code translate="no">data-glaze-theme</code>, and finish tokens on <code translate="no">:root</code> or an element with <code translate="no">data-glaze-finish</code>. To take one out of the mix, set it directly: <code translate="no">--background: white</code>.</p><h2>Adjust one component</h2><p>A measure only one component has, such as <code translate="no">--dialog-width</code>, is listed on that component’s page. Set it on the part or on any element around it. For anything else, pass the part a <code translate="no">class</code>, or select it by its own: every part has one, such as <code translate="no">glaze-dialog-popup</code>. Glaze’s rules are in a cascade layer, so any rule of yours outside a layer wins.</p>` +
+    codeBlock(adjustPart, "app.css") +
+    "</article>"
   );
 }

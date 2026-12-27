@@ -2,7 +2,13 @@ import { Icon } from "../../../src/glaze/icon.rx"
 import { SegmentedControlRoot, SegmentedControlItem } from "../../../src/glaze/segmented-control.rx"
 
 export default component SegmentedControlIcons() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <SegmentedControlRoot aria-label="Alignment" defaultValue="left">
       <SegmentedControlItem value="left"><Icon name="align-left" />Left</SegmentedControlItem>
       <SegmentedControlItem value="center"><Icon name="align-center" />Center</SegmentedControlItem>

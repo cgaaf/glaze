@@ -3,7 +3,13 @@ import { FieldRoot, FieldLabel } from "../../src/glaze/field.rx"
 import { AutocompleteRoot, AutocompleteInput, AutocompleteClear, AutocompletePopup, AutocompleteEmpty, AutocompleteList, AutocompleteItem } from "../../src/glaze/autocomplete.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     <FieldRoot>
       <FieldLabel>Search tags</FieldLabel>
       <AutocompleteRoot>

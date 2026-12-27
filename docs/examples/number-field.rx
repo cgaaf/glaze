@@ -2,10 +2,19 @@ import { Icon } from "../../src/glaze/icon.rx"
 import { NumberFieldRoot, NumberFieldGroup, NumberFieldInput, NumberFieldIncrement, NumberFieldDecrement, NumberFieldScrubArea, NumberFieldScrubAreaCursor } from "../../src/glaze/number-field.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+  </style>
+  <div class="stack">
     <NumberFieldRoot defaultValue={100} min={0}>
       <NumberFieldScrubArea>
-        <label class="text-sm font-medium" for="number-field-hero">Amount</label>
+        <label class="label" for="number-field-hero">Amount</label>
         <NumberFieldScrubAreaCursor>
           <Icon name="chevrons-up-down" />
         </NumberFieldScrubAreaCursor>

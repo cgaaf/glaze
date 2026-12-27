@@ -6,9 +6,19 @@ import { DateRange } from "../../../src/bisque/internal/types.rx"
 component Months() {
   c = use calendar
   months key key = c.months
-  <div class="grid gap-4">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .group {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     {for month in months {
-      <div class="grid min-w-0 gap-2">
+      <div class="group">
         <CalendarMonthLabel offset={month.offset} />
         <CalendarGrid offset={month.offset}>
           <CalendarGridHeader format="narrow" />
@@ -22,14 +32,30 @@ component Months() {
 export default component CalendarRange() {
   // Temporal values are held in a box: a source seeded with one breaks its methods.
   source stay: { range: DateRange | undefined } := { range: undefined }
-  <div class="grid min-w-0 gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <RangeCalendarRoot aria-label="Stay" numberOfMonths={2} onValueChange={(range) => { stay.range := range }}>
-      <div class="mb-2 flex items-center justify-between gap-2">
+      <div class="bar">
         <CalendarPreviousMonth />
         <CalendarNextMonth />
       </div>
       <Months />
     </RangeCalendarRoot>
-    <p class="text-sm text-muted-foreground">{stay.range == undefined ? "Pick the first night, then the last." : `${stay.range.start.toString()} to ${stay.range.end.toString()}`}</p>
+    <p class="note">{stay.range == undefined ? "Pick the first night, then the last." : `${stay.range.start.toString()} to ${stay.range.end.toString()}`}</p>
   </div>
 }

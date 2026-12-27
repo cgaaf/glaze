@@ -8,37 +8,48 @@ import {
   PopoverArrow as BasePopoverArrow,
 } from "../bisque/popover/popover.rx"
 import { DivProps } from "../bisque/internal/types.rx"
-import { ButtonStyle } from "./button.rx"
+import { buttonStyles, ButtonStyle } from "./button.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-popover-popup {
+      width: max-content;
+      max-width: var(--popover-width, min(18rem, calc(100vw - 2rem)));
+      overflow: visible;
+    }
+  }
+</style>
 
 export component PopoverRoot(props: Parameters<typeof BasePopoverRoot>[0]) {
   <BasePopoverRoot {...props}>{props.children}</BasePopoverRoot>
 }
 
 export component PopoverTrigger({ variant = "outline", tone = "default", size = "default", children, ...rest }: Parameters<typeof BasePopoverTrigger>[0] & ButtonStyle) {
-  <BasePopoverTrigger {...rest} data-glaze="popover-trigger" data-variant={variant} data-tone={tone} data-size={size}>{children}</BasePopoverTrigger>
+  <BasePopoverTrigger {...rest} class={[buttonStyles["glaze-button"], "glaze-popover-trigger", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BasePopoverTrigger>
 }
 
 export component PopoverPopup(props: Parameters<typeof BasePopoverPopup>[0]) {
-  <BasePopoverPopup {...props} data-glaze="popover-popup">{props.children}</BasePopoverPopup>
+  <BasePopoverPopup {...props} class={["glaze-floating", popupStyles["glaze-popup"], popupStyles["glaze-anchored"], styles["glaze-popover-popup"], props.class]}>{props.children}</BasePopoverPopup>
 }
 
 export component PopoverTitle(props: Parameters<typeof BasePopoverTitle>[0]) {
-  <BasePopoverTitle {...props} data-glaze="popover-title">{props.children}</BasePopoverTitle>
+  <BasePopoverTitle {...props} class={[popupStyles["glaze-title"], "glaze-popover-title", props.class]}>{props.children}</BasePopoverTitle>
 }
 
 export component PopoverDescription(props: Parameters<typeof BasePopoverDescription>[0]) {
-  <BasePopoverDescription {...props} data-glaze="popover-description">{props.children}</BasePopoverDescription>
+  <BasePopoverDescription {...props} class={[popupStyles["glaze-description"], "glaze-popover-description", props.class]}>{props.children}</BasePopoverDescription>
 }
 
 export component PopoverClose({ variant = "outline", tone = "default", size = "default", children, ...rest }: Parameters<typeof BasePopoverClose>[0] & ButtonStyle) {
-  <BasePopoverClose {...rest} data-glaze="popover-close" data-variant={variant} data-tone={tone} data-size={size}>{children}</BasePopoverClose>
+  <BasePopoverClose {...rest} class={[buttonStyles["glaze-button"], "glaze-popover-close", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BasePopoverClose>
 }
 
 export component PopoverArrow(props: Parameters<typeof BasePopoverArrow>[0]) {
-  <BasePopoverArrow {...props} data-glaze="popover-arrow">{props.children}</BasePopoverArrow>
+  <BasePopoverArrow {...props} class={[popupStyles["glaze-arrow"], "glaze-popover-arrow", props.class]}>{props.children}</BasePopoverArrow>
 }
 
 // A Glaze addition with no Bisque part: the row of actions that ends the popup. Put the primary action last.
 export component PopoverFooter({ children, ...rest }: DivProps) {
-  <div {...rest} data-glaze="popover-footer">{children}</div>
+  <div {...rest} class={[popupStyles["glaze-footer"], "glaze-popover-footer", rest.class]}>{children}</div>
 }

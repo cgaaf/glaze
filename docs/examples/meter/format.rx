@@ -6,11 +6,25 @@ import { meter, meterValue } from "../../../src/bisque/meter/meter.rx"
 component UsedOfTotal() {
   c = use meter
   own = meterValue()
-  <span class="text-xs text-muted-foreground tabular-nums" {...own}>{c.formatted} of 64 GB</span>
+  <style>
+    .note {
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+  <span class="note" {...own}>{c.formatted} of 64 GB</span>
 }
 
 export default component MeterFormat() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <MeterRoot value={41.5} max={64} format={{ style: "unit", unit: "gigabyte", maximumFractionDigits: 1 }} getAriaValueText={(formatted, value) => `${formatted} of 64 GB used`}>
       <MeterLabel>Disk</MeterLabel>
       <UsedOfTotal />

@@ -98,9 +98,9 @@
     </script>
     <link rel="stylesheet" href="./site.css" />
   </head>
-  <body>
+  <body class="glaze-wash">
     <a class="skip" href="#main">Skip to content</a>
-    <header class="topbar">
+    <header class="topbar glaze-glass">
       <a class="brand" href="?" aria-label="Glaze home"
         ><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
           <clipPath id="mark-jar">
@@ -126,7 +126,12 @@
       <span class="doc-label">Documentation</span>
       <div class="top-actions">
         <a class="install-link" href="?page=installation"
-          >Installation <span data-glaze="icon" data-icon="arrow-up-right" aria-hidden="true"></span
+          >Installation
+          <span
+            class="glaze-icon"
+            style="--icon: var(--icon-arrow-up-right)"
+            aria-hidden="true"
+          ></span
         ></a>
         <div id="theme-menu"></div>
         <button
@@ -135,14 +140,14 @@
           aria-expanded="false"
           aria-label="Open navigation"
         >
-          <span data-glaze="icon" data-icon="menu" aria-hidden="true"></span>
+          <span class="glaze-icon" style="--icon: var(--icon-menu)" aria-hidden="true"></span>
         </button>
       </div>
     </header>
     <div class="frame">
       <aside id="sidebar">
         <label class="finder"
-          ><span data-glaze="icon" data-icon="search" aria-hidden="true"></span
+          ><span class="glaze-icon" style="--icon: var(--icon-search)" aria-hidden="true"></span
           ><input
             type="search"
             name="q"

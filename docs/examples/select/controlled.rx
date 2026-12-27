@@ -5,7 +5,17 @@ import { SelectRoot, SelectTrigger, SelectValue, SelectIcon, SelectPopup, Select
 export default component SelectControlled() {
   source size: string | null := "m"
   sizes = [{ value: "s", label: "Small" }, { value: "m", label: "Medium" }, { value: "l", label: "Large" }]
-  <div class="grid min-w-0 justify-items-start gap-3">
+  <style>
+    .stack {
+      display: grid;
+      justify-items: start;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <SelectRoot value={size} onValueChange={(next) => { size := next }} items={sizes}>
       <SelectTrigger aria-label="Size">
         <SelectValue placeholder="Choose a size" />
@@ -23,6 +33,6 @@ export default component SelectControlled() {
       </SelectPopup>
     </SelectRoot>
     <Button variant="outline" type="button" onClick={() => { size := null }}>Clear</Button>
-    <output class="text-sm text-muted-foreground">{size ?? "null"}</output>
+    <output class="note">{size ?? "null"}</output>
   </div>
 }

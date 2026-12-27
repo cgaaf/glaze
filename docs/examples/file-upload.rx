@@ -8,13 +8,30 @@ fn reasonText(reason: string): string => reason == "too-large" ? "is over 5 MB" 
 // The root's files, read from its context.
 component Files() {
   c = use fileUpload
+  <style>
+    .list {
+      display: grid;
+      gap: var(--spacing);
+    }
+    .clip {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .meta {
+      margin-inline-start: auto;
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
+  </style>
   {if c.files.length > 0 {
-    <ul class="grid gap-1">
+    <ul class="list">
       {for file in c.files {
         <FileUploadItem file={file}>
           <FileUploadItemPreview />
-          <span class="truncate">{file.name}</span>
-          <span class="ms-auto text-xs text-muted-foreground">{fileSize(file.size)}</span>
+          <span class="clip">{file.name}</span>
+          <span class="meta">{fileSize(file.size)}</span>
           <FileUploadItemRemove>
             <Icon name="x" />
           </FileUploadItemRemove>
@@ -29,19 +46,36 @@ export default component Example() {
   action refuse(rejections: FileRejection[]) {
     problems := rejections.map((r) => `${r.file.name} ${reasonText(r.reasons[0])}`)
   }
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .note {
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
+    .list {
+      color: var(--destructive);
+    }
+  </style>
+  <div class="stack">
     <FileUploadRoot name="photos" multiple accept="image/*" maxFiles={4} maxFileSize={5000000} onFilesReject={refuse} onFilesChange={() => { problems := [] }}>
       <FileUploadDropZone>
         <Icon name="upload" />
-        <span class="font-medium">Drop images here, or</span>
+        <span class="label">Drop images here, or</span>
         <FileUploadTrigger>Choose images</FileUploadTrigger>
         <FileUploadInput aria-label="Images" tabindex="-1" />
-        <span class="text-xs text-muted-foreground">Up to 4 images, 5 MB each</span>
+        <span class="note">Up to 4 images, 5 MB each</span>
       </FileUploadDropZone>
       <Files />
     </FileUploadRoot>
     {if problems.length > 0 {
-      <ul class="text-sm text-destructive" role="status">
+      <ul class="list" role="status">
         {for problem in problems { <li>{problem}</li> }}
       </ul>
     }}

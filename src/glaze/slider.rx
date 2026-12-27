@@ -7,30 +7,89 @@ import {
   SliderThumb as BaseSliderThumb,
 } from "../bisque/slider/slider.rx"
 import { createSafeProps, guardProps } from "../bisque/internal/props.js"
+import { gaugeStyles } from "./internal/gauge.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-slider-root {
+      width: 100%;
+      min-width: calc(var(--spacing) * 28);
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    .glaze-slider-control {
+      display: flex;
+      align-items: center;
+      min-height: calc(var(--spacing) * 7);
+      cursor: pointer;
+      &[data-orientation="vertical"] {
+        justify-content: center;
+        width: calc(var(--spacing) * 7);
+        height: var(--slider-length, calc(var(--spacing) * 36));
+      }
+      .glaze-slider-root[data-disabled] & {
+        cursor: inherit;
+      }
+    }
+    .glaze-slider-track {
+      flex: 1;
+      overflow: visible;
+      &[data-orientation="vertical"] {
+        flex: none;
+        width: var(--track-size, 0.375rem);
+        height: 100%;
+      }
+    }
+    .glaze-slider-thumb {
+      width: var(--thumb-size, 1rem);
+      height: var(--thumb-size, 1rem);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-full);
+      background-color: var(--card);
+      &:global(:has(:focus-visible)) {
+        outline: var(--ring-width) solid var(--ring);
+        outline-offset: var(--ring-offset);
+      }
+      /* A disabled slider dims once, as a whole. */
+      :global(.glaze-slider-root:not([data-disabled])) &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    .glaze-slider-control,
+    .glaze-slider-thumb {
+      .glaze-slider-root[data-dragging] & {
+        cursor: grabbing;
+      }
+    }
+  }
+</style>
 
 export component SliderRoot(props: Parameters<typeof BaseSliderRoot>[0]) {
   // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
   safe: Parameters<typeof BaseSliderRoot>[0] = createSafeProps()
   _safe = guardProps(safe, props, [], [])
-  <BaseSliderRoot {...safe} data-glaze="slider-root">{props.children}</BaseSliderRoot>
+  <BaseSliderRoot {...safe} class={[styles["glaze-slider-root"], props.class]}>{props.children}</BaseSliderRoot>
 }
 
 export component SliderControl(props: Parameters<typeof BaseSliderControl>[0]) {
-  <BaseSliderControl {...props} data-glaze="slider-control">{props.children}</BaseSliderControl>
+  <BaseSliderControl {...props} class={[styles["glaze-slider-control"], props.class]}>{props.children}</BaseSliderControl>
 }
 
 export component SliderTrack(props: Parameters<typeof BaseSliderTrack>[0]) {
-  <BaseSliderTrack {...props} data-glaze="slider-track">{props.children}</BaseSliderTrack>
+  <BaseSliderTrack {...props} class={[gaugeStyles["glaze-gauge-track"], styles["glaze-slider-track"], props.class]}>{props.children}</BaseSliderTrack>
 }
 
 export component SliderIndicator(props: Parameters<typeof BaseSliderIndicator>[0]) {
-  <BaseSliderIndicator {...props} data-glaze="slider-indicator">{props.children}</BaseSliderIndicator>
+  <BaseSliderIndicator {...props} class={[gaugeStyles["glaze-gauge-fill"], "glaze-slider-indicator", props.class]}>{props.children}</BaseSliderIndicator>
 }
 
 export component SliderValue(props: Parameters<typeof BaseSliderValue>[0]) {
-  <BaseSliderValue {...props} data-glaze="slider-value" />
+  <BaseSliderValue {...props} class={[gaugeStyles["glaze-gauge-value"], "glaze-slider-value", props.class]} />
 }
 
 export component SliderThumb(props: Parameters<typeof BaseSliderThumb>[0]) {
-  <BaseSliderThumb {...props} data-glaze="slider-thumb">{props.children}</BaseSliderThumb>
+  <BaseSliderThumb {...props} class={[styles["glaze-slider-thumb"], props.class]}>{props.children}</BaseSliderThumb>
 }

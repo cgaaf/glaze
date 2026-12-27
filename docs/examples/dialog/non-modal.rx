@@ -2,28 +2,71 @@ import { Icon } from "../../../src/glaze/icon.rx"
 import { Textarea } from "../../../src/glaze/input.rx"
 import { DialogRoot, DialogTrigger, DialogPopup, DialogTitle, DialogClose } from "../../../src/glaze/dialog.rx"
 
+styles = <style>
+  .popup {
+    position: fixed;
+    inset: auto;
+    right: calc(var(--spacing) * 4);
+    bottom: calc(var(--spacing) * 4);
+    max-width: 100%;
+    margin: 0;
+  }
+</style>
+
 export default component DialogNonModal() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(var(--spacing) * 3);
+      min-width: 0;
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 3);
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: calc(var(--spacing) * 6);
+      row-gap: calc(var(--spacing) * 2);
+    }
+    .detail {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <DialogRoot modal={false}>
-      <div class="flex min-w-0 items-center justify-between gap-3">
-        <span class="text-sm font-medium">draft.md</span>
+      <div class="bar">
+        <span class="label">draft.md</span>
         <DialogTrigger>Shortcuts</DialogTrigger>
       </div>
       <Textarea aria-label="Draft">The page stays usable while the panel is open: keep typing here.</Textarea>
-      <DialogPopup class="fixed inset-auto right-4 bottom-4 m-0 max-w-full">
-        <div class="mb-3 flex items-center justify-between gap-2">
+      <DialogPopup class={styles["popup"]}>
+        <div class="header">
           <DialogTitle>Shortcuts</DialogTitle>
           <DialogClose variant="ghost" size="icon" aria-label="Close">
             <Icon name="x" />
           </DialogClose>
         </div>
-        <dl class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+        <dl class="facts">
           <dt><kbd>Ctrl</kbd> <kbd>B</kbd></dt>
-          <dd class="text-muted-foreground">Bold</dd>
+          <dd class="detail">Bold</dd>
           <dt><kbd>Ctrl</kbd> <kbd>I</kbd></dt>
-          <dd class="text-muted-foreground">Italic</dd>
+          <dd class="detail">Italic</dd>
           <dt><kbd>Esc</kbd></dt>
-          <dd class="text-muted-foreground">Close this panel</dd>
+          <dd class="detail">Close this panel</dd>
         </dl>
       </DialogPopup>
     </DialogRoot>

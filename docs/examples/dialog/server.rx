@@ -3,6 +3,12 @@ import { Input } from "../../../src/glaze/input.rx"
 import { DialogRoot, DialogTrigger, DialogPopup, DialogTitle, DialogClose, DialogFooter } from "../../../src/glaze/dialog.rx"
 import { loadProject, saveProject, failNextSave } from "../../lib/projects.js"
 
+styles = <style>
+  .input {
+    width: 100%;
+  }
+</style>
+
 export default component DialogServer() {
   source open: boolean := false
   // Asked each time the dialog opens: `onOpenChange` moves `visit`, which the question reads.
@@ -31,22 +37,49 @@ export default component DialogServer() {
       failure := ""
     }
   }
-  <div class="grid min-w-0 justify-items-start gap-3">
+  <style>
+    .stack {
+      display: grid;
+      justify-items: start;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      margin-top: var(--spacing);
+      color: var(--muted-foreground);
+    }
+    .problem {
+      margin-top: var(--spacing);
+      color: var(--destructive);
+    }
+    .hint {
+      margin-top: var(--spacing);
+      margin-bottom: calc(var(--spacing) * 4);
+      color: var(--muted-foreground);
+    }
+    .warning {
+      margin-top: calc(var(--spacing) * 2);
+      color: var(--destructive);
+    }
+    .quiet {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <DialogRoot open={open} onOpenChange={change}>
       <DialogTrigger>Rename project</DialogTrigger>
       <DialogPopup>
         <DialogTitle>Rename project</DialogTitle>
-        {loading on(visit) fallback { <p class="mt-1 text-sm text-muted-foreground">Loading the project…</p> } {
+        {loading on(visit) fallback { <p class="note">Loading the project…</p> } {
           {errored fallback(e) {
-            <p class="mt-1 text-sm text-destructive" role="alert">{e.message}</p>
+            <p class="problem" role="alert">{e.message}</p>
             <DialogFooter>
               <Button variant="outline" type="button" onClick={() => { refresh project }}>Retry</Button>
             </DialogFooter>
           } {
-            <p class="mt-1 mb-4 text-sm text-muted-foreground">Now called {project?.name ?? ""}. {project?.edited ?? ""}.</p>
+            <p class="hint">Now called {project?.name ?? ""}. {project?.edited ?? ""}.</p>
             <form onSubmit={(event) => { event.preventDefault(); save() }}>
-              <Input class="w-full" aria-label="Name" required placeholder="New name" value={draft} onValueChange={(next) => { draft := next }} />
-              <p class="mt-2 text-sm text-destructive" role="alert">{failure}</p>
+              <Input class={styles["input"]} aria-label="Name" required placeholder="New name" value={draft} onValueChange={(next) => { draft := next }} />
+              <p class="warning" role="alert">{failure}</p>
               <DialogFooter>
                 <DialogClose variant="ghost">Cancel</DialogClose>
                 <Button type="submit" disabled={pending? saved}>{pending? saved ? "Saving…" : "Save"}</Button>
@@ -56,7 +89,7 @@ export default component DialogServer() {
         }}
       </DialogPopup>
     </DialogRoot>
-    <p class="text-sm text-muted-foreground" role="status">{saved == "" ? "Not renamed yet." : "Renamed to " + saved + "."}</p>
+    <p class="quiet" role="status">{saved == "" ? "Not renamed yet." : "Renamed to " + saved + "."}</p>
     <Button variant="secondary" size="sm" type="button" onClick={() => { failNextSave() }}>Make the next save fail</Button>
   </div>
 }

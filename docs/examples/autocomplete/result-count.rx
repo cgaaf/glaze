@@ -10,7 +10,13 @@ component ResultCount() {
 }
 
 export default component AutocompleteResultCount() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <AutocompleteRoot openOnInputClick autoHighlight>
       <AutocompleteInput aria-label="Command" placeholder="Run a command…" />
       <AutocompletePopup sideOffset={6}>

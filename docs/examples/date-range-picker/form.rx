@@ -17,7 +17,16 @@ component Segments() {
 
 // The calendar's header and grid, inside the picker's calendar.
 component Month() {
-  <div class="mb-2 flex items-center justify-between gap-2">
+  <style>
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+  </style>
+  <div class="bar">
     <CalendarPreviousMonth />
     <CalendarMonthLabel />
     <CalendarNextMonth />
@@ -33,7 +42,16 @@ fn describe(trip: any): string => trip == null ? "" : `${trip.start} to ${trip.e
 
 export default component DateRangePickerForm() {
   source sent := ""
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <Form onFormSubmit={(values) => { sent := describe(values.trip) }}>
       <FieldRoot name="trip">
         <FieldLabel>Trip dates</FieldLabel>
@@ -53,6 +71,6 @@ export default component DateRangePickerForm() {
       </FieldRoot>
       <Button type="submit">Book</Button>
     </Form>
-    <output class="text-sm text-muted-foreground">{sent == "" ? "" : `Submitted ${sent}`}</output>
+    <output class="note">{sent == "" ? "" : `Submitted ${sent}`}</output>
   </div>
 }

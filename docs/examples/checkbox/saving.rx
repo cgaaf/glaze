@@ -7,9 +7,27 @@ export default component CheckboxSaving() {
   // What the server holds. `-> false` is shown until the first answer.
   digest = await loadSetting("digest", false) -> false
   source failure := ""
-  <div class="grid min-w-0 gap-4">
-    {errored fallback(e) { <p class="text-sm text-destructive">{messageOf(e)}</p> } {
-      <label class="flex flex-wrap items-center gap-2 text-sm">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .problem {
+      color: var(--destructive);
+    }
+    .option {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    {errored fallback(e) { <p class="problem">{messageOf(e)}</p> } {
+      <label class="option">
         <CheckboxRoot checked={digest} onCheckedChange={(next) => {
           // Shows at once; goes back by itself if the save fails.
           guess digest := next
@@ -28,7 +46,7 @@ export default component CheckboxSaving() {
           </CheckboxIndicator>
         </CheckboxRoot>
         Weekly digest
-        <span class="text-sm text-muted-foreground" aria-live="polite">{pending? digest ? "Saving…" : failure}</span>
+        <span class="note" aria-live="polite">{pending? digest ? "Saving…" : failure}</span>
       </label>
     }}
     <div>

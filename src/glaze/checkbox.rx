@@ -3,16 +3,59 @@ import {
   CheckboxIndicator as BaseCheckboxIndicator,
 } from "../bisque/checkbox/checkbox.rx"
 import { createSafeProps, guardProps } from "../bisque/internal/props.js"
+import { checkStyles } from "./internal/check.rx"
+
+export checkboxStyles = <style>
+  @layer glaze {
+    .glaze-checkbox-root {
+      /* The mark is drawn here unless an indicator beside the box has one of its own. */
+      &::before {
+        content: "";
+        width: 0.75rem;
+        height: 0.75rem;
+        background-color: var(--primary-foreground);
+        mask: var(--icon-check) center / contain no-repeat;
+        opacity: 0;
+        scale: 0.6;
+        transition:
+          opacity var(--duration-fast),
+          scale var(--duration-fast);
+      }
+      &:checked::before,
+      &:indeterminate::before {
+        opacity: 1;
+        scale: 1;
+      }
+      &:indeterminate::before {
+        width: 0.5rem;
+        height: 0.125rem;
+        mask: none;
+      }
+      &:global(:has(+ .glaze-checkbox-indicator:not(:empty)):not(:indeterminate))::before {
+        display: none;
+      }
+    }
+    .glaze-checkbox-indicator {
+      :global(input:indeterminate) + & {
+        visibility: hidden;
+      }
+      > :global(svg) {
+        width: 0.75rem;
+        height: 0.75rem;
+      }
+    }
+  }
+</style>
 
 export component CheckboxRoot(props: Parameters<typeof BaseCheckboxRoot>[0]) {
   // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
   safe: Parameters<typeof BaseCheckboxRoot>[0] = createSafeProps()
   _safe = guardProps(safe, props, [], [])
-  <span data-glaze="checkbox-shell">
-    <BaseCheckboxRoot {...safe} data-glaze="checkbox-root">{props.children}</BaseCheckboxRoot>
+  <span class={[checkStyles["glaze-check-shell"], "glaze-checkbox-shell"]}>
+    <BaseCheckboxRoot {...safe} class={[checkStyles["glaze-check"], checkboxStyles["glaze-checkbox-root"], props.class]}>{props.children}</BaseCheckboxRoot>
   </span>
 }
 
 export component CheckboxIndicator(props: Parameters<typeof BaseCheckboxIndicator>[0]) {
-  <BaseCheckboxIndicator {...props} data-glaze="checkbox-indicator">{props.children}</BaseCheckboxIndicator>
+  <BaseCheckboxIndicator {...props} class={[checkStyles["glaze-check-indicator"], checkboxStyles["glaze-checkbox-indicator"], props.class]}>{props.children}</BaseCheckboxIndicator>
 }

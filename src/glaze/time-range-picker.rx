@@ -4,9 +4,21 @@ import {
   TimeRangePickerEnd as BaseTimeRangePickerEnd,
   TimeRangePickerSeparator as BaseTimeRangePickerSeparator,
 } from "../bisque/time-range-picker/time-range-picker.rx"
+import { dateStyles } from "./internal/date.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-time-range-picker-root {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing);
+    }
+  }
+</style>
 
 export component TimeRangePickerRoot(props: Parameters<typeof BaseTimeRangePickerRoot>[0]) {
-  <BaseTimeRangePickerRoot {...props} data-glaze="time-range-picker-root">{props.children}</BaseTimeRangePickerRoot>
+  <BaseTimeRangePickerRoot {...props} class={[styles["glaze-time-range-picker-root"], props.class]}>{props.children}</BaseTimeRangePickerRoot>
 }
 
 export component TimeRangePickerStart(props: Parameters<typeof BaseTimeRangePickerStart>[0]) {
@@ -18,5 +30,5 @@ export component TimeRangePickerEnd(props: Parameters<typeof BaseTimeRangePicker
 }
 
 export component TimeRangePickerSeparator(props: Parameters<typeof BaseTimeRangePickerSeparator>[0]) {
-  <BaseTimeRangePickerSeparator {...props} data-glaze="time-range-picker-separator">{props.children}</BaseTimeRangePickerSeparator>
+  <BaseTimeRangePickerSeparator {...props} class={[dateStyles["glaze-date-separator"], "glaze-time-range-picker-separator", props.class]}>{props.children}</BaseTimeRangePickerSeparator>
 }

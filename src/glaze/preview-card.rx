@@ -4,19 +4,38 @@ import {
   PreviewCardPopup as BasePreviewCardPopup,
   PreviewCardArrow as BasePreviewCardArrow,
 } from "../bisque/preview-card/preview-card.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-preview-card-trigger {
+      color: var(--primary);
+      text-decoration: underline dotted;
+      text-underline-offset: 4px;
+      &[data-popup-open] {
+        text-decoration-style: solid;
+      }
+    }
+    .glaze-preview-card-popup {
+      width: max-content;
+      max-width: var(--popover-width, min(18rem, calc(100vw - 2rem)));
+      overflow: visible;
+    }
+  }
+</style>
 
 export component PreviewCardRoot(props: Parameters<typeof BasePreviewCardRoot>[0]) {
   <BasePreviewCardRoot {...props}>{props.children}</BasePreviewCardRoot>
 }
 
 export component PreviewCardTrigger(props: Parameters<typeof BasePreviewCardTrigger>[0]) {
-  <BasePreviewCardTrigger {...props} data-glaze="preview-card-trigger">{props.children}</BasePreviewCardTrigger>
+  <BasePreviewCardTrigger {...props} class={[styles["glaze-preview-card-trigger"], props.class]}>{props.children}</BasePreviewCardTrigger>
 }
 
 export component PreviewCardPopup(props: Parameters<typeof BasePreviewCardPopup>[0]) {
-  <BasePreviewCardPopup {...props} data-glaze="preview-card-popup">{props.children}</BasePreviewCardPopup>
+  <BasePreviewCardPopup {...props} class={["glaze-floating", popupStyles["glaze-popup"], popupStyles["glaze-anchored"], styles["glaze-preview-card-popup"], props.class]}>{props.children}</BasePreviewCardPopup>
 }
 
 export component PreviewCardArrow(props: Parameters<typeof BasePreviewCardArrow>[0]) {
-  <BasePreviewCardArrow {...props} data-glaze="preview-card-arrow">{props.children}</BasePreviewCardArrow>
+  <BasePreviewCardArrow {...props} class={[popupStyles["glaze-arrow"], "glaze-preview-card-arrow", props.class]}>{props.children}</BasePreviewCardArrow>
 }

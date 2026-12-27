@@ -2,7 +2,13 @@ import { MenuRoot, MenuTrigger, MenuPopup, MenuCheckboxItem, MenuRadioGroup, Men
 
 export default component MenuOptions() {
   source sort := "modified"
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <MenuRoot>
       <MenuTrigger>View</MenuTrigger>
       <MenuPopup sideOffset={6}>

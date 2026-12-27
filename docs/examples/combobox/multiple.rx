@@ -32,7 +32,13 @@ component Label(props: { value: string; label: string }) {
 }
 
 export default component ComboboxMultiple() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <ComboboxRoot multiple name="labels" defaultValues={["bug", "docs"]}>
       <ComboboxChips>
         <Chips />

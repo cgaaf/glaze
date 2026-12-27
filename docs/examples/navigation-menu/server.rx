@@ -12,17 +12,37 @@ export default component NavigationMenuServer() {
     if (value == "guides") { wantGuides := true }
     if (value == "components") { wantComponents := true }
   }
-  <div class="grid min-w-0 justify-items-start gap-3">
+  <style>
+    .stack {
+      display: grid;
+      justify-items: start;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+    .group {
+      display: grid;
+      justify-items: start;
+      gap: var(--field-gap);
+      color: var(--destructive);
+    }
+    .section {
+      display: grid;
+      gap: var(--spacing);
+    }
+  </style>
+  <div class="stack">
     <NavigationMenuRoot aria-label="Articles" onValueChange={opened}>
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
           <NavigationMenuContent sideOffset={8}>
-            {loading on(wantGuides) fallback { <p class="text-sm text-muted-foreground">Loading…</p> } {
+            {loading on(wantGuides) fallback { <p class="note">Loading…</p> } {
               {errored fallback(e) {
-                <div class="grid justify-items-start gap-2 text-sm text-destructive" role="alert">{e.message} <Button variant="outline" size="sm" type="button" onClick={() => { refresh guides }}>Retry</Button></div>
+                <div class="group" role="alert">{e.message} <Button variant="outline" size="sm" type="button" onClick={() => { refresh guides }}>Retry</Button></div>
               } {
-                <div class="grid gap-1">
+                <div class="section">
                   {for article in guides {
                     <NavigationMenuLink href={article.href}>{article.title}</NavigationMenuLink>
                   }}
@@ -34,11 +54,11 @@ export default component NavigationMenuServer() {
         <NavigationMenuItem value="components">
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent sideOffset={8}>
-            {loading on(wantComponents) fallback { <p class="text-sm text-muted-foreground">Loading…</p> } {
+            {loading on(wantComponents) fallback { <p class="note">Loading…</p> } {
               {errored fallback(e) {
-                <div class="grid justify-items-start gap-2 text-sm text-destructive" role="alert">{e.message} <Button variant="outline" size="sm" type="button" onClick={() => { refresh components }}>Retry</Button></div>
+                <div class="group" role="alert">{e.message} <Button variant="outline" size="sm" type="button" onClick={() => { refresh components }}>Retry</Button></div>
               } {
-                <div class="grid gap-1">
+                <div class="section">
                   {for article in components {
                     <NavigationMenuLink href={article.href}>{article.title}</NavigationMenuLink>
                   }}

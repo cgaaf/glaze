@@ -1,7 +1,23 @@
 import { AccordionRoot, AccordionItem, AccordionTrigger, AccordionPanel } from "../../../src/glaze/accordion.rx"
 
 export default component AccordionMultiple() {
-  <div class="grid min-w-0 gap-4">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--control-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+      font-weight: 400;
+    }
+  </style>
+  <div class="stack">
     <AccordionRoot multiple defaultValue={["account", "alerts"]}>
       <AccordionItem value="account">
         <AccordionTrigger>Account</AccordionTrigger>
@@ -12,7 +28,7 @@ export default component AccordionMultiple() {
         <AccordionPanel><p>A summary every Monday, and an email when a build fails.</p></AccordionPanel>
       </AccordionItem>
       <AccordionItem value="billing" disabled>
-        <AccordionTrigger><span class="flex flex-wrap items-baseline gap-2">Billing <span class="text-sm font-normal text-muted-foreground">Owners only</span></span></AccordionTrigger>
+        <AccordionTrigger><span class="row">Billing <span class="note">Owners only</span></span></AccordionTrigger>
         <AccordionPanel><p>Invoices and payment details.</p></AccordionPanel>
       </AccordionItem>
     </AccordionRoot>

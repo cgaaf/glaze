@@ -15,7 +15,14 @@ export default component Example() {
   // A simulated voice. An app passes the level of its microphone or of the reply it is playing.
   level = createDemoVoice(state == "listening" || state == "speaking")
   current = choices.find((choice) => choice.value == state) ?? choices[0]
-  <div class="grid max-w-full justify-items-center gap-6">
+  <style>
+    .stack {
+      display: grid;
+      justify-items: center;
+      gap: calc(var(--spacing) * 6);
+    }
+  </style>
+  <div class="stack">
     <VoiceRing state={state} level={level} size="lg" label={current.name} />
     <SegmentedControlRoot aria-label="State" value={state} onValueChange={(next) => {
       let found = choices.find((choice) => choice.value == next)

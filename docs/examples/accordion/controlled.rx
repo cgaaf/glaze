@@ -3,11 +3,26 @@ import { AccordionRoot, AccordionItem, AccordionTrigger, AccordionPanel } from "
 
 export default component AccordionControlled() {
   source open: string[] := ["step-1"]
-  <div class="grid min-w-0 gap-4">
-    <div class="flex flex-wrap items-center gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <div class="row">
       <Button variant="outline" size="sm" type="button" onClick={() => { open := ["step-1", "step-2", "step-3"] }}>Expand all</Button>
       <Button variant="outline" size="sm" type="button" onClick={() => { open := [] }}>Collapse all</Button>
-      <output class="text-sm text-muted-foreground">{open.length == 0 ? "none open" : open.join(", ")}</output>
+      <output class="note">{open.length == 0 ? "none open" : open.join(", ")}</output>
     </div>
     <AccordionRoot multiple value={open} onValueChange={(next) => { open := next }}>
       <AccordionItem value="step-1">

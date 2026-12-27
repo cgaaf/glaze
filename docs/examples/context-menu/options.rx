@@ -4,7 +4,7 @@ export default component FileList() {
   source hiddenFiles := false
   <ContextMenuRoot>
     <ContextMenuTrigger>
-      <ul aria-label="Project files" class="text-sm">
+      <ul aria-label="Project files">
         <li>README.md</li>
         {if hiddenFiles { <li>.gitignore</li> }}
       </ul>

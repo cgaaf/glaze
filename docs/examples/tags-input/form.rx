@@ -21,7 +21,23 @@ fn listed(values: unknown): string => `${values}`
 
 export default component TagsInputForm() {
   source sent := ""
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--control-gap);
+      margin-top: var(--spacing);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <Form onFormSubmit={(values) => { sent := listed(values.ingredients) }}>
       <FieldRoot name="ingredients">
         <FieldLabel>Ingredients</FieldLabel>
@@ -33,11 +49,11 @@ export default component TagsInputForm() {
         </TagsInputRoot>
         <FieldError match="valueMissing">Add at least one ingredient.</FieldError>
       </FieldRoot>
-      <div class="mt-1 flex flex-wrap justify-end gap-2">
+      <div class="actions">
         <Button variant="ghost" type="reset">Reset</Button>
         <Button type="submit">Save</Button>
       </div>
-      <output class="text-sm text-muted-foreground">{sent == "" ? "" : `Sent: ${sent}`}</output>
+      <output class="note">{sent == "" ? "" : `Sent: ${sent}`}</output>
     </Form>
   </div>
 }

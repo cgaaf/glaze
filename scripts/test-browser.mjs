@@ -67,7 +67,7 @@ try {
   // The build's minifier may drop a leading zero.
   for (const line of [
     /--radius: 1rem;/,
-    /--glaze-font: ui-serif/,
+    /--font: ui-serif/,
     /--spacing: 0?\.22rem;/,
     /--accent: light-dark\(/,
     /--translucency: 0?\.8;/,
@@ -131,27 +131,132 @@ try {
   for (const [id, meta] of Object.entries(families)) {
     await visit("?component=" + id);
     assert.equal(await page.locator("h1").textContent(), meta.name, id);
-    assert.ok(await page.locator("#demo [data-glaze]").count(), id);
+    assert.ok(await page.locator("#demo [class*=glaze-]").count(), id);
     assert.ok(await page.locator(".api details").count(), id);
     const outline = page.getByRole("navigation", { name: "Component sections" });
-    const sections = ["preview", ...examples[id].map(({ id }) => id), "api-reference"];
+    const measures = (await page.locator("#css-variables").count()) ? ["css-variables"] : [];
+    const sections = ["preview", ...examples[id].map(({ id }) => id), ...measures, "api-reference"];
     assert.deepEqual(
       await outline.locator("a").evaluateAll((links) => links.map((link) => link.hash.slice(1))),
       sections,
       id,
     );
     for (const demo of await page.locator(".doc-example").all()) {
-      assert.ok(await demo.locator(".demo [data-glaze]").count(), id);
+      assert.ok(await demo.locator(".demo [class*=glaze-]").count(), id);
       const source = await demo.locator(".source code").first().textContent();
       assert.ok(source.startsWith("import ") && source.includes("./ui/glaze/"), id);
     }
   }
+  // A dial moves what follows it, a component's own variable moves only that component, and a rule of the app's
+  // wins over Glaze's without a stronger selector.
+  await visit("?component=switch");
+  const box = page.locator("#demo .glaze-switch-root").first();
+  assert.ok(
+    (await page.locator(".api-row").allTextContents()).some((row) =>
+      row.includes("--switch-width"),
+    ),
+  );
+  await page.addStyleTag({
+    content:
+      ":root { --radius: 0; --switch-width: 5rem } .glaze-switch-root { background-color: red }",
+  });
+  assert.equal(await box.evaluate((el) => getComputedStyle(el).width), "80px");
+  await page.waitForFunction(
+    () =>
+      getComputedStyle(document.querySelector("#demo .glaze-switch-root")).backgroundColor ===
+      "rgb(255, 0, 0)",
+  );
+  await visit("?component=button");
+  await page.addStyleTag({ content: ":root { --radius: 0; --spacing: 0.5rem }" });
+  const themed = await page
+    .locator("#demo .glaze-button")
+    .first()
+    .evaluate((el) => {
+      const { borderRadius, height } = getComputedStyle(el);
+      return { borderRadius, height };
+    });
+  assert.deepEqual(themed, { borderRadius: "0px", height: "72px" });
+  // States a part takes over from a shared recipe, or that a later rule could undo.
+  const style = (selector, property, pseudo) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el, [name, of]) => getComputedStyle(el, of)[name], [property, pseudo]);
+  const mark = (selector, ...attributes) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el, names) => names.forEach((name) => el.setAttribute(name, "true")), attributes);
+  const clear = "rgba(0, 0, 0, 0)";
+  await visit("?component=progress");
+  await mark("#demo .glaze-progress-root", "data-indeterminate");
+  assert.notEqual(await style("#demo .glaze-progress-indicator", "animationName"), "none");
+  await mark("#demo", "data-ending-style");
+  assert.equal(await style("#demo .glaze-progress-indicator", "animationName"), "none");
+  await visit("?component=switch");
+  await mark("#demo .glaze-switch-root", "aria-invalid");
+  assert.notEqual(await style("#demo .glaze-switch-root", "borderTopColor"), clear);
+  await visit("?component=radio");
+  await page.locator("#demo").evaluate((demo) => {
+    for (const radio of demo.querySelectorAll("input")) radio.checked = false;
+    demo.querySelector(".glaze-radio-indicator").textContent = "x";
+  });
+  assert.equal(await style("#demo .glaze-radio-indicator", "visibility"), "hidden");
+  await visit("?component=splitter");
+  await mark("#demo .glaze-splitter-handle", "data-disabled");
+  assert.equal(await style("#demo .glaze-splitter-handle", "cursor"), "not-allowed");
+  await visit("?component=collapsible");
+  await page.locator("#demo").evaluate((demo) => {
+    demo.style.setProperty("--accordion-panel-height", "333px");
+    demo.querySelector("details").open = true;
+  });
+  await page.waitForTimeout(500);
+  assert.notEqual(await style("#demo .glaze-collapsible-panel", "height"), "333px");
+  await visit("?component=select");
+  await page.locator("#demo .glaze-select-trigger").evaluate((trigger) => {
+    trigger.style.display = "flex";
+    trigger.parentElement.style.width = "80px";
+  });
+  assert.equal(await style("#demo .glaze-select-trigger", "width"), "80px");
+  await visit("?component=calendar");
+  const day = page.locator("#demo .glaze-calendar-grid button").nth(10);
+  await day.evaluate((button) => button.setAttribute("data-selected", ""));
+  await day.evaluate((button) => button.setAttribute("data-unavailable", ""));
+  await day.hover();
+  await page.waitForTimeout(300);
+  assert.notEqual(await day.evaluate((el) => getComputedStyle(el).backgroundColor), clear);
+  await visit("?component=time-picker");
+  await page.locator("#demo .glaze-time-picker-trigger").click();
+  await page.locator("#demo [role=option]").first().waitFor();
+  await mark("#demo [role=option]", "data-selected", "data-disabled");
+  assert.notEqual(await style("#demo [role=option]", "backgroundColor"), clear);
+  await visit("?component=calendar");
+  await mark("#demo .glaze-calendar-grid button", "data-selected", "data-range-middle");
+  await page.waitForTimeout(300);
+  const chosen = await style("#demo .glaze-calendar-grid button", "backgroundColor");
+  await mark("#demo .glaze-calendar-grid button", "data-range-preview");
+  await page.waitForTimeout(300);
+  assert.notEqual(await style("#demo .glaze-calendar-grid button", "backgroundColor"), chosen);
+  await visit("?component=context-menu");
+  await mark("#demo .glaze-context-menu-trigger", "data-disabled");
+  assert.equal(await style("#demo .glaze-context-menu-trigger", "cursor"), "not-allowed");
+  await visit("?component=slider");
+  await mark("#demo .glaze-slider-thumb", "data-disabled");
+  assert.equal(await style("#demo .glaze-slider-thumb", "opacity"), "0.55");
+  await mark("#demo .glaze-slider-root", "data-disabled");
+  assert.equal(await style("#demo .glaze-slider-thumb", "opacity"), "1");
+  await visit("?component=button");
+  await page.locator("#demo").evaluate((demo) => {
+    demo.dataset.glazeTheme = "";
+    demo.style.setProperty("--font", "serif");
+  });
+  assert.equal(await style("#demo .glaze-button", "fontFamily"), "serif");
   // The thinking orb draws itself in colors it reads from CSS, in both tones, and the voice parts follow a level.
   await visit("?component=thinking-orb");
   for (const orb of ["#demo", "#demo-tones [data-tone=spectrum]"]) {
     await page.waitForFunction((selector) => {
       const canvas = document.querySelector(
-        selector + '[data-glaze="thinking-orb"], ' + selector + " canvas",
+        selector + ".glaze-thinking-orb, " + selector + " canvas",
       );
       if (!canvas?.width) return false;
       const { data } = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
@@ -161,9 +266,8 @@ try {
   await visit("?component=voice-ring");
   await page.waitForFunction(
     () =>
-      +document
-        .querySelector("#demo [data-glaze=voice-ring]")
-        .style.getPropertyValue("--voice-level") > 0,
+      +document.querySelector("#demo .glaze-voice-ring").style.getPropertyValue("--voice-level") >
+      0,
   );
   // Chromium can stand in a fake microphone (see the launch flags), so the helper is run for real there.
   if (engine === chromium) {
@@ -173,7 +277,7 @@ try {
     await page.waitForFunction(
       () =>
         +document
-          .querySelector("#demo-microphone [data-glaze=voice-ring]")
+          .querySelector("#demo-microphone .glaze-voice-ring")
           .style.getPropertyValue("--voice-level") > 0,
     );
     await microphone.getByRole("button", { name: "Stop listening" }).click();
@@ -237,8 +341,8 @@ try {
   );
   await visit("?component=context-menu");
   const demo = page.locator("#demo");
-  const area = demo.locator('[data-glaze="context-menu-trigger"]');
-  const rootMenu = page.locator('[data-glaze="context-menu-popup"]').first();
+  const area = demo.locator(".glaze-context-menu-trigger");
+  const rootMenu = page.locator(".glaze-context-menu-popup").first();
   await area.focus();
   await page.keyboard.press("Shift+F10");
   await demo.getByRole("menuitem", { name: "Add comment" }).waitFor();
@@ -253,7 +357,7 @@ try {
     .click({ button: "right" });
   const submenu = demo.getByRole("menuitem", { name: "Arrange" });
   await page.waitForFunction(() =>
-    document.querySelector('[data-glaze="context-menu-popup"]')?.matches(":popover-open"),
+    document.querySelector(".glaze-context-menu-popup")?.matches(":popover-open"),
   );
   await submenu.focus();
   await page.keyboard.press("ArrowRight");
@@ -266,7 +370,7 @@ try {
   await page.keyboard.press("Escape");
   await demo.getByRole("dialog").waitFor({ state: "hidden" });
   await page.waitForFunction(
-    () => document.activeElement?.getAttribute("data-glaze") === "dialog-trigger",
+    () => document.activeElement?.classList.contains("glaze-dialog-trigger"),
     undefined,
     { timeout: 3000 },
   );
@@ -274,13 +378,11 @@ try {
   // the part draws its own. Computed values, since overlay scrollbars never show in a screenshot.
   const look = await page.evaluate(() => {
     const style = (selector) => getComputedStyle(document.querySelector(selector));
-    const [cancel, save] = document.querySelectorAll(
-      '[data-glaze="dialog-footer"] [data-glaze="dialog-close"]',
-    );
+    const [cancel, save] = document.querySelectorAll(".glaze-dialog-footer .glaze-dialog-close");
     return {
       cancel: getComputedStyle(cancel).backgroundColor,
       save: getComputedStyle(save).backgroundColor,
-      popup: style('[data-glaze="dialog-popup"]').scrollbarWidth,
+      popup: style(".glaze-dialog-popup").scrollbarWidth,
     };
   });
   assert.notEqual(look.save, look.cancel);
@@ -295,9 +397,7 @@ try {
   await visit("?component=scroll-area");
   assert.equal(
     await page.evaluate(
-      () =>
-        getComputedStyle(document.querySelector('[data-glaze="scroll-area-viewport"]'))
-          .scrollbarWidth,
+      () => getComputedStyle(document.querySelector(".glaze-scroll-area-viewport")).scrollbarWidth,
     ),
     "none",
   );
@@ -338,13 +438,10 @@ try {
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await page.waitForFunction(() =>
-    document.querySelector('[data-glaze="sortable-item"]')?.textContent?.includes("Book the venue"),
+    document.querySelector(".glaze-sortable-item")?.textContent?.includes("Book the venue"),
   );
   await demo.getByRole("button", { name: "Move Water the plants up", exact: true }).click();
-  assert.match(
-    await page.locator('[data-glaze="sortable-item"]').first().innerText(),
-    /Water the plants/,
-  );
+  assert.match(await page.locator(".glaze-sortable-item").first().innerText(), /Water the plants/);
   await visit("?component=tree");
   // The arrow keys open, enter, leave and close a branch; a press on its toggle opens it without selecting it.
   const treeItem = (name) => demo.getByRole("treeitem", { name, exact: true });
@@ -358,7 +455,7 @@ try {
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press("ArrowLeft");
   await treeItem("Minestrone.md").waitFor({ state: "detached" });
-  await treeItem("Photos").locator('[data-glaze="tree-item-toggle"]').click();
+  await treeItem("Photos").locator(".glaze-tree-item-toggle").click();
   await treeItem("Kitchen.jpg").waitFor();
   assert.equal(await treeItem("Photos").getAttribute("aria-selected"), "false");
   const indents = [];
@@ -411,7 +508,7 @@ try {
   );
   await visit("?component=combobox");
   const fruit = demo.getByRole("combobox", { name: "Fruit" });
-  const fruitMenu = page.locator('#demo [data-glaze="combobox-popup"]');
+  const fruitMenu = page.locator("#demo .glaze-combobox-popup");
   const trigger = demo.getByRole("button", { name: "Show fruits" });
   await trigger.scrollIntoViewIfNeeded();
   const inputBox = await fruit.boundingBox();
@@ -443,7 +540,7 @@ try {
   assert.ok(Math.abs(inputBox.x - menuBox.x) < 1 && Math.abs(inputBox.width - menuBox.width) < 1);
   assert.equal(await fruitMenu.getByRole("status").evaluate((el) => el.offsetHeight), 0);
   await fruit.fill("apri");
-  assert.equal(await page.locator('#demo [data-glaze="combobox-clear"]').count(), 0);
+  assert.equal(await page.locator("#demo .glaze-combobox-clear").count(), 0);
   assert.deepEqual(await fruit.boundingBox(), inputBox);
   assert.deepEqual(await trigger.boundingBox(), triggerBox);
   await fruit.press("ArrowDown");
@@ -467,9 +564,9 @@ try {
   await fruit.press("Escape");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await visit("?component=select");
-  await page.locator('#demo [data-glaze="select-trigger"]').click();
+  await page.locator("#demo .glaze-select-trigger").click();
   await demo.getByRole("option", { name: "Dark", exact: true }).click();
-  assert.match(await page.locator('#demo [data-glaze="select-trigger"]').innerText(), /Dark/);
+  assert.match(await page.locator("#demo .glaze-select-trigger").innerText(), /Dark/);
   await visit("?component=form");
   await demo.getByRole("textbox", { name: "Email" }).fill("test@example.org");
   await demo.getByRole("textbox", { name: "Username" }).fill("test-studio");

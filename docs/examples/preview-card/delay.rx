@@ -1,12 +1,22 @@
 import { PreviewCardRoot, PreviewCardTrigger, PreviewCardPopup, PreviewCardArrow } from "../../../src/glaze/preview-card.rx"
 
 export default component GuidePreview() {
+  <style>
+    .title {
+      display: block;
+      margin-bottom: var(--spacing);
+      font-weight: var(--weight-semibold);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
   <PreviewCardRoot>
-    <p class="text-sm">To change the palette, see the <PreviewCardTrigger href="?page=theming" delay={400}>theming guide</PreviewCardTrigger>.</p>
+    <p>To change the palette, see the <PreviewCardTrigger href="?page=theming" delay={400}>theming guide</PreviewCardTrigger>.</p>
     <PreviewCardPopup sideOffset={8}>
       <PreviewCardArrow />
-      <strong class="mb-1 block text-sm font-semibold">Customize a theme</strong>
-      <p class="text-sm text-muted-foreground">Choose a palette or define colors, border radii and focus rings for your app.</p>
+      <strong class="title">Customize a theme</strong>
+      <p class="note">Choose a palette or define colors, border radii and focus rings for your app.</p>
     </PreviewCardPopup>
   </PreviewCardRoot>
 }

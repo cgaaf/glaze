@@ -15,8 +15,22 @@ component Segments() {
 // Opening hours: a start and an end, each its own picker with its own popup, in one labelled group. The end's popup
 // disables what would put it before the start; an end typed earlier marks the range invalid.
 export default component Example() {
-  <div class="grid max-w-full gap-2">
-    <span class="text-sm font-medium" id="time-range-picker-hero-label">Opening hours</span>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--control-gap);
+    }
+  </style>
+  <div class="stack">
+    <span class="label" id="time-range-picker-hero-label">Opening hours</span>
     <TimeRangePickerRoot aria-labelledby="time-range-picker-hero-label" locale="en-US" minuteStep={15} defaultValue={{ start: parseTime("09:00"), end: parseTime("17:30") }}>
       <TimeRangePickerStart>
         <TimePickerField aria-label="Opens">
@@ -26,7 +40,7 @@ export default component Example() {
           </TimePickerTrigger>
         </TimePickerField>
         <TimePickerPopup sideOffset={6}>
-          <div class="flex items-start gap-2">
+          <div class="row">
             <TimePickerHours />
             <TimePickerMinutes />
             <TimePickerDayPeriod />
@@ -42,7 +56,7 @@ export default component Example() {
           </TimePickerTrigger>
         </TimePickerField>
         <TimePickerPopup sideOffset={6}>
-          <div class="flex items-start gap-2">
+          <div class="row">
             <TimePickerHours />
             <TimePickerMinutes />
             <TimePickerDayPeriod />

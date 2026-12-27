@@ -1,7 +1,23 @@
 import {
   Toggle as BaseToggle,
 } from "../bisque/toggle/toggle.rx"
+import { buttonStyles } from "./button.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-toggle {
+      &[aria-pressed="true"] {
+        border-color: transparent;
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        &:global(:hover:not(:disabled, [data-disabled])) {
+          background-color: var(--primary-hover);
+        }
+      }
+    }
+  }
+</style>
 
 export component Toggle(props: Parameters<typeof BaseToggle>[0]) {
-  <BaseToggle {...props} data-glaze="toggle">{props.children}</BaseToggle>
+  <BaseToggle {...props} class={[buttonStyles["glaze-button"], styles["glaze-toggle"], props.class]}>{props.children}</BaseToggle>
 }

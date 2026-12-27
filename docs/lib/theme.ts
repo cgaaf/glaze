@@ -14,8 +14,8 @@ function themeCss() {
     "--glow-2",
     "--glow-3",
     "--radius",
-    "--glaze-font",
-    "--glaze-shadow",
+    "--font",
+    "--shadow",
   ];
   // A finish is four numbers. Matte is the library default, so they are written out only for another finish,
   // or when the translucency was adjusted.

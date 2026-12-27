@@ -2,7 +2,13 @@ import { Icon } from "../../src/glaze/icon.rx"
 import { Toggle } from "../../src/glaze/toggle.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     <Toggle aria-label="Favourite">
       <Icon name="heart" />
       

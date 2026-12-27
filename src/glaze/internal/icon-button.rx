@@ -1,0 +1,46 @@
+// A small, quiet button that holds an icon: a stepper, a clear button, the cross on a tag.
+export iconButtonStyles = <style>
+  @layer glaze.base {
+    .glaze-icon-button {
+      --icon: var(--icon-x);
+      display: inline-grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: var(--icon-button-size, var(--item-height));
+      height: var(--icon-button-size, var(--item-height));
+      border-radius: var(--radius-control);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      &:hover {
+        background-color: var(--muted);
+        color: var(--foreground);
+      }
+      &:disabled,
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    /* The button at the end of a field that opens its popup. */
+    .glaze-icon-button-chevron {
+      --icon: var(--icon-chevron-down);
+      &::after,
+      > :global(.glaze-icon) {
+        transition: rotate var(--duration-base);
+      }
+      &[aria-expanded="true"]::after,
+      &[aria-expanded="true"] > :global(.glaze-icon) {
+        rotate: 180deg;
+      }
+    }
+    /* One with a text label grows to fit it instead of staying an icon square. */
+    .glaze-icon-button-label {
+      &:global(:not(:empty, :has(> .glaze-icon, > svg))) {
+        width: auto;
+        padding-inline: var(--control-padding-xs);
+        font-size: var(--text-sm);
+        line-height: var(--leading-sm);
+      }
+    }
+  }
+</style>

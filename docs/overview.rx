@@ -22,6 +22,6 @@ export default component Preferences() {
       {if saved { <Icon name="check" /> }}
       {saved ? "Changes saved" : "Save changes"}
     </Button>
-    <span class="sr-only" role="status">{saved ? "Preview settings saved" : ""}</span>
+    <span class="glaze-sr-only" role="status">{saved ? "Preview settings saved" : ""}</span>
   </div>
 }

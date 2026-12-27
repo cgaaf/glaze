@@ -1,30 +1,39 @@
 import { AccordionRoot, AccordionItem, AccordionTrigger, AccordionPanel } from "../../src/glaze/accordion.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .title {
+      font-weight: var(--weight-semibold);
+    }
+  </style>
+  <div class="stack">
     <AccordionRoot defaultValue={["shipping"]}>
       <AccordionItem value="shipping">
         <AccordionTrigger>
-          <h3 class="font-semibold">How long does shipping take?</h3>
+          <h3 class="title">How long does shipping take?</h3>
         </AccordionTrigger>
         <AccordionPanel>
-          <p class="text-sm">Orders leave the warehouse within two working days and arrive three to five days later.</p>
+          <p>Orders leave the warehouse within two working days and arrive three to five days later.</p>
         </AccordionPanel>
       </AccordionItem>
       <AccordionItem value="returns">
         <AccordionTrigger>
-          <h3 class="font-semibold">Can I return an order?</h3>
+          <h3 class="title">Can I return an order?</h3>
         </AccordionTrigger>
         <AccordionPanel>
-          <p class="text-sm">Anything unused can be sent back within 30 days, with the restocking fee waived.</p>
+          <p>Anything unused can be sent back within 30 days, with the restocking fee waived.</p>
         </AccordionPanel>
       </AccordionItem>
       <AccordionItem value="gift">
         <AccordionTrigger>
-          <h3 class="font-semibold">Do you offer gift wrapping?</h3>
+          <h3 class="title">Do you offer gift wrapping?</h3>
         </AccordionTrigger>
         <AccordionPanel>
-          <p class="text-sm">Yes: choose it at checkout and add a note of up to 200 characters.</p>
+          <p>Yes: choose it at checkout and add a note of up to 200 characters.</p>
         </AccordionPanel>
       </AccordionItem>
     </AccordionRoot>

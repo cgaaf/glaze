@@ -1,18 +1,43 @@
 import { ThinkingOrb } from "../../../src/glaze/thinking-orb.rx"
 
+styles = <style>
+  .orb {
+    width: calc(var(--spacing) * 24);
+    height: calc(var(--spacing) * 24);
+  }
+  .thinking-orb {
+    color: var(--primary);
+  }
+  .orb-2 {
+    color: var(--accent);
+  }
+</style>
+
 export default component ThinkingTones() {
-  <div class="grid max-w-full gap-6">
-    <div class="flex flex-wrap items-end gap-6">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 6);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: calc(var(--spacing) * 6);
+    }
+  </style>
+  <div class="stack">
+    <div class="row">
       <ThinkingOrb size="sm" label="Thinking" />
       <ThinkingOrb label="Thinking" />
       <ThinkingOrb size="lg" label="Thinking" />
-      <ThinkingOrb class="size-24" label="Thinking" />
+      <ThinkingOrb class={styles["orb"]} label="Thinking" />
     </div>
-    <div class="flex flex-wrap items-end gap-6">
+    <div class="row">
       <ThinkingOrb tone="spectrum" size="lg" state="working" label="Working" />
       <ThinkingOrb tone="spectrum" size="lg" state="composing" label="Composing" />
-      <ThinkingOrb class="text-primary" size="lg" state="searching" label="Searching" />
-      <ThinkingOrb class="text-accent" size="lg" paused label="Paused" />
+      <ThinkingOrb class={styles["thinking-orb"]} size="lg" state="searching" label="Searching" />
+      <ThinkingOrb class={styles["orb-2"]} size="lg" paused label="Paused" />
     </div>
   </div>
 }

@@ -7,32 +7,112 @@ import {
   FileUploadItemRemove as BaseFileUploadItemRemove,
   FileUploadItemPreview as BaseFileUploadItemPreview,
 } from "../bisque/file-upload/file-upload.rx"
-import { ButtonStyle } from "./button.rx"
+import { buttonStyles, ButtonStyle } from "./button.rx"
+import { iconButtonStyles } from "./internal/icon-button.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-file-upload-root {
+      display: grid;
+      gap: var(--form-gap);
+      min-width: 0;
+    }
+    .glaze-file-upload-trigger {
+      :global(.glaze-field-root[data-invalid]) & {
+        border-color: var(--destructive);
+      }
+    }
+    .glaze-file-upload-drop-zone {
+      display: grid;
+      place-items: center;
+      gap: var(--control-gap);
+      padding: calc(var(--spacing) * 7) calc(var(--spacing) * 5);
+      border: var(--border-width) dashed var(--input);
+      border-radius: var(--radius-panel);
+      background-color: var(--surface);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      transition:
+        border-color var(--duration-fast),
+        background-color var(--duration-fast);
+      &[data-dragging] {
+        border-color: var(--primary);
+        background-color: var(--muted);
+      }
+      /* A drag the zone will refuse: Bisque sets data-invalid only while it is over the zone. */
+      &[data-invalid] {
+        border-color: var(--destructive);
+        background-color: color-mix(in oklab, var(--destructive) 8%, var(--surface));
+      }
+      &:focus-within {
+        outline: var(--ring-width) solid var(--ring);
+      }
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    .glaze-file-upload-item {
+      display: flex;
+      align-items: center;
+      gap: var(--control-gap);
+      padding: calc(var(--spacing) * 2);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-control);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      :global(progress) {
+        height: var(--track-size, 0.375rem);
+        overflow: hidden;
+        border: 0;
+        border-radius: var(--radius-full);
+        background-color: var(--muted);
+        appearance: none;
+      }
+      :global(progress)::-webkit-progress-bar {
+        background-color: var(--muted);
+      }
+      :global(progress)::-webkit-progress-value {
+        background-color: var(--primary);
+        transition: inline-size var(--duration-base);
+      }
+      :global(progress)::-moz-progress-bar {
+        background-color: var(--primary);
+      }
+    }
+    .glaze-file-upload-item-preview {
+      width: calc(var(--spacing) * 9);
+      height: calc(var(--spacing) * 9);
+      border-radius: var(--radius-control);
+      object-fit: cover;
+    }
+  }
+</style>
 
 export component FileUploadRoot(props: Parameters<typeof BaseFileUploadRoot>[0]) {
-  <BaseFileUploadRoot {...props} data-glaze="file-upload-root">{props.children}</BaseFileUploadRoot>
+  <BaseFileUploadRoot {...props} class={[styles["glaze-file-upload-root"], props.class]}>{props.children}</BaseFileUploadRoot>
 }
 
 export component FileUploadInput(props: Parameters<typeof BaseFileUploadInput>[0]) {
-  <BaseFileUploadInput {...props} data-glaze="file-upload-input" />
+  <BaseFileUploadInput {...props} class={["glaze-sr-only", "glaze-file-upload-input", props.class]} />
 }
 
 export component FileUploadTrigger({ variant = "outline", tone = "default", size = "default", children, ...rest }: Parameters<typeof BaseFileUploadTrigger>[0] & ButtonStyle) {
-  <BaseFileUploadTrigger {...rest} data-glaze="file-upload-trigger" data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseFileUploadTrigger>
+  <BaseFileUploadTrigger {...rest} class={[buttonStyles["glaze-button"], styles["glaze-file-upload-trigger"], rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseFileUploadTrigger>
 }
 
 export component FileUploadDropZone(props: Parameters<typeof BaseFileUploadDropZone>[0]) {
-  <BaseFileUploadDropZone {...props} data-glaze="file-upload-drop-zone">{props.children}</BaseFileUploadDropZone>
+  <BaseFileUploadDropZone {...props} class={[styles["glaze-file-upload-drop-zone"], props.class]}>{props.children}</BaseFileUploadDropZone>
 }
 
 export component FileUploadItem(props: Parameters<typeof BaseFileUploadItem>[0]) {
-  <BaseFileUploadItem {...props} data-glaze="file-upload-item">{props.children}</BaseFileUploadItem>
+  <BaseFileUploadItem {...props} class={[styles["glaze-file-upload-item"], props.class]}>{props.children}</BaseFileUploadItem>
 }
 
 export component FileUploadItemRemove(props: Parameters<typeof BaseFileUploadItemRemove>[0]) {
-  <BaseFileUploadItemRemove {...props} data-glaze="file-upload-item-remove">{props.children}</BaseFileUploadItemRemove>
+  <BaseFileUploadItemRemove {...props} class={["glaze-glyph", iconButtonStyles["glaze-icon-button"], iconButtonStyles["glaze-icon-button-label"], "glaze-file-upload-item-remove", props.class]}>{props.children}</BaseFileUploadItemRemove>
 }
 
 export component FileUploadItemPreview(props: Parameters<typeof BaseFileUploadItemPreview>[0]) {
-  <BaseFileUploadItemPreview {...props} data-glaze="file-upload-item-preview" />
+  <BaseFileUploadItemPreview {...props} class={[styles["glaze-file-upload-item-preview"], props.class]} />
 }

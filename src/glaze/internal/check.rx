@@ -1,0 +1,70 @@
+// The native control that a checkbox, a radio and a switch each are, stripped to a box, and the mark in it.
+export checkStyles = <style>
+  @layer glaze.base {
+    .glaze-check-shell {
+      position: relative;
+      display: inline-grid;
+      flex-shrink: 0;
+      place-items: center;
+      vertical-align: middle;
+    }
+    .glaze-check {
+      display: grid;
+      grid-area: 1 / 1;
+      place-items: center;
+      width: var(--check-size, 1rem);
+      height: var(--check-size, 1rem);
+      border: var(--border-width) solid var(--input);
+      border-radius: var(--radius-mark);
+      background-color: var(--card);
+      appearance: none;
+      cursor: pointer;
+      &:checked,
+      &:indeterminate {
+        border-color: var(--primary);
+        background-color: var(--primary);
+      }
+      &[aria-invalid="true"],
+      &[data-invalid] {
+        border-color: var(--destructive);
+      }
+      &:disabled,
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+      @media (forced-colors: active) {
+        appearance: auto;
+        accent-color: auto;
+        &::before {
+          display: none;
+        }
+      }
+    }
+    /* A mark of the caller's own. It exists in both states, transparent and small when off, so it can animate. */
+    .glaze-check-indicator {
+      display: grid;
+      grid-area: 1 / 1;
+      place-items: center;
+      color: var(--primary-foreground);
+      pointer-events: none;
+      transition:
+        opacity var(--duration-fast),
+        scale var(--duration-fast),
+        visibility var(--duration-fast) allow-discrete;
+      /* The box draws the mark then. Hidden, it doesn't animate either, which counts in a long table. */
+      &:empty {
+        display: none;
+      }
+      /* A radio is :indeterminate too, while nothing in its group is chosen. */
+      :global(input:not(:checked, [type="checkbox"]:indeterminate)) + & {
+        visibility: hidden;
+        opacity: 0;
+        scale: 0.6;
+      }
+      @media (forced-colors: active) {
+        display: none;
+      }
+    }
+  }
+</style>

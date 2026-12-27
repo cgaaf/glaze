@@ -7,33 +7,43 @@ import {
   DialogClose as BaseDialogClose,
 } from "../bisque/dialog/dialog.rx"
 import { DivProps } from "../bisque/internal/types.rx"
-import { ButtonStyle } from "./button.rx"
+import { buttonStyles, ButtonStyle } from "./button.rx"
+import { modalStyles } from "./internal/modal.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-dialog-popup {
+      width: var(--dialog-width, min(26rem, calc(100vw - 2rem)));
+    }
+  }
+</style>
 
 export component DialogRoot(props: Parameters<typeof BaseDialogRoot>[0]) {
   <BaseDialogRoot {...props}>{props.children}</BaseDialogRoot>
 }
 
 export component DialogTrigger({ variant = "outline", tone = "default", size = "default", children, ...rest }: Parameters<typeof BaseDialogTrigger>[0] & ButtonStyle) {
-  <BaseDialogTrigger {...rest} data-glaze="dialog-trigger" data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseDialogTrigger>
+  <BaseDialogTrigger {...rest} class={[buttonStyles["glaze-button"], "glaze-dialog-trigger", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseDialogTrigger>
 }
 
 export component DialogPopup(props: Parameters<typeof BaseDialogPopup>[0]) {
-  <BaseDialogPopup {...props} data-glaze="dialog-popup">{props.children}</BaseDialogPopup>
+  <BaseDialogPopup {...props} class={["glaze-floating", popupStyles["glaze-popup"], modalStyles["glaze-modal"], modalStyles["glaze-modal-backdrop"], styles["glaze-dialog-popup"], props.class]}>{props.children}</BaseDialogPopup>
 }
 
 export component DialogTitle(props: Parameters<typeof BaseDialogTitle>[0]) {
-  <BaseDialogTitle {...props} data-glaze="dialog-title">{props.children}</BaseDialogTitle>
+  <BaseDialogTitle {...props} class={[popupStyles["glaze-title"], "glaze-dialog-title", props.class]}>{props.children}</BaseDialogTitle>
 }
 
 export component DialogDescription(props: Parameters<typeof BaseDialogDescription>[0]) {
-  <BaseDialogDescription {...props} data-glaze="dialog-description">{props.children}</BaseDialogDescription>
+  <BaseDialogDescription {...props} class={[popupStyles["glaze-description"], "glaze-dialog-description", props.class]}>{props.children}</BaseDialogDescription>
 }
 
 export component DialogClose({ variant = "outline", tone = "default", size = "default", children, ...rest }: Parameters<typeof BaseDialogClose>[0] & ButtonStyle) {
-  <BaseDialogClose {...rest} data-glaze="dialog-close" data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseDialogClose>
+  <BaseDialogClose {...rest} class={[buttonStyles["glaze-button"], "glaze-dialog-close", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseDialogClose>
 }
 
 // A Glaze addition with no Bisque part: the row of actions that ends the popup. Put the primary action last.
 export component DialogFooter({ children, ...rest }: DivProps) {
-  <div {...rest} data-glaze="dialog-footer">{children}</div>
+  <div {...rest} class={[popupStyles["glaze-footer"], "glaze-dialog-footer", rest.class]}>{children}</div>
 }

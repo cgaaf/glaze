@@ -3,7 +3,16 @@ import { ListboxRoot, ListboxItem, ListboxItemText, ListboxItemIndicator } from 
 
 export default component ListboxMultiple() {
   source chosen: string[] := ["email"]
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <ListboxRoot aria-label="Notifications" multiple value={chosen} onValueChange={(next) => { chosen := next }}>
       <ListboxItem value="email">
         <ListboxItemIndicator><Icon name="check" /></ListboxItemIndicator>
@@ -26,6 +35,6 @@ export default component ListboxMultiple() {
         <ListboxItemText>Letter</ListboxItemText>
       </ListboxItem>
     </ListboxRoot>
-    <p class="text-sm text-muted-foreground">{chosen.length == 0 ? "Nothing selected" : `${chosen.length} selected`}</p>
+    <p class="note">{chosen.length == 0 ? "Nothing selected" : `${chosen.length} selected`}</p>
   </div>
 }

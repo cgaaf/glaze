@@ -23,6 +23,18 @@ fn describe(range: any): string => range == null ? "" : `${range.start} to ${ran
 
 export default component OfficeHours() {
   source saved := ""
+  <style>
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--control-gap);
+      margin-top: var(--spacing);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
   <Form onFormSubmit={(values) => { saved := describe(values.hours) }} onReset={() => { saved := "" }}>
     <FieldRoot name="hours">
       <FieldLabel>Office hours</FieldLabel>
@@ -33,10 +45,10 @@ export default component OfficeHours() {
       </TimeRangePickerRoot>
       <FieldError />
     </FieldRoot>
-    <div class="mt-1 flex flex-wrap justify-end gap-2">
+    <div class="actions">
       <Button type="reset" variant="ghost">Reset hours</Button>
       <Button type="submit">Save hours</Button>
     </div>
-    <output class="text-sm text-muted-foreground">{saved == "" ? "" : "Office hours: " + saved}</output>
+    <output class="note">{saved == "" ? "" : "Office hours: " + saved}</output>
   </Form>
 }

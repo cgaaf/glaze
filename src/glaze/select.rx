@@ -12,51 +12,85 @@ import {
   SelectSeparator as BaseSelectSeparator,
   SelectArrow as BaseSelectArrow,
 } from "../bisque/select/select.rx"
+import { buttonStyles } from "./button.rx"
+import { itemStyles } from "./internal/item.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-select-trigger {
+      justify-content: space-between;
+      gap: calc(var(--spacing) * 4);
+      min-width: 0;
+      border-color: var(--input);
+      :global(.glaze-bar-frame) & {
+        border-color: transparent;
+      }
+      &[aria-invalid="true"],
+      &[data-invalid] {
+        border-color: var(--destructive);
+      }
+    }
+    .glaze-select-value {
+      &[data-placeholder] {
+        color: var(--muted-foreground);
+      }
+    }
+    .glaze-select-icon {
+      --icon: var(--icon-chevrons-up-down);
+      display: inline-flex;
+      align-items: center;
+      width: var(--icon-size);
+      height: var(--icon-size);
+      color: var(--muted-foreground);
+    }
+  }
+</style>
 
 export component SelectRoot(props: Parameters<typeof BaseSelectRoot>[0]) {
   <BaseSelectRoot {...props}>{props.children}</BaseSelectRoot>
 }
 
 export component SelectTrigger(props: Parameters<typeof BaseSelectTrigger>[0]) {
-  <BaseSelectTrigger {...props} data-glaze="select-trigger">{props.children}</BaseSelectTrigger>
+  <BaseSelectTrigger {...props} class={[buttonStyles["glaze-button"], styles["glaze-select-trigger"], props.class]}>{props.children}</BaseSelectTrigger>
 }
 
 export component SelectValue(props: Parameters<typeof BaseSelectValue>[0]) {
-  <BaseSelectValue {...props} data-glaze="select-value">{props.children}</BaseSelectValue>
+  <BaseSelectValue {...props} class={[styles["glaze-select-value"], props.class]}>{props.children}</BaseSelectValue>
 }
 
 export component SelectIcon(props: Parameters<typeof BaseSelectIcon>[0]) {
-  <BaseSelectIcon {...props} data-glaze="select-icon">{props.children}</BaseSelectIcon>
+  <BaseSelectIcon {...props} class={["glaze-glyph", styles["glaze-select-icon"], props.class]}>{props.children}</BaseSelectIcon>
 }
 
 export component SelectPopup(props: Parameters<typeof BaseSelectPopup>[0]) {
-  <BaseSelectPopup {...props} sideOffset={props.sideOffset ?? 6} data-glaze="select-popup">{props.children}</BaseSelectPopup>
+  <BaseSelectPopup {...props} sideOffset={props.sideOffset ?? 6} class={["glaze-floating", itemStyles["glaze-list"], popupStyles["glaze-anchored"], "glaze-select-popup", props.class]}>{props.children}</BaseSelectPopup>
 }
 
 export component SelectItem(props: Parameters<typeof BaseSelectItem>[0]) {
-  <BaseSelectItem {...props} data-glaze="select-item">{props.children}</BaseSelectItem>
+  <BaseSelectItem {...props} class={[itemStyles["glaze-item"], itemStyles["glaze-item-option"], "glaze-select-item", props.class]}>{props.children}</BaseSelectItem>
 }
 
 export component SelectItemText(props: Parameters<typeof BaseSelectItemText>[0]) {
-  <BaseSelectItemText {...props} data-glaze="select-item-text">{props.children}</BaseSelectItemText>
+  <BaseSelectItemText {...props} class={["glaze-select-item-text", props.class]}>{props.children}</BaseSelectItemText>
 }
 
 export component SelectItemIndicator(props: Parameters<typeof BaseSelectItemIndicator>[0]) {
-  <BaseSelectItemIndicator {...props} data-glaze="select-item-indicator">{props.children}</BaseSelectItemIndicator>
+  <BaseSelectItemIndicator {...props} class={["glaze-glyph", itemStyles["glaze-item-indicator"], "glaze-select-item-indicator", props.class]}>{props.children}</BaseSelectItemIndicator>
 }
 
 export component SelectGroup(props: Parameters<typeof BaseSelectGroup>[0]) {
-  <BaseSelectGroup {...props} data-glaze="select-group">{props.children}</BaseSelectGroup>
+  <BaseSelectGroup {...props} class={["glaze-select-group", props.class]}>{props.children}</BaseSelectGroup>
 }
 
 export component SelectGroupLabel(props: Parameters<typeof BaseSelectGroupLabel>[0]) {
-  <BaseSelectGroupLabel {...props} data-glaze="select-group-label">{props.children}</BaseSelectGroupLabel>
+  <BaseSelectGroupLabel {...props} class={[itemStyles["glaze-group-label"], "glaze-select-group-label", props.class]}>{props.children}</BaseSelectGroupLabel>
 }
 
 export component SelectSeparator(props: Parameters<typeof BaseSelectSeparator>[0]) {
-  <BaseSelectSeparator {...props} data-glaze="select-separator" />
+  <BaseSelectSeparator {...props} class={["glaze-separator", "glaze-select-separator", props.class]} />
 }
 
 export component SelectArrow(props: Parameters<typeof BaseSelectArrow>[0]) {
-  <BaseSelectArrow {...props} data-glaze="select-arrow">{props.children}</BaseSelectArrow>
+  <BaseSelectArrow {...props} class={[popupStyles["glaze-arrow"], "glaze-select-arrow", props.class]}>{props.children}</BaseSelectArrow>
 }

@@ -10,13 +10,24 @@ component Check() {
 }
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+  </style>
+  <div class="stack">
     <FieldRoot name="toppings">
       <FieldLabel>Toppings</FieldLabel>
       <CheckboxGroup defaultValue={["basil"]}>
-        <label class="flex items-center gap-2 text-sm"><CheckboxRoot name="toppings" value="basil"><Check /></CheckboxRoot>Basil</label>
-        <label class="flex items-center gap-2 text-sm"><CheckboxRoot name="toppings" value="mushrooms"><Check /></CheckboxRoot>Mushrooms</label>
-        <label class="flex items-center gap-2 text-sm"><CheckboxRoot name="toppings" value="olives"><Check /></CheckboxRoot>Olives</label>
+        <label class="option"><CheckboxRoot name="toppings" value="basil"><Check /></CheckboxRoot>Basil</label>
+        <label class="option"><CheckboxRoot name="toppings" value="mushrooms"><Check /></CheckboxRoot>Mushrooms</label>
+        <label class="option"><CheckboxRoot name="toppings" value="olives"><Check /></CheckboxRoot>Olives</label>
       </CheckboxGroup>
     </FieldRoot>
   </div>

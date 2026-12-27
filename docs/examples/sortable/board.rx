@@ -2,6 +2,24 @@ import { Icon } from "../../../src/glaze/icon.rx"
 import { SortableGroup, SortableRoot, SortableItem, SortableHandle } from "../../../src/glaze/sortable.rx"
 import { SortableLists } from "../../../src/bisque/sortable/sortable.rx"
 
+styles = <style>
+  .group {
+    display: grid;
+    gap: calc(var(--spacing) * 3);
+    min-width: 0;
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .sortable {
+    align-content: start;
+    min-height: calc(var(--spacing) * 20);
+    padding: calc(var(--spacing) * 2);
+    border-radius: var(--radius-control);
+    background-color: var(--muted);
+  }
+</style>
+
 component Card(props: { id: string }) {
   <SortableItem id={props.id}>
     <SortableHandle aria-label={`Move ${props.id}`}><Icon name="grip-vertical" /></SortableHandle>
@@ -11,23 +29,37 @@ component Card(props: { id: string }) {
 
 export default component SortableBoard() {
   source lists: SortableLists := { todo: ["Draft the brief", "Pick a palette", "Write the copy"], doing: ["Sketch the logo"], done: [] }
-  <div class="grid min-w-0 gap-3">
-    <SortableGroup class="grid min-w-0 gap-3 lg:grid-cols-3" value={lists} onValueChange={(next) => { lists := next }}>
-      <section class="grid content-start gap-2">
-        <h3 class="text-sm font-semibold" id="board-todo">To do</h3>
-        <SortableRoot class="min-h-20 content-start rounded-control bg-muted p-2" listId="todo" aria-labelledby="board-todo">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .group {
+      display: grid;
+      align-content: start;
+      gap: var(--field-gap);
+    }
+    .title {
+      font-weight: var(--weight-semibold);
+    }
+  </style>
+  <div class="stack">
+    <SortableGroup class={styles["group"]} value={lists} onValueChange={(next) => { lists := next }}>
+      <section class="group">
+        <h3 class="title" id="board-todo">To do</h3>
+        <SortableRoot class={styles["sortable"]} listId="todo" aria-labelledby="board-todo">
           {for id in lists.todo { <Card id={id} /> }}
         </SortableRoot>
       </section>
-      <section class="grid content-start gap-2">
-        <h3 class="text-sm font-semibold" id="board-doing">Doing</h3>
-        <SortableRoot class="min-h-20 content-start rounded-control bg-muted p-2" listId="doing" aria-labelledby="board-doing">
+      <section class="group">
+        <h3 class="title" id="board-doing">Doing</h3>
+        <SortableRoot class={styles["sortable"]} listId="doing" aria-labelledby="board-doing">
           {for id in lists.doing { <Card id={id} /> }}
         </SortableRoot>
       </section>
-      <section class="grid content-start gap-2">
-        <h3 class="text-sm font-semibold" id="board-done">Done</h3>
-        <SortableRoot class="min-h-20 content-start rounded-control bg-muted p-2" listId="done" aria-labelledby="board-done">
+      <section class="group">
+        <h3 class="title" id="board-done">Done</h3>
+        <SortableRoot class={styles["sortable"]} listId="done" aria-labelledby="board-done">
           {for id in lists.done { <Card id={id} /> }}
         </SortableRoot>
       </section>

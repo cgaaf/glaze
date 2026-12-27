@@ -46,7 +46,7 @@ try {
   });
   renameSync(stage, dest);
   console.log(
-    `Copied Glaze and Bisque to ${target}. Import glaze-ui/styles.css after Tailwind in your stylesheet.`,
+    `Copied Glaze and Bisque to ${target}. Import glaze-ui/styles.css once, in the stylesheet or the entry of your app.`,
   );
   if (!hasTableCore) {
     console.log(

@@ -1,7 +1,13 @@
 import { SplitterRoot, SplitterPanel, SplitterHandle } from "../../../src/glaze/splitter.rx"
 
 export default component SplitterNested() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <SplitterRoot>
       <SplitterPanel id="outline" defaultSize={30}>Outline</SplitterPanel>
       <SplitterHandle aria-label="Resize outline" />

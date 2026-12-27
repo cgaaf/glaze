@@ -1,7 +1,13 @@
 import { AlertDialogRoot, AlertDialogTrigger, AlertDialogPopup, AlertDialogTitle, AlertDialogDescription, AlertDialogClose, AlertDialogFooter } from "../../src/glaze/alert-dialog.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     <AlertDialogRoot>
       <AlertDialogTrigger>Discard draft</AlertDialogTrigger>
       <AlertDialogPopup>

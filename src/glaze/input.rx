@@ -3,11 +3,83 @@ import {
 } from "../bisque/input/input.rx"
 import { TextareaProps } from "../bisque/internal/types.rx"
 
+// The look of a text field. `glaze-input` is for an <input> or a <textarea>. `glaze-input-frame` is for a box around
+// an input and what belongs to it, which shows the focus of the input inside.
+export inputStyles = <style>
+  @layer glaze.base {
+    .glaze-input,
+    .glaze-input-frame {
+      border: var(--border-width) solid var(--input);
+      border-radius: var(--radius-control);
+      background-color: var(--surface);
+      &[aria-invalid="true"],
+      &[data-invalid] {
+        --ring: var(--destructive);
+        border-color: var(--destructive);
+      }
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    .glaze-input {
+      min-width: 0;
+      min-height: var(--control-height);
+      padding: calc(var(--spacing) * 1.5) var(--control-padding);
+      color: var(--foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      /* A solid ring drawn over the border, so a focused field keeps its footprint. */
+      &:focus-visible {
+        border-color: var(--ring);
+        outline-offset: -1px;
+      }
+      &:disabled {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    .glaze-input-frame {
+      &:global(:has(input[aria-invalid="true"])) {
+        --ring: var(--destructive);
+        border-color: var(--destructive);
+      }
+      &:global(:has(input:focus-visible)) {
+        border-color: var(--ring);
+        outline: var(--ring-width) solid var(--ring);
+        outline-offset: -1px;
+        @media (forced-colors: active) {
+          outline-color: Highlight;
+        }
+      }
+      :global(input:focus-visible) {
+        outline: none;
+      }
+    }
+  }
+</style>
+
+styles = <style>
+  @layer glaze {
+    /* Three lines tall when empty, growing with its content up to twelve, then scrolling. The width stays put so a
+       long placeholder never resizes it. */
+    .glaze-textarea {
+      display: block;
+      width: 100%;
+      min-block-size: calc(3lh + var(--spacing) * 4);
+      max-block-size: calc(12lh + var(--spacing) * 4);
+      padding-block: calc(var(--spacing) * 2);
+      resize: vertical;
+      field-sizing: content;
+    }
+  }
+</style>
+
 export component Input(props: Parameters<typeof BaseInput>[0]) {
-  <BaseInput {...props} data-glaze="input">{props.children}</BaseInput>
+  <BaseInput {...props} class={[inputStyles["glaze-input"], props.class]}>{props.children}</BaseInput>
 }
 
 // A Glaze addition with no Bisque part: a multi-line text field that grows with what is typed.
 export component Textarea({ children, ...rest }: TextareaProps) {
-  <textarea {...rest} data-glaze="textarea">{children}</textarea>
+  <textarea {...rest} class={[inputStyles["glaze-input"], styles["glaze-textarea"], rest.class]}>{children}</textarea>
 }

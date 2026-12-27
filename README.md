@@ -1,6 +1,6 @@
 # Glaze
 
-Glaze is a styled component library for ReactiveScript. It adds Tailwind CSS styles, semantic theme tokens, Geist and Lucide icons to all 53 Bisque component families. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning. Glaze also draws three families of its own for AI and voice interfaces: a thinking orb, a voice ring and a voice glow.
+Glaze is a styled component library for ReactiveScript. It adds plain, scoped CSS, a theme made of CSS variables, Geist and Lucide icons to all 53 Bisque component families. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning. Glaze also draws three families of its own for AI and voice interfaces: a thinking orb, a voice ring and a voice glow.
 
 ## Documentation
 
@@ -17,7 +17,7 @@ Glaze currently installs from a local package. Run `pnpm pack` in this repositor
 
 ```sh
 pnpm add /path/to/glaze-ui-0.1.0.tgz @reactivescript/runtime solid-js@2.0.4 @solidjs/web@2.0.4 @solidjs/signals@2.0.4
-pnpm add -D @reactivescript/compiler @reactivescript/language-server @solidjs/vite-plugin vite tailwindcss @tailwindcss/vite
+pnpm add -D @reactivescript/compiler @reactivescript/language-server @solidjs/vite-plugin vite
 pnpm exec glaze copy src/ui
 ```
 
@@ -25,10 +25,9 @@ The installer writes editable source to `src/ui/glaze` and its pinned Bisque dep
 
 Solid is held at 2.0.4: ReactiveScript 0.4.0 doesn't recognise the stores of Solid 2.0.5 and later, and an `effect` over a list or an object then stops running. `@solidjs/signals` is named because `solid-js` would bring a newer one.
 
-Enable both `tailwind()` from `@tailwindcss/vite` and `solid()` from `@solidjs/vite-plugin` in Vite. Import a stylesheet containing both imports below from your application entry.
+Enable `solid()` from `@solidjs/vite-plugin` in Vite, and import a stylesheet with the line below from your application entry. It holds the theme, the font and the icons. Each component brings its own CSS, so an app loads only the CSS of the components it uses.
 
 ```css
-@import "tailwindcss";
 @import "glaze-ui/styles.css";
 ```
 
@@ -96,7 +95,7 @@ Each attribute can sit on the document or on a section.
 <html data-glaze-theme="raku" data-glaze-finish="satin">
 ```
 
-Define a custom theme after importing the library. The same tokens drive component rules and Tailwind utilities such as `bg-primary`, `text-accent` and `bg-glass`. A palette that sets only `--primary` works: the accent, the glow hues and the tint follow it until you set them. A page with no theme attribute is Porcelain, so a `--primary` set on a bare `:root` keeps Porcelain's blue accent and glow: name your theme as below, or set those too.
+Define a custom theme after importing the library. A palette that sets only `--primary` works: the accent, the glow hues and the tint follow it until you set them. A page with no theme attribute is Porcelain, so a `--primary` set on a bare `:root` keeps Porcelain's blue accent and glow: name your theme as below, or set those too.
 
 ```css
 [data-glaze-theme="plum"] {
@@ -121,9 +120,32 @@ A finish is four numbers, so you can set your own in place of a preset.
 
 `--translucency` works with any finish, so matte with a little glass is `:root { --translucency: 0.3 }`. It is one dial so the glass stays consistent: floating layers thin and blur together as it rises, and past 0.6 controls and panels start to show the page. For a mix the dial doesn't make, set `--glass-opacity`, `--glass-blur` or `--surface-opacity` directly.
 
-The neutrals, `--surface` and `--glass` are mixed from the palette and the finish. Set palette tokens on `:root` or an element with `data-glaze-theme`, and finish tokens on `:root` or an element with `data-glaze-finish`, so the mix is made again there. Use the `glass` utility on your own floating surfaces, such as a sticky header, and `wash` on the element that holds the page background. Under `prefers-reduced-transparency`, `prefers-contrast: more` or forced colors, every finish is solid, including numbers of your own.
+The neutrals, `--surface` and `--glass` are mixed from the palette and the finish. Set palette tokens on `:root` or an element with `data-glaze-theme`, and finish tokens on `:root` or an element with `data-glaze-finish`, so the mix is made again there. Use the `glaze-glass` class on your own floating surfaces, such as a sticky header, and `glaze-wash` on the element that holds the page background. Under `prefers-reduced-transparency`, `prefers-contrast: more` or forced colors, every finish is solid, including numbers of your own.
 
-The full token list is in [styles/theme.css](styles/theme.css). Parts expose stable selectors such as `[data-glaze="dialog-popup"]`. Tailwind utility classes can override component defaults. The stylesheet includes a locally served Geist variable font and a selection of Lucide SVGs. Add an accessible label to an icon-only control.
+Everything else is a variable too: corners, density, type, borders, shadows, the focus ring, speed and easing. Four dials move most of it, and what follows a dial can be set on its own.
+
+```css
+:root {
+  --radius: 0; /* every corner; --radius-panel for panels alone */
+  --spacing: 0.22rem; /* density: every size and gap is a multiple of it */
+  --motion: 0.7; /* speed: 0 is still */
+  --font: "Inter", sans-serif;
+}
+```
+
+The full list is in [styles/theme.css](styles/theme.css). A measure only one component has, such as `--dialog-width`, is listed on that component's page in the docs.
+
+Every part has one class to select it by, such as `glaze-dialog-popup`, and passes on the `class` you give it. Glaze's rules are in a cascade layer named `glaze`, so any rule of yours outside a layer wins.
+
+An app that uses Tailwind can keep it. Import `glaze-ui/tailwind.css` after Tailwind, in place of `glaze-ui/styles.css`: it leaves the reset to Tailwind, and your `@theme` wins where both name a variable, such as `--spacing`. Then fix the order of the layers at the top of the page's `<head>`, before any stylesheet:
+
+```html
+<style>
+  @layer theme, base, glaze, components, utilities;
+</style>
+```
+
+The stylesheet includes a locally served Geist variable font and a selection of Lucide SVGs. An icon is a variable holding an image, so `--icon-check: url("./my-check.svg")` replaces it everywhere. Add an accessible label to an icon-only control.
 
 ## AI and voice
 
@@ -156,7 +178,7 @@ pnpm exec playwright install
 pnpm test:browser
 ```
 
-The first command runs Oxfmt, type-aware Oxlint, Tailwind design rules, both type checkers and a production docs build. The design check passes literal ReactiveScript classes and CSS `@apply` lists to `@shadcn/lint`. It rejects raw Tailwind palette colors and arbitrary utility values. `rx-tsc` checks ReactiveScript and `tsrs` checks TypeScript.
+The first command runs Oxfmt, type-aware Oxlint, the design check, both type checkers and a production docs build. The design check compiles every component and rejects a color or a duration written out, a variable nothing declares, and a rule that styles no element. `rx-tsc` checks ReactiveScript and `tsrs` checks TypeScript.
 
 Browser checks load every documented family from the production build, then exercise keyboard interaction, forms, theme persistence and mobile navigation. Chromium is the default. Set `BROWSER=firefox` or `BROWSER=webkit` to run the same suite in another engine.
 

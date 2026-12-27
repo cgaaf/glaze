@@ -1,6 +1,13 @@
 import { TreeRoot, TreeItem, TreeItemToggle } from "../../src/glaze/tree.rx"
 import { createTree } from "../../src/bisque/tree/tree.rx"
 
+styles = <style>
+  .tree {
+    width: calc(var(--spacing) * 64);
+    max-width: 100%;
+  }
+</style>
+
 export default component Example() {
   files = [
     { key: "recipes", label: "Recipes", children: [
@@ -14,8 +21,13 @@ export default component Example() {
   ]
   tree = createTree(files, { defaultExpanded: ["recipes", "bread"], defaultValue: ["sourdough"] })
   rows key key = tree.rows
-  <div class="grid max-w-full">
-    <TreeRoot class="w-64 max-w-full" tree={tree} aria-label="Files">
+  <style>
+    .stack {
+      display: grid;
+    }
+  </style>
+  <div class="stack">
+    <TreeRoot class={styles["tree"]} tree={tree} aria-label="Files">
       {for row in rows {
         <TreeItem row={row}><TreeItemToggle />{row.label}</TreeItem>
       }}

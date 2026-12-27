@@ -1,9 +1,24 @@
 import { Icon } from "../../../src/glaze/icon.rx"
 import { MenuRoot, MenuTrigger, MenuPopup, MenuItem, MenuSeparator, MenuSubmenuRoot, MenuSubmenuTrigger } from "../../../src/glaze/menu.rx"
 
+styles = <style>
+  .icon {
+    margin-inline-start: auto;
+  }
+</style>
+
 export default component MenuSubmenu() {
   source inserted := ""
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <MenuRoot>
       <MenuTrigger>Insert</MenuTrigger>
       <MenuPopup sideOffset={6}>
@@ -12,7 +27,7 @@ export default component MenuSubmenu() {
         <MenuSubmenuRoot>
           <MenuSubmenuTrigger>
             Chart
-            <Icon name="chevron-right" class="ms-auto" />
+            <Icon name="chevron-right" class={styles["icon"]} />
           </MenuSubmenuTrigger>
           <MenuPopup alignOffset={-5}>
             <MenuItem onClick={() => { inserted := "Bar" }}>Bar</MenuItem>
@@ -24,6 +39,6 @@ export default component MenuSubmenu() {
         <MenuItem onClick={() => { inserted := "Page break" }}>Page break</MenuItem>
       </MenuPopup>
     </MenuRoot>
-    <output class="text-sm text-muted-foreground">{inserted == "" ? "Nothing inserted" : "Inserted " + inserted}</output>
+    <output class="note">{inserted == "" ? "Nothing inserted" : "Inserted " + inserted}</output>
   </div>
 }

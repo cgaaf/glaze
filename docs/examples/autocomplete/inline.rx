@@ -2,7 +2,16 @@ import { AutocompleteRoot, AutocompleteInput, AutocompletePopup, AutocompleteLis
 
 export default component AutocompleteInline() {
   source city := ""
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <AutocompleteRoot mode="both" value={city} onValueChange={(next) => { city := next }}>
       <AutocompleteInput aria-label="City" placeholder="Type, then press ↓" />
       <AutocompletePopup sideOffset={6}>
@@ -17,6 +26,6 @@ export default component AutocompleteInline() {
         </AutocompleteList>
       </AutocompletePopup>
     </AutocompleteRoot>
-    <p class="text-sm text-muted-foreground">value: <output>{city == "" ? "(empty)" : city}</output></p>
+    <p class="note">value: <output>{city == "" ? "(empty)" : city}</output></p>
   </div>
 }

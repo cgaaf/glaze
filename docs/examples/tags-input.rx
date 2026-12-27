@@ -17,7 +17,13 @@ component Tags() {
 }
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     <FieldRoot>
       <FieldLabel>Topics</FieldLabel>
       <TagsInputRoot defaultValue={["gardening", "bread"]}>

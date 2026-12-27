@@ -7,11 +7,21 @@ import { fileNames } from "../../lib/upload.js"
 
 component Chosen() {
   c = use fileUpload
+  <style>
+    .list {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .room {
+      min-width: 0;
+      word-break: break-all;
+    }
+  </style>
   {if c.files.length > 0 {
-    <ul class="grid gap-2">
+    <ul class="list">
       {for file in c.files {
         <FileUploadItem file={file}>
-          <span class="min-w-0 break-all">{file.name}</span>
+          <span class="room">{file.name}</span>
           <FileUploadItemRemove>Remove</FileUploadItemRemove>
         </FileUploadItem>
       }}
@@ -21,12 +31,21 @@ component Chosen() {
 
 export default component FileUploadForm() {
   source sent := ""
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <Form onFormSubmit={(values) => { sent := `Would send: ${fileNames(values.receipts)}` }}>
       <FieldRoot name="receipts">
         <FieldLabel>Receipts</FieldLabel>
         <FileUploadRoot multiple required accept="image/*,.pdf">
-          <FileUploadInput class="sr-only" tabindex="-1" />
+          <FileUploadInput class="glaze-sr-only" tabindex="-1" />
           <FileUploadTrigger>Add receipts</FileUploadTrigger>
           <Chosen />
         </FileUploadRoot>
@@ -35,6 +54,6 @@ export default component FileUploadForm() {
       </FieldRoot>
       <Button type="submit">Submit claim</Button>
     </Form>
-    <output class="text-sm text-muted-foreground">{sent}</output>
+    <output class="note">{sent}</output>
   </div>
 }

@@ -1,9 +1,9 @@
+/* Everything Glaze needs besides its components: an app imports this once.
+   The layers nest, so the order the files load in never matters: rules straight in `glaze` (a part's own) win over
+   `glaze.base` (what parts share), and those over `glaze.base.reset`. An app's own styles outside a layer win over
+   them all. */
 @import "@fontsource-variable/geist";
+@import "./reset.css";
 @import "./theme.css";
-@import "./controls.css" layer(components);
-@import "./collections.css" layer(components);
-@import "./overlays.css" layer(components);
-@import "./date-time.css" layer(components);
-@import "./layout.css" layer(components);
-@import "./effects.css" layer(components);
-@import "./icons.css" layer(components);
+@import "./base.css";
+@import "./icons.css";

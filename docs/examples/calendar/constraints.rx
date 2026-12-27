@@ -8,9 +8,22 @@ fn closed(date: PlainDate): boolean => date.dayOfWeek >= 6 || date.day == 1
 export default component CalendarConstraints() {
   // Bookable from tomorrow, for the next eight weeks.
   start = today(undefined, undefined)
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+  </style>
+  <div class="stack">
     <CalendarRoot aria-label="Collection day" locale="en-GB" min={start.add({ days: 1 })} max={start.add({ weeks: 8 })} isDateUnavailable={closed} showWeekNumbers weekNumberLabel="Week">
-      <div class="mb-2 flex items-center justify-between gap-2">
+      <div class="bar">
         <CalendarPreviousMonth />
         <CalendarMonthLabel />
         <CalendarNextMonth />
