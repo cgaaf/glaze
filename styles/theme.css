@@ -53,6 +53,12 @@
     --backdrop: color-mix(in oklab, black 22%, transparent);
     --backdrop-blur: 6px;
 
+    /* What is drawn over a picture or a color of the person's own, which has no light or dark mode: the thumb of a color
+       picker, the frame of an image cropper, and the shade over what it leaves out. */
+    --overlay-mark: white;
+    --overlay-mark-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.3);
+    --overlay-shade: rgb(0 0 0 / 0.5);
+
     /* Elevation: a control raised from its track, and a layer that floats. */
     --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow: 0 6px 24px -8px light-dark(#292e2930, #0009);

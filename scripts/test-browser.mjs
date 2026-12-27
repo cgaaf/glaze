@@ -738,6 +738,74 @@ try {
     );
     return Math.abs(indicator.top - chosen.top) < 1 && indicator.height > 0;
   });
+  // The suggestions follow the text, and a chosen one replaces what was typed: as text, or as a token.
+  await visit("?component=trigger-menu");
+  const comment = page.getByLabel("Comment");
+  await comment.click();
+  await page.keyboard.type("Thanks @in");
+  await page.getByRole("option", { name: "Inès Moreau" }).waitFor();
+  await page.keyboard.press("Enter");
+  assert.equal(await comment.inputValue(), "Thanks @Inès Moreau ");
+  const composer = page.locator("#demo-composer");
+  await composer.getByRole("button", { name: "File" }).click();
+  await composer.getByRole("option", { name: "server.ts" }).click();
+  await composer.locator("[data-token]", { hasText: "server.ts" }).waitFor();
+  // Backspace takes a whole token.
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  assert.equal(await composer.locator("[data-token]", { hasText: "server.ts" }).count(), 0);
+  // The button's swatch and the field follow the picker in its popup.
+  await visit("?component=color-picker");
+  const background = page.locator("#demo-popover");
+  await background.getByRole("button", { name: "#f59e0b" }).click();
+  await background.getByRole("textbox", { name: "Color" }).fill("rebeccapurple");
+  await page.keyboard.press("Enter");
+  await background.getByRole("button", { name: "#663399", includeHidden: true }).waitFor();
+  assert.match(
+    await background
+      .locator(".glaze-color-picker-swatch")
+      .evaluate((el) => getComputedStyle(el).backgroundImage),
+    /rgb\(102, 51, 153\)/,
+  );
+  // As many slides as the container has room for, and a page is all of them.
+  await visit("?component=carousel");
+  const dishes = page.locator("#demo-pages");
+  await dishes.getByText("Page 1 of 3").waitFor();
+  await dishes.getByRole("button", { name: "Next dishes" }).click();
+  await dishes.getByText("Page 2 of 3").waitFor();
+  // A bar starts under the tick of its time.
+  await visit("?component=waterfall");
+  const timeline = page.locator("#demo-zoom");
+  await segment(timeline, "All").click();
+  assert.ok(
+    await timeline.evaluate((el) => {
+      const line = el.querySelector(".glaze-waterfall-line").getBoundingClientRect().left;
+      const bar = el.querySelector(".glaze-waterfall-bar").getBoundingClientRect().left;
+      return Math.abs(line - bar) < 1;
+    }),
+  );
+  // A span outside of the time shown has no bar.
+  await segment(timeline, "Checks").click();
+  await timeline.locator("[data-outside]", { hasText: "Deploy" }).waitFor();
+  assert.equal(
+    await timeline
+      .locator("[data-outside] .glaze-waterfall-bar")
+      .evaluate((el) => getComputedStyle(el, "::before").display),
+    "none",
+  );
+  // The handles are on the corners of the selection, and the crop becomes a picture.
+  await visit("?component=image-cropper");
+  const corner = page.getByRole("slider", { name: /bottom right/i });
+  assert.ok(
+    await corner.evaluate((el) => {
+      const handle = el.getBoundingClientRect();
+      const crop = document.querySelector(".glaze-image-cropper-selection").getBoundingClientRect();
+      return Math.abs((handle.left + handle.right) / 2 - crop.right) < 2;
+    }),
+  );
+  const profile = page.locator("#demo-avatar");
+  await profile.getByRole("button", { name: "Save" }).click();
+  await profile.getByRole("img", { name: "Your new profile picture" }).waitFor();
   await page.setViewportSize({ width: 320, height: 740 });
   await visit("");
   if (process.env.SCREENSHOTS)

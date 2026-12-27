@@ -70,6 +70,10 @@
     --icon-inbox: url("./icons/inbox.svg");
     --icon-users: url("./icons/users.svg");
     --icon-eye-off: url("./icons/eye-off.svg");
+    --icon-play: url("./icons/play.svg");
+    --icon-pause: url("./icons/pause.svg");
+    --icon-pipette: url("./icons/pipette.svg");
+    --icon-flip-horizontal: url("./icons/flip-horizontal.svg");
     /* The solid star of a Rating. */
     --icon-star: url("./star.svg");
   }

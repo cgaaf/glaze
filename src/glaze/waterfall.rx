@@ -1,0 +1,207 @@
+import {
+  WaterfallRoot as BaseWaterfallRoot,
+  WaterfallHeader as BaseWaterfallHeader,
+  WaterfallColumnHeader as BaseWaterfallColumnHeader,
+  WaterfallAxis as BaseWaterfallAxis,
+  WaterfallTick as BaseWaterfallTick,
+  WaterfallMark as BaseWaterfallMark,
+  WaterfallRow as BaseWaterfallRow,
+  WaterfallRowHeader as BaseWaterfallRowHeader,
+  WaterfallToggle as BaseWaterfallToggle,
+  WaterfallCell as BaseWaterfallCell,
+  WaterfallBar as BaseWaterfallBar,
+  waterfall,
+} from "../bisque/waterfall/waterfall.rx"
+import { DivProps } from "../bisque/internal/types.rx"
+import { panelStyles } from "./internal/panel.rx"
+import { treeStyles } from "./tree.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-waterfall-root {
+      position: relative;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
+    /* The header, the rows and the lines share their columns. The last is the time, so its end has room for half of
+       the last tick's label. */
+    .glaze-waterfall-header,
+    .glaze-waterfall-row,
+    .glaze-waterfall-lines {
+      display: grid;
+      grid-template-columns: var(--waterfall-columns, min(14rem, 40%) 1fr);
+      align-items: center;
+      column-gap: var(--cell-padding);
+      padding-inline: var(--cell-padding) calc(var(--cell-padding) * 2);
+    }
+    /* The header stays in view while the page scrolls the rows under it, so it is solid in every finish. */
+    .glaze-waterfall-header {
+      position: sticky;
+      z-index: 1;
+      inset-block-start: 0;
+      min-height: var(--item-height);
+      border-bottom: var(--border-width) solid var(--border);
+      background:
+        linear-gradient(color-mix(in oklab, var(--muted) 55%, transparent) 0 100%),
+        var(--card);
+      color: var(--muted-foreground);
+    }
+    .glaze-waterfall-column-header {
+      min-width: 0;
+      font-weight: var(--weight-medium);
+    }
+    .glaze-waterfall-axis {
+      container-type: inline-size;
+      height: 1lh;
+      font-size: var(--text-xs);
+      font-weight: normal;
+      font-variant-numeric: tabular-nums;
+    }
+    .glaze-waterfall-tick {
+      translate: -50%;
+      white-space: nowrap;
+      &:dir(rtl) {
+        translate: 50%;
+      }
+      /* Where there is little room, every other one. */
+      &:global(:nth-child(even)) {
+        @container (width < 18rem) {
+          display: none;
+        }
+      }
+    }
+    /* Over the rows' fills and under their bars. */
+    .glaze-waterfall-lines {
+      position: absolute;
+      inset: var(--item-height) 0 0;
+      align-items: stretch;
+      pointer-events: none;
+      > :global(div) {
+        grid-column: -2 / -1;
+        position: relative;
+      }
+    }
+    .glaze-waterfall-line {
+      inset-block: 0;
+      border-inline-start: var(--border-width) solid var(--border);
+    }
+    .glaze-waterfall-mark {
+      inset-block: 0;
+      border-inline-start: var(--border-width) dashed var(--accent);
+    }
+    .glaze-waterfall-row {
+      min-height: var(--waterfall-row-height, var(--item-height));
+      cursor: default;
+      user-select: none;
+      &:hover {
+        background-color: var(--muted);
+      }
+      &[data-selected] {
+        background-color: var(--primary-soft);
+      }
+      /* Its ring goes over the lines. */
+      &:focus-visible {
+        position: relative;
+        outline-offset: calc(-1 * var(--ring-width));
+      }
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    .glaze-waterfall-row-header {
+      overflow: hidden;
+      padding-inline-start: calc((var(--tree-item-level) - 1) * var(--tree-indent, calc(var(--spacing) * 4)));
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .glaze-waterfall-toggle {
+      margin-inline: calc(var(--spacing) * -1) var(--spacing);
+      vertical-align: middle;
+    }
+    .glaze-waterfall-cell {
+      min-width: 0;
+      overflow: hidden;
+      color: var(--muted-foreground);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .glaze-waterfall-bar {
+      height: var(--waterfall-bar-height, calc(var(--spacing) * 3));
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: var(--waterfall-start);
+        width: var(--waterfall-size);
+        /* A span too short to see still shows. */
+        min-width: 2px;
+        border-radius: var(--radius-mark);
+        background-color: var(--waterfall-bar-color, var(--primary));
+        @media (forced-colors: active) {
+          background-color: CanvasText;
+        }
+      }
+      :global([data-outside]) > &::before {
+        display: none;
+      }
+    }
+  }
+</style>
+
+export component WaterfallRoot(props: Parameters<typeof BaseWaterfallRoot>[0]) {
+  <BaseWaterfallRoot {...props} class={[panelStyles["glaze-panel"], styles["glaze-waterfall-root"], props.class]}>{props.children}</BaseWaterfallRoot>
+}
+
+export component WaterfallHeader(props: Parameters<typeof BaseWaterfallHeader>[0]) {
+  <BaseWaterfallHeader {...props} class={[styles["glaze-waterfall-header"], props.class]}>{props.children}</BaseWaterfallHeader>
+}
+
+export component WaterfallColumnHeader(props: Parameters<typeof BaseWaterfallColumnHeader>[0]) {
+  <BaseWaterfallColumnHeader {...props} class={[styles["glaze-waterfall-column-header"], props.class]}>{props.children}</BaseWaterfallColumnHeader>
+}
+
+export component WaterfallAxis(props: Parameters<typeof BaseWaterfallAxis>[0]) {
+  <BaseWaterfallAxis {...props} class={[styles["glaze-waterfall-axis"], props.class]}>{props.children}</BaseWaterfallAxis>
+}
+
+export component WaterfallTick(props: Parameters<typeof BaseWaterfallTick>[0]) {
+  <BaseWaterfallTick {...props} class={[styles["glaze-waterfall-tick"], props.class]}>{props.children}</BaseWaterfallTick>
+}
+
+// A Glaze addition with no Bisque part: a line down the rows at each tick. Put it after the header, and the
+// WaterfallMarks in it.
+export component WaterfallLines({ children, ...rest }: DivProps) {
+  w = use waterfall
+  <div {...rest} class={[styles["glaze-waterfall-lines"], rest.class]} aria-hidden="true">
+    <div>
+      {for tick in w.ticks { <BaseWaterfallMark time={tick.time} class={styles["glaze-waterfall-line"]} /> }}
+      {children}
+    </div>
+  </div>
+}
+
+export component WaterfallMark(props: Parameters<typeof BaseWaterfallMark>[0]) {
+  <BaseWaterfallMark {...props} class={[styles["glaze-waterfall-mark"], props.class]}>{props.children}</BaseWaterfallMark>
+}
+
+export component WaterfallRow(props: Parameters<typeof BaseWaterfallRow>[0]) {
+  <BaseWaterfallRow {...props} class={[styles["glaze-waterfall-row"], props.class]}>{props.children}</BaseWaterfallRow>
+}
+
+export component WaterfallRowHeader(props: Parameters<typeof BaseWaterfallRowHeader>[0]) {
+  <BaseWaterfallRowHeader {...props} class={[styles["glaze-waterfall-row-header"], props.class]}>{props.children}</BaseWaterfallRowHeader>
+}
+
+export component WaterfallToggle(props: Parameters<typeof BaseWaterfallToggle>[0]) {
+  <BaseWaterfallToggle {...props} class={["glaze-glyph", treeStyles["glaze-tree-item-toggle"], styles["glaze-waterfall-toggle"], props.class]}>{props.children}</BaseWaterfallToggle>
+}
+
+export component WaterfallCell(props: Parameters<typeof BaseWaterfallCell>[0]) {
+  <BaseWaterfallCell {...props} class={[styles["glaze-waterfall-cell"], props.class]}>{props.children}</BaseWaterfallCell>
+}
+
+// Its color is `--waterfall-bar-color`, on the bar or on its row.
+export component WaterfallBar(props: Parameters<typeof BaseWaterfallBar>[0]) {
+  <BaseWaterfallBar {...props} class={[styles["glaze-waterfall-bar"], props.class]}>{props.children}</BaseWaterfallBar>
+}

@@ -1,0 +1,29 @@
+import { CarouselRoot, CarouselViewport, CarouselItem, CarouselControls, CarouselIndicator, CarouselPlayToggle } from "../../../src/glaze/carousel.rx"
+
+styles = <style>
+  .quotes {
+    width: calc(var(--spacing) * 80);
+    max-width: 100%;
+    :global(blockquote) {
+      font-size: var(--text-base);
+      text-align: center;
+      text-wrap: balance;
+    }
+  }
+</style>
+
+export default component Example() {
+  <CarouselRoot class={styles["quotes"]} aria-label="What guests say" defaultPlaying>
+    <CarouselViewport>
+      <CarouselItem><blockquote>The stew alone is worth the trip.</blockquote></CarouselItem>
+      <CarouselItem><blockquote>We came for lunch and stayed for dinner.</blockquote></CarouselItem>
+      <CarouselItem><blockquote>They remembered my order from last year.</blockquote></CarouselItem>
+    </CarouselViewport>
+    <CarouselControls>
+      <CarouselPlayToggle size="icon-sm" variant="ghost" />
+      <CarouselIndicator page={1} />
+      <CarouselIndicator page={2} />
+      <CarouselIndicator page={3} />
+    </CarouselControls>
+  </CarouselRoot>
+}

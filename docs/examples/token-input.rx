@@ -1,0 +1,18 @@
+import { TokenInput } from "../../src/glaze/token-input.rx"
+import { FieldRoot, FieldLabel, FieldDescription } from "../../src/glaze/field.rx"
+
+export default component Example() {
+  <style>
+    .stack {
+      width: calc(var(--spacing) * 96);
+      max-width: 100%;
+    }
+  </style>
+  <div class="stack">
+    <FieldRoot name="message">
+      <FieldLabel>Message</FieldLabel>
+      <TokenInput placeholder="Write a message" defaultValue="Could [@Hollis Grant](mention:hollis) look at [@routes.ts](file:src/routes.ts) before Friday?" />
+      <FieldDescription>Backspace deletes a whole token.</FieldDescription>
+    </FieldRoot>
+  </div>
+}

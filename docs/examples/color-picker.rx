@@ -1,0 +1,29 @@
+import { ColorPickerRoot, ColorPickerArea, ColorPickerAreaThumb, ColorPickerSlider, ColorPickerSwatch, ColorPickerInput, ColorPickerEyeDropper, ColorPickerSwatches, ColorPickerSwatchItem } from "../../src/glaze/color-picker.rx"
+
+export default component Example() {
+  <style>
+    .row {
+      display: flex;
+      gap: var(--control-gap);
+    }
+  </style>
+  <ColorPickerRoot aria-label="Theme color" defaultValue="#0ea5e9">
+    <ColorPickerArea>
+      <ColorPickerAreaThumb />
+    </ColorPickerArea>
+    <ColorPickerSlider channel="hue" />
+    <ColorPickerSlider channel="alpha" />
+    <div class="row">
+      <ColorPickerSwatch />
+      <ColorPickerInput aria-label="Color" />
+      <ColorPickerEyeDropper />
+    </div>
+    <ColorPickerSwatches aria-label="Presets">
+      <ColorPickerSwatchItem value="#0ea5e9" aria-label="Sky" />
+      <ColorPickerSwatchItem value="#8b5cf6" aria-label="Violet" />
+      <ColorPickerSwatchItem value="#f43f5e" aria-label="Rose" />
+      <ColorPickerSwatchItem value="#f59e0b" aria-label="Amber" />
+      <ColorPickerSwatchItem value="#10b981" aria-label="Emerald" />
+    </ColorPickerSwatches>
+  </ColorPickerRoot>
+}

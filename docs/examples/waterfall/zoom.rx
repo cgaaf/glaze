@@ -1,0 +1,47 @@
+import { WaterfallRoot, WaterfallHeader, WaterfallColumnHeader, WaterfallAxis, WaterfallTick, WaterfallLines, WaterfallRow, WaterfallRowHeader, WaterfallBar } from "../../../src/glaze/waterfall.rx"
+import { createWaterfall } from "../../../src/bisque/waterfall/waterfall.rx"
+import { SegmentedControlRoot, SegmentedControlItem } from "../../../src/glaze/segmented-control.rx"
+
+export default component Example() {
+  steps = [
+    { key: "install", label: "Install", start: 0, duration: 21000 },
+    { key: "types", label: "Check types", start: 21000, duration: 34000 },
+    { key: "unit", label: "Unit tests", start: 21000, duration: 48000 },
+    { key: "build", label: "Build", start: 55000, duration: 62000 },
+    { key: "deploy", label: "Deploy", start: 117000, duration: 18000 },
+  ]
+  colors: Record<string, string> = { unit: "var(--destructive)", deploy: "var(--success)" }
+  source part := "all"
+  ranges: Record<string, [start: number, end: number]> = { all: [0, 135000], checks: [20000, 70000], release: [55000, 135000] }
+  trace = createWaterfall(steps, { range: ranges[part], maxTicks: 5 })
+  rows key key = trace.rows
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+    }
+  </style>
+  <div class="stack">
+    <SegmentedControlRoot value={part} onValueChange={(next) => { part := next }} aria-label="Part of the build">
+      <SegmentedControlItem value="all">All</SegmentedControlItem>
+      <SegmentedControlItem value="checks">Checks</SegmentedControlItem>
+      <SegmentedControlItem value="release">Release</SegmentedControlItem>
+    </SegmentedControlRoot>
+    <WaterfallRoot waterfall={trace} aria-label="Build steps">
+      <WaterfallHeader>
+        <WaterfallColumnHeader>Step</WaterfallColumnHeader>
+        <WaterfallColumnHeader aria-label="Time">
+          <WaterfallAxis>{for tick in trace.ticks { <WaterfallTick time={tick.time}>{tick.label}</WaterfallTick> }}</WaterfallAxis>
+        </WaterfallColumnHeader>
+      </WaterfallHeader>
+      <WaterfallLines />
+      {for row in rows {
+        <WaterfallRow row={row}>
+          <WaterfallRowHeader>{row.label}</WaterfallRowHeader>
+          <WaterfallBar style={{ "--waterfall-bar-color": colors[row.key] }} />
+        </WaterfallRow>
+      }}
+    </WaterfallRoot>
+  </div>
+}

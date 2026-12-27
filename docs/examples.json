@@ -893,5 +893,57 @@
       "title": "Listing what happened",
       "description": "Leave `status` out for events that are not steps of a process. They get an open marker."
     }
+  ],
+  "trigger-menu": [
+    {
+      "id": "composer",
+      "title": "Writing a message with mentions and files",
+      "description": "`TriggerMenuTokenInput` inserts what is chosen as a token. A `TriggerMenuButton` types the trigger, for those who don't know the key, and `TriggerMenuEmpty` keeps the menu open when nothing matches."
+    }
+  ],
+  "token-input": [
+    {
+      "id": "types",
+      "title": "Styling a type of token",
+      "description": "A token says its type in `data-token`. Style yours from a class on the input. Here fields that are filled in later are blue, and a link is underlined."
+    }
+  ],
+  "color-picker": [
+    {
+      "id": "popover",
+      "title": "Opening from a button",
+      "description": "Put the root around a Popover and the parts in a `ColorPickerPanel`. The swatch in the button shows the color, and the field submits it."
+    },
+    {
+      "id": "oklch",
+      "title": "Editing in OKLCH",
+      "description": "Two OKLCH colors of the same lightness look equally bright. Its area needs a `ColorPickerAreaCanvas`, which stays clear where a screen has no such color."
+    }
+  ],
+  "carousel": [
+    {
+      "id": "pages",
+      "title": "Showing several slides",
+      "description": "`--carousel-slides` is how many are in view, so a container query can change it. `slidesPerPage=\"auto\"` moves by as many as fit."
+    },
+    {
+      "id": "rotation",
+      "title": "Going on by itself",
+      "description": "`defaultPlaying` starts it, unless the person prefers less motion. It waits under the pointer, and stops when someone changes the page. Always give it a `CarouselPlayToggle`, first."
+    }
+  ],
+  "waterfall": [
+    {
+      "id": "zoom",
+      "title": "Showing a part of the time",
+      "description": "`range` is the stretch of time to show, and the bars and ticks follow it. `--waterfall-bar-color` colors a bar."
+    }
+  ],
+  "image-cropper": [
+    {
+      "id": "avatar",
+      "title": "Cropping a profile picture",
+      "description": "With `mode=\"frame\"` the image moves under a still frame. Drag it, and pinch or turn the wheel to zoom. `cropImage` makes the new picture."
+    }
   ]
 }

@@ -1,0 +1,44 @@
+import { WaterfallRoot, WaterfallHeader, WaterfallColumnHeader, WaterfallAxis, WaterfallTick, WaterfallLines, WaterfallMark, WaterfallRow, WaterfallRowHeader, WaterfallToggle, WaterfallCell, WaterfallBar } from "../../src/glaze/waterfall.rx"
+import { createWaterfall } from "../../src/bisque/waterfall/waterfall.rx"
+
+styles = <style>
+  .requests {
+    --waterfall-columns: minmax(0, 2fr) 3.5rem minmax(0, 3fr);
+    width: 100%;
+  }
+</style>
+
+export default component Example() {
+  requests = [
+    { key: "page", label: "index.html", start: 0, duration: 180, children: [
+      { key: "css", label: "app.css", start: 95, duration: 110, children: [{ key: "font", label: "inter.woff2", start: 215, duration: 160 }] },
+      { key: "js", label: "app.js", start: 100, duration: 240, children: [
+        { key: "films", label: "/api/films", start: 360, duration: 390 },
+        { key: "user", label: "/api/user", start: 365, duration: 95 },
+      ] },
+    ] },
+    { key: "poster", label: "poster.avif", start: 420, duration: 260 },
+  ]
+  kinds: Record<string, string> = { page: "HTML", css: "CSS", font: "Font", js: "JS", films: "Fetch", user: "Fetch", poster: "Image" }
+  trace = createWaterfall(requests, { defaultExpanded: ["page", "css", "js"], maxTicks: 5 })
+  rows key key = trace.rows
+  <WaterfallRoot class={styles["requests"]} waterfall={trace} aria-label="Requests">
+    <WaterfallHeader>
+      <WaterfallColumnHeader>Name</WaterfallColumnHeader>
+      <WaterfallColumnHeader>Type</WaterfallColumnHeader>
+      <WaterfallColumnHeader aria-label="Time">
+        <WaterfallAxis>{for tick in trace.ticks { <WaterfallTick time={tick.time}>{tick.label}</WaterfallTick> }}</WaterfallAxis>
+      </WaterfallColumnHeader>
+    </WaterfallHeader>
+    <WaterfallLines>
+      <WaterfallMark time={345} />
+    </WaterfallLines>
+    {for row in rows {
+      <WaterfallRow row={row}>
+        <WaterfallRowHeader><WaterfallToggle />{row.label}</WaterfallRowHeader>
+        <WaterfallCell>{kinds[row.key]}</WaterfallCell>
+        <WaterfallBar />
+      </WaterfallRow>
+    }}
+  </WaterfallRoot>
+}

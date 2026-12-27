@@ -12,7 +12,7 @@ import adjustPart from "../snippets/adjust-part.css.txt?highlighted";
 export const families: Record<string, { name: string; description: string }> = catalog;
 export const groups: Record<string, string[]> = {
   "Inputs & forms":
-    "button checkbox checkbox-group combobox autocomplete field fieldset file-upload form input listbox native-select number-field otp-field password-input radio rating search-field segmented-control select slider switch tags-input textarea toggle toggle-group tree".split(
+    "button checkbox checkbox-group color-picker combobox autocomplete field fieldset file-upload form image-cropper input listbox native-select number-field otp-field password-input radio rating search-field segmented-control select slider switch tags-input textarea token-input toggle toggle-group tree".split(
       " ",
     ),
   Navigation:
@@ -20,7 +20,7 @@ export const groups: Record<string, string[]> = {
       " ",
     ),
   Overlays:
-    "alert-dialog command context-menu dialog drawer info-tip popover preview-card tooltip".split(
+    "alert-dialog command context-menu dialog drawer info-tip popover preview-card tooltip trigger-menu".split(
       " ",
     ),
   "Date & time":
@@ -28,7 +28,7 @@ export const groups: Record<string, string[]> = {
       " ",
     ),
   "Display & layout":
-    "alert avatar badge card data-table description-list empty item meter page-header progress scroll-area section separator skeleton sortable spinner splitter table timeline toast".split(
+    "alert avatar badge card carousel data-table description-list empty item meter page-header progress scroll-area section separator skeleton sortable spinner splitter table timeline toast waterfall".split(
       " ",
     ),
   "AI & voice": "thinking-orb voice-glow voice-ring".split(" "),

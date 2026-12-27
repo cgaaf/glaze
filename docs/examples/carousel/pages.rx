@@ -1,0 +1,54 @@
+import { CarouselRoot, CarouselViewport, CarouselItem, CarouselControls, CarouselPrevious, CarouselNext, CarouselStatus } from "../../../src/glaze/carousel.rx"
+import { CardRoot, CardHeader, CardTitle, CardDescription } from "../../../src/glaze/card.rx"
+
+styles = <style>
+  .dishes {
+    width: calc(var(--spacing) * 144);
+    max-width: 100%;
+    container-type: inline-size;
+  }
+  .viewport {
+    --carousel-slides: 1;
+    @container (width >= 24rem) {
+      --carousel-slides: 2;
+    }
+    @container (width >= 32rem) {
+      --carousel-slides: 3;
+    }
+  }
+  .status {
+    margin-inline-end: auto;
+  }
+</style>
+
+export default component Example() {
+  dishes = [
+    { name: "Aubergine curry", time: "50 minutes" },
+    { name: "Bean stew", time: "2 hours" },
+    { name: "Charred leeks", time: "25 minutes" },
+    { name: "Dal", time: "40 minutes" },
+    { name: "Egg noodles", time: "15 minutes" },
+    { name: "Fennel salad", time: "10 minutes" },
+    { name: "Gnocchi", time: "1 hour" },
+    { name: "Herb omelette", time: "10 minutes" },
+  ]
+  <CarouselRoot class={styles["dishes"]} aria-label="This week's dishes" slidesPerPage="auto">
+    <CarouselViewport class={styles["viewport"]}>
+      {for dish in dishes {
+        <CarouselItem>
+          <CardRoot>
+            <CardHeader>
+              <CardTitle>{dish.name}</CardTitle>
+              <CardDescription>{dish.time}</CardDescription>
+            </CardHeader>
+          </CardRoot>
+        </CarouselItem>
+      }}
+    </CarouselViewport>
+    <CarouselControls>
+      <CarouselStatus class={styles["status"]} format={(page, count) => `Page ${page} of ${count}`} />
+      <CarouselPrevious aria-label="Previous dishes" />
+      <CarouselNext aria-label="Next dishes" />
+    </CarouselControls>
+  </CarouselRoot>
+}

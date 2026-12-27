@@ -1,0 +1,63 @@
+// A native range input, drawn as a track and a round thumb: a color's channel, an image's zoom. The two engines' names
+// for its parts can't share a rule, so what they have in common is in variables. Sizes are logical, for a vertical one.
+export rangeStyles = <style>
+  @layer glaze.base {
+    .glaze-range {
+      --range-track: var(--muted);
+      --range-track-size: var(--track-size, 0.375rem);
+      --range-thumb: var(--card);
+      --range-thumb-border: var(--border-width) solid var(--primary);
+      --range-thumb-size: var(--thumb-size, 1rem);
+      appearance: none;
+      inline-size: 100%;
+      min-inline-size: 0;
+      block-size: calc(var(--spacing) * 6);
+      margin: 0;
+      border-radius: var(--radius-full);
+      background: none;
+      cursor: pointer;
+      &:active {
+        cursor: grabbing;
+      }
+      &:disabled {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+      &::-webkit-slider-runnable-track {
+        block-size: var(--range-track-size);
+        border-radius: var(--radius-full);
+        background: var(--range-track);
+      }
+      &::-moz-range-track {
+        block-size: var(--range-track-size);
+        border-radius: var(--radius-full);
+        background: var(--range-track);
+      }
+      &::-webkit-slider-thumb {
+        appearance: none;
+        box-sizing: border-box;
+        inline-size: var(--range-thumb-size);
+        block-size: var(--range-thumb-size);
+        margin-block-start: calc((var(--range-track-size) - var(--range-thumb-size)) / 2);
+        border: var(--range-thumb-border);
+        border-radius: var(--radius-full);
+        background: var(--range-thumb);
+        box-shadow: var(--range-thumb-shadow, none);
+      }
+      &::-moz-range-thumb {
+        box-sizing: border-box;
+        inline-size: var(--range-thumb-size);
+        block-size: var(--range-thumb-size);
+        border: var(--range-thumb-border);
+        border-radius: var(--radius-full);
+        background: var(--range-thumb);
+        box-shadow: var(--range-thumb-shadow, none);
+      }
+      @media (forced-colors: active) {
+        --range-track: ButtonText;
+        --range-thumb: Highlight;
+        forced-color-adjust: none;
+      }
+    }
+  }
+</style>

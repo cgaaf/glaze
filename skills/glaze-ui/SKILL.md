@@ -198,6 +198,17 @@ The same few rules hold in every family. Match them in the markup you write arou
   eye of `PasswordInputToggle`.
 - For a command palette put `CommandRoot` straight in a `DialogPopup`, which it fills to the edges, and open it with
   `createShortcut("mod+k", …)` from `<copy>/bisque/primitives/shortcut.rx`. In the page it is a panel of its own.
+- `TokenInput` is a text with tokens in it, and `TriggerMenuTokenInput` the same with suggestions after an @. A mention
+  has its @ and the primary color. Style another type by its `data-token`, from a class on the input.
+- In a popover, `ColorPickerRoot` goes around the `PopoverRoot`, so that a `ColorPickerSwatch` in the trigger shows the
+  color, and the parts go in a `ColorPickerPanel` in the popup, which lays them out as the root does.
+- `CarouselItem` has no look: put a card or a picture in it. Set `--carousel-slides` on the viewport for how many show,
+  and put the buttons, `CarouselIndicator`s and status in `CarouselControls`.
+- `WaterfallRoot` and its rows share `--waterfall-columns`, with the bars' column last. `WaterfallLines`, after the header,
+  draws a line at each tick and holds the `WaterfallMark`s. The rows come from `createWaterfall`, in
+  `<copy>/bisque/waterfall/waterfall.rx`.
+- Under an `ImageCropperViewport`, `ImageCropperTools` holds the zoom and the buttons. `ImageCropperHandles` is all eight
+  handles. Make the picture with `cropImage`, from `<copy>/bisque/internal/image-cropper.js`.
 - `AvatarRoot` takes `size` (`"sm"`, `"default"`, `"lg"`), and `AvatarGroup` overlaps several.
 - Set the heading a `CardTitle` or `SectionTitle` renders with `level`, to fit the page's outline.
 

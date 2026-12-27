@@ -1,0 +1,47 @@
+import { CarouselRoot, CarouselViewport, CarouselItem, CarouselControls, CarouselPrevious, CarouselNext, CarouselIndicator } from "../../src/glaze/carousel.rx"
+
+styles = <style>
+  .carousel {
+    width: calc(var(--spacing) * 96);
+    max-width: 100%;
+  }
+  .slide {
+    display: grid;
+    align-content: end;
+    height: calc(var(--spacing) * 48);
+    padding: var(--panel-padding);
+    border-radius: var(--radius-panel);
+    background: linear-gradient(160deg, var(--from), var(--to));
+    color: white;
+    :global(p) {
+      font-size: var(--text-sm);
+    }
+  }
+</style>
+
+export default component Example() {
+  trips = [
+    { name: "Desert dawn", text: "Three days, by camel", from: "#b45309", to: "#9d174d" },
+    { name: "Old forest", text: "A weekend under the trees", from: "#15803d", to: "#134e4a" },
+    { name: "Cold coast", text: "Five days, by kayak", from: "#0369a1", to: "#1e3a8a" },
+    { name: "Dark skies", text: "One night, bring a telescope", from: "#6d28d9", to: "#1e1b4b" },
+  ]
+  <CarouselRoot class={styles["carousel"]} aria-label="Featured trips">
+    <CarouselViewport>
+      {for trip in trips {
+        <CarouselItem class={styles["slide"]} style={{ "--from": trip.from, "--to": trip.to }}>
+          <h3>{trip.name}</h3>
+          <p>{trip.text}</p>
+        </CarouselItem>
+      }}
+    </CarouselViewport>
+    <CarouselControls>
+      <CarouselPrevious />
+      <CarouselIndicator page={1} />
+      <CarouselIndicator page={2} />
+      <CarouselIndicator page={3} />
+      <CarouselIndicator page={4} />
+      <CarouselNext />
+    </CarouselControls>
+  </CarouselRoot>
+}

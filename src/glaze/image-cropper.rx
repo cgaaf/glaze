@@ -1,0 +1,191 @@
+import {
+  ImageCropperRoot as BaseImageCropperRoot,
+  ImageCropperViewport as BaseImageCropperViewport,
+  ImageCropperImage as BaseImageCropperImage,
+  ImageCropperSelection as BaseImageCropperSelection,
+  ImageCropperHandle as BaseImageCropperHandle,
+  ImageCropperZoom as BaseImageCropperZoom,
+  ImageCropperRotate as BaseImageCropperRotate,
+  ImageCropperFlip as BaseImageCropperFlip,
+} from "../bisque/image-cropper/image-cropper.rx"
+import { CropHandlePosition } from "../bisque/internal/image-cropper.js"
+import { DivProps } from "../bisque/internal/types.rx"
+import { buttonStyles, ButtonStyle } from "./button.rx"
+import { rangeStyles } from "./internal/range.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-image-cropper-root {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: var(--image-cropper-width, 26rem);
+      max-width: 100%;
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+      }
+    }
+    /* As the image is shaped, with room for the handles on its edges. A still frame is a square. */
+    .glaze-image-cropper-viewport {
+      box-sizing: border-box;
+      aspect-ratio: var(--image-cropper-aspect-ratio, 3 / 2);
+      width: 100%;
+      max-height: var(--image-cropper-max-height, 22rem);
+      padding: calc(var(--spacing) * 2);
+      border-radius: var(--radius-panel);
+      background-color: var(--muted);
+      :global([data-mode="frame"]) > & {
+        aspect-ratio: 1;
+        padding: calc(var(--spacing) * 5);
+        cursor: grab;
+        &[data-dragging] {
+          cursor: grabbing;
+        }
+      }
+    }
+    .glaze-image-cropper-selection {
+      outline: var(--border-width) solid var(--overlay-mark);
+      /* Shades the rest of the image. */
+      box-shadow: 0 0 0 100vmax var(--overlay-shade);
+      cursor: move;
+      forced-color-adjust: none;
+      :global([data-mode="frame"]) & {
+        cursor: inherit;
+      }
+      &[data-shape="round"] {
+        border-radius: var(--radius-full);
+      }
+      &[data-disabled] {
+        cursor: not-allowed;
+      }
+      &:focus-visible {
+        outline: calc(var(--ring-width) + 1px) solid var(--overlay-mark);
+      }
+      /* Thirds, while something moves. */
+      &::before {
+        --third: transparent calc(100% / 3 - 0.5px), var(--overlay-mark) 0 calc(100% / 3 + 0.5px), transparent 0
+          calc(200% / 3 - 0.5px), var(--overlay-mark) 0 calc(200% / 3 + 0.5px), transparent 0;
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(to right, var(--third)), linear-gradient(var(--third));
+        opacity: 0;
+        transition: opacity var(--duration-fast);
+      }
+      :global(.glaze-image-cropper-root[data-dragging]) &::before {
+        opacity: 0.6;
+      }
+    }
+    .glaze-image-cropper-handle {
+      translate: -50% -50%;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--overlay-mark);
+      box-shadow: var(--overlay-mark-shadow);
+      cursor: nwse-resize;
+      forced-color-adjust: none;
+      &[data-position="ne"],
+      &[data-position="sw"] {
+        cursor: nesw-resize;
+      }
+      &[data-position="n"],
+      &[data-position="s"] {
+        cursor: ns-resize;
+      }
+      &[data-position="e"],
+      &[data-position="w"] {
+        cursor: ew-resize;
+      }
+      &[data-disabled] {
+        cursor: not-allowed;
+      }
+      /* What takes the press is larger than what shows, and larger still for a finger. */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: calc(var(--spacing) * -1.5);
+        @media (pointer: coarse) {
+          inset: calc(var(--spacing) * -4);
+        }
+      }
+    }
+    .glaze-image-cropper-tools {
+      display: flex;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .glaze-image-cropper-zoom {
+      flex: 1;
+      margin-inline-end: var(--spacing);
+    }
+    .glaze-image-cropper-rotate {
+      --icon: var(--icon-rotate-cw);
+    }
+    .glaze-image-cropper-flip {
+      --icon: var(--icon-flip-horizontal);
+      &[data-direction="vertical"]::after {
+        rotate: 90deg;
+      }
+    }
+    /* The root is dimmed already. */
+    .glaze-image-cropper-zoom,
+    .glaze-image-cropper-rotate,
+    .glaze-image-cropper-flip {
+      :global(.glaze-image-cropper-root[data-disabled]) & {
+        opacity: 1;
+      }
+    }
+  }
+</style>
+
+positions: CropHandlePosition[] = ["nw", "n", "ne", "e", "se", "s", "sw", "w"]
+
+export component ImageCropperRoot(props: Parameters<typeof BaseImageCropperRoot>[0]) {
+  <BaseImageCropperRoot {...props} class={[styles["glaze-image-cropper-root"], props.class]}>{props.children}</BaseImageCropperRoot>
+}
+
+export component ImageCropperViewport(props: Parameters<typeof BaseImageCropperViewport>[0]) {
+  <BaseImageCropperViewport {...props} class={[styles["glaze-image-cropper-viewport"], props.class]}>{props.children}</BaseImageCropperViewport>
+}
+
+export component ImageCropperImage(props: Parameters<typeof BaseImageCropperImage>[0]) {
+  <BaseImageCropperImage {...props} class={["glaze-image-cropper-image", props.class]} />
+}
+
+export type ImageCropperSelectionProps = {
+  // `round` is for a picture that is shown in a circle. It changes how the crop looks: pass `round` to `cropImage` too.
+  shape?: "rectangle" | "round"
+} & Parameters<typeof BaseImageCropperSelection>[0]
+
+export component ImageCropperSelection({ shape = "rectangle", ...rest }: ImageCropperSelectionProps) {
+  <BaseImageCropperSelection {...rest} class={[styles["glaze-image-cropper-selection"], rest.class]} data-shape={shape}>{rest.children}</BaseImageCropperSelection>
+}
+
+export component ImageCropperHandle(props: Parameters<typeof BaseImageCropperHandle>[0]) {
+  <BaseImageCropperHandle {...props} class={[styles["glaze-image-cropper-handle"], props.class]}>{props.children}</BaseImageCropperHandle>
+}
+
+// A Glaze addition with no Bisque part: a handle on every edge and corner.
+export component ImageCropperHandles() {
+  <>{for position in positions { <ImageCropperHandle position={position} /> }}</>
+}
+
+// A Glaze addition with no Bisque part: the row of the zoom slider and the buttons under the image.
+export component ImageCropperTools({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-image-cropper-tools"], rest.class]}>{children}</div>
+}
+
+export component ImageCropperZoom(props: Parameters<typeof BaseImageCropperZoom>[0]) {
+  <BaseImageCropperZoom {...props} class={[rangeStyles["glaze-range"], styles["glaze-image-cropper-zoom"], props.class]} />
+}
+
+// An arrow that turns, named "Rotate". Pass `aria-label` for another name, and children for another symbol.
+export component ImageCropperRotate({ variant = "outline", tone = "default", size = "icon", ...rest }: Parameters<typeof BaseImageCropperRotate>[0] & ButtonStyle) {
+  <BaseImageCropperRotate aria-label="Rotate" {...rest} class={["glaze-glyph", buttonStyles["glaze-button"], styles["glaze-image-cropper-rotate"], rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{rest.children}</BaseImageCropperRotate>
+}
+
+// The same, named "Flip".
+export component ImageCropperFlip({ variant = "outline", tone = "default", size = "icon", ...rest }: Parameters<typeof BaseImageCropperFlip>[0] & ButtonStyle) {
+  <BaseImageCropperFlip aria-label="Flip" {...rest} class={["glaze-glyph", buttonStyles["glaze-button"], styles["glaze-image-cropper-flip"], rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{rest.children}</BaseImageCropperFlip>
+}

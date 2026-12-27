@@ -53,18 +53,8 @@ styles = <style>
       }
     }
     .glaze-command-item {
-      /* Safari marks no letters where the text can't be selected. A press selects none: it keeps the focus in the field. */
-      user-select: auto;
-      /* Selected here means highlighted, not chosen. */
-      &[aria-selected="true"]:global(:not([data-variant="destructive"])) {
-        color: inherit;
-      }
       &[data-pending] {
         opacity: var(--disabled-opacity);
-      }
-      &::highlight(bisque-match) {
-        color: var(--primary);
-        text-decoration: underline;
       }
     }
     .glaze-command-shortcut {
@@ -107,7 +97,7 @@ export type CommandItemProps = {
 } & Parameters<typeof BaseCommandItem>[0]
 
 export component CommandItem({ variant = "default", ...rest }: CommandItemProps) {
-  <BaseCommandItem {...rest} class={[itemStyles["glaze-item"], styles["glaze-command-item"], rest.class]} data-variant={variant}>{rest.children}</BaseCommandItem>
+  <BaseCommandItem {...rest} class={[itemStyles["glaze-item"], itemStyles["glaze-item-match"], styles["glaze-command-item"], rest.class]} data-variant={variant}>{rest.children}</BaseCommandItem>
 }
 
 export component CommandShortcut(props: Parameters<typeof BaseCommandShortcut>[0]) {

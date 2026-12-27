@@ -32,6 +32,13 @@ export itemStyles = <style>
       &:focus-visible {
         outline-offset: calc(-1 * var(--ring-width));
       }
+      /* Forced colors take the fill away, and most lists keep the focus in their input. */
+      @media (forced-colors: active) {
+        &[data-highlighted] {
+          outline: var(--ring-width) solid Highlight;
+          outline-offset: calc(-1 * var(--ring-width));
+        }
+      }
       /* Selection changes color only. A heavier weight widens the label and resizes shrink-to-fit lists
          (listbox, select, combobox popups) as the value changes. */
       &[aria-selected="true"] {
@@ -98,6 +105,20 @@ export itemStyles = <style>
       pointer-events: none;
       &:global(:not([data-selected])) {
         visibility: hidden;
+      }
+    }
+
+    /* An item whose letters are marked where they match what is typed. Safari marks none where the text can't be
+       selected. A press selects nothing: it keeps the focus in the field. */
+    .glaze-item-match {
+      user-select: auto;
+      /* Selected here means highlighted, not chosen. */
+      &[aria-selected="true"]:global(:not([data-variant="destructive"])) {
+        color: inherit;
+      }
+      &::highlight(bisque-match) {
+        color: var(--primary);
+        text-decoration: underline;
       }
     }
 

@@ -14,11 +14,15 @@ const exportsOf = (file) =>
 /** @type {Record<string, string[]>} */
 const additions = {
   avatar: ["AvatarGroup"],
+  carousel: ["CarouselControls"],
+  "color-picker": ["ColorPickerPanel"],
   dialog: ["DialogFooter"],
   "alert-dialog": ["AlertDialogFooter"],
   drawer: ["DrawerFooter"],
+  "image-cropper": ["ImageCropperHandles", "ImageCropperTools"],
   popover: ["PopoverFooter"],
   table: ["DataTable", "TableColumnMenu", "TableHead", "TablePagination", "TableToolbar"],
+  waterfall: ["WaterfallLines"],
 };
 // Bisque's Table is Glaze's data table, in two files: `table` is the simple one.
 /** @type {Record<string, string[]>} */

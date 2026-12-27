@@ -1,0 +1,84 @@
+import {
+  TriggerMenuRoot as BaseTriggerMenuRoot,
+  TriggerMenuTextarea as BaseTriggerMenuTextarea,
+  TriggerMenuInput as BaseTriggerMenuInput,
+  TriggerMenuTokenInput as BaseTriggerMenuTokenInput,
+  TriggerMenuPopup as BaseTriggerMenuPopup,
+  TriggerMenuList as BaseTriggerMenuList,
+  TriggerMenuItem as BaseTriggerMenuItem,
+  TriggerMenuGroup as BaseTriggerMenuGroup,
+  TriggerMenuGroupLabel as BaseTriggerMenuGroupLabel,
+  TriggerMenuEmpty as BaseTriggerMenuEmpty,
+  TriggerMenuStatus as BaseTriggerMenuStatus,
+  TriggerMenuButton as BaseTriggerMenuButton,
+} from "../bisque/trigger-menu/trigger-menu.rx"
+import { buttonStyles, ButtonStyle } from "./button.rx"
+import { inputStyles } from "./internal/input.rx"
+import { itemStyles } from "./internal/item.rx"
+import { popupStyles } from "./internal/popup.rx"
+import { textareaStyles } from "./textarea.rx"
+import { tokenInputStyles } from "./token-input.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-trigger-menu-popup {
+      max-width: min(var(--trigger-menu-max-width, 20rem), 100vw - var(--spacing) * 4);
+    }
+    /* The suggestions that stay while the next ones are on their way. */
+    .glaze-trigger-menu-list {
+      transition: opacity var(--duration-fast);
+      &[data-loading] {
+        opacity: var(--disabled-opacity);
+      }
+    }
+  }
+</style>
+
+export component TriggerMenuRoot(props: Parameters<typeof BaseTriggerMenuRoot>[0]) {
+  <BaseTriggerMenuRoot {...props}>{props.children}</BaseTriggerMenuRoot>
+}
+
+export component TriggerMenuTextarea(props: Parameters<typeof BaseTriggerMenuTextarea>[0]) {
+  <BaseTriggerMenuTextarea {...props} class={[inputStyles["glaze-input"], textareaStyles["glaze-textarea"], "glaze-trigger-menu-textarea", props.class]} />
+}
+
+export component TriggerMenuInput(props: Parameters<typeof BaseTriggerMenuInput>[0]) {
+  <BaseTriggerMenuInput {...props} class={[inputStyles["glaze-input"], "glaze-trigger-menu-input", props.class]} />
+}
+
+export component TriggerMenuTokenInput(props: Parameters<typeof BaseTriggerMenuTokenInput>[0]) {
+  <BaseTriggerMenuTokenInput {...props} class={[inputStyles["glaze-input"], textareaStyles["glaze-textarea"], tokenInputStyles["glaze-token-input"], "glaze-trigger-menu-token-input", props.class]} />
+}
+
+export component TriggerMenuPopup(props: Parameters<typeof BaseTriggerMenuPopup>[0]) {
+  <BaseTriggerMenuPopup {...props} sideOffset={props.sideOffset ?? 6} class={["glaze-floating", itemStyles["glaze-list"], popupStyles["glaze-anchored"], styles["glaze-trigger-menu-popup"], props.class]}>{props.children}</BaseTriggerMenuPopup>
+}
+
+export component TriggerMenuList(props: Parameters<typeof BaseTriggerMenuList>[0]) {
+  <BaseTriggerMenuList {...props} class={[styles["glaze-trigger-menu-list"], props.class]}>{props.children}</BaseTriggerMenuList>
+}
+
+export component TriggerMenuItem(props: Parameters<typeof BaseTriggerMenuItem>[0]) {
+  <BaseTriggerMenuItem {...props} class={[itemStyles["glaze-item"], itemStyles["glaze-item-match"], "glaze-trigger-menu-item", props.class]}>{props.children}</BaseTriggerMenuItem>
+}
+
+export component TriggerMenuGroup(props: Parameters<typeof BaseTriggerMenuGroup>[0]) {
+  <BaseTriggerMenuGroup {...props} class={["glaze-trigger-menu-group", props.class]}>{props.children}</BaseTriggerMenuGroup>
+}
+
+export component TriggerMenuGroupLabel(props: Parameters<typeof BaseTriggerMenuGroupLabel>[0]) {
+  <BaseTriggerMenuGroupLabel {...props} class={[itemStyles["glaze-group-label"], "glaze-trigger-menu-group-label", props.class]}>{props.children}</BaseTriggerMenuGroupLabel>
+}
+
+export component TriggerMenuEmpty(props: Parameters<typeof BaseTriggerMenuEmpty>[0]) {
+  <BaseTriggerMenuEmpty {...props} class={[itemStyles["glaze-list-empty"], "glaze-trigger-menu-empty", props.class]}>{props.children}</BaseTriggerMenuEmpty>
+}
+
+// For screen readers only: the eye has the popup.
+export component TriggerMenuStatus(props: Parameters<typeof BaseTriggerMenuStatus>[0]) {
+  <BaseTriggerMenuStatus {...props} class={["glaze-sr-only", "glaze-trigger-menu-status", props.class]}>{props.children}</BaseTriggerMenuStatus>
+}
+
+export component TriggerMenuButton({ variant = "ghost", tone = "default", size = "sm", children, ...rest }: Parameters<typeof BaseTriggerMenuButton>[0] & ButtonStyle) {
+  <BaseTriggerMenuButton {...rest} class={[buttonStyles["glaze-button"], "glaze-trigger-menu-button", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseTriggerMenuButton>
+}

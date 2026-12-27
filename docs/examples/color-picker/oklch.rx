@@ -1,0 +1,27 @@
+import { ColorPickerRoot, ColorPickerArea, ColorPickerAreaCanvas, ColorPickerAreaThumb, ColorPickerSlider, ColorPickerInput, ColorPickerChannelInput } from "../../../src/glaze/color-picker.rx"
+
+export default component Example() {
+  <style>
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--control-gap);
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
+  </style>
+  <ColorPickerRoot aria-label="Accent" space="oklch" defaultValue="oklch(0.68 0.15 237)">
+    <ColorPickerArea>
+      <ColorPickerAreaCanvas />
+      <ColorPickerAreaThumb />
+    </ColorPickerArea>
+    <ColorPickerSlider />
+    <div class="channels">
+      <div><span aria-hidden="true">Lightness</span><ColorPickerChannelInput channel="lightness" /></div>
+      <div><span aria-hidden="true">Chroma</span><ColorPickerChannelInput channel="chroma" /></div>
+      <div><span aria-hidden="true">Hue</span><ColorPickerChannelInput channel="hue" /></div>
+    </div>
+    <ColorPickerInput aria-label="Color" />
+  </ColorPickerRoot>
+}
