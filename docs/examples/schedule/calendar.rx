@@ -1,0 +1,183 @@
+import { createSchedule, monthGrid, weekdayNames } from "../../../src/bisque/functions.js"
+import { popoverGroupTrigger } from "../../../src/bisque/popover/popover.rx"
+import { scheduleRow, scheduleCell, scheduleItems, scheduleItem } from "../../../src/bisque/schedule/schedule.rx"
+import { Badge } from "../../../src/glaze/badge.rx"
+import { Button, buttonStyles } from "../../../src/glaze/button.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+import { PopoverRoot, PopoverTriggerGroup, PopoverPopup, PopoverTitle, PopoverDescription } from "../../../src/glaze/popover.rx"
+import { ScheduleRoot, ScheduleHeader, ScheduleBody } from "../../../src/glaze/schedule.rx"
+import { SearchField } from "../../../src/glaze/search-field.rx"
+import { SegmentedControlRoot, SegmentedControlItem } from "../../../src/glaze/segmented-control.rx"
+import { SwitchRoot, SwitchThumb } from "../../../src/glaze/switch.rx"
+import { Toggle } from "../../../src/glaze/toggle.rx"
+import { ToggleGroup } from "../../../src/glaze/toggle-group.rx"
+import { allKinds, makeEvents, dayOf, dayKey, findEvents, countByDay, firstOfDays, toggled, thisMonth, toMonth, addMonths, monthName, meter } from "../../lib/events.js"
+
+export default component EventCalendar() {
+  source month := thisMonth()
+  source perDay := "20"
+  source text := ""
+  source some: string[] := []
+  // The days that show all they have, and whether every day does.
+  source open: string[] := []
+  source everything := false
+  source compact := false
+  source picked := ""
+
+  weekdays = weekdayNames("en-US", "short", 7)
+  weeks = monthGrid(toMonth(month), { locale: "en-US" })
+  events = makeEvents(weeks, perDay)
+  found = findEvents(events, text, some)
+  counts = countByDay(found)
+  shown = everything ? found : firstOfDays(found, 4, open)
+  schedule = createSchedule({
+    rows: weeks,
+    columns: weekdays,
+    items: shown,
+    cellId: dayKey,
+    cellOf: dayOf,
+    // With another name, everything moves to its new place.
+    layout: `${compact} ${everything} ${open.join(" ")}`,
+  })
+  event = events.find((each) => each.id == picked)
+
+  <style>
+    .calendar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      --schedule-height: min(46rem, 80dvh);
+      --schedule-column-width: 5.25rem;
+      --schedule-row-height: 7rem;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+    }
+    .title {
+      margin: 0 auto 0 0;
+      font-size: var(--text-base);
+      font-weight: var(--weight-semibold);
+    }
+    .search {
+      flex: 1 1 12rem;
+    }
+    .option {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--control-gap);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+    }
+    .dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: var(--radius-full);
+      background-color: var(--dot);
+      :global([aria-pressed="true"]) > & {
+        background-color: currentColor;
+      }
+    }
+    .meter {
+      margin: 0 0 0 auto;
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    /* It stays in view while the day's events go by. */
+    .day {
+      position: sticky;
+      z-index: 1;
+      top: var(--control-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--control-height-sm);
+      padding-inline-start: calc(var(--spacing) * 1.5);
+      background-color: var(--card);
+    }
+  </style>
+  <div class="calendar" ref={meter}>
+    <div class="bar">
+      <h3 class="title" aria-live="polite">{monthName(month)}</h3>
+      <Button variant="outline" size="icon-sm" aria-label="Previous month" onClick={() => { month := addMonths(month, -1) }}><Icon name="chevron-left" /></Button>
+      <Button variant="outline" size="sm" onClick={() => { month := thisMonth() }}>Today</Button>
+      <Button variant="outline" size="icon-sm" aria-label="Next month" onClick={() => { month := addMonths(month, 1) }}><Icon name="chevron-right" /></Button>
+    </div>
+    <div class="bar">
+      <SearchField class="search" aria-label="Search events" placeholder="Search events and places" value={text} onValueChange={(next) => { text := next }} />
+      <ToggleGroup multiple aria-label="Kinds of events" value={some} onValueChange={(next) => { some := next }}>
+        {for kind in allKinds() { <Toggle value={kind.id}><i class="dot" style={`--dot: ${kind.color}`}></i>{kind.name}</Toggle> }}
+      </ToggleGroup>
+    </div>
+    <div class="bar">
+      <SegmentedControlRoot aria-label="Events a day" value={perDay} onValueChange={(next) => { perDay := next }}>
+        {for each in ["20", "100", "500"] { <SegmentedControlItem value={each}>{each} a day</SegmentedControlItem> }}
+      </SegmentedControlRoot>
+      <label class="option">
+        <SwitchRoot checked={everything} onCheckedChange={(next) => { everything := next; open := [] }}><SwitchThumb /></SwitchRoot>
+        Expand all days
+      </label>
+      <label class="option">
+        <SwitchRoot checked={compact} onCheckedChange={(next) => { compact := next }}><SwitchThumb /></SwitchRoot>
+        Compact
+      </label>
+      <p class="meter">
+        {found.length.toLocaleString("en-US")} events. <span data-meter>Press anything to see how long it takes.</span>
+      </p>
+    </div>
+    <PopoverRoot>
+      <PopoverTriggerGroup onValueChange={(value) => { picked := value }}>
+        <ScheduleRoot schedule={schedule} aria-label={"Events in " + monthName(month)}>
+          <ScheduleHeader>
+            {for day in schedule.columns { <div role="columnheader" aria-label={day.name}>{day.label}</div> }}
+          </ScheduleHeader>
+          <ScheduleBody schedule={schedule} size={compact ? "sm" : "default"}>
+            {for week in schedule.rows {
+              <div {...scheduleRow(week)}>
+                {for cell in week.cells {
+                  <div {...scheduleCell(cell)}>
+                    {if !week.data.days[cell.index].outsideMonth {
+                      <div class="day">
+                        {week.data.days[cell.index].date.day}
+                        {if !everything && counts[cell.id] > 4 {
+                          <button
+                            type="button"
+                            class={buttonStyles["glaze-button"]}
+                            data-variant="ghost"
+                            data-size="xs"
+                            aria-expanded={open.includes(cell.id) ? "true" : "false"}
+                            aria-label={`All ${counts[cell.id]} events on day ${week.data.days[cell.index].date.day}`}
+                            onClick={() => { open := toggled(open, cell.id) }}
+                          >
+                            {open.includes(cell.id) ? "Less" : "+" + (counts[cell.id] - 4)}
+                          </button>
+                        }}
+                      </div>
+                    }}
+                    <div {...scheduleItems(cell)}>
+                      {for item in cell.items {
+                        <button {...scheduleItem(item)} {...popoverGroupTrigger(item.id)} data-tone={item.data.tone}>
+                          {item.data.title}
+                          <small>{item.data.time}, {item.data.place}</small>
+                        </button>
+                      }}
+                    </div>
+                  </div>
+                }}
+              </div>
+            }}
+          </ScheduleBody>
+        </ScheduleRoot>
+      </PopoverTriggerGroup>
+      <PopoverPopup side="right" align="start" sideOffset={6}>
+        <PopoverTitle>{event?.title}</PopoverTitle>
+        <PopoverDescription>{event?.time} at the {event?.place}</PopoverDescription>
+        <Badge>{event?.kindName}</Badge>
+      </PopoverPopup>
+    </PopoverRoot>
+  </div>
+}

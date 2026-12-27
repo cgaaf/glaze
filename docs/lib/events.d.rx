@@ -1,0 +1,23 @@
+export type Kind = { id: string; name: string; tone: string; color: string }
+export type TownEvent = { id: string; day: string; title: string; place: string; time: string; kind: string; kindName: string; tone: string }
+export type Room = { id: string; name: string }
+export type Slot = { id: string; day: number }
+export type Booking = { id: string; cell: string; room: string; title: string; time: string; tone: string }
+export pure fn allKinds(): Kind[]
+export pure fn makeEvents(weeks: object[], perDay: number | string): TownEvent[]
+export pure fn dayOf(event: TownEvent): string
+export pure fn dayKey(week: object, weekday: object): string
+export pure fn findEvents(events: TownEvent[], text: string, some: string[]): TownEvent[]
+export pure fn countByDay(events: TownEvent[]): { [day: string]: number }
+export pure fn firstOfDays(events: TownEvent[], few: number, open: string[]): TownEvent[]
+export pure fn toggled(list: string[], one: string): string[]
+export pure fn thisMonth(): string
+export pure fn toMonth(month: string): Temporal.PlainYearMonth
+export pure fn addMonths(month: string, months: number): string
+export pure fn monthName(month: string): string
+export fn meter(root: HTMLElement): void
+export pure fn makeRooms(): Room[]
+export pure fn makeDates(): Slot[]
+export pure fn makeBookings(): Booking[]
+export pure fn cellOf(booking: Booking): string
+export pure fn cellId(room: Room, date: Slot): string

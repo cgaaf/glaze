@@ -478,46 +478,72 @@ try {
   await longTree.getByRole("treeitem", { name: "Book 10000", exact: true }).waitFor();
   assert.ok((await longTree.getByRole("treeitem").count()) < 40);
   // Data table: a sort shows in the header and the rows, a selection in the select-all box, a page in the pages.
-  // A schedule renders what is in view, moves its items when they become compact, and shares one popover.
-  await visit("?component=schedule");
-  const shifts = demo.locator("[data-item]");
-  await shifts.first().waitFor();
-  assert.ok((await shifts.count()) < 200);
-  const line = shifts.first().locator("small");
-  assert.ok(await line.isVisible());
-  const tall = (await shifts.first().boundingBox()).height;
-  await demo.getByRole("switch", { name: "Compact" }).click();
-  await page.waitForFunction(
-    () => !document.getAnimations().some((a) => a.playState === "running"),
-  );
-  assert.equal(await line.isVisible(), false);
-  assert.ok((await shifts.first().boundingBox()).height < tall);
-  // Its tone is a color of the theme, though the demo's own <style> gives the item another class.
-  assert.notEqual(
-    ...(await Promise.all(
-      ["info", "warning"].map((tone) =>
-        demo
-          .locator(`[data-item][data-tone="${tone}"]`)
-          .first()
-          .evaluate((el) => getComputedStyle(el, "::before").backgroundColor),
-      ),
-    )),
-  );
-  await shifts.nth(1).click();
-  assert.equal(await page.locator(".glaze-popover-popup:popover-open").count(), 1);
-  await page.keyboard.press("Escape");
-  // Sideways, the names and the heading above them stay.
-  const people = page.locator("#demo-people .glaze-schedule-root");
-  const lefts = await people.evaluate((grid) => {
-    grid.scrollLeft = 60;
-    return [".glaze-schedule-header > *", '[role="rowheader"]'].map((part) =>
-      Math.round(
-        grid.querySelector(part).getBoundingClientRect().left - grid.getBoundingClientRect().left,
-      ),
+  {
+    // A schedule renders what is in view, moves its items when they become compact, and shares one popover.
+    await visit("?component=schedule");
+    const events = demo.locator("[data-item]");
+    await events.first().waitFor();
+    assert.ok((await events.count()) < 200);
+    const line = events.first().locator("small");
+    assert.ok(await line.isVisible());
+    const tall = (await events.first().boundingBox()).height;
+    await demo.getByRole("switch", { name: "Compact" }).click();
+    await page.waitForFunction(
+      () => !document.getAnimations().some((a) => a.playState === "running"),
     );
-  });
-  assert.ok((await people.evaluate((grid) => grid.scrollLeft)) > 0);
-  assert.deepEqual(lefts, [1, 1]);
+    assert.equal(await line.isVisible(), false);
+    assert.ok((await events.first().boundingBox()).height < tall);
+    // Its tone is a color of the theme, though the demo's own <style> gives the item another class.
+    assert.notEqual(
+      ...(await Promise.all(
+        ["info", "warning"].map((tone) =>
+          demo
+            .locator(`[data-item][data-tone="${tone}"]`)
+            .first()
+            .evaluate((el) => getComputedStyle(el, "::before").backgroundColor),
+        ),
+      )),
+    );
+    await events.nth(1).click();
+    assert.equal(await page.locator(".glaze-popover-popup:popover-open").count(), 1);
+    await page.keyboard.press("Escape");
+    // Sideways, the names and the heading above them stay.
+    const rooms = page.locator("#demo-rooms .glaze-schedule-root");
+    const lefts = await rooms.evaluate((grid) => {
+      grid.scrollLeft = 60;
+      return [".glaze-schedule-header > *", '[role="rowheader"]'].map((part) =>
+        Math.round(
+          grid.querySelector(part).getBoundingClientRect().left - grid.getBoundingClientRect().left,
+        ),
+      );
+    });
+    assert.ok((await rooms.evaluate((grid) => grid.scrollLeft)) > 0);
+    assert.deepEqual(lefts, [1, 1]);
+    // The whole calendar: thousands of events, of which few are in the page.
+    await visit("?page=calendar");
+    const calendar = page.locator(".calendar");
+    const total = async () =>
+      Number((await calendar.locator(".meter").textContent()).split(" ")[0].replace(",", ""));
+    const day = calendar
+      .locator("[data-items]")
+      .filter({ has: page.locator("[data-item]") })
+      .first();
+    await calendar.getByText("500 a day", { exact: true }).click();
+    const all = await total();
+    assert.ok(all > 10_000);
+    assert.equal(await day.locator("[data-item]").count(), 4);
+    await calendar.getByRole("button", { name: /^All \d+ events on day 1$/ }).click();
+    assert.ok((await day.locator("[data-item]").count()) > 10);
+    await calendar.getByText("Expand all days", { exact: true }).click();
+    assert.ok((await calendar.locator("[data-item]").count()) < 400);
+    await calendar.getByRole("button", { name: "Music" }).click();
+    await calendar.getByRole("searchbox").fill("jazz");
+    assert.ok((await total()) < all / 10);
+    assert.match(await day.locator("[data-item]").first().textContent(), /jazz/i);
+    const month = await calendar.getByRole("heading").textContent();
+    await calendar.getByRole("button", { name: "Next month" }).click();
+    assert.notEqual(await calendar.getByRole("heading").textContent(), month);
+  }
   await visit("?component=data-table");
   const orderCells = () =>
     demo.locator("tbody tr th").evaluateAll((cells) => cells.map((c) => c.textContent));

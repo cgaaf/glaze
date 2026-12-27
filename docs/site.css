@@ -911,6 +911,9 @@ pre {
 .example-stage {
   margin-top: 1.65rem;
 }
+.wide-example .example-stage .demo {
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
 .stage-title {
   justify-content: flex-start;
   gap: 0.5rem;
