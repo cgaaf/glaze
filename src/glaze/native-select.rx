@@ -6,15 +6,17 @@ styles = <style>
   @layer glaze.parts {
     .glaze-native-select {
       position: relative;
-      display: block;
-      width: var(--native-select-width, 17rem);
+      /* As wide as this on its own. As the control of a field, it fills the field like an Input. */
+      display: inline-block;
+      width: var(--native-select-width, auto);
+      min-width: min(var(--native-select-width, 17rem), 100%);
       max-width: 100%;
       font-size: var(--text-sm);
 
       &[data-size="sm"] {
         --control-height: var(--control-height-sm);
         --control-padding: var(--control-padding-sm);
-        width: var(--native-select-width, fit-content);
+        min-width: 0;
       }
     }
     .glaze-native-select-control {
