@@ -17,7 +17,6 @@ const additions = {
   "alert-dialog": ["AlertDialogFooter"],
   drawer: ["DrawerFooter"],
   popover: ["PopoverFooter"],
-  input: ["Textarea"],
   table: ["TableRoot"],
 };
 let count = 0;

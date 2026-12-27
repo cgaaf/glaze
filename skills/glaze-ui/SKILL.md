@@ -29,7 +29,6 @@ ReactiveScript 0.4: trust the copied source over memory.
 | `InputGroup`                                                                                                                  | `input-group.rx`                  | Wraps a Combobox or Autocomplete input with its trigger or clear button.                 |
 | `SegmentedControlRoot`, `SegmentedControlItem`                                                                                | `segmented-control.rx`            | A radio group drawn as a segmented track. It picks a value; to switch panels, use Tabs.  |
 | `DialogFooter`, `AlertDialogFooter`, `DrawerFooter`, `PopoverFooter`                                                          | In each family's file             | The row of actions that ends a popup.                                                    |
-| `Textarea`                                                                                                                    | `input.rx`                        | A multi-line text field that grows with its content.                                     |
 | `AlertRoot`, `AlertTitle`, `AlertDescription`, `AlertActions`                                                                 | `alert.rx`                        | A notice in the page, by `tone`. Warnings and failures are announced.                    |
 | `Badge`                                                                                                                       | `badge.rx`                        | A short label for a state, by `tone` and `variant`.                                      |
 | `Spinner`, `Skeleton`                                                                                                         | `spinner.rx`, `skeleton.rx`       | Waiting. `label` announces it; without one they are silent decoration.                   |
@@ -187,6 +186,9 @@ The same few rules hold in every family. Match them in the markup you write arou
   be, so nothing moves when the answer comes.
 - `AlertRoot` is for a failure or a limit where it happened, with its retry in `AlertActions`. For an answer that is
   needed before going on, use AlertDialog; for a passing confirmation, Toast.
+- `NativeSelect` is the browser's select in a box: `class` and `style` go on the box, `size="sm"` fits it to a row. Use it
+  for a short list of plain words, and `Select` or `Combobox` for options with pictures, search or loading. For its
+  options write plain `<option>` and `<optgroup>`.
 - Set the heading a `CardTitle` or `SectionTitle` renders with `level`, to fit the page's outline.
 
 ## AI and voice

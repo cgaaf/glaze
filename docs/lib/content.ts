@@ -10,7 +10,7 @@ import finishAttribute from "../snippets/finish.css.txt?highlighted";
 export const families: Record<string, { name: string; description: string }> = catalog;
 export const groups: Record<string, string[]> = {
   "Inputs & forms":
-    "button checkbox checkbox-group combobox autocomplete field fieldset file-upload form input listbox number-field otp-field radio search-field segmented-control select slider switch tags-input toggle toggle-group tree".split(
+    "button checkbox checkbox-group combobox autocomplete field fieldset file-upload form input listbox native-select number-field otp-field radio search-field segmented-control select slider switch tags-input textarea toggle toggle-group tree".split(
       " ",
     ),
   Navigation:

@@ -1,5 +1,5 @@
 import { Icon } from "../../../src/glaze/icon.rx"
-import { Textarea } from "../../../src/glaze/input.rx"
+import { Textarea } from "../../../src/glaze/textarea.rx"
 import { DialogRoot, DialogTrigger, DialogPopup, DialogTitle, DialogClose } from "../../../src/glaze/dialog.rx"
 
 export default component DialogNonModal() {

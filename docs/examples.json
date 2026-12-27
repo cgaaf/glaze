@@ -294,11 +294,6 @@
       "id": "controlled",
       "title": "Counting characters",
       "description": "Edit the short bio. Its character count and Clear button read and write the same value."
-    },
-    {
-      "id": "textarea",
-      "title": "Writing several lines",
-      "description": "Type a few lines. The field starts three lines tall and grows with the text, then scrolls."
     }
   ],
   "listbox": [
@@ -823,5 +818,19 @@
     }
   ],
   "spinner": [],
-  "text-link": []
+  "text-link": [],
+  "native-select": [
+    {
+      "id": "rows",
+      "title": "Choosing in a row",
+      "description": "At `size=\"sm\"` the select fits a row or a toolbar, and is as wide as its options."
+    }
+  ],
+  "textarea": [
+    {
+      "id": "submit",
+      "title": "Sending with Enter",
+      "description": "Type a message and press Enter. Shift and Enter starts a new line, and the field shrinks back once the message is sent."
+    }
+  ]
 }

@@ -282,5 +282,13 @@
   "text-link": {
     "name": "Text Link",
     "description": "A link on its own or in a sentence."
+  },
+  "native-select": {
+    "name": "Native Select",
+    "description": "The browser’s own select, in the theme’s colors."
+  },
+  "textarea": {
+    "name": "Textarea",
+    "description": "A text field for several lines, which grows with what is typed."
   }
 }
