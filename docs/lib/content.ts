@@ -12,7 +12,7 @@ import adjustPart from "../snippets/adjust-part.css.txt?highlighted";
 export const families: Record<string, { name: string; description: string }> = catalog;
 export const groups: Record<string, string[]> = {
   "Inputs & forms":
-    "button checkbox checkbox-group color-picker combobox autocomplete field fieldset file-upload form image-cropper input listbox native-select number-field otp-field password-input radio rating search-field segmented-control select slider switch tags-input textarea token-input toggle toggle-group tree".split(
+    "button checkbox checkbox-group color-picker combobox autocomplete field fieldset file-upload form image-cropper input listbox native-select number-field otp-field password-input question radio rating scale search-field segmented-control select slider switch tags-input textarea token-input toggle toggle-group tree".split(
       " ",
     ),
   Navigation:
@@ -28,7 +28,7 @@ export const groups: Record<string, string[]> = {
       " ",
     ),
   "Display & layout":
-    "alert avatar badge card carousel data-table description-list empty item meter page-header progress scroll-area section separator skeleton sortable spinner splitter table timeline toast waterfall".split(
+    "alert avatar badge bar-list card carousel chart data-table description-list empty item meter page-header progress scroll-area section separator share-bar skeleton sortable spinner splitter stat table timeline toast waterfall".split(
       " ",
     ),
   "AI & voice": "thinking-orb voice-glow voice-ring".split(" "),
@@ -152,6 +152,8 @@ export function theming() {
       "--primary, --primary-foreground": "Selected controls and primary actions.",
       "--accent, --accent-foreground":
         "A second hue for status and secondary marks: a meter, today in a calendar. Defaults to the primary.",
+      "--chart-1 … --chart-6, --chart-ramp":
+        "The colors of a chart’s series, in their order, and the hue of a bar that shows an amount or a scale.",
       "--glow-1, --glow-2, --glow-3":
         "The hues of the thinking orb, the voice ring and glow, and the wash. They default to the primary and the accent.",
       "--tint, --tint-strength":

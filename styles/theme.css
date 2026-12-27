@@ -118,6 +118,17 @@
     --warning-foreground: light-dark(white, #3a2606);
     --info: light-dark(#2f55b8, #a9c0ff);
     --info-foreground: light-dark(white, #14244f);
+    /* The series of a chart, in this order. Two that are neighbors are told apart with any color vision, on the card in
+       both modes, and so from whichever a palette starts. There is no seventh: put the rest together as "Other". */
+    --chart-1: light-dark(#257de0, #338ced);
+    --chart-2: light-dark(#f47230, #e76624);
+    --chart-3: light-dark(#00b894, #00a888);
+    --chart-4: light-dark(#f2a600, #d28e05);
+    --chart-5: light-dark(#ee7fac, #e24d8b);
+    --chart-6: light-dark(#008a17, #0aac23);
+    /* The hue of a scale, whose steps go from light to dark: the parts of a ShareBar. A palette
+       whose first color is pale takes a darker one here, so that the lightest step can still be seen. */
+    --chart-ramp: var(--chart-1);
   }
   :root:not([data-glaze-theme]),
   [data-glaze-theme="porcelain"] {
@@ -136,6 +147,12 @@
     --glow-1: light-dark(#2f9a72, #7fe0b0);
     --glow-2: light-dark(#d09a2c, #f3cf85);
     --glow-3: light-dark(#2a8f9a, #7fd6de);
+    --chart-1: light-dark(#008a17, #0aac23);
+    --chart-2: light-dark(#6a4ce2, #9887ef);
+    --chart-3: light-dark(#ec4647, #eb6263);
+    --chart-4: light-dark(#257de0, #338ced);
+    --chart-5: light-dark(#f47230, #e76624);
+    --chart-6: light-dark(#00b894, #00a888);
   }
   [data-glaze-theme="terracotta"] {
     --primary: light-dark(#9c4a34, #f1ae94);
@@ -145,6 +162,13 @@
     --glow-1: light-dark(#d4603c, #ff9d7a);
     --glow-2: light-dark(#dc9a34, #f6c979);
     --glow-3: light-dark(#1f8f84, #7fdccf);
+    --chart-1: light-dark(#f47230, #e76624);
+    --chart-2: light-dark(#00b894, #00a888);
+    --chart-3: light-dark(#f2a600, #d28e05);
+    --chart-4: light-dark(#ee7fac, #e24d8b);
+    --chart-5: light-dark(#008a17, #0aac23);
+    --chart-6: light-dark(#6a4ce2, #9887ef);
+    --chart-ramp: light-dark(#c55a25, #e76624);
   }
   [data-glaze-theme="cobalt"] {
     --primary: light-dark(#3e569c, #aebff7);
@@ -163,6 +187,13 @@
     --glow-1: light-dark(#12999c, #6fe0dc);
     --glow-2: light-dark(#cf6c35, #f6b18a);
     --glow-3: light-dark(#5a4fb0, #b9b0f5);
+    --chart-1: light-dark(#00b894, #00a888);
+    --chart-2: light-dark(#f2a600, #d28e05);
+    --chart-3: light-dark(#ee7fac, #e24d8b);
+    --chart-4: light-dark(#008a17, #0aac23);
+    --chart-5: light-dark(#6a4ce2, #9887ef);
+    --chart-6: light-dark(#ec4647, #eb6263);
+    --chart-ramp: light-dark(#009476, #00a888);
   }
   [data-glaze-theme="oxblood"] {
     --primary: light-dark(#8a1f2d, #f3a3a8);
@@ -172,6 +203,13 @@
     --glow-1: light-dark(#c8324a, #ff8e98);
     --glow-2: light-dark(#dc7636, #ffbe8f);
     --glow-3: light-dark(#7d4bb0, #cfaaf5);
+    --chart-1: light-dark(#ec4647, #eb6263);
+    --chart-2: light-dark(#257de0, #338ced);
+    --chart-3: light-dark(#f47230, #e76624);
+    --chart-4: light-dark(#00b894, #00a888);
+    --chart-5: light-dark(#f2a600, #d28e05);
+    --chart-6: light-dark(#ee7fac, #e24d8b);
+    --chart-ramp: light-dark(#be3737, #eb6263);
   }
   [data-glaze-theme="majolica"] {
     --primary: light-dark(#1f4fb3, #9fbcff);

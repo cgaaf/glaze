@@ -1,0 +1,32 @@
+import { Button } from "../../src/glaze/button.rx"
+import { FieldRoot, FieldLabel } from "../../src/glaze/field.rx"
+import { QuestionRoot, QuestionChoice, QuestionControl, QuestionLabel, QuestionRuleOut, QuestionVerdict } from "../../src/glaze/question.rx"
+
+export default component Example() {
+  source chosen: string[] := []
+  source checked: boolean := false
+  action check() { checked := true }
+  action restart() { checked := false; chosen := [] }
+  <style>
+    .action {
+      justify-self: start;
+      margin-top: var(--spacing);
+    }
+  </style>
+  <FieldRoot style="inline-size: min(100%, 26rem)">
+    <FieldLabel>Which metal is liquid at room temperature?</FieldLabel>
+    <QuestionRoot marks="letters" value={chosen} onValueChange={(next) => { chosen := next }} answer={checked ? ["Mercury"] : undefined}>
+      {for text in ["Tin", "Mercury", "Zinc", "Lead"] {
+        <QuestionChoice value={text}>
+          <QuestionControl />
+          <QuestionLabel>{text}</QuestionLabel>
+          <QuestionVerdict />
+          <QuestionRuleOut />
+        </QuestionChoice>
+      }}
+    </QuestionRoot>
+    <div class="action">
+      {if checked { <Button variant="outline" onClick={restart}>Try again</Button> } else { <Button disabled={chosen.length == 0} onClick={check}>Check answer</Button> }}
+    </div>
+  </FieldRoot>
+}

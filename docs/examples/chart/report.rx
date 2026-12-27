@@ -1,0 +1,165 @@
+import { AlertRoot, AlertTitle, AlertDescription } from "../../../src/glaze/alert.rx"
+import { BarListRoot, BarListItem } from "../../../src/glaze/bar-list.rx"
+import { CardRoot, CardHeader, CardTitle, CardDescription, CardContent } from "../../../src/glaze/card.rx"
+import { ChartRoot, ChartPlot, ChartGrid, ChartYAxis, ChartXAxis, ChartLine, ChartArea, ChartDot, ChartCursor, ChartTooltip, ChartSlider, ChartTable, ChartLegend } from "../../../src/glaze/chart.rx"
+import { SegmentedControlRoot, SegmentedControlItem } from "../../../src/glaze/segmented-control.rx"
+import { ShareBar, ShareBarLegend } from "../../../src/glaze/share-bar.rx"
+import { StatRoot, StatItem, StatLabel, StatValue, StatNote } from "../../../src/glaze/stat.rx"
+import { few, monthNames, reportOf } from "../../lib/answers.js"
+
+export default component Report() {
+  source group := "everyone"
+  report = reportOf(group)
+  found = report.found
+  <style>
+    .report {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--form-gap);
+      width: 100%;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(var(--spacing) * 3);
+    }
+    .title {
+      margin: 0;
+      font-size: var(--text-base);
+      font-weight: var(--weight-semibold);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+      gap: var(--form-gap);
+    }
+    .rows {
+      display: grid;
+      gap: calc(var(--spacing) * 4);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+      > :global(ul) {
+        grid-column: 1 / -1;
+      }
+    }
+    .quiet {
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+    .said {
+      display: grid;
+      gap: calc(var(--spacing) * 4);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .quote {
+      margin: 0;
+      padding-inline-start: calc(var(--spacing) * 3);
+      border-inline-start: 2px solid var(--border);
+    }
+  </style>
+  <div class="report">
+    <div class="bar">
+      <h3 class="title">Harbor festival, what people said</h3>
+      <SegmentedControlRoot aria-label="Answers from" value={group} onValueChange={(next) => { group := next }}>
+        <SegmentedControlItem value="everyone">Everyone</SegmentedControlItem>
+        <SegmentedControlItem value="locals">Locals</SegmentedControlItem>
+        <SegmentedControlItem value="clubs">Rowing clubs</SegmentedControlItem>
+      </SegmentedControlRoot>
+    </div>
+    {if found == undefined {
+      <AlertRoot tone="info">
+        <AlertTitle>Too few answers to show</AlertTitle>
+        <AlertDescription>{report.answers} of {report.asked} people answered. The figures appear from {few()} answers on, so that nobody can tell who said what.</AlertDescription>
+      </AlertRoot>
+    } else {
+      <StatRoot>
+        <StatItem>
+          <StatLabel>Answers</StatLabel>
+          <StatValue>{report.answers}</StatValue>
+          <StatNote>of {report.asked} who were asked</StatNote>
+        </StatItem>
+        <StatItem>
+          <StatLabel>Average rating</StatLabel>
+          <StatValue>{found.average.toFixed(1)}</StatValue>
+          <StatNote tone={found.change > 0.05 ? "success" : "default"}>{found.change > 0.05 ? `↑ ${found.change.toFixed(1)} since last year` : "The same as last year"}</StatNote>
+        </StatItem>
+        <StatItem>
+          <StatLabel>Would come again</StatLabel>
+          <StatValue>{found.again.toLocaleString("en-US", { style: "percent" })}</StatValue>
+          <StatNote>of those who answered</StatNote>
+        </StatItem>
+      </StatRoot>
+      <CardRoot>
+        <CardHeader>
+          <CardTitle>Tickets</CardTitle>
+          <CardDescription>By the month they were booked</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ChartRoot aria-label="Tickets by month" labels={monthNames()} series={[{ key: "now", label: "This year", values: found.now }, { key: "before", label: "Last year", values: found.before, color: "var(--muted-foreground)" }]}>
+            <ChartLegend />
+            <ChartPlot>
+              <ChartGrid />
+              <ChartYAxis />
+              <ChartCursor variant="line" />
+              <ChartArea series="now" />
+              <ChartLine series="before" />
+              <ChartLine series="now" />
+              <ChartDot series="before" />
+              <ChartDot series="now" />
+              <ChartTooltip />
+              <ChartSlider />
+            </ChartPlot>
+            <ChartXAxis />
+            <div class="glaze-sr-only"><ChartTable /></div>
+          </ChartRoot>
+        </CardContent>
+      </CardRoot>
+      <div class="cards">
+        <CardRoot>
+          <CardHeader>
+            <CardTitle>How was it?</CardTitle>
+            <CardDescription>From 1, poor, to 5, excellent, with the average</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div class="rows">
+              {for each in found.rated {
+                <div class="row">
+                  <span>{each.name} <span class="quiet">{each.total}</span></span>
+                  <b>{each.average.toFixed(1)}</b>
+                  <ShareBar parts={each.parts} aria-label={each.name} />
+                </div>
+              }}
+              <ShareBarLegend parts={found.rated[0].parts} />
+            </div>
+          </CardContent>
+        </CardRoot>
+        <CardRoot>
+          <CardHeader>
+            <CardTitle>What would you like next year?</CardTitle>
+            <CardDescription>People could choose more than one</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <BarListRoot>
+              {for each in found.want { <BarListItem share={each.count / report.answers} detail={`${each.count}`}>{each.text}</BarListItem> }}
+            </BarListRoot>
+          </CardContent>
+        </CardRoot>
+      </div>
+      <CardRoot>
+        <CardHeader><CardTitle>In their words</CardTitle></CardHeader>
+        <CardContent>
+          <ul class="said">
+            {for text in found.said { <li><blockquote class="quote">{text}</blockquote></li> }}
+          </ul>
+        </CardContent>
+      </CardRoot>
+    }}
+  </div>
+}

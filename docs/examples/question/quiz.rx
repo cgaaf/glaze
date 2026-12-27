@@ -1,0 +1,119 @@
+import { matchesAnswer } from "../../../src/bisque/functions.js"
+import { Badge } from "../../../src/glaze/badge.rx"
+import { BarListRoot, BarListItem } from "../../../src/glaze/bar-list.rx"
+import { Button } from "../../../src/glaze/button.rx"
+import { CardRoot, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "../../../src/glaze/card.rx"
+import { FieldRoot, FieldLabel } from "../../../src/glaze/field.rx"
+import { ProgressRoot, ProgressTrack, ProgressIndicator } from "../../../src/glaze/progress.rx"
+import { QuestionRoot, QuestionChoice, QuestionControl, QuestionLabel, QuestionRuleOut, QuestionVerdict } from "../../../src/glaze/question.rx"
+import { quizQuestions, quizTopics } from "../../lib/quiz.js"
+
+type Answer = { id: string; chosen: string[]; checked: boolean }
+
+// One question at a time. The answers are kept by question, so going back shows what was answered.
+export default component Quiz() {
+  questions = quizQuestions()
+  source at := 0
+  source answers: Answer[] | undefined := undefined
+  source done: boolean := false
+  current = questions[at]
+  given = answers?.find((each) => each.id == current.id)
+  chosen = given?.chosen ?? []
+  isChecked = given?.checked ?? false
+  isRight = matchesAnswer(chosen, current.answer)
+  right = questions.filter((each) => matchesAnswer(answers?.find((one) => one.id == each.id)?.chosen ?? [], each.answer))
+  action keep(next: string[], checked: boolean) { answers := [...(answers ?? []).filter((each) => each.id != current.id), { id: current.id, chosen: next, checked: checked }] }
+  action choose(next: string[]) { keep(next, false) }
+  action check() { keep(chosen, true) }
+  action next() { if (at < questions.length - 1) { at := at + 1 } else { done := true } }
+  action back() { at := at - 1 }
+  action review() { at := 0; done := false }
+  action restart() { at := 0; answers := undefined; done := false }
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .question {
+      font-size: var(--text-base);
+      line-height: var(--leading-base);
+    }
+    .why {
+      min-height: calc(var(--text-sm) * var(--leading-sm) * 2);
+      margin: 0;
+      color: var(--muted-foreground);
+    }
+    .back {
+      margin-inline-end: auto;
+    }
+    .score {
+      margin: 0;
+      font-size: 2.5rem;
+      line-height: 1;
+      font-weight: var(--weight-semibold);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .of {
+      color: var(--muted-foreground);
+      font-size: var(--text-base);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+  </style>
+  <CardRoot style="inline-size: min(100%, 36rem)">
+    {if done {
+      <CardHeader>
+        <CardTitle>Your score</CardTitle>
+        <CardDescription>{right.length == questions.length ? "All of them. Nothing to look up." : "Go back through it to see what the others were."}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div class="stack">
+          <p class="score" role="status">{right.length} <span class="of">of {questions.length}</span></p>
+          <BarListRoot aria-label="By topic">
+            {for topic in quizTopics() {
+              all = questions.filter((each) => each.topic == topic)
+              good = right.filter((each) => each.topic == topic).length
+              <BarListItem share={good / all.length} value={`${good} of ${all.length}`}>{topic}</BarListItem>
+            }}
+          </BarListRoot>
+        </div>
+      </CardContent>
+      <CardFooter>
+        <Button variant="ghost" onClick={review}>Look through it</Button>
+        <Button onClick={restart}>Start again</Button>
+      </CardFooter>
+    } else {
+      <CardHeader>
+        <CardTitle>Tuesday pub quiz</CardTitle>
+        <CardDescription>Question {at + 1} of {questions.length}</CardDescription>
+        <CardAction><Badge>{current.topic}</Badge></CardAction>
+      </CardHeader>
+      <CardContent>
+        <div class="stack">
+          <ProgressRoot aria-label="Progress" value={(answers ?? []).filter((each) => each.checked).length} max={questions.length}><ProgressTrack><ProgressIndicator /></ProgressTrack></ProgressRoot>
+          {for question in [current] {
+            <FieldRoot>
+              <FieldLabel><span class="question">{question.text}</span></FieldLabel>
+              <QuestionRoot marks="letters" multiple={question.answer.length > 1} value={chosen} onValueChange={choose} answer={isChecked ? question.answer : undefined}>
+                {for choice in question.choices {
+                  <QuestionChoice value={choice}>
+                    <QuestionControl />
+                    <QuestionLabel>{choice}</QuestionLabel>
+                    <QuestionVerdict />
+                    <QuestionRuleOut />
+                  </QuestionChoice>
+                }}
+              </QuestionRoot>
+            </FieldRoot>
+          }}
+          <p class="why" role="status">{if isChecked { <b>{isRight ? "Right." : "Not quite."}</b> {" "}{current.why} }}</p>
+        </div>
+      </CardContent>
+      <CardFooter>
+        {if at > 0 { <div class="back"><Button variant="ghost" onClick={back}>Back</Button></div> }}
+        {if isChecked { <Button onClick={next}>{at == questions.length - 1 ? "See your score" : "Next question"}</Button> } else { <Button disabled={chosen.length == 0} onClick={check}>Check answer</Button> }}
+      </CardFooter>
+    }}
+  </CardRoot>
+}

@@ -1,0 +1,13 @@
+import { BarListRoot, BarListItem } from "../../src/glaze/bar-list.rx"
+
+export default component Example() {
+  answers = [
+    { text: "Live music", count: 86 },
+    { text: "A longer route", count: 41 },
+    { text: "More places to sit along the way", count: 27 },
+    { text: "Something else", count: 9 },
+  ]
+  <BarListRoot aria-label="What 124 people would like next year" style="inline-size: min(100%, 28rem)">
+    {for each in answers { <BarListItem share={each.count / 124} detail={`${each.count}`}>{each.text}</BarListItem> }}
+  </BarListRoot>
+}

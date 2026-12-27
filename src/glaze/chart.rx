@@ -1,0 +1,286 @@
+import {
+  ChartRoot as BaseChartRoot,
+  ChartPlot as BaseChartPlot,
+  ChartGrid as BaseChartGrid,
+  ChartYAxis as BaseChartYAxis,
+  ChartXAxis as BaseChartXAxis,
+  ChartLine as BaseChartLine,
+  ChartArea as BaseChartArea,
+  ChartDot as BaseChartDot,
+  ChartColumns as BaseChartColumns,
+  ChartCursor as BaseChartCursor,
+  ChartTooltip as BaseChartTooltip,
+  ChartSlider as BaseChartSlider,
+  ChartTable as BaseChartTable,
+  chart,
+} from "../bisque/chart/chart.rx"
+import { isEmptyView } from "../bisque/functions.js"
+import { ListProps } from "../bisque/types.rx"
+
+styles = <style>
+  @layer glaze {
+    /* The numbers of the axis are beside the plot, and the labels line up with it. */
+    .glaze-chart-root {
+      min-width: 0;
+      padding-inline-start: var(--chart-axis-width, 2.5rem);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
+    .glaze-chart-plot {
+      height: var(--chart-height, 14rem);
+      /* Half a line above for the highest number. */
+      margin-top: calc(var(--spacing) * 2);
+      &:global(:has(:focus-visible)) {
+        border-radius: var(--radius-mark);
+        outline: var(--ring-width) solid var(--ring);
+        outline-offset: calc(var(--ring-offset) * 2);
+      }
+    }
+    .glaze-chart-grid {
+      border-bottom: var(--border-width) solid color-mix(in oklab, var(--border) 60%, transparent);
+      &[data-zero] {
+        border-color: var(--input);
+      }
+    }
+    .glaze-chart-y-axis,
+    .glaze-chart-x-axis {
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+    .glaze-chart-y-axis {
+      position: absolute;
+      inset-block: 0;
+      right: 100%;
+      width: var(--chart-axis-width, 2.5rem);
+      > :global(span) {
+        right: calc(var(--spacing) * 2);
+        translate: 0 50%;
+      }
+    }
+    .glaze-chart-x-axis {
+      margin-top: calc(var(--spacing) * 2);
+      text-align: center;
+      > :global(span) {
+        display: flex;
+        justify-content: center;
+        white-space: nowrap;
+      }
+      > :global([data-active]) {
+        color: var(--foreground);
+      }
+    }
+    .glaze-chart-line {
+      stroke: var(--chart-color);
+      stroke-width: var(--ring-width);
+    }
+    .glaze-chart-area {
+      fill: var(--chart-color);
+      opacity: 0.12;
+    }
+    /* Drawn from left to right as it appears. The room around it is for the ends of the line. */
+    .glaze-chart-line,
+    .glaze-chart-area {
+      clip-path: inset(-1rem);
+      transition: clip-path calc(var(--duration-slow) * 2) var(--ease-enter);
+      @starting-style {
+        clip-path: inset(-1rem 100% -1rem -1rem);
+      }
+    }
+    /* The ring is what is behind the chart, so that a dot stands out from a line that crosses it. */
+    .glaze-chart-dot {
+      box-sizing: content-box;
+      width: calc(var(--spacing) * 2);
+      height: calc(var(--spacing) * 2);
+      border: 2px solid var(--chart-surface, var(--card));
+      border-radius: var(--radius-full);
+      background-color: var(--chart-color);
+    }
+    .glaze-chart-columns {
+      grid-auto-columns: minmax(0, var(--chart-bar-width, 1.25rem));
+      justify-content: center;
+      column-gap: 2px;
+      padding-inline: calc(var(--spacing) * 0.5);
+      clip-path: inset(0);
+      transition: clip-path calc(var(--duration-slow) * 2) var(--ease-enter);
+      @starting-style {
+        clip-path: inset(100% 0 0);
+      }
+      > :global(span) {
+        background-color: var(--chart-color);
+        background-clip: padding-box;
+      }
+      > :global([data-outer]) {
+        border-radius: var(--radius-mark) var(--radius-mark) 0 0;
+      }
+      > :global([data-outer][data-negative]) {
+        border-radius: 0 0 var(--radius-mark) var(--radius-mark);
+      }
+      /* The parts of a stack are parted by a line of what is behind them. */
+      > :global(span:not([data-outer])) {
+        border-top: 2px solid transparent;
+      }
+      > :global([data-negative]:not([data-outer])) {
+        border-top: 0;
+        border-bottom: 2px solid transparent;
+      }
+    }
+    /* A band behind columns, and with `variant="line"` a hairline for lines. */
+    .glaze-chart-cursor {
+      background-color: color-mix(in oklab, var(--muted) 70%, transparent);
+      &[data-variant="line"] {
+        background: linear-gradient(var(--input), var(--input)) center / var(--border-width) 100% no-repeat;
+      }
+    }
+    .glaze-chart-tooltip {
+      z-index: 1;
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      align-items: center;
+      gap: var(--spacing) calc(var(--spacing) * 2);
+      margin-inline: calc(var(--spacing) * 3);
+      padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+      white-space: nowrap;
+    }
+    .glaze-chart-when {
+      grid-column: 1 / -1;
+      color: var(--muted-foreground);
+    }
+    .glaze-chart-value {
+      font-weight: var(--weight-semibold);
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+    }
+    .glaze-chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing) calc(var(--spacing) * 4);
+      margin: 0;
+      padding: 0;
+      color: var(--foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      list-style: none;
+      > :global(li) {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 1.5);
+      }
+    }
+    .glaze-chart-key {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 0.1875rem;
+      background-color: var(--chart-color);
+    }
+    .glaze-chart-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-variant-numeric: tabular-nums;
+      :global(:is(th, td)) {
+        padding: calc(var(--spacing) * 1.5) var(--cell-padding);
+        border-bottom: var(--border-width) solid var(--border);
+        font-weight: inherit;
+        text-align: end;
+        &:first-child {
+          padding-inline-start: 0;
+          text-align: start;
+        }
+      }
+      :global(thead) {
+        color: var(--muted-foreground);
+      }
+    }
+    @media (forced-colors: active) {
+      .glaze-chart-line,
+      .glaze-chart-area,
+      .glaze-chart-dot,
+      .glaze-chart-key,
+      .glaze-chart-columns,
+      .glaze-chart-cursor {
+        forced-color-adjust: none;
+      }
+    }
+  }
+</style>
+
+// A series without a color takes the theme's, by its place: `--chart-1` to `--chart-6`, and then the muted text's.
+export component ChartRoot(props: Parameters<typeof BaseChartRoot>[0]) {
+  series = props.series.map((each, index) => ({ ...each, color: each.color ?? `var(--chart-${index + 1}, var(--muted-foreground))` }))
+  <BaseChartRoot {...props} series={series} class={[styles["glaze-chart-root"], props.class]}>{props.children}</BaseChartRoot>
+}
+
+export component ChartPlot(props: Parameters<typeof BaseChartPlot>[0]) {
+  <BaseChartPlot {...props} class={[styles["glaze-chart-plot"], props.class]}>{props.children}</BaseChartPlot>
+}
+
+export component ChartGrid(props: Parameters<typeof BaseChartGrid>[0]) {
+  <BaseChartGrid {...props} class={[styles["glaze-chart-grid"], props.class]} />
+}
+
+export component ChartYAxis(props: Parameters<typeof BaseChartYAxis>[0]) {
+  <BaseChartYAxis {...props} class={[styles["glaze-chart-y-axis"], props.class]} />
+}
+
+export component ChartXAxis(props: Parameters<typeof BaseChartXAxis>[0]) {
+  <BaseChartXAxis {...props} class={[styles["glaze-chart-x-axis"], props.class]} />
+}
+
+export component ChartLine(props: Parameters<typeof BaseChartLine>[0]) {
+  <BaseChartLine {...props} class={[styles["glaze-chart-line"], props.class]} />
+}
+
+export component ChartArea(props: Parameters<typeof BaseChartArea>[0]) {
+  <BaseChartArea {...props} class={[styles["glaze-chart-area"], props.class]} />
+}
+
+export component ChartDot(props: Parameters<typeof BaseChartDot>[0]) {
+  <BaseChartDot {...props} class={[styles["glaze-chart-dot"], props.class]} />
+}
+
+export component ChartColumns(props: Parameters<typeof BaseChartColumns>[0]) {
+  <BaseChartColumns {...props} class={[styles["glaze-chart-columns"], props.class]} />
+}
+
+export type ChartCursorProps = {
+  // A band behind columns, or a hairline for lines. Put it before the marks.
+  variant?: "band" | "line"
+} & Parameters<typeof BaseChartCursor>[0]
+
+export component ChartCursor({ variant = "band", ...rest }: ChartCursorProps) {
+  <BaseChartCursor {...rest} class={[styles["glaze-chart-cursor"], rest.class]} data-variant={variant} />
+}
+
+component Reading() {
+  c = use chart
+  <span class={styles["glaze-chart-when"]}>{c.reading?.label}</span>
+  {for item in c.reading?.items ?? [] {
+    <span class={styles["glaze-chart-key"]} style={{ "--chart-color": item.color }}></span>
+    <span class={styles["glaze-chart-value"]}>{item.text}</span>
+    <span>{item.label}</span>
+  }}
+}
+
+// Says the label and the value of each series, unless it is given children.
+export component ChartTooltip(props: Parameters<typeof BaseChartTooltip>[0]) {
+  <BaseChartTooltip {...props} class={["glaze-floating", styles["glaze-chart-tooltip"], props.class]}>
+    {if isEmptyView(props.children) { <Reading /> } else { {props.children} }}
+  </BaseChartTooltip>
+}
+
+export component ChartSlider(props: Parameters<typeof BaseChartSlider>[0]) {
+  <BaseChartSlider {...props} class={["glaze-chart-slider", props.class]} />
+}
+
+export component ChartTable(props: Parameters<typeof BaseChartTable>[0]) {
+  <BaseChartTable {...props} class={[styles["glaze-chart-table"], props.class]} />
+}
+
+// What the colors mean: a list of the chart's series. Leave it away with one series, whose name is the chart's title.
+export component ChartLegend(props: Omit<ListProps, "children">) {
+  c = use chart
+  <ul {...props} class={[styles["glaze-chart-legend"], props.class]}>
+    {for each in c.series { <li><span class={styles["glaze-chart-key"]} style={{ "--chart-color": each.color }}></span>{each.label}</li> }}
+  </ul>
+}

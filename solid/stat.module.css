@@ -1,0 +1,67 @@
+/* Generated from src/glaze/stat.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-stat-root {
+  composes: glaze-stat-root from global;
+}
+.glaze-stat-item {
+  composes: glaze-stat-item from global;
+}
+.glaze-stat-label {
+  composes: glaze-stat-label from global;
+}
+.glaze-stat-value {
+  composes: glaze-stat-value from global;
+}
+.glaze-stat-note {
+  composes: glaze-stat-note from global;
+}
+
+@layer glaze {
+  /* As many beside each other as fit. Each draws a line at its start and its top, and the panel cuts off those at its
+     edges. */
+  .glaze-stat-root {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--stat-width, 10rem)), 1fr));
+    min-width: 0;
+    margin: 0;
+  }
+  .glaze-stat-item {
+    display: grid;
+    align-content: start;
+    gap: calc(var(--spacing) * 0.5);
+    min-width: 0;
+    margin-block-start: calc(-1 * var(--border-width));
+    margin-inline-start: calc(-1 * var(--border-width));
+    padding: calc(var(--spacing) * 3.5) var(--panel-padding);
+    border-block-start: var(--border-width) solid var(--border);
+    border-inline-start: var(--border-width) solid var(--border);
+  }
+  .glaze-stat-label {
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .glaze-stat-value {
+    margin: 0;
+    font-size: var(--stat-size, 1.75rem);
+    line-height: 1.2;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  .glaze-stat-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing);
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    &:global(:not([data-tone="default"])) {
+      color: var(--tone-text);
+      font-weight: var(--weight-medium);
+    }
+  }
+}

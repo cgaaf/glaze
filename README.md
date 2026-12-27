@@ -1,6 +1,6 @@
 # Glaze
 
-Glaze is a styled component library for ReactiveScript, with a [SolidJS version](#use-it-from-solidjs) made from the same source. It adds plain, scoped CSS, a theme made of CSS variables, Geist and Lucide icons to all 53 Bisque component families. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning. Glaze also draws three families of its own for AI and voice interfaces: a thinking orb, a voice ring and a voice glow.
+Glaze is a styled component library for ReactiveScript, with a [SolidJS version](#use-it-from-solidjs) made from the same source. It adds plain, scoped CSS, a theme made of CSS variables, Geist and Lucide icons to every Bisque component family. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning. Glaze also draws three families of its own for AI and voice interfaces: a thinking orb, a voice ring and a voice glow.
 
 ## Documentation
 
@@ -49,6 +49,8 @@ Exclude `**/*.d.rx` in the tsconfig read by `rx-tsc`. Use the Glaze family modul
 There are two tables with one look. `Table` from `./ui/glaze/table.rx` is for rows that are read: write plain `<thead>`, `<tbody>` and `<tr>` in it. `DataTable` from `./ui/glaze/data-table.rx` is for rows to sort, filter, select, group or scroll through by the thousand, with `createTable` from `./ui/bisque/functions.js` holding its state.
 
 For a month, a week or a timetable, where each cell holds any number of items, take `Schedule` from `./ui/glaze/schedule.rx`. It renders only what is in view, whatever the items' heights, and moves them into place when they become compact. With hundreds of buttons on a page, give them one popover or tooltip through `PopoverTriggerGroup` or `TooltipTriggerGroup`.
+
+Surveys, quizzes and reports are examples to copy, not components: [a survey](docs/examples/question/survey.rx), [a survey builder](docs/examples/question/builder.rx), [a quiz](docs/examples/question/quiz.rx) and [a report](docs/examples/chart/report.rx). Their parts are `Question`, `Scale`, `Chart`, `BarList`, `ShareBar` and `Stat`.
 
 For Combobox and Autocomplete, place the input and its optional trigger or clear button directly inside `InputGroup` from `./ui/glaze/input-group.rx`. It reserves space for the actions inside the field and keeps the popup aligned with the field. The docs include a complete example for each.
 

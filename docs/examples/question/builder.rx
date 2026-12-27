@@ -1,0 +1,160 @@
+import { moveInOrder } from "../../../src/bisque/functions.js"
+import { Button } from "../../../src/glaze/button.rx"
+import { CardRoot, CardHeader, CardTitle, CardDescription, CardContent } from "../../../src/glaze/card.rx"
+import { FieldRoot, FieldLabel, FieldDescription } from "../../../src/glaze/field.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+import { Input } from "../../../src/glaze/input.rx"
+import { NativeSelect } from "../../../src/glaze/native-select.rx"
+import { QuestionRoot, QuestionChoice, QuestionControl, QuestionLabel } from "../../../src/glaze/question.rx"
+import { Scale } from "../../../src/glaze/scale.rx"
+import { SortableRoot, SortableItem, SortableHandle } from "../../../src/glaze/sortable.rx"
+import { SwitchRoot, SwitchThumb } from "../../../src/glaze/switch.rx"
+import { Textarea } from "../../../src/glaze/textarea.rx"
+
+type Item = { id: string; text: string; kind: string; options: string; required: boolean }
+
+fn optionsOf(item: Item): string[] => item.options.split("\n").map((line) => line.trim()).filter((line, index, all) => line != "" && all.indexOf(line) == index)
+
+component Preview(props: { item: Item }) {
+  item = props.item
+  <style>
+    .required {
+      color: var(--muted-foreground);
+      font-weight: 400;
+    }
+  </style>
+  <FieldRoot>
+    <FieldLabel>{item.text == "" ? "Untitled question" : item.text}{if !item.required { {" "}<span class="required">Optional</span> }}</FieldLabel>
+    {if item.kind == "one" || item.kind == "several" {
+      {if item.kind == "several" { <FieldDescription>Choose all that apply.</FieldDescription> }}
+      <QuestionRoot multiple={item.kind == "several"}>
+        {for text in optionsOf(item) { <QuestionChoice value={text}><QuestionControl /><QuestionLabel>{text}</QuestionLabel></QuestionChoice> }}
+      </QuestionRoot>
+    } else if item.kind == "scale" {
+      <Scale low="Poor" high="Excellent" />
+    } else {
+      <Textarea rows={2} />
+    }}
+  </FieldRoot>
+}
+
+// One list holds the questions in their order. The rows go by id, so a question that is edited keeps its inputs and its caret.
+export default component SurveyBuilder() {
+  source items: Item[] := [
+    { id: "q1", text: "Which evening suits you best?", kind: "one", options: "Thursday\nFriday\nSaturday", required: true },
+    { id: "q2", text: "How was the last book?", kind: "scale", options: "Yes\nNo", required: false },
+    { id: "q3", text: "What should we read next?", kind: "text", options: "Yes\nNo", required: false },
+  ]
+  source count := 3
+  order = items.map((item) => item.id)
+  action change(id: string, part: Partial<Item>) { items := items.map((item) => item.id == id ? { ...item, ...part } : item) }
+  action arrange(next: string[]) { items := next.flatMap((id) => items.filter((item) => item.id == id)) }
+  action remove(id: string) { items := items.filter((item) => item.id != id) }
+  action add() {
+    let next = count + 1
+    count := next
+    items := [...items, { id: `q${next}`, text: "", kind: "one", options: "Yes\nNo", required: false }]
+  }
+  <style>
+    .builder {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      align-items: start;
+      gap: calc(var(--spacing) * 6);
+      width: 100%;
+    }
+    .column {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      min-width: 0;
+    }
+    .title {
+      margin: 0;
+      font-size: var(--text-base);
+      font-weight: var(--weight-semibold);
+    }
+    .editor {
+      display: grid;
+      flex: 1;
+      gap: calc(var(--spacing) * 2);
+      min-width: 0;
+    }
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: calc(var(--spacing) * 2);
+    }
+    .kind {
+      flex: 1 1 9rem;
+    }
+    .option {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .actions {
+      display: flex;
+    }
+    .questions {
+      display: grid;
+      gap: calc(var(--spacing) * 6);
+    }
+    .none {
+      margin: 0;
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="builder">
+    <div class="column">
+      <h3 class="title">Questions</h3>
+      <SortableRoot aria-label="Questions" value={order} onValueChange={arrange}>
+        {for id in order {
+          item = items.find((each) => each.id == id)
+          at = order.indexOf(id)
+          <SortableItem id={id} style="align-items: start">
+            <SortableHandle aria-label={`Move question ${at + 1}`}><Icon name="grip-vertical" /></SortableHandle>
+            <div class="editor">
+              <Input aria-label={`Question ${at + 1}`} placeholder="What do you want to know?" value={item?.text ?? ""} onValueChange={(text) => { change(id, { text: text }) }} />
+              {if item?.kind == "one" || item?.kind == "several" {
+                <Textarea aria-label="Answers, one on each line" rows={3} value={item?.options ?? ""} onValueChange={(options) => { change(id, { options: options }) }} />
+              }}
+              <div class="line">
+                <div class="kind">
+                  <NativeSelect aria-label="Kind of answer" value={item?.kind ?? "one"} onValueChange={(kind) => { change(id, { kind: kind }) }}>
+                    <option value="one">One answer</option>
+                    <option value="several">Several answers</option>
+                    <option value="scale">1 to 5</option>
+                    <option value="text">Text</option>
+                  </NativeSelect>
+                </div>
+                <label class="option"><SwitchRoot checked={item?.required ?? false} onCheckedChange={(required) => { change(id, { required: required }) }}><SwitchThumb /></SwitchRoot>Required</label>
+                <div class="actions">
+                  <Button variant="ghost" size="icon-sm" disabled={at == 0} aria-label={`Move question ${at + 1} up`} onClick={() => { arrange(moveInOrder(order, id, at - 1)) }}><Icon name="arrow-up" /></Button>
+                  <Button variant="ghost" size="icon-sm" disabled={at == order.length - 1} aria-label={`Move question ${at + 1} down`} onClick={() => { arrange(moveInOrder(order, id, at + 1)) }}><Icon name="arrow-down" /></Button>
+                  <Button variant="ghost" size="icon-sm" aria-label={`Remove question ${at + 1}`} onClick={() => { remove(id) }}><Icon name="trash-2" /></Button>
+                </div>
+              </div>
+            </div>
+          </SortableItem>
+        }}
+      </SortableRoot>
+      <Button variant="outline" onClick={add}><Icon name="plus" /> Add a question</Button>
+    </div>
+    <CardRoot>
+      <CardHeader>
+        <CardTitle>Book club</CardTitle>
+        <CardDescription>What people will see. Try it.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div class="questions">
+          {for id in order {
+            item = items.find((each) => each.id == id)
+            {if item != undefined { <Preview item={item} /> }}
+          }}
+          {if items.length == 0 { <p class="none">No questions yet.</p> }}
+        </div>
+      </CardContent>
+    </CardRoot>
+  </div>
+}

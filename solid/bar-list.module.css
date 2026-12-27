@@ -1,0 +1,96 @@
+/* Generated from src/glaze/bar-list.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-bar-list-root {
+  composes: glaze-bar-list-root from global;
+}
+.glaze-bar-list-item {
+  composes: glaze-bar-list-item from global;
+}
+.glaze-bar-list-label {
+  composes: glaze-bar-list-label from global;
+}
+.glaze-bar-list-value {
+  composes: glaze-bar-list-value from global;
+}
+.glaze-bar-list-detail {
+  composes: glaze-bar-list-detail from global;
+}
+.glaze-bar-list-track {
+  composes: glaze-bar-list-track from global;
+}
+.glaze-bar-list-bar {
+  composes: glaze-bar-list-bar from global;
+}
+.glaze-bar-list-mark {
+  composes: glaze-bar-list-mark from global;
+}
+
+@layer glaze {
+  .glaze-bar-list-root {
+    display: grid;
+    gap: calc(var(--spacing) * 3.5);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    list-style: none;
+  }
+  /* The words and the number on one line and the bar under them, so that a long answer takes nothing from it. */
+  .glaze-bar-list-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4);
+  }
+  .glaze-bar-list-label {
+    overflow-wrap: anywhere;
+  }
+  .glaze-bar-list-value {
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  .glaze-bar-list-detail {
+    margin-inline-start: calc(var(--spacing) * 1.5);
+    color: var(--muted-foreground);
+    font-weight: 400;
+  }
+  .glaze-bar-list-track {
+    position: relative;
+    grid-column: 1 / -1;
+    height: var(--bar-list-size, calc(var(--spacing) * 2));
+    border-radius: var(--radius-full);
+    background-color: var(--muted);
+  }
+  .glaze-bar-list-bar {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--chart-color, var(--chart-1));
+    transform-origin: 0 0;
+    transition: scale calc(var(--duration-slow) * 2) var(--ease-enter);
+    @starting-style {
+      scale: 0 1;
+    }
+    :global(:dir(rtl)) > & {
+      transform-origin: 100% 0;
+    }
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+    }
+  }
+  /* The mark is ringed with what is behind the list, to be seen on the bar and beside it. */
+  .glaze-bar-list-mark {
+    position: absolute;
+    inset-block: calc(-1 * var(--spacing));
+    width: 2px;
+    margin-inline-start: -1px;
+    border-radius: var(--radius-full);
+    background-color: var(--foreground);
+    box-shadow: 0 0 0 2px var(--chart-surface, var(--card));
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+    }
+  }
+}

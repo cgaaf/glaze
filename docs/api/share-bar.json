@@ -1,0 +1,37 @@
+{
+  "family": "share-bar",
+  "parts": [
+    {
+      "name": "ShareBar",
+      "element": "ul",
+      "description": "A whole in its parts, as one bar. It is a list with the numbers for a screen reader. Name it with `aria-label`.",
+      "props": [
+        {
+          "name": "parts",
+          "type": "SharePart[]",
+          "default": null,
+          "required": true,
+          "description": "The parts in their order, `{ key, label, value, color? }` each. Their values are added up. Without a `color` they are steps of one hue; give parts that have no order `var(--chart-1)` and on."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ShareBarLegend",
+      "element": "ul",
+      "description": "What the colors of a ShareBar mean, or of several with the same parts.",
+      "props": [
+        {
+          "name": "parts",
+          "type": "SharePart[]",
+          "default": null,
+          "required": true,
+          "description": "The parts in their order, `{ key, label, value, color? }` each. Their values are added up. Without a `color` they are steps of one hue; give parts that have no order `var(--chart-1)` and on."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

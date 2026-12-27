@@ -1,0 +1,45 @@
+import { ChartRoot, ChartPlot, ChartGrid, ChartYAxis, ChartXAxis, ChartColumns, ChartCursor, ChartTooltip, ChartSlider, ChartTable, ChartLegend } from "../../../src/glaze/chart.rx"
+import { SegmentedControlRoot, SegmentedControlItem } from "../../../src/glaze/segmented-control.rx"
+
+export default component ChartColumnsExample() {
+  source view := "stacked"
+  <style>
+    .stack {
+      display: grid;
+      justify-items: start;
+      gap: var(--form-gap);
+      width: min(100%, 38rem);
+    }
+  </style>
+  <div class="stack">
+    <SegmentedControlRoot aria-label="Columns" value={view} onValueChange={(next) => { view := next }}>
+      <SegmentedControlItem value="stacked">Stacked</SegmentedControlItem>
+      <SegmentedControlItem value="beside">Side by side</SegmentedControlItem>
+      <SegmentedControlItem value="table">Table</SegmentedControlItem>
+    </SegmentedControlRoot>
+    <ChartRoot
+      aria-label="Swimmers by day"
+      labels={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]}
+      series={[
+        { key: "adults", label: "Adults", values: [48, 52, 61, 40, 66, 92] },
+        { key: "children", label: "Children", values: [20, 18, 33, 24, 41, 78] },
+        { key: "clubs", label: "Clubs", values: [30, null, 30, null, 24, 12] },
+      ]}
+      stacked={view == "stacked"}
+      style="inline-size: 100%"
+    >
+      {if view == "table" { <ChartTable /> } else {
+        <ChartLegend />
+        <ChartPlot>
+          <ChartGrid />
+          <ChartYAxis />
+          <ChartCursor />
+          <ChartColumns />
+          <ChartTooltip />
+          <ChartSlider />
+        </ChartPlot>
+        <ChartXAxis />
+      }}
+    </ChartRoot>
+  </div>
+}

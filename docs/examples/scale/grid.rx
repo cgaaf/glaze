@@ -1,0 +1,10 @@
+import { ScaleGridRoot, ScaleGridRow } from "../../../src/glaze/scale.rx"
+
+export default component ScaleGrid() {
+  steps = [{ value: "1" }, { value: "2" }, { value: "3" }, { value: "4" }, { value: "5" }, { value: "none", label: "Not seen", apart: true }]
+  <ScaleGridRoot aria-label="How were these?" low="Poor" high="Excellent" steps={steps} style="inline-size: 100%">
+    <ScaleGridRow name="parade" label="Boat parade" defaultValue="5" />
+    <ScaleGridRow name="market" label="Night market" />
+    <ScaleGridRow name="concert" label="Open-air concert" />
+  </ScaleGridRoot>
+}
