@@ -1,0 +1,52 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-modal {
+  composes: glaze-modal from global;
+}
+.glaze-modal-backdrop {
+  composes: glaze-modal-backdrop from global;
+}
+
+@layer glaze.base {
+  .glaze-modal {
+    margin: auto;
+    opacity: 0;
+    scale: var(--enter-scale);
+    filter: blur(var(--enter-blur));
+    transition-property: opacity, scale, filter, display, overlay;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-exit);
+    transition-behavior: allow-discrete;
+    &[open]:global(:not([data-ending-style])) {
+      opacity: 1;
+      scale: 1;
+      filter: none;
+      transition-duration: var(--duration-slow);
+      transition-timing-function: var(--ease-enter);
+      @starting-style {
+        opacity: 0;
+        scale: var(--enter-scale);
+        filter: blur(var(--enter-blur));
+      }
+    }
+  }
+  .glaze-modal-backdrop {
+    &::backdrop {
+      background-color: transparent;
+      backdrop-filter: blur(0);
+      transition-property: background-color, backdrop-filter, opacity, display, overlay;
+      transition-duration: var(--duration-base);
+      transition-timing-function: var(--ease-exit);
+      transition-behavior: allow-discrete;
+    }
+    &[open]:global(:not([data-ending-style]))::backdrop {
+      background-color: var(--backdrop);
+      backdrop-filter: blur(var(--backdrop-blur));
+      transition-duration: var(--duration-slow);
+      transition-timing-function: ease-out;
+      @starting-style {
+        background-color: transparent;
+        backdrop-filter: blur(0);
+      }
+    }
+  }
+}

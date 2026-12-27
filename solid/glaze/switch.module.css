@@ -1,0 +1,48 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-switch-root {
+  composes: glaze-switch-root from global;
+}
+.glaze-switch-thumb {
+  composes: glaze-switch-thumb from global;
+}
+
+@layer glaze {
+  .glaze-switch-root {
+    width: var(--switch-width, 2.25rem);
+    --check-size: var(--switch-height, 1.25rem);
+    border-color: transparent;
+    border-radius: var(--radius-full);
+    transition: background-color var(--duration-base);
+    &[aria-invalid="true"],
+    &[data-invalid] {
+      border-color: var(--destructive);
+    }
+    &:global(:not(:checked)) {
+      background-color: var(--input);
+    }
+    /* The switch draws its thumb, unless there is a SwitchThumb. */
+    &:global(:not(:has(+ .glaze-switch-thumb)))::before {
+      content: "";
+    }
+    &::before,
+    + .glaze-switch-thumb {
+      width: calc(var(--switch-height, 1.25rem) - 0.25rem);
+      height: calc(var(--switch-height, 1.25rem) - 0.25rem);
+      border-radius: var(--radius-full);
+      background-color: var(--card);
+      translate: calc((var(--switch-height, 1.25rem) - var(--switch-width, 2.25rem)) / 2);
+      transition: translate var(--duration-base);
+    }
+    &:checked::before,
+    &:checked + .glaze-switch-thumb {
+      translate: calc((var(--switch-width, 2.25rem) - var(--switch-height, 1.25rem)) / 2);
+    }
+  }
+  .glaze-switch-thumb {
+    grid-area: 1 / 1;
+    pointer-events: none;
+    @media (forced-colors: active) {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-search-field {
+  composes: glaze-search-field from global;
+}
+.glaze-search-field-icon {
+  composes: glaze-search-field-icon from global;
+}
+
+@layer glaze {
+  .glaze-search-field {
+    position: relative;
+    /* As wide as this on its own. As the control of a field, it fills the field like an Input. */
+    display: inline-block;
+    min-width: min(var(--search-field-width, 17rem), 100%);
+    width: var(--search-field-width, auto);
+    max-width: 100%;
+    > :global(input) {
+      width: 100%;
+      padding-inline-start: calc(var(--control-padding) + var(--icon-size) + var(--control-gap));
+    }
+  }
+  .glaze-search-field-icon {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--control-padding);
+    display: grid;
+    align-content: center;
+    color: var(--muted-foreground);
+    font-size: var(--icon-size);
+    pointer-events: none;
+  }
+}

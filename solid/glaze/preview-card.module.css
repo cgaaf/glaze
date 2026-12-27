@@ -1,0 +1,23 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-preview-card-trigger {
+  composes: glaze-preview-card-trigger from global;
+}
+.glaze-preview-card-popup {
+  composes: glaze-preview-card-popup from global;
+}
+
+@layer glaze {
+  .glaze-preview-card-trigger {
+    color: var(--primary);
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+    &[data-popup-open] {
+      text-decoration-style: solid;
+    }
+  }
+  .glaze-preview-card-popup {
+    width: max-content;
+    max-width: var(--popover-width, min(18rem, calc(100vw - 2rem)));
+    overflow: visible;
+  }
+}

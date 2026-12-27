@@ -1,0 +1,123 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-table-frame {
+  composes: glaze-table-frame from global;
+}
+.glaze-table {
+  composes: glaze-table from global;
+}
+
+@layer glaze.base {
+  /* The frame is the panel. It scrolls: sideways when the table is wider than its place, and up and down once it has
+     a --table-height. For a table that the page scrolls, `--table-overflow: clip` keeps the header in view. */
+  .glaze-table-frame {
+    max-width: 100%;
+    max-height: var(--table-height, none);
+    overflow: var(--table-overflow, auto);
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface);
+    /* What sticks inside is above the rows, and above nothing else on the page. */
+    isolation: isolate;
+    outline-offset: calc(-1 * var(--ring-width));
+    /* What gets focus is scrolled clear of the header and the footer. They stay in view themselves, so what has focus
+       in them would only scroll the rows on and on. */
+    scroll-padding-block: var(--table-top) var(--table-bottom);
+    &:global(:has(> table > tfoot)) {
+      --table-footer-lines: 1;
+    }
+    &:global(:has(> table > :is(thead, tfoot):focus-within)) {
+      scroll-padding-block: 0;
+    }
+    /* Rows that are rendered as they scroll into view need something that scrolls them. */
+    &[data-windowed] {
+      max-height: var(--table-height, min(36rem, 80dvh));
+    }
+    &[data-size="sm"] {
+      --row-height: calc(var(--spacing) * 8);
+      --cell-padding: calc(var(--spacing) * 2);
+    }
+  }
+  /* How high the header and the footer are. On the table too, for a `--row-height` that is set there. */
+  .glaze-table-frame,
+  .glaze-table {
+    --table-top: var(
+      --table-header-height,
+      calc(var(--table-header-lines, 1) * (var(--row-height) - var(--spacing)))
+    );
+    --table-bottom: calc(var(--table-footer-lines, 0) * var(--row-height));
+  }
+  /* Borders are drawn per cell, which a cell that sticks needs to keep its own. */
+  .glaze-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: var(--table-white-space, nowrap);
+    :global(th),
+    :global(td) {
+      height: var(--row-height);
+      padding: var(--spacing) var(--cell-padding);
+      border-bottom: var(--border-width) solid var(--border);
+      text-align: start;
+    }
+    :global(th) {
+      font-weight: var(--weight-medium);
+    }
+    > :global(:is(:last-child, :has(+ tfoot)) > tr:last-child > *) {
+      border-bottom: 0;
+    }
+
+    /* The header and the footer stay in view while the rows scroll under them, so each is the solid card in every
+       finish, with its fill laid over it. */
+    > :global(:is(thead, tfoot)) {
+      --row-fill: var(--table-header-fill, color-mix(in oklab, var(--muted) 55%, transparent));
+      position: sticky;
+      z-index: 3;
+      inset-block: 0;
+      background: linear-gradient(var(--row-fill), var(--row-fill)), var(--card);
+    }
+    > :global(thead > tr > *) {
+      height: calc(var(--row-height) - var(--spacing));
+      padding-block: 0;
+      color: var(--muted-foreground);
+    }
+    > :global(tfoot > tr > *) {
+      border-top: var(--border-width) solid var(--border);
+      font-weight: var(--weight-medium);
+    }
+    > :global(caption) {
+      padding: var(--cell-padding);
+      caption-side: bottom;
+      color: var(--muted-foreground);
+      text-align: start;
+    }
+
+    /* A row's fill is a variable, so a pinned cell can repeat it, and an app can stripe the rows by setting it. Its
+       state has another, which goes before it. A selected row keeps its tint while hovered. */
+    > :global(tbody > tr) {
+      background-color: var(--row-state, var(--row-fill, transparent));
+      &:hover {
+        --row-state: var(--table-row-hover, color-mix(in oklab, var(--muted) 45%, transparent));
+      }
+      &[data-selected] {
+        --row-state: var(--table-row-selected, var(--primary-soft));
+      }
+    }
+    > :global(tbody[aria-busy="true"]),
+    &[aria-busy="true"] > :global(tbody) {
+      opacity: 0.6;
+    }
+
+    :global([data-align="end"]) {
+      text-align: end;
+    }
+    :global([data-align="center"]) {
+      text-align: center;
+    }
+  }
+}

@@ -1,0 +1,61 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-time-picker-trigger {
+  composes: glaze-time-picker-trigger from global;
+}
+.glaze-time-picker-column {
+  composes: glaze-time-picker-column from global;
+}
+.glaze-time-picker-options {
+  composes: glaze-time-picker-options from global;
+}
+
+@layer glaze {
+  .glaze-time-picker-trigger {
+    --icon: var(--icon-clock);
+  }
+  /* A column is a listbox the arrow keys move through, clipped mid-option to show there is more. Side by side, their
+     scrollbars would crowd the popup, so they stay hidden. Bisque renders the options. */
+  .glaze-time-picker-column {
+    display: grid;
+    align-content: start;
+    gap: calc(var(--spacing) * 0.5);
+    max-height: var(--list-max-height, calc(var(--spacing) * 56));
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-variant-numeric: tabular-nums;
+    &[data-time-grid-columns] {
+      grid-template-columns: repeat(
+        attr(data-time-grid-columns type(<integer>), 1),
+        minmax(0, 1fr)
+      );
+    }
+    > :global([role="option"]) {
+      min-width: calc(var(--spacing) * 8);
+      padding: var(--spacing);
+      border-radius: var(--radius-control);
+      text-align: center;
+      cursor: pointer;
+      &:global(:hover:where(:not([data-disabled]))) {
+        background-color: var(--muted);
+      }
+      &:focus-visible {
+        outline-offset: calc(-1 * var(--ring-width));
+      }
+      &[data-selected] {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+      }
+      /* Outside min and max: disabled, not hidden. */
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: default;
+      }
+    }
+  }
+  .glaze-time-picker-options {
+    scrollbar-width: thin;
+  }
+}

@@ -1,0 +1,39 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-select-trigger {
+  composes: glaze-select-trigger from global;
+}
+.glaze-select-value {
+  composes: glaze-select-value from global;
+}
+.glaze-select-icon {
+  composes: glaze-select-icon from global;
+}
+
+@layer glaze {
+  .glaze-select-trigger {
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 4);
+    min-width: 0;
+    border-color: var(--input);
+    :global(.glaze-bar-frame) & {
+      border-color: transparent;
+    }
+    &[aria-invalid="true"],
+    &[data-invalid] {
+      border-color: var(--destructive);
+    }
+  }
+  .glaze-select-value {
+    &[data-placeholder] {
+      color: var(--muted-foreground);
+    }
+  }
+  .glaze-select-icon {
+    --icon: var(--icon-chevrons-up-down);
+    display: inline-flex;
+    align-items: center;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    color: var(--muted-foreground);
+  }
+}

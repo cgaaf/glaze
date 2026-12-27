@@ -1,0 +1,40 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-gauge {
+  composes: glaze-gauge from global;
+}
+.glaze-gauge-track {
+  composes: glaze-gauge-track from global;
+}
+.glaze-gauge-fill {
+  composes: glaze-gauge-fill from global;
+}
+.glaze-gauge-value {
+  composes: glaze-gauge-value from global;
+}
+
+@layer glaze.base {
+  .glaze-gauge {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--field-gap);
+    width: 100%;
+    min-width: calc(var(--spacing) * 32);
+  }
+  .glaze-gauge-track {
+    height: var(--track-size, 0.375rem);
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background-color: var(--muted);
+  }
+  .glaze-gauge-fill {
+    border-radius: var(--radius-full);
+    background-color: var(--primary);
+  }
+  .glaze-gauge-value {
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-variant-numeric: tabular-nums;
+  }
+}

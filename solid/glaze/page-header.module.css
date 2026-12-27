@@ -1,0 +1,60 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-page-header-root {
+  composes: glaze-page-header-root from global;
+}
+.glaze-page-header-title {
+  composes: glaze-page-header-title from global;
+}
+.glaze-page-header-description {
+  composes: glaze-page-header-description from global;
+}
+.glaze-page-header-actions {
+  composes: glaze-page-header-actions from global;
+}
+
+@layer glaze {
+  .glaze-page-header-root {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--spacing) calc(var(--spacing) * 4);
+  }
+  .glaze-page-header-title {
+    grid-column: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    min-width: 0;
+    margin: 0;
+    font-size: var(--page-title-size, 1.5rem);
+    line-height: 1.35;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    > :global(*) {
+      letter-spacing: 0;
+    }
+  }
+  .glaze-page-header-description {
+    grid-column: 1;
+    max-width: 65ch;
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    text-wrap: pretty;
+  }
+  .glaze-page-header-actions {
+    grid-area: 1 / 2 / span 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: var(--control-gap);
+    @media (width < 40rem) {
+      grid-area: auto / 1 / auto / -1;
+      justify-content: start;
+      margin-top: calc(var(--spacing) * 2);
+    }
+  }
+}

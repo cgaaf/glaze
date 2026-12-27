@@ -1,0 +1,96 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-date-frame {
+  composes: glaze-date-frame from global;
+}
+.glaze-date-segment {
+  composes: glaze-date-segment from global;
+}
+.glaze-date-button {
+  composes: glaze-date-button from global;
+}
+.glaze-date-separator {
+  composes: glaze-date-separator from global;
+}
+.glaze-date-popup {
+  composes: glaze-date-popup from global;
+}
+
+@layer glaze.base {
+  .glaze-date-frame {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: var(--control-height);
+    padding-inline: calc(var(--spacing) * 2);
+    border: var(--border-width) solid var(--input);
+    border-radius: var(--radius-control);
+    background-color: var(--surface);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-variant-numeric: tabular-nums;
+    &[aria-invalid="true"],
+    &[data-invalid] {
+      border-color: var(--destructive);
+    }
+    &[data-disabled] {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+    /* A field inside a picker's box has no box of its own. */
+    & & {
+      padding-inline: 0;
+      border: 0;
+      background-color: transparent;
+      opacity: 1;
+    }
+  }
+  .glaze-date-segment {
+    padding-inline: calc(var(--spacing) * 0.5);
+    border-radius: var(--radius-mark);
+    &[data-placeholder] {
+      color: var(--muted-foreground);
+    }
+    &[data-type="literal"] {
+      padding-inline: 0;
+      color: var(--muted-foreground);
+    }
+    &:focus {
+      outline: none;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+  }
+  .glaze-date-button {
+    --icon: var(--icon-calendar);
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--item-height);
+    min-height: var(--item-height);
+    border-radius: var(--radius-control);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    cursor: pointer;
+    &:hover,
+    &[data-popup-open] {
+      background-color: var(--muted);
+    }
+    &:disabled,
+    &[data-disabled] {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+  .glaze-date-separator {
+    padding-inline: var(--spacing);
+    color: var(--muted-foreground);
+  }
+}
+/* Among the parts' own rules, to win over the popup recipe. */
+@layer glaze {
+  .glaze-date-popup {
+    max-width: calc(100vw - 1rem);
+    padding: calc(var(--spacing) * 3);
+  }
+}

@@ -1,0 +1,61 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-empty-root {
+  composes: glaze-empty-root from global;
+}
+.glaze-empty-media {
+  composes: glaze-empty-media from global;
+}
+.glaze-empty-title {
+  composes: glaze-empty-title from global;
+}
+.glaze-empty-description {
+  composes: glaze-empty-description from global;
+}
+.glaze-empty-actions {
+  composes: glaze-empty-actions from global;
+}
+
+@layer glaze {
+  .glaze-empty-root {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: calc(var(--spacing) * 2);
+    min-width: 0;
+    padding: var(--empty-padding, calc(var(--spacing) * 12) calc(var(--spacing) * 6));
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .glaze-empty-media {
+    display: grid;
+    place-items: center;
+    min-width: calc(var(--spacing) * 11);
+    min-height: calc(var(--spacing) * 11);
+    margin-bottom: calc(var(--spacing) * 2);
+    border-radius: var(--radius-panel);
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    font-size: calc(var(--icon-size) * 1.25);
+  }
+  .glaze-empty-title {
+    max-width: 100%;
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    font-weight: var(--weight-semibold);
+  }
+  .glaze-empty-description {
+    max-width: min(26rem, 100%);
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .glaze-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--control-gap);
+    margin-top: calc(var(--spacing) * 2);
+  }
+}

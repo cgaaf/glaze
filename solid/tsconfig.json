@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.rx.json",
+  "compilerOptions": { "rootDir": ".." },
+  "include": ["./**/*.tsx"],
+  "exclude": ["./**/fixtures/**"]
+}

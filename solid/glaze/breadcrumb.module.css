@@ -1,0 +1,65 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-breadcrumb-root {
+  composes: glaze-breadcrumb-root from global;
+}
+.glaze-breadcrumb-list {
+  composes: glaze-breadcrumb-list from global;
+}
+.glaze-breadcrumb-item {
+  composes: glaze-breadcrumb-item from global;
+}
+.glaze-breadcrumb-link {
+  composes: glaze-breadcrumb-link from global;
+}
+.glaze-breadcrumb-page {
+  composes: glaze-breadcrumb-page from global;
+}
+
+@layer glaze {
+  .glaze-breadcrumb-root {
+    min-width: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    &[data-size="heading"] {
+      font-size: var(--page-title-size, 1.5rem);
+      line-height: 1.35;
+      font-weight: var(--weight-medium);
+    }
+  }
+  .glaze-breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing) calc(var(--spacing) * 2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .glaze-breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    min-width: 0;
+    overflow-wrap: anywhere;
+    &:global(:not(:first-child))::before {
+      content: var(--breadcrumb-separator, "/") / "";
+      color: var(--input);
+      font-weight: normal;
+    }
+  }
+  .glaze-breadcrumb-link {
+    border-radius: var(--radius-mark);
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+    &:hover {
+      color: var(--foreground);
+      text-decoration: underline;
+    }
+  }
+  .glaze-breadcrumb-page {
+    min-width: 0;
+    color: var(--foreground);
+  }
+}

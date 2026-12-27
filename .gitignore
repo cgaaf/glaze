@@ -3,3 +3,6 @@ dist/
 src/bisque/
 .DS_Store
 .cloudflare/
+
+# Made from src/bisque with the SolidJS version of Glaze, which imports it.
+solid/bisque/

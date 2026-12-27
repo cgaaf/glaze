@@ -1,0 +1,10 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-alert-dialog-popup {
+  composes: glaze-alert-dialog-popup from global;
+}
+
+@layer glaze {
+  .glaze-alert-dialog-popup {
+    width: var(--dialog-width, min(26rem, calc(100vw - 2rem)));
+  }
+}

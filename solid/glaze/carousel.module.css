@@ -1,0 +1,164 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-carousel-root {
+  composes: glaze-carousel-root from global;
+}
+.glaze-carousel-viewport {
+  composes: glaze-carousel-viewport from global;
+}
+.glaze-carousel-item {
+  composes: glaze-carousel-item from global;
+}
+.glaze-carousel-controls {
+  composes: glaze-carousel-controls from global;
+}
+.glaze-carousel-previous {
+  composes: glaze-carousel-previous from global;
+}
+.glaze-carousel-next {
+  composes: glaze-carousel-next from global;
+}
+.glaze-carousel-play-toggle {
+  composes: glaze-carousel-play-toggle from global;
+}
+.glaze-carousel-indicator {
+  composes: glaze-carousel-indicator from global;
+}
+.glaze-carousel-status {
+  composes: glaze-carousel-status from global;
+}
+
+@layer glaze {
+  .glaze-carousel-root {
+    display: grid;
+    gap: calc(var(--spacing) * 3);
+    min-width: 0;
+  }
+  /* It scrolls, so it cuts off what is at its edge. The room for a slide's focus ring hangs outside. */
+  .glaze-carousel-viewport {
+    --carousel-edge: calc(var(--ring-width) + var(--ring-offset));
+    gap: var(--carousel-gap, calc(var(--spacing) * 4));
+    margin: calc(var(--carousel-edge) * -1);
+    padding: var(--carousel-edge);
+    scroll-padding: var(--carousel-edge);
+    border-radius: var(--radius-panel);
+    scrollbar-width: none;
+    &:focus-visible {
+      outline-offset: 0;
+    }
+    :global([data-orientation="vertical"]) > & {
+      height: var(--carousel-height, 20rem);
+    }
+  }
+  /* As many in view as --carousel-slides says, less their share of the gaps. */
+  .glaze-carousel-item {
+    flex-basis: calc(
+      (100% - (var(--carousel-slides, 1) - 1) * var(--carousel-gap, calc(var(--spacing) * 4))) /
+        var(--carousel-slides, 1)
+    );
+    min-width: 0;
+    min-height: 0;
+  }
+  .glaze-carousel-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--control-gap);
+  }
+  .glaze-carousel-previous {
+    --icon: var(--icon-chevron-left);
+  }
+  .glaze-carousel-next {
+    --icon: var(--icon-chevron-right);
+  }
+  .glaze-carousel-previous,
+  .glaze-carousel-next {
+    &:dir(rtl)::after {
+      scale: -1 1;
+    }
+    :global(.glaze-carousel-root[data-orientation="vertical"]) &::after {
+      rotate: 90deg;
+      scale: none;
+    }
+  }
+  .glaze-carousel-play-toggle {
+    --icon: var(--icon-play);
+    &[data-playing] {
+      --icon: var(--icon-pause);
+    }
+  }
+  /* A dot that is smaller than what takes the press. The current one is a pill. */
+  .glaze-carousel-indicator {
+    display: inline-grid;
+    align-items: center;
+    padding: var(--control-gap);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    &[hidden] {
+      display: none;
+    }
+    &::before,
+    &::after {
+      content: "";
+      grid-area: 1 / 1;
+      width: var(--carousel-dot-size, 0.5rem);
+      height: var(--carousel-dot-size, 0.5rem);
+      border-radius: var(--radius-full);
+      background-color: color-mix(in oklab, var(--foreground) 45%, var(--background));
+      transition: width var(--duration-base) var(--ease-move);
+    }
+    &::after {
+      scale: 0 1;
+      transform-origin: left;
+    }
+    &:dir(rtl)::after {
+      transform-origin: right;
+    }
+    &:hover::before {
+      background-color: var(--foreground);
+    }
+    &[data-current] {
+      &::before,
+      &::after {
+        width: calc(var(--carousel-dot-size, 0.5rem) * 2.5);
+        background-color: var(--primary);
+      }
+      /* While it goes on by itself, the pill fills in the time that its page shows. It waits when the carousel does. */
+      :global(.glaze-carousel-root[data-playing]) &::before {
+        width: calc(var(--carousel-dot-size, 0.5rem) * 4);
+        background-color: color-mix(in oklab, var(--primary) 30%, var(--background));
+      }
+      :global(.glaze-carousel-root[data-playing]) &::after {
+        width: calc(var(--carousel-dot-size, 0.5rem) * 4);
+      }
+      :global(.glaze-carousel-root[data-playing]:not([data-paused])) &::after {
+        animation: glaze-carousel-fill var(--carousel-interval) linear forwards;
+        @media (prefers-reduced-motion: reduce) {
+          scale: 1 1;
+          animation: none;
+        }
+      }
+    }
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      &::before {
+        background-color: ButtonText;
+      }
+      &[data-current]::before,
+      &[data-current]::after {
+        background-color: Highlight;
+      }
+    }
+  }
+  .glaze-carousel-status {
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  @keyframes glaze-carousel-fill {
+    to {
+      scale: 1 1;
+    }
+  }
+}

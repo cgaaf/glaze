@@ -1,0 +1,17 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-toggle {
+  composes: glaze-toggle from global;
+}
+
+@layer glaze {
+  .glaze-toggle {
+    &[aria-pressed="true"] {
+      border-color: transparent;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      &:global(:hover:not(:disabled, [data-disabled])) {
+        background-color: var(--primary-hover);
+      }
+    }
+  }
+}

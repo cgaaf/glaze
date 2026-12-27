@@ -1,0 +1,43 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-table-of-contents-root {
+  composes: glaze-table-of-contents-root from global;
+}
+.glaze-table-of-contents-link {
+  composes: glaze-table-of-contents-link from global;
+}
+.glaze-table-of-contents-indicator {
+  composes: glaze-table-of-contents-indicator from global;
+}
+
+@layer glaze {
+  .glaze-table-of-contents-root {
+    position: relative;
+    align-self: start;
+  }
+  .glaze-table-of-contents-link {
+    display: block;
+    padding: var(--spacing) var(--control-padding);
+    border-radius: var(--radius-control);
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    &:hover {
+      color: var(--foreground);
+    }
+    /* Color only: a heavier weight would rewrap long links as the current section changes. */
+    &[aria-current] {
+      color: var(--primary);
+    }
+  }
+  .glaze-table-of-contents-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: var(--active-link-height);
+    background-color: var(--primary);
+    translate: 0 var(--active-link-top);
+    pointer-events: none;
+    transition: translate var(--duration-base);
+  }
+}

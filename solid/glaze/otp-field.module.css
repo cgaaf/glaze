@@ -1,0 +1,33 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-otp-field-root {
+  composes: glaze-otp-field-root from global;
+}
+.glaze-otp-field-input {
+  composes: glaze-otp-field-input from global;
+}
+.glaze-otp-field-separator {
+  composes: glaze-otp-field-separator from global;
+}
+
+@layer glaze {
+  .glaze-otp-field-root {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing);
+  }
+  .glaze-otp-field-input {
+    width: var(--control-height);
+    height: var(--control-height);
+    padding: 0;
+    background-color: var(--card);
+    font-weight: var(--weight-medium);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .glaze-otp-field-separator {
+    width: calc(var(--spacing) * 2);
+    height: 1px;
+    margin-inline: var(--spacing);
+    background-color: var(--input);
+  }
+}

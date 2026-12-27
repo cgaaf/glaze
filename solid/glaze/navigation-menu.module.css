@@ -1,0 +1,92 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-navigation-menu-trigger {
+  composes: glaze-navigation-menu-trigger from global;
+}
+.glaze-navigation-menu-link {
+  composes: glaze-navigation-menu-link from global;
+}
+.glaze-navigation-menu-icon {
+  composes: glaze-navigation-menu-icon from global;
+}
+.glaze-navigation-menu-content {
+  composes: glaze-navigation-menu-content from global;
+}
+
+@layer glaze {
+  .glaze-navigation-menu-trigger,
+  .glaze-navigation-menu-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--control-gap);
+    min-height: var(--control-height);
+    padding-inline: var(--control-padding);
+    border-radius: var(--radius-control);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-medium);
+    &:hover {
+      background-color: var(--muted);
+    }
+    &[aria-current],
+    &[data-popup-open] {
+      background-color: var(--muted);
+      color: var(--primary);
+    }
+    &:disabled,
+    &[data-disabled] {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+  /* The chevron turns while the trigger's content is open. */
+  .glaze-navigation-menu-icon {
+    --icon: var(--icon-chevron-down);
+    display: inline-flex;
+    align-items: center;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    color: var(--muted-foreground);
+    transition: rotate var(--duration-base);
+    &[data-popup-open] {
+      rotate: 180deg;
+    }
+  }
+  .glaze-navigation-menu-content {
+    max-inline-size: var(--navigation-menu-width, min(36rem, calc(100vw - 2rem)));
+    padding: var(--panel-padding);
+    overflow: visible;
+    /* Inside a panel a link fills its row, and one with a title and a description stacks them. */
+    .glaze-navigation-menu-link {
+      display: flex;
+      &:global(:has(> :nth-child(2))) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing);
+        padding-block: calc(var(--spacing) * 2);
+      }
+      > :global(:nth-child(n + 2)) {
+        color: var(--muted-foreground);
+        font-size: var(--text-xs);
+        line-height: var(--leading-xs);
+        font-weight: 400;
+      }
+    }
+    /* Moving between items, the new content comes in from the side the last one was on. */
+    &[data-activation-direction="left"] {
+      --enter-x: calc(-1 * var(--enter-slide));
+      --enter-y: 0px;
+    }
+    &[data-activation-direction="right"] {
+      --enter-x: var(--enter-slide);
+      --enter-y: 0px;
+    }
+    &[data-activation-direction="up"] {
+      --enter-x: 0px;
+      --enter-y: calc(-1 * var(--enter-slide));
+    }
+    &[data-activation-direction="down"] {
+      --enter-x: 0px;
+      --enter-y: var(--enter-slide);
+    }
+  }
+}

@@ -1,0 +1,59 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-input {
+  composes: glaze-input from global;
+}
+.glaze-input-frame {
+  composes: glaze-input-frame from global;
+}
+
+@layer glaze.base {
+  .glaze-input,
+  .glaze-input-frame {
+    border: var(--border-width) solid var(--input);
+    border-radius: var(--radius-control);
+    background-color: var(--surface);
+    &[aria-invalid="true"],
+    &[data-invalid] {
+      --ring: var(--destructive);
+      border-color: var(--destructive);
+    }
+    &[data-disabled] {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+  .glaze-input {
+    min-width: 0;
+    min-height: var(--control-height);
+    padding: calc(var(--spacing) * 1.5) var(--control-padding);
+    color: var(--foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    /* A solid ring drawn over the border, so a focused field keeps its footprint. */
+    &:focus-visible {
+      border-color: var(--ring);
+      outline-offset: -1px;
+    }
+    &:disabled {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+  .glaze-input-frame {
+    &:global(:has(input[aria-invalid="true"])) {
+      --ring: var(--destructive);
+      border-color: var(--destructive);
+    }
+    &:global(:has(input:focus-visible)) {
+      border-color: var(--ring);
+      outline: var(--ring-width) solid var(--ring);
+      outline-offset: -1px;
+      @media (forced-colors: active) {
+        outline-color: Highlight;
+      }
+    }
+    :global(input:focus-visible) {
+      outline: none;
+    }
+  }
+}

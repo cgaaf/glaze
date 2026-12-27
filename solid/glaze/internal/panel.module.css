@@ -1,0 +1,13 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-panel {
+  composes: glaze-panel from global;
+}
+
+@layer glaze.base {
+  .glaze-panel {
+    overflow: clip;
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface);
+  }
+}

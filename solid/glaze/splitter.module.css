@@ -1,0 +1,85 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-splitter-root {
+  composes: glaze-splitter-root from global;
+}
+.glaze-splitter-panel {
+  composes: glaze-splitter-panel from global;
+}
+.glaze-splitter-handle {
+  composes: glaze-splitter-handle from global;
+}
+
+@layer glaze {
+  .glaze-splitter-root {
+    min-height: var(--splitter-height, 10rem);
+    overflow: hidden;
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface);
+    &[data-dragging] {
+      cursor: col-resize;
+      user-select: none;
+    }
+    &[data-dragging][data-orientation="vertical"] {
+      cursor: row-resize;
+    }
+    /* A splitter nested in a panel fills it: one frame, not a box inside a box. */
+    .glaze-splitter-panel > & {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+  .glaze-splitter-panel {
+    min-width: 0;
+    padding: calc(var(--spacing) * 3);
+    overflow: auto;
+    scrollbar-width: thin;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    &:global(:has(> .glaze-splitter-root)) {
+      padding: 0;
+    }
+    /* A collapsed panel can reach 0. */
+    &[data-collapsed] {
+      padding: 0;
+      overflow: hidden;
+    }
+  }
+  .glaze-splitter-handle {
+    --line: 1px;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: calc(var(--spacing) * 2);
+    background: linear-gradient(var(--border), var(--border)) center / var(--line) 100% no-repeat;
+    cursor: col-resize;
+    &[data-orientation="vertical"] {
+      width: 100%;
+      height: calc(var(--spacing) * 2);
+      background-size: 100% var(--line);
+      cursor: row-resize;
+    }
+    &[data-disabled] {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+    &:hover,
+    &[data-dragging] {
+      background-color: var(--muted);
+    }
+    /* The splitter clips its overflow, which would cut the usual outline down to two slivers. A focused handle
+       thickens its own line in the ring color instead. */
+    &:focus-visible {
+      --line: 3px;
+      outline: none;
+      background-color: var(--muted);
+      background-image: linear-gradient(var(--ring), var(--ring));
+      @media (forced-colors: active) {
+        outline: var(--ring-width) solid Highlight;
+        outline-offset: calc(-1 * var(--ring-width));
+      }
+    }
+  }
+}

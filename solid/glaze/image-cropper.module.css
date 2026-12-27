@@ -1,0 +1,151 @@
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-image-cropper-root {
+  composes: glaze-image-cropper-root from global;
+}
+.glaze-image-cropper-viewport {
+  composes: glaze-image-cropper-viewport from global;
+}
+.glaze-image-cropper-selection {
+  composes: glaze-image-cropper-selection from global;
+}
+.glaze-image-cropper-handle {
+  composes: glaze-image-cropper-handle from global;
+}
+.glaze-image-cropper-tools {
+  composes: glaze-image-cropper-tools from global;
+}
+.glaze-image-cropper-zoom {
+  composes: glaze-image-cropper-zoom from global;
+}
+.glaze-image-cropper-rotate {
+  composes: glaze-image-cropper-rotate from global;
+}
+.glaze-image-cropper-flip {
+  composes: glaze-image-cropper-flip from global;
+}
+
+@layer glaze {
+  .glaze-image-cropper-root {
+    display: grid;
+    gap: calc(var(--spacing) * 3);
+    width: var(--image-cropper-width, 26rem);
+    max-width: 100%;
+    &[data-disabled] {
+      opacity: var(--disabled-opacity);
+    }
+  }
+  /* As the image is shaped, with room for the handles on its edges. A still frame is a square. */
+  .glaze-image-cropper-viewport {
+    box-sizing: border-box;
+    aspect-ratio: var(--image-cropper-aspect-ratio, 3 / 2);
+    width: 100%;
+    max-height: var(--image-cropper-max-height, 22rem);
+    padding: calc(var(--spacing) * 2);
+    border-radius: var(--radius-panel);
+    background-color: var(--muted);
+    :global([data-mode="frame"]) > & {
+      aspect-ratio: 1;
+      padding: calc(var(--spacing) * 5);
+      cursor: grab;
+      &[data-dragging] {
+        cursor: grabbing;
+      }
+    }
+  }
+  .glaze-image-cropper-selection {
+    outline: var(--border-width) solid var(--overlay-mark);
+    /* Shades the rest of the image. */
+    box-shadow: 0 0 0 100vmax var(--overlay-shade);
+    cursor: move;
+    forced-color-adjust: none;
+    :global([data-mode="frame"]) & {
+      cursor: inherit;
+    }
+    &[data-shape="round"] {
+      border-radius: var(--radius-full);
+    }
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+    &:focus-visible {
+      outline: calc(var(--ring-width) + 1px) solid var(--overlay-mark);
+    }
+    /* Thirds, while something moves. */
+    &::before {
+      --third:
+        transparent calc(100% / 3 - 0.5px), var(--overlay-mark) 0 calc(100% / 3 + 0.5px),
+        transparent 0 calc(200% / 3 - 0.5px), var(--overlay-mark) 0 calc(200% / 3 + 0.5px),
+        transparent 0;
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(to right, var(--third)), linear-gradient(var(--third));
+      opacity: 0;
+      transition: opacity var(--duration-fast);
+    }
+    :global(.glaze-image-cropper-root[data-dragging]) &::before {
+      opacity: 0.6;
+    }
+  }
+  .glaze-image-cropper-handle {
+    translate: -50% -50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: var(--radius-full);
+    background-color: var(--overlay-mark);
+    box-shadow: var(--overlay-mark-shadow);
+    cursor: nwse-resize;
+    forced-color-adjust: none;
+    &[data-position="ne"],
+    &[data-position="sw"] {
+      cursor: nesw-resize;
+    }
+    &[data-position="n"],
+    &[data-position="s"] {
+      cursor: ns-resize;
+    }
+    &[data-position="e"],
+    &[data-position="w"] {
+      cursor: ew-resize;
+    }
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+    /* What takes the press is larger than what shows, and larger still for a finger. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc(var(--spacing) * -1.5);
+      @media (pointer: coarse) {
+        inset: calc(var(--spacing) * -4);
+      }
+    }
+  }
+  .glaze-image-cropper-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--control-gap);
+  }
+  .glaze-image-cropper-zoom {
+    flex: 1;
+    margin-inline-end: var(--spacing);
+  }
+  .glaze-image-cropper-rotate {
+    --icon: var(--icon-rotate-cw);
+  }
+  .glaze-image-cropper-flip {
+    --icon: var(--icon-flip-horizontal);
+    &[data-direction="vertical"]::after {
+      rotate: 90deg;
+    }
+  }
+  /* The root is dimmed already. */
+  .glaze-image-cropper-zoom,
+  .glaze-image-cropper-rotate,
+  .glaze-image-cropper-flip {
+    :global(.glaze-image-cropper-root[data-disabled]) & {
+      opacity: 1;
+    }
+  }
+}
