@@ -144,7 +144,7 @@ function variables(list: [name: string, fallback: string][]) {
   if (!list.length) return "";
   return (
     '<section class="api"><h2 id="css-variables" data-page-section>CSS variables</h2>' +
-    '<p>Measures of this component alone. Set one on the part or on any element around it. Everything else comes from <a href="?page=theming">the theme</a>.</p>' +
+    '<p class="example-description">Measures of this component alone. Set one on the part or on any element around it. Everything else comes from <a href="?page=theming">the theme</a>.</p>' +
     list
       .map(
         ([name, fallback]) =>
