@@ -1,52 +1,71 @@
-@theme inline {
-  --font-sans: var(--glaze-font);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-surface: var(--surface);
-  --color-glass: var(--glass);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --radius-control: var(--radius);
-  --radius-panel: calc(var(--radius) + 0.3rem);
-}
-
 /*
- * A theme is two independent choices and a few numbers.
+ * Everything an app can restyle is a variable in this file. Set any of them after importing the library.
  *
- *   Palette  `data-glaze-theme`   --primary, --accent and three glow hues.
+ *   Palette  `data-glaze-theme`   --primary, --accent, three glow hues and the status colors.
  *   Finish   `data-glaze-finish`  how much color and glass the surfaces carry: matte, satin or gloss.
  *                                 --translucency, from 0 to 1, adjusts the glass of any finish.
- *   Shape    on :root             --radius, --glaze-font, --glaze-shadow and Tailwind's --spacing.
+ *   Mode     `data-glaze-mode`    light or dark. Without it the system setting decides.
+ *   Dials    on :root             --radius (corners), --spacing (density), --motion (speed), --font, --shadow.
  *
- * The neutrals (background, card, muted, border) and the glass are mixed from those, so a palette that sets
- * only --primary still gets tinted surfaces and its own glow. A token that is mixed from another is declared
- * again on every element that can change its inputs: a custom property is substituted where it is declared,
- * and what a child inherits is the result. So set palette tokens on :root or on an element with
- * `data-glaze-theme`, and finish tokens on :root or on an element with `data-glaze-finish`.
+ * A dial moves everything mixed from it. The variables mixed from a dial can be set on their own too: --radius
+ * rounds the whole app, --radius-panel only its panels. A custom property is substituted where it is declared,
+ * so what is mixed is declared again on every element with `data-glaze-theme` or `data-glaze-finish`. Set a
+ * dial on :root or on such an element (`data-glaze-theme=""` is enough), not on a plain one.
+ *
+ * A component's own measures, such as --dialog-width, are read with a fallback where they are used, so they can
+ * be set on any element around it. Each component's page in the docs lists them.
  */
-@layer base {
+@layer glaze.theme {
   :root {
-    --glaze-font: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+    color-scheme: light dark;
+
+    /* Dials. */
+    --font: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     --radius: 0.45rem;
-    --glaze-shadow: 0 6px 24px -8px light-dark(#292e2930, #0009);
+    --spacing: 0.25rem;
+    --motion: 1;
+
     /* Matte, the default finish. A finish is four numbers: how far the neutrals lean toward the palette, how
        see-through the surfaces are, and the strength of the page's wash and of the primary action's sheen. */
     --tint-strength: 4;
     --translucency: 0;
     --wash: 0;
     --sheen: 0;
-    color-scheme: light dark;
+
+    /* Type. */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --leading-xs: calc(1 / 0.75);
+    --leading-sm: calc(1.25 / 0.875);
+    --leading-base: 1.5;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+
+    /* Lines and focus. */
+    --border-width: 1px;
+    --ring-width: 2px;
+    --ring-offset: 2px;
+
+    /* Transparency. */
+    --disabled-opacity: 0.55;
+    --backdrop: color-mix(in oklab, black 22%, transparent);
+    --backdrop-blur: 6px;
+
+    /* Elevation: a control raised from its track, and a layer that floats. */
+    --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow: 0 6px 24px -8px light-dark(#292e2930, #0009);
+
+    /* Motion: what an entering layer comes from, and how it eases. */
+    --enter-scale: 0.96;
+    --enter-blur: 4px;
+    --enter-distance: 3px;
+    --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-exit: ease-in;
+    --ease-move: ease;
   }
+
   /* Glass only where something floats: popups, menus, toasts. A soft wash and a light sheen. */
   [data-glaze-finish="satin"] {
     --tint-strength: 8;
@@ -72,21 +91,30 @@
   :root,
   [data-glaze-theme] {
     --primary: light-dark(#272b29, #e8ebe7);
-    --primary-foreground: light-dark(white, #1c211d);
+    /* Black or white, whichever reads better, unless a palette picks its own. */
+    --primary-foreground: contrast-color(var(--primary));
     /* A second hue, for status and secondary marks. A palette without one uses its primary. */
     --accent: var(--primary);
-    --accent-foreground: var(--primary-foreground);
+    --accent-foreground: contrast-color(var(--accent));
     /* The hues of the thinking orb, the voice ring and glow, and the wash. */
     --glow-1: var(--primary);
     --glow-2: var(--accent);
     --glow-3: color-mix(in oklch, var(--glow-1), var(--glow-2));
     /* The hue the neutrals lean toward. */
     --tint: var(--glow-1);
+    /* Status. Each has a foreground for text on it, and a soft fill below for text in it. */
     --destructive: light-dark(#ad332e, #ff9690);
     --destructive-foreground: light-dark(white, #2b1010);
+    --success: light-dark(#1f7a4d, #7fd6a4);
+    --success-foreground: light-dark(white, #0c2e1c);
+    --warning: light-dark(#8f5d00, #f0c56a);
+    --warning-foreground: light-dark(white, #3a2606);
+    --info: light-dark(#2f55b8, #a9c0ff);
+    --info-foreground: light-dark(white, #14244f);
   }
   :root:not([data-glaze-theme]),
   [data-glaze-theme="porcelain"] {
+    --primary-foreground: light-dark(white, #1c211d);
     --accent: light-dark(#2f55b8, #a9c0ff);
     --accent-foreground: light-dark(white, #14244f);
     --glow-1: light-dark(#3b63d1, #8fb0ff);
@@ -214,10 +242,81 @@
     --scrollbar-thumb: color-mix(in oklab, var(--muted-foreground) 80%, transparent);
     --scrollbar-track: transparent;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+    /* The color a state gives. Hover on a neutral part is --muted. */
+    --primary-hover: color-mix(in oklab, var(--primary) 88%, var(--background));
+    --primary-soft: color-mix(in oklab, var(--primary) 12%, transparent);
+    --destructive-hover: color-mix(in oklab, var(--destructive) 90%, var(--foreground));
+    --destructive-soft: color-mix(in oklab, var(--destructive) 12%, transparent);
+    --success-soft: color-mix(in oklab, var(--success) 12%, transparent);
+    --warning-soft: color-mix(in oklab, var(--warning) 12%, transparent);
+    --info-soft: color-mix(in oklab, var(--info) 12%, transparent);
+    /* The finish lights the primary action: a sheen from above, and in satin and gloss a glow beneath. */
+    --primary-gradient: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / var(--sheen)),
+      transparent 60%
+    );
+    --primary-shadow:
+      inset 0 1px 0 rgb(255 255 255 / calc(var(--sheen) * 1.6)),
+      0 6px 16px -8px color-mix(in oklab, var(--glow-1) calc(var(--wash) * 70%), transparent);
+    /* The page's ambient color: three soft fields in the glow hues, as strong as --wash. */
+    --wash-image:
+      radial-gradient(
+        70% 55% at 8% 0%,
+        color-mix(in oklab, var(--glow-1) calc(var(--wash) * 22%), transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        60% 50% at 100% 38%,
+        color-mix(in oklab, var(--glow-2) calc(var(--wash) * 18%), transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        60% 45% at 30% 100%,
+        color-mix(in oklab, var(--glow-3) calc(var(--wash) * 15%), transparent),
+        transparent 70%
+      );
+
+    /* Corners, from --radius. */
+    --radius-control: var(--radius);
+    --radius-panel: calc(var(--radius) + 0.3rem);
+    --radius-mark: min(var(--radius), 0.3rem); /* checkboxes and other small marks */
+    --radius-full: calc(infinity * 1px); /* pills, switches, avatars */
+
+    /* Sizes, from --spacing: a control you press or type in, an item of a list, a row of a table. */
+    --control-height-xs: calc(var(--spacing) * 6);
+    --control-height-sm: calc(var(--spacing) * 7);
+    --control-height: calc(var(--spacing) * 9);
+    --control-height-lg: calc(var(--spacing) * 11);
+    --control-padding-xs: calc(var(--spacing) * 2);
+    --control-padding-sm: calc(var(--spacing) * 2.5);
+    --control-padding: calc(var(--spacing) * 3);
+    --control-padding-lg: calc(var(--spacing) * 5);
+    --control-gap: calc(var(--spacing) * 2);
+    --item-height: calc(var(--spacing) * 8);
+    --item-padding: calc(var(--spacing) * 2);
+    --row-height: calc(var(--spacing) * 11);
+    --cell-padding: calc(var(--spacing) * 3);
+    --icon-size: calc(var(--spacing) * 4);
+
+    /* Room, from --spacing: inside a list, a panel in the page and a layer above it, and between fields. */
+    --list-padding: var(--spacing);
+    --panel-padding: calc(var(--spacing) * 4);
+    --popup-padding: calc(var(--spacing) * 5);
+    --field-gap: calc(var(--spacing) * 2);
+    --form-gap: calc(var(--spacing) * 4);
+    --footer-gap: calc(var(--spacing) * 5);
+
+    /* Speed, from --motion: 0 is still, 2 takes twice as long. */
+    --duration-exit: calc(90ms * var(--motion)); /* a small layer leaving */
+    --duration-fast: calc(120ms * var(--motion)); /* a change of color or mark */
+    --duration-base: calc(160ms * var(--motion)); /* a small move */
+    --duration-slow: calc(260ms * var(--motion)); /* a dialog, a drawer, a panel */
   }
   /* Glass is a preference. Anyone who asks for less transparency or more contrast gets solid surfaces, in a
      preset finish or in numbers of your own: this sets what the finish is mixed into, not the numbers. */
-  @media (prefers-reduced-translucency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
     :root,
     [data-glaze-theme],
     [data-glaze-finish] {
@@ -226,6 +325,7 @@
       --glass-filter: none;
       --glass-border: var(--border);
       --glass-edge: 0 0 #0000;
+      --wash-image: none;
     }
   }
   @media (prefers-contrast: more) {
@@ -242,51 +342,24 @@
       scrollbar-color: auto;
     }
   }
+  /* Motion is a preference too. `!important` keeps it over an app's own durations. */
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-glaze-theme],
+    [data-glaze-finish] {
+      --duration-exit: 0s !important;
+      --duration-fast: 0s !important;
+      --duration-base: 0s !important;
+      --duration-slow: 0s !important;
+      --enter-scale: 1 !important;
+      --enter-blur: 0px !important;
+      --enter-distance: 0px !important;
+    }
+  }
   [data-glaze-mode="dark"] {
     color-scheme: dark;
   }
   [data-glaze-mode="light"] {
     color-scheme: light;
   }
-}
-
-/* The glass recipe, for your own floating surfaces: a sticky header, a command bar. */
-@utility glass {
-  background-color: var(--glass);
-  border-color: var(--glass-border);
-  backdrop-filter: var(--glass-filter);
-  box-shadow: var(--glass-edge);
-}
-/* The page's ambient color: three soft fields in the glow hues, as strong as the finish's --wash. Put it on
-   the element that holds the page's background color. */
-@utility wash {
-  background-image:
-    radial-gradient(
-      70% 55% at 8% 0%,
-      color-mix(in oklab, var(--glow-1) calc(var(--wash) * 22%), transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      60% 50% at 100% 38%,
-      color-mix(in oklab, var(--glow-2) calc(var(--wash) * 18%), transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      60% 45% at 30% 100%,
-      color-mix(in oklab, var(--glow-3) calc(var(--wash) * 15%), transparent),
-      transparent 70%
-    );
-  background-attachment: fixed;
-  @media (prefers-reduced-translucency: reduce), (prefers-contrast: more), (forced-colors: active) {
-    background-image: none;
-  }
-}
-
-/* The two scrollbar tiers, for your own scroll containers: thin where a scrollbar helps, none where
-   something else already shows the content scrolls. */
-@utility scrollbar-thin {
-  scrollbar-width: thin;
-}
-@utility scrollbar-none {
-  scrollbar-width: none;
 }

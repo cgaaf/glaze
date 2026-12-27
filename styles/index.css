@@ -1,9 +1,8 @@
+/* Import this before the app's components, so that this line sets the order of the layers. Styles outside a
+   layer, which an app's own usually are, win over all of them. */
+@layer glaze.reset, glaze.theme, glaze.base, glaze.parts;
 @import "@fontsource-variable/geist";
+@import "./reset.css";
 @import "./theme.css";
-@import "./controls.css" layer(components);
-@import "./collections.css" layer(components);
-@import "./overlays.css" layer(components);
-@import "./date-time.css" layer(components);
-@import "./layout.css" layer(components);
-@import "./effects.css" layer(components);
-@import "./icons.css" layer(components);
+@import "./base.css";
+@import "./icons.css";

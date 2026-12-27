@@ -1,0 +1,15 @@
+/* Two recipes for an app's own elements, as classes. The components use the first one too. */
+@layer glaze.base {
+  /* A floating surface: a sticky header, a command bar. */
+  .glaze-glass {
+    background-color: var(--glass);
+    border-color: var(--glass-border);
+    backdrop-filter: var(--glass-filter);
+    box-shadow: var(--glass-edge);
+  }
+  /* The element that holds the page's background color. */
+  .glaze-wash {
+    background-image: var(--wash-image);
+    background-attachment: fixed;
+  }
+}
