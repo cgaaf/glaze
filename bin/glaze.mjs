@@ -1,6 +1,27 @@
 #!/usr/bin/env node
-import { cpSync, existsSync, mkdirSync, mkdtempSync, renameSync, rmSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+} from "node:fs";
+import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
+
+/** The @solidjs/signals that `solid-js` finds. pnpm keeps it out of the app's own reach unless the app names it. */
+function signalsVersion() {
+  try {
+    const solid = createRequire(resolve("package.json")).resolve("solid-js");
+    let folder = dirname(createRequire(solid).resolve("@solidjs/signals"));
+    while (!existsSync(join(folder, "package.json"))) folder = dirname(folder);
+    return JSON.parse(readFileSync(join(folder, "package.json"), "utf8")).version;
+  } catch {
+    return "unknown";
+  }
+}
 
 const [command, target = "src/ui"] = process.argv.slice(2);
 if (command !== "copy") {
@@ -33,3 +54,8 @@ try {
 } finally {
   rmSync(stage, { recursive: true, force: true });
 }
+const version = signalsVersion();
+if (version !== "2.0.4")
+  console.warn(
+    `ReactiveScript 0.4.0 needs @solidjs/signals 2.0.4, and this app's is ${version}: with a newer one an \`effect\` over a list or an object stops running.`,
+  );
