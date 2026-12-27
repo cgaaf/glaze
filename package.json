@@ -40,7 +40,9 @@
     "test:browser": "pnpm build:docs && node scripts/test-browser.mjs",
     "prepack": "pnpm prepare:source",
     "bench": "pnpm prepare:source && node bench/run.mjs",
-    "deploy:docs": "pnpm build:docs && cf deploy dist/docs"
+    "cf": "pnpm dlx cf@1.4.0",
+    "deploy:docs": "pnpm build:docs && pnpm cf deploy dist/docs",
+    "preview:docs": "pnpm build:docs && pnpm cf previews deploy dist/docs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1"
