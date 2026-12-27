@@ -24,7 +24,7 @@ export const groups: Record<string, string[]> = {
       " ",
     ),
   "Date & time":
-    "calendar date-field date-picker date-range-picker time-field time-picker time-range-picker".split(
+    "calendar date-field date-picker date-range-picker schedule time-field time-picker time-range-picker".split(
       " ",
     ),
   "Display & layout":

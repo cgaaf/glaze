@@ -2,6 +2,7 @@ import {
   TooltipProvider as BaseTooltipProvider,
   TooltipRoot as BaseTooltipRoot,
   TooltipTrigger as BaseTooltipTrigger,
+  TooltipTriggerGroup as BaseTooltipTriggerGroup,
   TooltipPopup as BaseTooltipPopup,
   TooltipArrow as BaseTooltipArrow,
 } from "../bisque/tooltip/tooltip.rx"
@@ -36,6 +37,11 @@ export component TooltipRoot(props: Parameters<typeof BaseTooltipRoot>[0]) {
 
 export component TooltipTrigger(props: Parameters<typeof BaseTooltipTrigger>[0]) {
   <BaseTooltipTrigger {...props} class={[buttonStyles["glaze-button"], "glaze-tooltip-trigger", props.class]}>{props.children}</BaseTooltipTrigger>
+}
+
+// One tooltip for many plain elements, each with `{...tooltipGroupTrigger(value)}` of ../bisque/tooltip/tooltip.rx.
+export component TooltipTriggerGroup(props: Parameters<typeof BaseTooltipTriggerGroup>[0]) {
+  <BaseTooltipTriggerGroup {...props} class={["glaze-tooltip-trigger-group", props.class]}>{props.children}</BaseTooltipTriggerGroup>
 }
 
 export component TooltipPopup(props: Parameters<typeof BaseTooltipPopup>[0]) {

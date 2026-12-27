@@ -111,6 +111,48 @@
       "cssVariables": []
     },
     {
+      "name": "TooltipTriggerGroup",
+      "element": "div",
+      "description": "Holds any number of triggers for this one tooltip, each a plain element that can have focus with `{...tooltipGroupTrigger(value)}`, in place of a `TooltipTrigger`.",
+      "props": [
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "default": null,
+          "required": false,
+          "description": "Called with the value of the trigger that is reached, before the popup opens. Show what it stands for in the popup."
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "default": null,
+          "required": false,
+          "description": "How long the pointer rests on a trigger before the tooltip opens, in milliseconds."
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "default": null,
+          "required": false,
+          "description": "How long after the pointer leaves before it closes, in milliseconds."
+        },
+        {
+          "name": "closeOnClick",
+          "type": "boolean",
+          "default": null,
+          "required": false,
+          "description": "Whether pressing a trigger closes the tooltip."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-tooltip-value",
+          "description": ""
+        }
+      ],
+      "cssVariables": []
+    },
+    {
       "name": "TooltipPopup",
       "element": "div",
       "description": "The popup: an element with `popover=\"manual\"` and the `tooltip` role, placed against the trigger with CSS anchor positioning. Style it with `:popover-open` and `@starting-style`.",

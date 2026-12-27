@@ -1,6 +1,7 @@
 import {
   PopoverRoot as BasePopoverRoot,
   PopoverTrigger as BasePopoverTrigger,
+  PopoverTriggerGroup as BasePopoverTriggerGroup,
   PopoverPopup as BasePopoverPopup,
   PopoverTitle as BasePopoverTitle,
   PopoverDescription as BasePopoverDescription,
@@ -27,6 +28,11 @@ export component PopoverRoot(props: Parameters<typeof BasePopoverRoot>[0]) {
 
 export component PopoverTrigger({ variant = "outline", tone = "default", size = "default", children, ...rest }: Parameters<typeof BasePopoverTrigger>[0] & ButtonStyle) {
   <BasePopoverTrigger {...rest} class={[buttonStyles["glaze-button"], "glaze-popover-trigger", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BasePopoverTrigger>
+}
+
+// One popover for many plain elements, each with `{...popoverGroupTrigger(value)}` of ../bisque/popover/popover.rx.
+export component PopoverTriggerGroup(props: Parameters<typeof BasePopoverTriggerGroup>[0]) {
+  <BasePopoverTriggerGroup {...props} class={["glaze-popover-trigger-group", props.class]}>{props.children}</BasePopoverTriggerGroup>
 }
 
 export component PopoverPopup(props: Parameters<typeof BasePopoverPopup>[0]) {

@@ -1,0 +1,87 @@
+import { createSchedule, monthGrid, weekdayNames, parseDate } from "../../src/bisque/functions.js"
+import { popoverGroupTrigger } from "../../src/bisque/popover/popover.rx"
+import { PopoverRoot, PopoverTriggerGroup, PopoverPopup, PopoverTitle, PopoverDescription } from "../../src/glaze/popover.rx"
+import { scheduleRow, scheduleCell, scheduleItems, scheduleItem } from "../../src/bisque/schedule/schedule.rx"
+import { ScheduleRoot, ScheduleHeader, ScheduleBody } from "../../src/glaze/schedule.rx"
+import { SwitchRoot, SwitchThumb } from "../../src/glaze/switch.rx"
+import { makeShifts, dayOf, dayKey } from "../lib/shifts.js"
+
+export default component Example() {
+  source compact := false
+  source picked := ""
+  first = parseDate("2027-03-01", undefined)
+  weeks = first == undefined ? [] : monthGrid(first.toPlainYearMonth(), { locale: "en-US" })
+  weekdays = weekdayNames("en-US", "short", 7)
+  shifts = makeShifts(weeks)
+  schedule = createSchedule({
+    rows: weeks,
+    columns: weekdays,
+    items: shifts,
+    cellId: dayKey,
+    cellOf: dayOf,
+    layout: compact ? "compact" : "expanded",
+  })
+  // One popover for every shift: it shows the one that was pressed.
+  shift = shifts.find((each) => each.id == picked)
+
+  <style>
+    .stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      --schedule-height: 30rem;
+      --schedule-column-width: 5rem;
+    }
+    .option {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--control-gap);
+      justify-self: end;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+    }
+    .day {
+      display: block;
+      padding: 0 calc(var(--spacing) * 0.5) var(--spacing);
+    }
+  </style>
+  <div class="stack">
+    <label class="option">
+      <SwitchRoot checked={compact} onCheckedChange={(next) => { compact := next }}><SwitchThumb /></SwitchRoot>
+      Compact
+    </label>
+    <PopoverRoot>
+      <PopoverTriggerGroup onValueChange={(value) => { picked := value }}>
+        <ScheduleRoot schedule={schedule} aria-label="Shifts in March">
+          <ScheduleHeader>
+            {for day in schedule.columns { <div role="columnheader" aria-label={day.name}>{day.label}</div> }}
+          </ScheduleHeader>
+          <ScheduleBody schedule={schedule} size={compact ? "sm" : "default"}>
+            {for week in schedule.rows {
+              <div {...scheduleRow(week)}>
+                {for cell in week.cells {
+                  <div {...scheduleCell(cell)}>
+                    <span class="day">{week.data.days[cell.index].outsideMonth ? "" : week.data.days[cell.index].date.day}</span>
+                    <div {...scheduleItems(cell)}>
+                      {for item in cell.items {
+                        <button {...scheduleItem(item)} {...popoverGroupTrigger(item.id)} data-tone={item.data.tone}>
+                          {item.data.person}
+                          <small>{item.data.site}</small>
+                        </button>
+                      }}
+                    </div>
+                  </div>
+                }}
+              </div>
+            }}
+          </ScheduleBody>
+        </ScheduleRoot>
+      </PopoverTriggerGroup>
+      <PopoverPopup side="right" align="start" sideOffset={6}>
+        <PopoverTitle>{shift?.person}</PopoverTitle>
+        <PopoverDescription>{shift?.time} at {shift?.site}</PopoverDescription>
+      </PopoverPopup>
+    </PopoverRoot>
+  </div>
+}

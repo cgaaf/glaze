@@ -310,6 +310,31 @@ export component Orders(props: { orders: Order[] }) {
 - The examples are `node_modules/glaze-ui/docs/examples/table.rx`, `node_modules/glaze-ui/docs/examples/data-table.rx`
   and the files in `node_modules/glaze-ui/docs/examples/data-table/`.
 
+## Schedules, and hundreds of cells
+
+A month, week or roster whose cells hold any number of items is a `Schedule`. Only what is in view is in the page, so it
+stays quick however many people are on it:
+
+```rx
+import { createSchedule } from "./ui/bisque/functions.js"
+import { scheduleRow, scheduleCell, scheduleItems, scheduleItem } from "./ui/bisque/schedule/schedule.rx"
+import { popoverGroupTrigger } from "./ui/bisque/popover/popover.rx"
+import { ScheduleRoot, ScheduleHeader, ScheduleBody } from "./ui/glaze/schedule.rx"
+```
+
+- Copy `node_modules/glaze-ui/docs/examples/schedule.rx` (a month with a compact switch and one popover), or
+  `node_modules/glaze-ui/docs/examples/schedule/people.rx` (people by dates, with one tooltip).
+- Rows, cells and items are plain elements with those functions' attributes, which is also what Glaze styles them by.
+  Don't make a component for each.
+- One popup for all: `PopoverTriggerGroup` or `TooltipTriggerGroup` around the schedule and
+  `{...popoverGroupTrigger(item.id)}` on each item, never a `PopoverRoot` in each cell. It works around any buttons.
+- `data-tone` on an item colors it. A `<small>` in it is its second line, which `size="sm"` on `ScheduleBody` hides; pass
+  `createSchedule` another `layout` with it, so that everything moves into place.
+- Set `--schedule-height`, `--schedule-column-width`, `--schedule-name-width` (the column of `role="rowheader"`),
+  `--schedule-row-height` and `--schedule-gap` around it.
+- `rows` and `items` are equations of their own, not made inside `createSchedule`'s options, and neither the schedule nor a
+  row, cell or item goes in a `source` or a keyed equation. More at https://bisque-ui.dev/components/schedule/.
+
 ## Theme tokens
 
 Everything an app can restyle is a CSS variable, defined in `node_modules/glaze-ui/styles/theme.css`. Each color

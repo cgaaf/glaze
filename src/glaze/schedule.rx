@@ -1,0 +1,192 @@
+// A month of shifts, a week, or people by dates: a grid whose cells hold any number of items, of which only what is in
+// view is in the page. `createSchedule` (from ../bisque/functions.js) holds what that is. Rows, cells and items are plain
+// elements with the attributes of a function from ../bisque/schedule/schedule.rx, because there are hundreds of them:
+//
+//   <ScheduleRoot schedule={schedule} aria-label="Shifts">
+//     <ScheduleHeader>{for day in schedule.columns { <div role="columnheader">{day.label}</div> }}</ScheduleHeader>
+//     <ScheduleBody schedule={schedule}>
+//       {for row in schedule.rows {
+//         <div {...scheduleRow(row)}>
+//           {for cell in row.cells {
+//             <div {...scheduleCell(cell)}>
+//               {cell.count}
+//               <div {...scheduleItems(cell)}>
+//                 {for item in cell.items { <button type="button" {...scheduleItem(item)}>{item.data.name}</button> }}
+//               </div>
+//             </div>
+//           }}
+//         </div>
+//       }}
+//     </ScheduleBody>
+//   </ScheduleRoot>
+//
+// A row that stands for a person starts with a `<div role="rowheader">`, as wide as `--schedule-name-width`, which is set
+// around the schedule. What is in a cell beside its items, such as a day's number, is small and quiet. A `<small>` in an
+// item is its second line, and `data-tone` gives it the color of a status: "success", "warning", "info" or "destructive".
+//
+// They are styled by those attributes and not by a class: a component with a `<style>` of its own drops the class that a
+// spread brings, and that is where an app writes them.
+import {
+  ScheduleRoot as BaseScheduleRoot,
+  ScheduleHeader as BaseScheduleHeader,
+  ScheduleBody as BaseScheduleBody,
+} from "../bisque/schedule/schedule.rx"
+import { toneStyles } from "./internal/tone.rx"
+
+styles = <style>
+  @layer glaze {
+    /* It scrolls at its --schedule-height. For the page to scroll it instead, set that to none and --schedule-overflow
+       to clip, which keeps the header in view. */
+    .glaze-schedule-root {
+      max-height: var(--schedule-height, min(40rem, 80dvh));
+      overflow: var(--schedule-overflow, auto);
+      scrollbar-width: thin;
+      isolation: isolate;
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-panel);
+      background-color: var(--surface);
+      color: var(--foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      /* A column for the names, if there are any, and one for each cell. */
+      :global([role="row"]) {
+        display: grid;
+        grid-template-columns: var(--schedule-name-width, none);
+        grid-auto-columns: minmax(var(--schedule-column-width, 0px), 1fr);
+        grid-auto-flow: column;
+        min-width: min-content;
+      }
+    }
+    .glaze-schedule-header {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      height: var(--control-height);
+      align-items: center;
+      border-block-end: var(--border-width) solid var(--border);
+      background-color: var(--card);
+      color: var(--muted-foreground);
+      font-weight: var(--weight-medium);
+      text-align: center;
+      /* Above the names, and pinned like them. Without them it is a column like the others, and never sticks. */
+      > :global(:first-child) {
+        position: sticky;
+        z-index: 1;
+        inset-inline-start: min(0px, var(--schedule-name-width, -100000px));
+        align-self: stretch;
+        align-content: center;
+        background-color: inherit;
+      }
+    }
+    /* How long rows and items take to their places when the schedule's `layout` changes. */
+    .glaze-schedule-body {
+      transition-duration: var(--duration-slow);
+      transition-timing-function: var(--ease-enter);
+      /* Clear of the header and the names, for the keyboard, whichever element scrolls. */
+      :global([data-row]),
+      :global([data-item]) {
+        scroll-margin-block: var(--control-height) var(--spacing);
+        scroll-margin-inline: var(--schedule-name-width, 0px) 0px;
+      }
+      :global([data-row]) {
+        min-height: var(--schedule-row-height, var(--row-height));
+      }
+      :global([role="rowheader"]) {
+        position: sticky;
+        z-index: 1;
+        inset-inline-start: 0;
+        padding: var(--item-padding);
+        border-block-end: var(--border-width) solid var(--border);
+        background-color: var(--card);
+        font-weight: var(--weight-medium);
+      }
+      /* What a cell and an item are drawn on is their ::before, which grows and shrinks without a new layout. */
+      :global([data-cell]),
+      :global([data-item]) {
+        position: relative;
+        isolation: isolate;
+        &::before {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          inset: 0;
+        }
+      }
+      :global([data-cell]) {
+        min-width: 0;
+        padding: var(--spacing);
+        color: var(--muted-foreground);
+        font-variant-numeric: tabular-nums;
+        &::before {
+          border: 0 solid var(--border);
+          border-block-end-width: var(--border-width);
+          border-inline-start-width: var(--border-width);
+        }
+        &:first-child::before {
+          border-inline-start-width: 0;
+        }
+      }
+      :global([data-items]) {
+        display: grid;
+        gap: var(--schedule-gap, calc(var(--spacing) * 0.75));
+      }
+      :global([data-item]) {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding: var(--spacing) calc(var(--spacing) * 1.5);
+        border: 0;
+        border-radius: var(--radius-mark);
+        background: none;
+        color: var(--foreground);
+        font: inherit;
+        font-weight: var(--weight-medium);
+        text-align: start;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+        &::before {
+          border-radius: inherit;
+          background-color: var(--tone-soft);
+        }
+        &:hover::before {
+          background-color: color-mix(in oklab, var(--foreground) 8%, var(--tone-soft));
+        }
+        &:focus-visible,
+        &[data-popup-open] {
+          outline: var(--ring-width) solid var(--ring);
+          outline-offset: 0;
+        }
+        :global(small) {
+          display: block;
+          color: var(--muted-foreground);
+          font-size: inherit;
+          font-weight: normal;
+        }
+      }
+      &[data-size="sm"] :global([data-item]) {
+        padding-block: calc(var(--spacing) * 0.25);
+        :global(small) {
+          display: none;
+        }
+      }
+    }
+  }
+</style>
+
+export component ScheduleRoot(props: Parameters<typeof BaseScheduleRoot>[0]) {
+  <BaseScheduleRoot {...props} class={[styles["glaze-schedule-root"], props.class]}>{props.children}</BaseScheduleRoot>
+}
+
+export component ScheduleHeader(props: Parameters<typeof BaseScheduleHeader>[0]) {
+  <BaseScheduleHeader {...props} class={[styles["glaze-schedule-header"], props.class]}>{props.children}</BaseScheduleHeader>
+}
+
+export type ScheduleBodyProps = Parameters<typeof BaseScheduleBody>[0] & {
+  // "sm" is lower and hides the `<small>` in each item. Give the schedule another `layout` with it, and rows and items
+  // move to their new places. Default: "default".
+  size?: "default" | "sm"
+}
+
+export component ScheduleBody({ size = "default", children, ...rest }: ScheduleBodyProps) {
+  <BaseScheduleBody {...rest} class={[toneStyles["glaze-tone"], styles["glaze-schedule-body"], rest.class]} data-size={size} data-tone="default">{children}</BaseScheduleBody>
+}
