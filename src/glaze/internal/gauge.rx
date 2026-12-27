@@ -1,0 +1,29 @@
+// A bar that fills: progress, meter and slider.
+export gaugeStyles = <style>
+  @layer glaze.base {
+    .glaze-gauge {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: var(--field-gap);
+      width: 100%;
+      min-width: calc(var(--spacing) * 32);
+    }
+    .glaze-gauge-track {
+      height: var(--track-size, 0.375rem);
+      overflow: hidden;
+      border-radius: var(--radius-full);
+      background-color: var(--muted);
+    }
+    .glaze-gauge-fill {
+      border-radius: var(--radius-full);
+      background-color: var(--primary);
+    }
+    .glaze-gauge-value {
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+</style>

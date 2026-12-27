@@ -1,0 +1,43 @@
+// The panel an accordion item or a collapsible opens. Bisque writes its measured height to a variable: px while
+// it moves, `auto` once open. Opening starts from 0, which Safari reads from the closed rule and Chrome from
+// @starting-style. Closing goes to 0 under [data-ending-style], and the <details> stays open until it ends.
+export disclosureStyles = <style>
+  @layer glaze.base {
+    .glaze-disclosure-trigger {
+      list-style: none;
+      cursor: pointer;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-weight: var(--weight-medium);
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &[data-disabled],
+      &[aria-disabled="true"] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    .glaze-disclosure-panel {
+      height: var(--accordion-panel-height, var(--collapsible-panel-height));
+      overflow: hidden;
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      transition:
+        height var(--duration-slow) var(--ease-move),
+        opacity var(--duration-slow) var(--ease-move);
+      &[data-ending-style],
+      :global(details:not([open])) > & {
+        height: 0;
+        opacity: 0;
+      }
+      :global(details[open]) > & {
+        @starting-style {
+          height: 0;
+          opacity: 0;
+        }
+      }
+    }
+  }
+</style>
