@@ -34,6 +34,8 @@ export spinnerStyles = <style>
           border-color: ButtonBorder !important;
           background: ButtonFace !important;
           color: ButtonText !important;
+          outline-color: Highlight !important;
+          box-shadow: none !important;
         }
       }
       &[data-pending]::after {
