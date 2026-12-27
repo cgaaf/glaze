@@ -41,9 +41,7 @@ styles = <style>
       max-height: var(--schedule-height, min(40rem, 80dvh));
       overflow: var(--schedule-overflow, auto);
       scrollbar-width: thin;
-      /* Clear of the header and the names, for the keyboard. */
-      scroll-padding-block: var(--control-height) var(--spacing);
-      scroll-padding-inline: var(--schedule-name-width, 0px) 0px;
+      isolation: isolate;
       border: var(--border-width) solid var(--border);
       border-radius: var(--radius-panel);
       background-color: var(--surface);
@@ -70,18 +68,33 @@ styles = <style>
       color: var(--muted-foreground);
       font-weight: var(--weight-medium);
       text-align: center;
+      /* Above the names, and pinned like them. Without them it is a column like the others, and never sticks. */
+      > :global(:first-child) {
+        position: sticky;
+        z-index: 1;
+        inset-inline-start: min(0px, var(--schedule-name-width, -100000px));
+        align-self: stretch;
+        align-content: center;
+        background-color: inherit;
+      }
     }
     /* How long rows and items take to their places when the schedule's `layout` changes. */
     .glaze-schedule-body {
       transition-duration: var(--duration-slow);
       transition-timing-function: var(--ease-enter);
+      /* Clear of the header and the names, for the keyboard, whichever element scrolls. */
+      :global([data-row]),
+      :global([data-item]) {
+        scroll-margin-block: var(--control-height) var(--spacing);
+        scroll-margin-inline: var(--schedule-name-width, 0px) 0px;
+      }
       :global([data-row]) {
         min-height: var(--schedule-row-height, var(--row-height));
       }
       :global([role="rowheader"]) {
         position: sticky;
         z-index: 1;
-        left: 0;
+        inset-inline-start: 0;
         padding: var(--item-padding);
         border-block-end: var(--border-width) solid var(--border);
         background-color: var(--card);
@@ -105,11 +118,12 @@ styles = <style>
         color: var(--muted-foreground);
         font-variant-numeric: tabular-nums;
         &::before {
-          border: solid var(--border);
-          border-width: 0 0 var(--border-width) var(--border-width);
+          border: 0 solid var(--border);
+          border-block-end-width: var(--border-width);
+          border-inline-start-width: var(--border-width);
         }
         &:first-child::before {
-          border-inline-start: 0;
+          border-inline-start-width: 0;
         }
       }
       :global([data-items]) {

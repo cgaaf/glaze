@@ -506,6 +506,18 @@ try {
   await shifts.nth(1).click();
   assert.equal(await page.locator(".glaze-popover-popup:popover-open").count(), 1);
   await page.keyboard.press("Escape");
+  // Sideways, the names and the heading above them stay.
+  const people = page.locator("#demo-people .glaze-schedule-root");
+  const lefts = await people.evaluate((grid) => {
+    grid.scrollLeft = 60;
+    return [".glaze-schedule-header > *", '[role="rowheader"]'].map((part) =>
+      Math.round(
+        grid.querySelector(part).getBoundingClientRect().left - grid.getBoundingClientRect().left,
+      ),
+    );
+  });
+  assert.ok((await people.evaluate((grid) => grid.scrollLeft)) > 0);
+  assert.deepEqual(lefts, [1, 1]);
   await visit("?component=data-table");
   const orderCells = () =>
     demo.locator("tbody tr th").evaluateAll((cells) => cells.map((c) => c.textContent));
