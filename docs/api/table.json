@@ -4,7 +4,7 @@
     {
       "name": "Table",
       "element": "table",
-      "description": "A Glaze part with no Bisque equivalent: the `<table>`, inside a frame that scrolls. Write the elements in it: `<caption>`, `<thead>`, `<tbody>` and `<tfoot>`, a `<th scope=\"row\">` for the cell that names a row, `data-align=\"end\"` on a column of numbers. The header and the footer stay in view while the rows scroll. Name it with `aria-label` or a `<caption>`; the frame, which a keyboard scrolls, carries the label too. It takes the native table attributes.",
+      "description": "A Glaze part with no Bisque equivalent: the `<table>`, inside a frame that scrolls. Write the elements in it: `<caption>`, `<thead>`, `<tbody>` and `<tfoot>`, a `<th scope=\"row\">` for the cell that names a row, `data-align=\"end\"` on a column of numbers. The header and the footer stay in view while the rows scroll. Name it with `aria-label`, or give its `<caption>` an id for `aria-labelledby`; the frame, which a keyboard scrolls, carries the label too. It takes the native table attributes.",
       "props": [
         {
           "name": "size",

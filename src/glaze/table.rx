@@ -15,7 +15,20 @@ export tableStyles = <style>
       border: var(--border-width) solid var(--border);
       border-radius: var(--radius-panel);
       background-color: var(--surface);
+      /* What sticks inside is above the rows, and above nothing else on the page. */
+      isolation: isolate;
       outline-offset: calc(-1 * var(--ring-width));
+      /* What gets focus is scrolled clear of the header and the footer. They stay in view themselves, so what has focus
+         in them would only scroll the rows on and on. */
+      --table-top: calc(var(--table-header-lines, 1) * (var(--row-height) - var(--spacing)));
+      --table-bottom: 0px;
+      scroll-padding-block: var(--table-top) var(--table-bottom);
+      &:global(:has(> table > tfoot)) {
+        --table-bottom: var(--row-height);
+      }
+      &:global(:has(> table > :is(thead, tfoot):focus-within)) {
+        scroll-padding-block: 0;
+      }
       /* Rows that are rendered as they scroll into view need something that scrolls them. */
       &[data-windowed] {
         max-height: var(--table-height, min(36rem, 80dvh));
@@ -45,7 +58,7 @@ export tableStyles = <style>
       :global(th) {
         font-weight: var(--weight-medium);
       }
-      > :global(:last-child > tr:last-child > *) {
+      > :global(:is(:last-child, :has(+ tfoot)) > tr:last-child > *) {
         border-bottom: 0;
       }
 
@@ -54,7 +67,7 @@ export tableStyles = <style>
       > :global(:is(thead, tfoot)) {
         --row-fill: var(--table-header-fill, color-mix(in oklab, var(--muted) 55%, transparent));
         position: sticky;
-        z-index: 2;
+        z-index: 3;
         inset-block: 0;
         background: linear-gradient(var(--row-fill), var(--row-fill)), var(--card);
       }
@@ -74,15 +87,15 @@ export tableStyles = <style>
         text-align: start;
       }
 
-      /* A row's fill is a variable, so a pinned cell can repeat it, and an app can stripe the rows by setting it. A
-         selected row keeps its tint while hovered. */
+      /* A row's fill is a variable, so a pinned cell can repeat it, and an app can stripe the rows by setting it. Its
+         state has another, which goes before it. A selected row keeps its tint while hovered. */
       > :global(tbody > tr) {
-        background-color: var(--row-fill, transparent);
+        background-color: var(--row-state, var(--row-fill, transparent));
         &:hover {
-          --row-fill: var(--table-row-hover, color-mix(in oklab, var(--muted) 45%, transparent));
+          --row-state: var(--table-row-hover, color-mix(in oklab, var(--muted) 45%, transparent));
         }
         &[data-selected] {
-          --row-fill: var(--table-row-selected, var(--primary-soft));
+          --row-state: var(--table-row-selected, var(--primary-soft));
         }
       }
       > :global(tbody[aria-busy="true"]),
@@ -107,8 +120,9 @@ export type TableStyle = {
 
 // A Glaze addition with no Bisque part: a simple table, for rows that are only read. Write the elements in it:
 // `<caption>`, `<thead>`, `<tbody>`, `<tfoot>`, with a `<th scope="row">` for the cell that names a row and
-// `data-align="end"` on a column of numbers. Give it an `aria-label` or a `<caption>`: a keyboard scrolls it by its
-// frame, which carries the label too. `class`, `style` and the rest go on the `<table>`.
+// `data-align="end"` on a column of numbers. Give it an `aria-label`, or the id of its `<caption>` as `aria-labelledby`:
+// a keyboard scrolls it by its frame, which carries the label too. `class`, `style` and the rest go on the `<table>`; the
+// frame's own `--table-height` and `--table-overflow` are set around it.
 export component Table({ size = "default", children, ...rest }: TableStyle & TableProps) {
   <div class={tableStyles["glaze-table-frame"]} data-size={size} role="region" tabindex="0" aria-label={rest["aria-label"]} aria-labelledby={rest["aria-labelledby"]}>
     <table {...rest} class={[tableStyles["glaze-table"], rest.class]}>{children}</table>

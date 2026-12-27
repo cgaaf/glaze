@@ -497,7 +497,7 @@ try {
   assert.equal(await demo.getByRole("columnheader", { name: "Status" }).count(), 0);
   await page.keyboard.press("Escape");
   await demo.getByRole("searchbox", { name: "Search orders" }).fill("lark");
-  await demo.getByText("1 selected of 3 rows").waitFor();
+  await demo.getByText("3 rows, 1 selected").waitFor();
   // A hundred thousand rows: the last one is there after a scroll, and only those in view are in the page.
   const readings = page.locator("#demo-scrolling");
   await readings

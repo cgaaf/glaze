@@ -247,12 +247,12 @@ export component Orders(props: { orders: Order[] }) {
   `table.columns`, with `<TableRow row={row}>` and `<td {...tableCell(column)}>` (`tableCell` is in
   `<copy>/bisque/table/table.rx`), and branch on `column.id`. Don't make a component for every cell.
 - A column with the id `select` holds the checkboxes. `footer: true` on a column shows its total.
-- More than a few hundred rows: `window={createTableWindow(table, { rowHeight: 44 })}`. Set `--table-height`, and loop
-  over `window.rows` if you write the rows.
+- More than a few hundred rows: `window={createTableWindow(table, { rowHeight: 44 })}`. Set `--table-height` around
+  the table (it is its frame's, as is `--table-overflow`), and loop over `window.rows` if you write the rows.
 - `resizable` gives each column a handle. With a width on every column the table is as wide as they are; leave one
   without to fill the place.
-- Style through variables on the table or around it: `--row-height`, `--cell-padding`, `--table-height`,
-  `--table-header-fill`, `--table-row-hover`, `--table-row-selected`, and `--row-fill` on a row (stripes:
+- Style through variables on the table or around it: `--row-height`, `--cell-padding`, `--table-header-fill`,
+  `--table-row-hover`, `--table-row-selected`, and `--row-fill` on a row (stripes:
   `tbody tr:nth-child(even) { --row-fill: var(--muted) }`). To hide a column in a narrow place, use a container query:
   its cells in a data table all carry `data-column`.
 - Never put a table, row or column in a `source` or a keyed equation (`x key id = …`).

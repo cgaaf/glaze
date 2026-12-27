@@ -51,8 +51,9 @@ export default defineConfig({
         const text = readFileSync(file, "utf8");
         const files = [
           file,
-          ...Array.from(text.matchAll(/from "(\.\/internal\/[\w-]+\.rx)"/g), ([, recipe]) =>
-            resolve(file, "..", recipe),
+          ...Array.from(
+            text.matchAll(/from "(\.\/(?:internal\/[\w-]+|table)\.rx)"/g),
+            ([, recipe]) => resolve(file, "..", recipe),
           ),
         ];
         const css = files

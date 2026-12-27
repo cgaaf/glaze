@@ -18,15 +18,16 @@ for (const file of [...globSync("styles/*.css"), ...globSync("src/bisque/**/*.{r
 
 const files = globSync("src/glaze/**/*.rx", { exclude: ["**/*.d.rx"] });
 const all = files.map((file) => readFileSync(file, "utf8")).join();
+// A part can read what another one sets around it.
+for (const [, name] of all.matchAll(/["\s;{](--[\w-]+)"?\s*:/g)) declared.add(name);
 for (const file of files) {
   const text = readFileSync(file, "utf8");
   // Comments keep their length, so an index into the CSS is an index into the file.
   const source = text.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, (comment) =>
     comment.replace(/[^\n]/g, " "),
   );
-  const own = new Set(Array.from(source.matchAll(/["\s;{](--[\w-]+)"?\s*:/g), (match) => match[1]));
   for (const match of source.matchAll(/var\((--[\w-]+)\s*\)/g))
-    if (!declared.has(match[1]) && !own.has(match[1]))
+    if (!declared.has(match[1]))
       report(file, text, match.index, `${match[1]} is declared nowhere, and has no fallback`);
   for (const style of source.matchAll(/<style>[\s\S]*?<\/style>/g)) {
     for (const match of style[0].matchAll(

@@ -72,7 +72,7 @@ export component TablePagination({ table, summary, children, ...rest }: TablePag
   selected = table.state.selected.length
   count = `${table.filteredCount} ${table.filteredCount == 1 ? "row" : "rows"}`
   <div {...rest} class={[styles["glaze-table-toolbar"], rest.class]}>
-    <output class={styles["glaze-table-summary"]}>{summary ?? (selected > 0 ? `${selected} selected of ${count}` : count)}</output>
+    <output class={styles["glaze-table-summary"]}>{summary ?? (selected > 0 ? `${count}, ${selected} selected` : count)}</output>
     {children}
     {if table.pageCount > 1 {
       <PaginationRoot page={table.page} pageCount={table.pageCount} onPageChange={(page) => { table.set("page", page) }}>

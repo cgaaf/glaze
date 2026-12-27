@@ -24,12 +24,25 @@ import {
 } from "../bisque/table/table.rx"
 import { TableProps, TableSectionProps } from "../bisque/internal/types.rx"
 import { isEmptyView } from "../bisque/internal/field.js"
+import { mergeProps } from "../bisque/internal/props.js"
 import { checkStyles, checkboxStyles } from "./internal/check.rx"
 import { inputStyles } from "./internal/input.rx"
 import { tableStyles, TableStyle } from "./table.rx"
 
 styles = <style>
   @layer glaze {
+    /* Clear of the pinned rows and columns too, as of the header. */
+    .glaze-data-table-frame {
+      scroll-padding-block: calc(var(--table-top) + var(--table-top-rows) * var(--row-height))
+        calc(var(--table-bottom) + var(--table-bottom-rows) * var(--row-height));
+      scroll-padding-inline: var(--table-pinned-start) var(--table-pinned-end);
+      &:global(:has(> table > :is(thead, tfoot, [data-side]):focus-within)) {
+        scroll-padding-block: 0;
+      }
+      &:global(:has([data-pinned]:focus-within)) {
+        scroll-padding-inline: 0;
+      }
+    }
     .glaze-table-root {
       /* A column is as wide as its `<col>` says. One without a width shares what the others leave. */
       &[data-layout="fixed"] {
@@ -46,7 +59,8 @@ styles = <style>
         position: sticky;
         z-index: 1;
         background:
-          linear-gradient(var(--row-fill, transparent), var(--row-fill, transparent)), var(--card);
+          linear-gradient(var(--cell-fill), var(--cell-fill)), var(--card);
+        --cell-fill: var(--row-state, var(--row-fill, transparent));
       }
       :global([data-pinned="start"]) {
         inset-inline-start: var(--column-offset);
@@ -67,7 +81,10 @@ styles = <style>
         outline-offset: calc(-1 * var(--ring-width));
       }
       :global(td[data-selected]) {
-        background-color: var(--table-cell-selected, var(--primary-soft));
+        --cell-fill: var(--table-cell-selected, var(--primary-soft));
+        &:global(:not([data-pinned])) {
+          background-color: var(--cell-fill);
+        }
         @media (forced-colors: active) {
           background-color: SelectedItem;
           color: SelectedItemText;
@@ -88,13 +105,16 @@ styles = <style>
     /* The rows kept at the top and the bottom, whatever is sorted or scrolled. */
     .glaze-table-pinned-rows {
       position: sticky;
-      z-index: 1;
+      z-index: 2;
       background-color: var(--card);
       &[data-side="top"] {
-        inset-block-start: var(--table-header-height, calc(var(--row-height) - var(--spacing)));
+        inset-block-start: var(--table-top);
       }
       &[data-side="bottom"] {
-        inset-block-end: 0;
+        inset-block-end: var(--table-bottom);
+        > :global(tr:first-child > *) {
+          border-top: var(--border-width) solid var(--border);
+        }
       }
     }
     .glaze-table-empty {
@@ -258,13 +278,26 @@ export type TableRootProps = Parameters<typeof BaseTableRoot>[0] & TableStyle & 
   layout?: "auto" | "fixed"
 }
 
+fn pinnedWidth(table: TableInstance, side: "start" | "end"): number =>
+  table.columns.reduce((sum, column) => column.pinned == side ? sum + (column.width ?? 0) : sum, 0)
+
 // The `<table>`, inside the frame that scrolls it. Attributes go to the `<table>`.
 export component TableRoot({ size = "default", layout = "auto", children, ...rest }: TableRootProps) {
   fixed = layout == "fixed"
-  least = rest.table.columns.reduce((sum, column) => sum + (column.width ?? 120), 0)
+  free = rest.table.columns.filter(column => column.width == undefined)
+  // Columns without a width share the room evenly, so each has what the one that needs most does.
+  share = free.reduce((most, column) => column.minWidth > most ? column.minWidth : most, 120)
+  least = rest.table.columns.reduce((sum, column) => sum + (column.width ?? share), 0)
   own = rest.table.width == undefined ? { "min-inline-size": `max(100%, ${least}px)` } : { "inline-size": `${least}px` }
-  <div class={tableStyles["glaze-table-frame"]} data-size={size} data-windowed={rest.table.rowCount == undefined ? undefined : ""} style={fixed && rest.table.width != undefined ? { "inline-size": "fit-content" } : undefined}>
-    <BaseTableRoot style={fixed ? own : undefined} {...rest} class={[tableStyles["glaze-table"], styles["glaze-table-root"], rest.class]} data-layout={layout}>{children}</BaseTableRoot>
+  <div class={[tableStyles["glaze-table-frame"], styles["glaze-data-table-frame"]]} data-size={size} data-windowed={rest.table.rowCount == undefined ? undefined : ""} style={{
+    "--table-header-lines": rest.table.headers.length,
+    "--table-top-rows": rest.table.topRows.length,
+    "--table-bottom-rows": rest.table.bottomRows.length,
+    "--table-pinned-start": `${pinnedWidth(rest.table, "start")}px`,
+    "--table-pinned-end": `${pinnedWidth(rest.table, "end")}px`,
+    "inline-size": fixed && rest.table.width != undefined ? "fit-content" : undefined,
+  }}>
+    <BaseTableRoot {...mergeProps({ style: fixed ? own : undefined }, rest)} class={[tableStyles["glaze-table"], styles["glaze-table-root"], rest.class]} data-layout={layout}>{children}</BaseTableRoot>
   </div>
 }
 
@@ -291,7 +324,7 @@ export component TableBody(props: Parameters<typeof BaseTableBody>[0]) {
 }
 
 export component TableRow(props: Parameters<typeof BaseTableRow>[0]) {
-  <BaseTableRow style={props.row.depth > 0 ? { "--row-depth": props.row.depth } : undefined} {...props} class={[styles["glaze-table-row"], props.class]}>{props.children}</BaseTableRow>
+  <BaseTableRow {...mergeProps({ style: props.row.depth > 0 ? { "--row-depth": props.row.depth } : undefined }, props)} class={[styles["glaze-table-row"], props.class]}>{props.children}</BaseTableRow>
 }
 
 // The three checkboxes are Glaze checkboxes: the same shell and box as CheckboxRoot.
@@ -354,7 +387,7 @@ export component TableHead({ table, resizable, selectAll, children, ...rest }: T
               } else {
                 {cell.header}
               }}
-              {if resizable && column.canResize { <TableColumnResizer column={column} aria-label={`Resize ${cell.header}`} /> }}
+              {if resizable && column.canResize && column.id != "select" { <TableColumnResizer column={column} aria-label={`Resize ${cell.header ?? column.id}`} /> }}
             }}
           </TableHeader>
         }}
@@ -364,22 +397,37 @@ export component TableHead({ table, resizable, selectAll, children, ...rest }: T
   </thead>
 }
 
-// The cell of a tree's first column, and of a column that the rows are grouped by. Under a group it is empty.
-component OpenCell({ row, column }: { row: TableRowInstance; column: TableColumnInstance }) {
-  <td {...tableCell(column)}>
-    {if row.group == undefined ? !column.grouped : row.group.column == column.id {
-      <TableExpandTrigger row={row}>{column.text(row)}</TableExpandTrigger>
-    }}
-  </td>
+fn isShown(table: TableInstance, id: string): boolean => table.columns.some(column => column.id == id)
+
+// The first column with something to read, leaving out those that the rows are grouped by.
+fn firstColumn(table: TableInstance, except: string[]): TableColumnInstance | undefined =>
+  table.columns.find(column => column.id != "select" && !except.includes(column.id))
+
+// The column that opens a row. A group is opened where its column is, or in the first one while that is hidden; a row of
+// a tree, or one with details, in the first that the rows aren't grouped by.
+fn openedIn(table: TableInstance, row: TableRowInstance): string | undefined =>
+  row.group == undefined ? (table.nested ? firstColumn(table, table.groupedBy)?.id : undefined) : (isShown(table, row.group.column) ? row.group.column : firstColumn(table, [])?.id)
+
+// What is in a column that opens some of the rows. One that the rows are grouped by is empty in the others.
+component Opener({ row, column }: { row: TableRowInstance; column: TableColumnInstance }) {
+  {if openedIn(row.table, row) == column.id {
+    <TableExpandTrigger row={row}>{(row.group == undefined ? column : row.table.column(row.group.column)).text(row)}</TableExpandTrigger>
+  } else if !row.table.groupedBy.includes(column.id) {
+    {column.text(row)}
+  }}
 }
 
 type CellKind = "select" | "open" | "header" | "text"
 
 fn cellKind(table: TableInstance, rowHeader: string | undefined, column: TableColumnInstance): CellKind =>
-  column.id == "select" ? "select" : (opens(table, column) ? "open" : (column.id == rowHeader ? "header" : "text"))
+  column.id == "select" ? "select" : (opensSome(table, column) ? "open" : (column.id == rowHeader ? "header" : "text"))
 
-fn opens(table: TableInstance, column: TableColumnInstance): boolean =>
-  table.expandable && (table.state.group.length > 0 ? column.grouped : column.id == table.columns.find(column => column.id != "select")?.id)
+fn opensSome(table: TableInstance, column: TableColumnInstance): boolean =>
+  table.groupedBy.includes(column.id) || (table.nested && column.id == firstColumn(table, table.groupedBy)?.id) || (column.id == firstColumn(table, [])?.id && !table.groupedBy.every(id => isShown(table, id)))
+
+// What names a row: a group's value, or the text of the column `rowHeader`.
+fn rowName(row: TableRowInstance, rowHeader: string): string =>
+  row.table.column(row.group == undefined ? rowHeader : row.group.column).text(row)
 
 type Cells = { kind: CellKind; columns: TableColumnInstance[] }
 
@@ -391,7 +439,6 @@ fn withCell(runs: Cells[], last: Cells | undefined, kind: CellKind, column: Tabl
 // The rows, for an app that hasn't its own. Most of a table is text, and what costs time is asking of each cell what it
 // is. So that is asked of each column once, and columns of text beside each other are one run in every row.
 component Rows({ table, rows, rowHeader }: { table: TableInstance; rows: TableRowInstance[]; rowHeader: string | undefined }) {
-  label = rowHeader == undefined ? undefined : table.column(rowHeader)
   none: Cells[] = []
   runs = table.columns.reduce((runs, column) => withCell(runs, runs.at(-1), cellKind(table, rowHeader, column), column), none)
   {for row in rows {
@@ -400,11 +447,11 @@ component Rows({ table, rows, rowHeader }: { table: TableInstance; rows: TableRo
         {if run.kind == "text" {
           {for column in run.columns { <td {...tableCell(column)}>{column.text(row)}</td> }}
         } else if run.kind == "select" {
-          <td {...tableCell(run.columns[0])}><TableSelectRow row={row} aria-label={label == undefined ? undefined : `Select ${label.text(row)}`} /></td>
-        } else if run.kind == "header" {
-          <th scope="row" {...tableCell(run.columns[0])}>{run.columns[0].text(row)}</th>
+          <td {...tableCell(run.columns[0])}><TableSelectRow row={row} aria-label={rowHeader == undefined ? undefined : `Select ${rowName(row, rowHeader)}`} /></td>
+        } else if run.columns[0].id == rowHeader {
+          <th scope="row" {...tableCell(run.columns[0])}>{if run.kind == "open" { <Opener row={row} column={run.columns[0]} /> } else { {run.columns[0].text(row)} }}</th>
         } else {
-          <OpenCell row={row} column={run.columns[0]} />
+          <td {...tableCell(run.columns[0])}><Opener row={row} column={run.columns[0]} /></td>
         }}
       }}
     </tr>
@@ -415,7 +462,7 @@ export type DataTableProps = {
   // From `createTable`.
   table: TableInstance
   // From `createTableWindow`: only the rows in view are rendered. The table scrolls at its `--table-height`; for the
-  // page to scroll it instead, set `--table-height: none` and `--table-overflow: clip`.
+  // page to scroll it instead, set `--table-height: none` and `--table-overflow: clip`. Both are set around the table.
   window?: TableWindowInstance
   // Whether columns can be resized. Default: false.
   resizable?: boolean
@@ -429,7 +476,8 @@ export type DataTableProps = {
 
 // A Glaze addition with no Bisque part: the whole data table. It writes the header, the rows, the pinned rows, a footer
 // when a column has a `footer`, and a line for no rows. A column with the id "select" holds checkboxes. For cells
-// with markup of your own, write the rows as its children:
+// with markup of your own, write the rows as its children. Pinned rows stay text: for markup in those too, lay the table
+// out by hand.
 //
 //   <DataTable table={table} aria-label="Orders">
 //     {for row in table.rows {

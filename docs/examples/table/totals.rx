@@ -9,8 +9,8 @@ export default component TableTotals() {
   ]
   total = materials.reduce((sum, m) => sum + m.bags * m.price, 0)
 
-  <Table size="sm">
-    <caption>Clay and materials ordered in November.</caption>
+  <Table size="sm" aria-labelledby="materials-caption">
+    <caption id="materials-caption">Clay and materials ordered in November.</caption>
     <thead>
       <tr>
         <th scope="col">Material</th>

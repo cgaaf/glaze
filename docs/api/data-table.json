@@ -4,7 +4,7 @@
     {
       "name": "DataTable",
       "element": "table",
-      "description": "A Glaze part with no Bisque equivalent: the whole data table. It writes the header, the rows, the pinned rows, a footer when a column has a `footer` (`true` shows the column's total), and a line for no rows. A column with the id `select` holds checkboxes. For cells with markup of your own, write the rows as its children: loop over `table.rows`, or `window.rows`. Attributes go to the `<table>`.",
+      "description": "A Glaze part with no Bisque equivalent: the whole data table. It writes the header, the rows, the pinned rows, a footer when a column has a `footer` (`true` shows the column's total), and a line for no rows. A column with the id `select` holds checkboxes. For cells with markup of your own, write the rows as its children (pinned rows stay text): loop over `table.rows`, or `window.rows`. Attributes go to the `<table>`.",
       "props": [
         {
           "name": "table",
@@ -18,7 +18,7 @@
           "type": "TableWindowInstance",
           "default": null,
           "required": false,
-          "description": "From `createTableWindow`: only the rows in view are rendered. The table scrolls at its `--table-height`; for the page to scroll it instead, set `--table-height: none` and `--table-overflow: clip`."
+          "description": "From `createTableWindow`: only the rows in view are rendered. The table scrolls at its `--table-height`; for the page to scroll it instead, set `--table-height: none` and `--table-overflow: clip`. Both are set around the table."
         },
         {
           "name": "resizable",
