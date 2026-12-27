@@ -46,13 +46,7 @@ export default component App() {
 
 Exclude `**/*.d.rx` in the tsconfig read by `rx-tsc`. Use the Glaze family module for component parts. For headless contexts, types, and behavior functions, import from the adjacent Bisque tree. Date and time families use `Temporal`, which Safari has since 27.3; for older versions, load a polyfill such as `temporal-polyfill/full/global`.
 
-Table is the one family that needs another package, [TanStack Table](https://tanstack.com/table)'s core. Install it before copying, because `glaze copy` leaves Table out of an app that doesn't have it.
-
-```sh
-pnpm add @tanstack/table-core
-```
-
-`createTable` from `./ui/bisque/internal/table.js` makes the table, and you write `<thead>`, `<tbody>` and `<tr>` inside `TableRoot`. The docs' Table page has examples for sorting, selection, pagination, resizing, pinning, grouping and a server that sorts and pages.
+There are two tables with one look. `Table` from `./ui/glaze/table.rx` is for rows that are read: write plain `<thead>`, `<tbody>` and `<tr>` in it. `DataTable` from `./ui/glaze/data-table.rx` is for rows to sort, filter, select, group or scroll through by the thousand, with `createTable` from `./ui/bisque/internal/table.js` holding its state.
 
 For Combobox and Autocomplete, place the input and its optional trigger or clear button directly inside `InputGroup` from `./ui/glaze/input-group.rx`. It reserves space for the actions inside the field and keeps the popup aligned with the field. The docs include a complete example for each.
 
@@ -68,7 +62,7 @@ Choose `glaze-ui`. pnpm records the approval under `permissions` in `pnpm-worksp
 
 ## Design rules
 
-Every part keeps its Bisque name, so `DialogTrigger` in Bisque is `DialogTrigger` in Glaze. Glaze adds only what a styled library needs: `Icon`, `InputGroup`, `TableRoot`, the pieces that pages are made of (`Alert`, `Badge`, `Breadcrumb`, `Card`, `DescriptionList`, `Empty`, `InfoTip`, `Item`, `PageHeader`, `SearchField`, `Section`, `Skeleton`, `Spinner`, `TextLink`), the footer parts `DialogFooter`, `AlertDialogFooter`, `DrawerFooter` and `PopoverFooter`, and the AI and voice parts `ThinkingOrb`, `ThinkingStatus`, `VoiceRing` and `VoiceGlow`. The same few rules apply to every family.
+Every part keeps its Bisque name, so `DialogTrigger` in Bisque is `DialogTrigger` in Glaze. Glaze adds only what a styled library needs: `Icon`, `InputGroup`, `Table`, `DataTable` and the parts it is laid out with (`TableHead`, `TableToolbar`, `TableColumnMenu`, `TablePagination`), the pieces that pages are made of (`Alert`, `Badge`, `Breadcrumb`, `Card`, `DescriptionList`, `Empty`, `InfoTip`, `Item`, `PageHeader`, `SearchField`, `Section`, `Skeleton`, `Spinner`, `TextLink`), the footer parts `DialogFooter`, `AlertDialogFooter`, `DrawerFooter` and `PopoverFooter`, and the AI and voice parts `ThinkingOrb`, `ThinkingStatus`, `VoiceRing` and `VoiceGlow`. The same few rules apply to every family.
 
 - **Actions.** `Button` and every part that renders a button (dialog, alert dialog, drawer and popover triggers and close buttons, `MenuTrigger`, `FileUploadTrigger`, `ToastAction`) take the same `variant`, `tone` and `size`. Triggers and close buttons default to `outline`. Give a view one `default` action and put it last in the footer. Use `ghost` for Cancel and `destructive` to confirm a deletion. For a quieter removal, keep the variant and add `tone="destructive"`: `<Button variant="ghost" tone="destructive">`. `MenuItem` and `ContextMenuItem` take `variant="destructive"` too.
 - **Size and shape.** Controls are 2.25rem tall: 1.5rem at `size="xs"`, 1.75rem at `size="sm"` and 2.75rem at `size="lg"`, each with an icon-only square (`icon-xs`, `icon-sm`, `icon`, `icon-lg`). Controls use `--radius` and surfaces use a slightly larger radius derived from it.
@@ -78,7 +72,7 @@ Every part keeps its Bisque name, so `DialogTrigger` in Bisque is `DialogTrigger
 - **Surfaces.** What floats (dialogs, drawers, popovers, menus, toasts) is made of `--glass`. Controls and panels are filled with `--surface`. Both are the card color at an opacity the finish sets, so in matte they are solid.
 - **Color.** `--primary` marks the main action and what is selected. `--accent` is for status and secondary marks: a meter, today in a calendar. The three glow hues color the thinking orb, the voice ring and glow, and the wash.
 - **Disabled.** 55% opacity and a not-allowed cursor.
-- **Tables.** `TableRoot` is a `--surface` panel that scrolls sideways. Headers are muted and medium weight, a selected row is tinted with `--primary`, and a pinned column is filled with the solid `--card` in every finish so nothing shows through it.
+- **Tables.** A table is a `--surface` panel that scrolls. Its header stays in view, muted and medium weight; a selected row is tinted with `--primary`; what stays put while the rest scrolls, the header and a pinned column, is the solid `--card` in every finish. Rows are `--row-height` tall, or less at `size="sm"`, and `--row-fill` on a row is its color.
 - **Scrollbars.** Any part that scrolls shows a thin scrollbar colored by `--scrollbar-thumb` and `--scrollbar-track`. Parts that show scrolling another way hide it: the scroll area draws its own, and time picker columns move with the arrow keys. Use the `scrollbar-thin` and `scrollbar-none` utilities on your own containers. The thumb gets stronger under `prefers-contrast: more`.
 
 ## Themes

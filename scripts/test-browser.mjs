@@ -477,15 +477,14 @@ try {
   await page.keyboard.press("End");
   await longTree.getByRole("treeitem", { name: "Book 10000", exact: true }).waitFor();
   assert.ok((await longTree.getByRole("treeitem").count()) < 40);
-  // Table: TanStack Table's state on Solid's signals. A sort shows in the header and the rows, a selection in
-  // the select-all box, and a page in the pager.
-  await visit("?component=table");
+  // Data table: a sort shows in the header and the rows, a selection in the select-all box, a page in the pages.
+  await visit("?component=data-table");
   const orderCells = () =>
-    demo
-      .locator("tbody tr td:nth-child(2)")
-      .evaluateAll((cells) => cells.map((c) => c.textContent));
+    demo.locator("tbody tr th").evaluateAll((cells) => cells.map((c) => c.textContent));
   assert.deepEqual(await orderCells(), ["K-1060", "K-1061", "K-1059", "K-1058", "K-1057"]);
-  await demo.getByRole("button", { name: "Total", exact: true }).click();
+  const total = demo.getByRole("button", { name: "Total", exact: true });
+  await total.click();
+  await total.click();
   assert.equal(
     await demo.getByRole("columnheader", { name: "Total" }).getAttribute("aria-sort"),
     "descending",
@@ -494,18 +493,50 @@ try {
   await demo.getByRole("checkbox", { name: "Select order K-1047" }).click();
   assert.equal(
     await demo
-      .getByRole("checkbox", { name: "Select all orders on this page" })
+      .getByRole("checkbox", { name: "Select all rows" })
       .evaluate((box) => box.indeterminate),
     true,
   );
   await demo.getByRole("button", { name: "Next page" }).click();
   assert.equal((await orderCells())[0], "K-1051");
+  await demo.getByRole("button", { name: "Columns" }).click();
+  await demo.getByRole("menuitemcheckbox", { name: "Status" }).click();
+  assert.equal(await demo.getByRole("columnheader", { name: "Status" }).count(), 0);
+  await page.keyboard.press("Escape");
   await demo.getByRole("searchbox", { name: "Search orders" }).fill("lark");
-  await page.waitForFunction(
-    () => document.querySelectorAll("#demo tbody tr").length === 3,
-    undefined,
-    { timeout: 5000 },
-  );
+  await demo.getByText("3 rows, 1 selected").waitFor();
+  // A hundred thousand rows: the last one is there after a scroll, and only those in view are in the page.
+  const readings = page.locator("#demo-scrolling");
+  await readings
+    .locator(".glaze-table-frame")
+    .evaluate((frame) => frame.scrollTo(0, frame.scrollHeight));
+  await readings.getByRole("cell", { name: "100000", exact: true }).waitFor();
+  assert.ok((await readings.locator("tr[data-row]").count()) < 40);
+  // The header stays in view, and each handle is on its own column.
+  const headerAt = await readings
+    .locator("thead")
+    .evaluate(
+      (head) =>
+        head.getBoundingClientRect().y -
+        head.closest(".glaze-table-frame").getBoundingClientRect().y,
+    );
+  assert.ok(Math.abs(headerAt) < 2);
+  const firings = page.locator("#demo-columns");
+  const clay = await firings.getByRole("columnheader", { name: "Clay" }).boundingBox();
+  const clayHandle = await firings.getByRole("separator", { name: "Resize Clay" }).boundingBox();
+  assert.ok(Math.abs(clay.x + clay.width - clayHandle.x - clayHandle.width) < 1);
+  // A pinned column stays where it is while the others scroll.
+  const kiln = firings.getByRole("columnheader", { name: "Kiln" });
+  const pinnedAt = (await kiln.boundingBox()).x;
+  await firings.locator(".glaze-table-frame").evaluate((frame) => frame.scrollTo(200, 0));
+  assert.ok(Math.abs((await kiln.boundingBox()).x - pinnedAt) < 1);
+  // Simple table: the columns that can be missed leave when its place is narrow.
+  await visit("?component=table");
+  const room = page.locator("#demo-narrow").getByRole("columnheader", { name: "Room" });
+  assert.equal(await room.isVisible(), true);
+  await page.locator("#demo-narrow").evaluate((place) => (place.style.width = "20rem"));
+  assert.equal(await room.isVisible(), false);
+  await page.locator("#demo-narrow").evaluate((place) => (place.style.width = ""));
   await visit("?component=pagination");
   await demo.getByRole("link", { name: "Page 7", exact: true }).click();
   await page.reload();

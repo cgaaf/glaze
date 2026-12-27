@@ -19,10 +19,9 @@ for (const file of [...globSync("styles/*.css"), ...globSync("src/bisque/**/*.{r
 // Declarations only: a recipe that reads a variable doesn't declare it.
 const declarations = (text) =>
   Array.from(text.matchAll(/["\s;{](--[\w-]+)"?\s*:/g), (match) => match[1]);
-for (const file of globSync("src/glaze/internal/*.rx"))
-  for (const name of declarations(readFileSync(file, "utf8"))) declared.add(name);
-
 const files = globSync("src/glaze/**/*.rx", { exclude: ["**/*.d.rx"] });
+for (const file of files)
+  for (const name of declarations(readFileSync(file, "utf8"))) declared.add(name);
 const all = files.map((file) => readFileSync(file, "utf8")).join();
 for (const file of files) {
   const text = readFileSync(file, "utf8");
@@ -30,9 +29,8 @@ for (const file of files) {
   const source = text.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, (comment) =>
     comment.replace(/[^\n]/g, " "),
   );
-  const own = new Set(declarations(source));
   for (const match of source.matchAll(/var\((--[\w-]+)\s*\)/g))
-    if (!declared.has(match[1]) && !own.has(match[1]))
+    if (!declared.has(match[1]))
       report(file, text, match.index, `${match[1]} is declared nowhere, and has no fallback`);
   for (const style of source.matchAll(/<style>[\s\S]*?<\/style>/g)) {
     for (const match of style[0].matchAll(

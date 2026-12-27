@@ -1,5 +1,5 @@
 import { NativeSelect as BaseNativeSelect } from "../bisque/native-select/native-select.rx"
-import { inputStyles } from "./input.rx"
+import { inputStyles } from "./internal/input.rx"
 import { Icon } from "./icon.rx"
 
 styles = <style>

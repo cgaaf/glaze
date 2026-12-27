@@ -1,5 +1,5 @@
 import { Textarea as BaseTextarea } from "../bisque/textarea/textarea.rx"
-import { inputStyles } from "./input.rx"
+import { inputStyles } from "./internal/input.rx"
 
 styles = <style>
   @layer glaze {

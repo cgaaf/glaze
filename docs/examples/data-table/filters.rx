@@ -1,0 +1,64 @@
+import { createTable } from "../../../src/bisque/internal/table.js"
+import { DataTable, TableColumnFilter } from "../../../src/glaze/data-table.rx"
+import { TableToolbar } from "../../../src/glaze/data-table-tools.rx"
+import { FieldRoot, FieldLabel } from "../../../src/glaze/field.rx"
+import { ToggleGroup } from "../../../src/glaze/toggle-group.rx"
+import { Toggle } from "../../../src/glaze/toggle.rx"
+import { Button } from "../../../src/glaze/button.rx"
+
+export default component DataTableFilters() {
+  glazes = [
+    { id: "g1", name: "Celadon", base: "Feldspar", cone: "10", surface: "Glossy" },
+    { id: "g2", name: "Tenmoku", base: "Feldspar", cone: "10", surface: "Glossy" },
+    { id: "g3", name: "Shino", base: "Nepheline syenite", cone: "10", surface: "Satin" },
+    { id: "g4", name: "Oatmeal", base: "Dolomite", cone: "6", surface: "Matte" },
+    { id: "g5", name: "Floating blue", base: "Gerstley borate", cone: "6", surface: "Glossy" },
+    { id: "g6", name: "Ash green", base: "Wood ash", cone: "10", surface: "Satin" },
+    { id: "g7", name: "Chalk white", base: "Dolomite", cone: "6", surface: "Matte" },
+  ]
+  table = createTable({
+    rows: glazes,
+    columns: [
+      { key: "name", header: "Glaze" },
+      { key: "base", header: "Base" },
+      { key: "cone", header: "Cone", align: "end" },
+      { key: "surface", header: "Surface" },
+    ],
+  })
+  // A column counts its values in the rows that the other filters let through. Several choices are a list: a row is
+  // kept when its value is one of them.
+  surface = table.column("surface")
+  choices = ["Glossy", "Satin", "Matte"]
+
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 42rem;
+    }
+    .count {
+      opacity: 0.7;
+      font-variant-numeric: tabular-nums;
+    }
+    .note {
+      margin-inline-end: auto;
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <TableToolbar>
+      <TableColumnFilter column={table.column("name")} type="search" placeholder="Glaze…" aria-label="Filter by glaze" style={{ width: "10rem" }} />
+      <ToggleGroup aria-label="Surface" multiple value={surface.filter ?? []} onValueChange={(value) => { surface.setFilter(value) }}>
+        {for choice in choices {
+          <Toggle value={choice}>{choice} <span class="count">{surface.counts.get(choice) ?? 0}</span></Toggle>
+        }}
+      </ToggleGroup>
+    </TableToolbar>
+    <DataTable table={table} rowHeader="name" empty="No glaze matches these filters." aria-label="Glaze recipes" />
+    <TableToolbar>
+      <output class="note">{`${table.filteredCount} of ${glazes.length} glazes`}</output>
+      <Button variant="ghost" size="sm" onClick={() => { table.reset("filters") }}>Clear filters</Button>
+    </TableToolbar>
+  </div>
+}

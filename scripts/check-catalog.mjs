@@ -18,8 +18,11 @@ const additions = {
   "alert-dialog": ["AlertDialogFooter"],
   drawer: ["DrawerFooter"],
   popover: ["PopoverFooter"],
-  table: ["TableRoot"],
+  table: ["DataTable", "TableColumnMenu", "TableHead", "TablePagination", "TableToolbar"],
 };
+// Bisque's Table is Glaze's data table, in two files: `table` is the simple one.
+/** @type {Record<string, string[]>} */
+const files = { table: ["data-table", "data-table-tools"] };
 // Bisque parts that a Glaze part draws by itself.
 /** @type {Record<string, string[]>} */
 const drawn = { "segmented-control": ["SegmentedControlIndicator"] };
@@ -27,14 +30,15 @@ let count = 0;
 for (const file of families) {
   const family = basename(file, ".rx");
   const upstream = exportsOf(file);
+  const names = files[family] ?? [family];
   assert.deepEqual(
-    exportsOf(`src/glaze/${family}.rx`),
+    names.flatMap((name) => exportsOf(`src/glaze/${name}.rx`)).sort(),
     [...upstream, ...(additions[family] ?? [])]
       .filter((part) => !drawn[family]?.includes(part))
       .sort(),
     `Glaze parts for ${family}`,
   );
-  assert.ok(catalog[family], family);
+  assert.ok(catalog[names[0]], names[0]);
   count += upstream.length;
 }
 // Families with no Bisque family of their own: composed from Bisque parts, or drawn by Glaze itself.
@@ -80,6 +84,7 @@ const composed = {
   section: ["SectionActions", "SectionCount", "SectionHeader", "SectionRoot", "SectionTitle"],
   skeleton: ["Skeleton"],
   spinner: ["Spinner"],
+  table: ["Table"],
   "text-link": ["TextLink"],
   "thinking-orb": ["ThinkingOrb", "ThinkingStatus"],
   "voice-glow": ["VoiceGlow"],

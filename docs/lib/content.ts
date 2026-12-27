@@ -28,7 +28,7 @@ export const groups: Record<string, string[]> = {
       " ",
     ),
   "Display & layout":
-    "alert avatar badge card description-list empty item meter page-header progress scroll-area section separator skeleton sortable spinner splitter table timeline toast".split(
+    "alert avatar badge card data-table description-list empty item meter page-header progress scroll-area section separator skeleton sortable spinner splitter table timeline toast".split(
       " ",
     ),
   "AI & voice": "thinking-orb voice-glow voice-ring".split(" "),

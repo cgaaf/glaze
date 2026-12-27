@@ -43,6 +43,10 @@
     "name": "Context Menu",
     "description": "A menu that opens at the pointer on a right-click or a long press."
   },
+  "data-table": {
+    "name": "Data Table",
+    "description": "A table to work with: sorting, filtering, selection, pages, groups, column layout, and a hundred thousand rows without a wait."
+  },
   "date-field": {
     "name": "Date Field",
     "description": "A date typed or stepped one segment at a time, in the locale's order."
@@ -163,13 +167,13 @@
     "name": "Switch",
     "description": "A native checkbox with the switch role, for a setting that is on or off."
   },
-  "table": {
-    "name": "Table",
-    "description": "A data table on a native table element: sorting, filtering, selection, paging, column sizing and grouping, with TanStack Table keeping the state."
-  },
   "table-of-contents": {
     "name": "Table of Contents",
     "description": "A list of links to a document's sections that marks the one being read."
+  },
+  "table": {
+    "name": "Table",
+    "description": "Rows to read, on a native table element: styled by its elements, with headers that stay in view and columns that hide when there is no room."
   },
   "tabs": {
     "name": "Tabs",

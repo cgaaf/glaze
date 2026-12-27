@@ -8,7 +8,7 @@ import {
 } from "../bisque/toolbar/toolbar.rx"
 import { barStyles } from "./internal/bar.rx"
 import { buttonStyles } from "./button.rx"
-import { inputStyles } from "./input.rx"
+import { inputStyles } from "./internal/input.rx"
 
 styles = <style>
   @layer glaze {

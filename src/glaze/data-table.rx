@@ -1,0 +1,527 @@
+// The table with something to sort, filter, select or scroll through. Bisque's `createTable` (from
+// ../bisque/internal/table.js) holds its state and works out its rows; the parts here show it. DataTable is the whole
+// table in one element, and the others are what it is made of, for a table laid out by hand.
+import {
+  TableRoot as BaseTableRoot,
+  TableColumnGroup as BaseTableColumnGroup,
+  TableHeader as BaseTableHeader,
+  TableSortTrigger as BaseTableSortTrigger,
+  TableColumnResizer as BaseTableColumnResizer,
+  TableBody as BaseTableBody,
+  TableRow as BaseTableRow,
+  TableSelectRow as BaseTableSelectRow,
+  TableSelectAll as BaseTableSelectAll,
+  TableExpandTrigger as BaseTableExpandTrigger,
+  TableColumnFilter as BaseTableColumnFilter,
+  TableSearch as BaseTableSearch,
+  TableColumnToggle as BaseTableColumnToggle,
+  tableCell,
+  tableRow,
+  TableInstance,
+  TableRowInstance,
+  TableColumnInstance,
+  TableWindowInstance,
+} from "../bisque/table/table.rx"
+import { TableProps, TableSectionProps } from "../bisque/internal/types.rx"
+import { isEmptyView } from "../bisque/internal/field.js"
+import { mergeProps } from "../bisque/internal/props.js"
+import { checkStyles, checkboxStyles } from "./internal/check.rx"
+import { inputStyles } from "./internal/input.rx"
+import { tableStyles, TableStyle } from "./table.rx"
+
+styles = <style>
+  @layer glaze {
+    /* Clear of the pinned rows and columns too, as of the header. */
+    .glaze-data-table-frame {
+      scroll-padding-block: calc(var(--table-top) + var(--table-top-rows) * var(--row-height))
+        calc(var(--table-bottom) + var(--table-bottom-rows) * var(--row-height));
+      scroll-padding-inline: var(--table-pinned-start) var(--table-pinned-end);
+      &:global(:has(> table > :is(thead, tfoot, [data-side]):focus-within)) {
+        scroll-padding-block: 0;
+      }
+      &:global(:has(:is(th, td)[data-pinned]:focus-within)) {
+        scroll-padding-inline: 0;
+      }
+    }
+    .glaze-table-root {
+      /* A column is as wide as its `<col>` says. One without a width shares what the others leave. */
+      &[data-layout="fixed"] {
+        table-layout: fixed;
+        :global(th),
+        :global(td) {
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+      /* A pinned column stays put while the rest scrolls under it, so it is the solid card in every finish, with its
+         row's fill laid over it. */
+      :global([data-pinned]) {
+        position: sticky;
+        z-index: 1;
+        background:
+          linear-gradient(var(--cell-fill), var(--cell-fill)), var(--card);
+        --cell-fill: var(--row-state, var(--row-fill, transparent));
+      }
+      :global([data-pinned="start"]) {
+        inset-inline-start: var(--column-offset);
+      }
+      :global([data-pinned="end"]) {
+        inset-inline-end: var(--column-offset);
+      }
+      :global([data-pinned="start"][data-edge]) {
+        border-inline-end: var(--border-width) solid var(--border);
+      }
+      :global([data-pinned="end"][data-edge]) {
+        border-inline-start: var(--border-width) solid var(--border);
+      }
+      /* Cells that can be selected (`tableGrid`). The active one, where the arrow keys start, is framed. */
+      &[role="grid"] :global(td) {
+        cursor: cell;
+        user-select: none;
+        outline-offset: calc(-1 * var(--ring-width));
+      }
+      :global(td[data-selected]) {
+        --cell-fill: var(--table-cell-selected, var(--primary-soft));
+        &:global(:not([data-pinned])) {
+          background-color: var(--cell-fill);
+        }
+        @media (forced-colors: active) {
+          --cell-fill: SelectedItem;
+          color: SelectedItemText;
+        }
+      }
+    }
+    /* What a resizer is placed in. */
+    .glaze-table-header {
+      position: relative;
+    }
+    .glaze-table-row {
+      /* A group's own row reads as a heading for the rows under it. */
+      &[data-group] {
+        --row-fill: var(--table-group-fill, color-mix(in oklab, var(--muted) 30%, transparent));
+        font-weight: var(--weight-medium);
+      }
+    }
+    /* The rows kept at the top and the bottom, whatever is sorted or scrolled. */
+    .glaze-table-pinned-rows {
+      position: sticky;
+      z-index: 2;
+      background-color: var(--card);
+      &[data-side="top"] {
+        inset-block-start: var(--table-top);
+      }
+      &[data-side="bottom"] {
+        inset-block-end: var(--table-bottom);
+        > :global(tr:first-child > *) {
+          border-top: var(--border-width) solid var(--border);
+        }
+      }
+    }
+    .glaze-table-empty {
+      height: var(--table-empty-height, calc(var(--spacing) * 24));
+      color: var(--muted-foreground);
+      text-align: center;
+    }
+    /* The header's text as a quiet button, pulled out by its padding so the text lines up with the cells below. Over a
+       column of numbers the arrow goes first, so the text still does. */
+    .glaze-table-sort-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing);
+      max-width: calc(100% + var(--spacing) * 4);
+      height: var(--control-height-sm);
+      margin-inline: calc(var(--spacing) * -2);
+      padding-inline: calc(var(--spacing) * 2);
+      border-radius: var(--radius-control);
+      color: var(--muted-foreground);
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+      :global([data-align="end"]) > & {
+        flex-direction: row-reverse;
+      }
+      /* The arrow says how the column is sorted, and that it can be. It turns over when the direction does. */
+      &::after {
+        content: "";
+        flex-shrink: 0;
+        width: 0.875rem;
+        height: 0.875rem;
+        background-color: currentColor;
+        forced-color-adjust: none;
+        mask: var(--icon-chevrons-up-down) center / contain no-repeat;
+        opacity: 0.5;
+        transition: rotate var(--duration-base);
+      }
+      &:hover {
+        background-color: var(--muted);
+        color: var(--foreground);
+      }
+      &[data-sorted] {
+        color: var(--foreground);
+        &::after {
+          mask-image: var(--icon-arrow-up);
+          opacity: 1;
+        }
+      }
+      &[data-sorted="desc"]::after {
+        rotate: 180deg;
+      }
+      /* Its place among several sorted columns. Assistive technology hears the direction from each header. */
+      &[data-sort-place]::before {
+        content: attr(data-sort-place) / "";
+        order: 1;
+        color: var(--muted-foreground);
+        font-size: var(--text-xs);
+      }
+      /* A column that can't be sorted has a plain heading. */
+      &:disabled {
+        background-color: transparent;
+        color: var(--muted-foreground);
+        cursor: default;
+        &::after {
+          display: none;
+        }
+      }
+    }
+    .glaze-table-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* A strip on the header's end edge, wider than the line it draws so it is easy to grab. */
+    .glaze-table-column-resizer {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: calc(var(--spacing) * 2.5);
+      cursor: col-resize;
+      user-select: none;
+      outline-offset: calc(-1 * var(--ring-width));
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block: calc(var(--spacing) * 2.5);
+        inset-inline-end: 0;
+        width: 1px;
+        background-color: var(--border);
+      }
+      &:hover::after,
+      &:focus-visible::after,
+      &[data-resizing]::after {
+        inset-block: 0;
+        width: 2px;
+        background-color: var(--primary);
+      }
+      &[data-disabled] {
+        display: none;
+      }
+    }
+    .glaze-table-expand-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 1.5);
+      max-width: 100%;
+      height: var(--control-height-sm);
+      /* Taller than the text, but not so the row. */
+      margin-block: calc(var(--spacing) * -1);
+      /* Rows of a tree step in by their depth. */
+      margin-inline-start: calc(var(--row-depth, 0) * var(--table-indent, calc(var(--spacing) * 5)) - var(--spacing));
+      padding-inline: var(--spacing);
+      border-radius: var(--radius-control);
+      vertical-align: middle;
+      cursor: pointer;
+      &::before {
+        content: "";
+        flex-shrink: 0;
+        width: var(--icon-size);
+        height: var(--icon-size);
+        background-color: currentColor;
+        forced-color-adjust: none;
+        mask: var(--icon-chevron-right) center / contain no-repeat;
+        opacity: 0.7;
+        transition: rotate var(--duration-base);
+      }
+      &:dir(rtl)::before {
+        rotate: 180deg;
+      }
+      &[data-expanded]::before {
+        rotate: 90deg;
+      }
+      &:hover {
+        background-color: var(--muted);
+      }
+      /* Nothing under the row: the label stays, in line with its siblings', without the chevron. */
+      &:disabled {
+        background-color: transparent;
+        cursor: default;
+        &::before {
+          visibility: hidden;
+        }
+      }
+    }
+    .glaze-table-search {
+      inline-size: var(--table-search-width, 17rem);
+      max-inline-size: 100%;
+    }
+    .glaze-table-column-filter {
+      width: 100%;
+      min-height: var(--control-height-sm);
+      padding-block: 0;
+      font-weight: 400;
+    }
+  }
+</style>
+
+export type TableRootProps = Parameters<typeof BaseTableRoot>[0] & TableStyle & {
+  // How columns get their widths. "auto": from what is in them, as a table does. "fixed": from the table's state, with a
+  // TableColumnGroup, which resizing, pinning and rows that are rendered as they scroll into view need. A column
+  // without a width then shares what the others leave; when all of them have one, the table is as wide as they are.
+  // Default: "auto".
+  layout?: "auto" | "fixed"
+}
+
+fn pinnedWidth(table: TableInstance, side: "start" | "end"): number =>
+  table.columns.reduce((sum, column) => column.pinned == side ? sum + (column.width ?? 0) : sum, 0)
+
+// The `<table>`, inside the frame that scrolls it. Attributes go to the `<table>`.
+export component TableRoot({ size = "default", layout = "auto", children, ...rest }: TableRootProps) {
+  fixed = layout == "fixed"
+  free = rest.table.columns.filter(column => column.width == undefined)
+  // Columns without a width share the room evenly, so each has what the one that needs most does.
+  share = free.reduce((most, column) => column.minWidth > most ? column.minWidth : most, 120)
+  least = rest.table.columns.reduce((sum, column) => sum + (column.width ?? share), 0)
+  own = rest.table.width == undefined ? { "min-inline-size": `max(100%, ${least}px)` } : { "inline-size": `${least}px` }
+  <div class={[tableStyles["glaze-table-frame"], styles["glaze-data-table-frame"]]} data-size={size} data-windowed={rest.table.rowCount == undefined ? undefined : ""} style={{
+    "--table-header-lines": rest.table.headers.length,
+    "--table-top-rows": rest.table.topRows.length,
+    "--table-bottom-rows": rest.table.bottomRows.length,
+    "--table-pinned-start": `${pinnedWidth(rest.table, "start")}px`,
+    "--table-pinned-end": `${pinnedWidth(rest.table, "end")}px`,
+    "inline-size": fixed && rest.table.width != undefined ? "fit-content" : undefined,
+  }}>
+    <BaseTableRoot {...mergeProps({ style: fixed ? own : undefined }, rest)} class={[tableStyles["glaze-table"], styles["glaze-table-root"], rest.class]} data-layout={layout}>{children}</BaseTableRoot>
+  </div>
+}
+
+export component TableColumnGroup(props: Parameters<typeof BaseTableColumnGroup>[0]) {
+  <BaseTableColumnGroup {...props} />
+}
+
+export component TableHeader(props: Parameters<typeof BaseTableHeader>[0]) {
+  <BaseTableHeader {...props} class={[styles["glaze-table-header"], props.class]}>{props.children}</BaseTableHeader>
+}
+
+// Draws the arrow itself, so a header needs only its text.
+export component TableSortTrigger(props: Parameters<typeof BaseTableSortTrigger>[0]) {
+  <BaseTableSortTrigger {...props} class={[styles["glaze-table-sort-trigger"], props.class]}><span class={styles["glaze-table-label"]}>{props.children}</span></BaseTableSortTrigger>
+}
+
+export component TableColumnResizer(props: Parameters<typeof BaseTableColumnResizer>[0]) {
+  <BaseTableColumnResizer {...props} class={[styles["glaze-table-column-resizer"], props.class]}>{props.children}</BaseTableColumnResizer>
+}
+
+export component TableBody(props: Parameters<typeof BaseTableBody>[0]) {
+  { children, ...rest } = props
+  <BaseTableBody {...rest} class={["glaze-table-body", props.class]}>{children}</BaseTableBody>
+}
+
+export component TableRow(props: Parameters<typeof BaseTableRow>[0]) {
+  <BaseTableRow {...mergeProps({ style: props.row.depth > 0 ? { "--row-depth": props.row.depth } : undefined }, props)} class={[styles["glaze-table-row"], props.class]}>{props.children}</BaseTableRow>
+}
+
+// The three checkboxes are Glaze checkboxes: the same shell and box as CheckboxRoot.
+export component TableSelectRow(props: Parameters<typeof BaseTableSelectRow>[0]) {
+  <span class={[checkStyles["glaze-check-shell"], "glaze-checkbox-shell"]}>
+    <BaseTableSelectRow {...props} class={[checkStyles["glaze-check"], checkboxStyles["glaze-checkbox-root"], props.class]} />
+  </span>
+}
+
+export component TableSelectAll(props: Parameters<typeof BaseTableSelectAll>[0]) {
+  <span class={[checkStyles["glaze-check-shell"], "glaze-checkbox-shell"]}>
+    <BaseTableSelectAll {...props} class={[checkStyles["glaze-check"], checkboxStyles["glaze-checkbox-root"], props.class]} />
+  </span>
+}
+
+export component TableColumnToggle(props: Parameters<typeof BaseTableColumnToggle>[0]) {
+  <span class={[checkStyles["glaze-check-shell"], "glaze-checkbox-shell"]}>
+    <BaseTableColumnToggle {...props} class={[checkStyles["glaze-check"], checkboxStyles["glaze-checkbox-root"], props.class]} />
+  </span>
+}
+
+// Draws the chevron, which turns when the row opens. A row with nothing under it keeps the chevron's space, so the
+// labels of a tree line up.
+export component TableExpandTrigger(props: Parameters<typeof BaseTableExpandTrigger>[0]) {
+  <BaseTableExpandTrigger {...props} class={[styles["glaze-table-expand-trigger"], props.class]}><span class={styles["glaze-table-label"]}>{props.children}</span></BaseTableExpandTrigger>
+}
+
+export component TableColumnFilter(props: Parameters<typeof BaseTableColumnFilter>[0]) {
+  <BaseTableColumnFilter {...props} class={[inputStyles["glaze-input"], styles["glaze-table-column-filter"], props.class]} />
+}
+
+export component TableSearch(props: Parameters<typeof BaseTableSearch>[0]) {
+  <BaseTableSearch {...props} class={[inputStyles["glaze-input"], styles["glaze-table-search"], props.class]} />
+}
+
+export type TableHeadProps = {
+  table: TableInstance
+  // Whether each column that can be resized gets a handle. The table's layout is then "fixed". Default: false.
+  resizable?: boolean
+  // What the box of a column with the id "select" stands for. Default: "all".
+  selectAll?: "all" | "page"
+} & TableSectionProps
+
+// The table's whole `<thead>`: a line for each level of headings, a sort trigger for each column that can be sorted, and
+// a select-all box in a column with the id "select".
+export component TableHead({ table, resizable, selectAll, children, ...rest }: TableHeadProps) {
+  <thead {...rest}>
+    {for line in table.headers {
+      <tr>
+        {for cell in line.cells {
+          column = cell.column
+          <TableHeader cell={cell}>
+            {if column == undefined {
+              {cell.header}
+            } else {
+              {if column.id == "select" {
+                <TableSelectAll table={table} scope={selectAll} />
+              } else if column.canSort {
+                <TableSortTrigger column={column}>{cell.header}</TableSortTrigger>
+              } else {
+                {cell.header}
+              }}
+              {if resizable && column.canResize && column.id != "select" { <TableColumnResizer column={column} aria-label={`Resize ${cell.header ?? column.id}`} /> }}
+            }}
+          </TableHeader>
+        }}
+      </tr>
+    }}
+    {children}
+  </thead>
+}
+
+fn isShown(table: TableInstance, id: string): boolean => table.columns.some(column => column.id == id)
+
+// The first column with something to read, leaving out those that the rows are grouped by.
+fn firstColumn(table: TableInstance, except: string[]): TableColumnInstance | undefined =>
+  table.columns.find(column => column.id != "select" && !except.includes(column.id))
+
+// The column that opens a row. A group is opened where its column is, or in the first one while that is hidden; a row of
+// a tree, or one with details, in the first that the rows aren't grouped by.
+fn openedIn(table: TableInstance, row: TableRowInstance): string | undefined =>
+  row.group == undefined ? (table.nested ? firstColumn(table, table.groupedBy)?.id : undefined) : (isShown(table, row.group.column) ? row.group.column : firstColumn(table, [])?.id)
+
+// What is in a column that opens some of the rows. One that the rows are grouped by is empty in the others.
+component Opener({ row, column }: { row: TableRowInstance; column: TableColumnInstance }) {
+  {if openedIn(row.table, row) == column.id {
+    <TableExpandTrigger row={row}>{(row.group == undefined ? column : row.table.column(row.group.column)).text(row)}</TableExpandTrigger>
+  } else if !row.table.groupedBy.includes(column.id) {
+    {column.text(row)}
+  }}
+}
+
+type CellKind = "select" | "open" | "header" | "text"
+
+fn cellKind(table: TableInstance, rowHeader: string | undefined, column: TableColumnInstance): CellKind =>
+  column.id == "select" ? "select" : (opensSome(table, column) ? "open" : (column.id == rowHeader ? "header" : "text"))
+
+fn opensSome(table: TableInstance, column: TableColumnInstance): boolean =>
+  table.groupedBy.includes(column.id) || (table.nested && column.id == firstColumn(table, table.groupedBy)?.id) || (column.id == firstColumn(table, [])?.id && !table.groupedBy.every(id => isShown(table, id)))
+
+// What names a row: a group's value, or the text of the column `rowHeader`.
+fn rowName(row: TableRowInstance, rowHeader: string): string =>
+  row.table.column(row.group == undefined ? rowHeader : row.group.column).text(row)
+
+type Cells = { kind: CellKind; columns: TableColumnInstance[] }
+
+fn cells(kind: CellKind, columns: TableColumnInstance[]): Cells => ({ kind: kind, columns: columns })
+
+fn withCell(runs: Cells[], last: Cells | undefined, kind: CellKind, column: TableColumnInstance): Cells[] =>
+  kind == "text" && last?.kind == "text" ? [...runs.slice(0, -1), cells("text", [...last.columns, column])] : [...runs, cells(kind, [column])]
+
+// The rows, for an app that hasn't its own. Most of a table is text, and what costs time is asking of each cell what it
+// is. So that is asked of each column once, and columns of text beside each other are one run in every row.
+component Rows({ table, rows, rowHeader }: { table: TableInstance; rows: TableRowInstance[]; rowHeader: string | undefined }) {
+  none: Cells[] = []
+  runs = table.columns.reduce((runs, column) => withCell(runs, runs.at(-1), cellKind(table, rowHeader, column), column), none)
+  {for row in rows {
+    <tr {...tableRow(row)} class={styles["glaze-table-row"]} style={row.depth > 0 ? { "--row-depth": row.depth } : undefined}>
+      {for run in runs {
+        {if run.kind == "text" {
+          {for column in run.columns { <td {...tableCell(column)}>{column.text(row)}</td> }}
+        } else if run.kind == "select" {
+          <td {...tableCell(run.columns[0])}><TableSelectRow row={row} aria-label={rowHeader == undefined ? undefined : `Select ${rowName(row, rowHeader)}`} /></td>
+        } else if run.columns[0].id == rowHeader {
+          <th scope="row" {...tableCell(run.columns[0])}>{if run.kind == "open" { <Opener row={row} column={run.columns[0]} /> } else { {run.columns[0].text(row)} }}</th>
+        } else {
+          <td {...tableCell(run.columns[0])}><Opener row={row} column={run.columns[0]} /></td>
+        }}
+      }}
+    </tr>
+  }}
+}
+
+export type DataTableProps = {
+  // From `createTable`.
+  table: TableInstance
+  // From `createTableWindow`: only the rows in view are rendered. The table scrolls at its `--table-height`; for the
+  // page to scroll it instead, set `--table-height: none` and `--table-overflow: clip`. Both are set around the table.
+  window?: TableWindowInstance
+  // Whether columns can be resized. Default: false.
+  resizable?: boolean
+  // The id of the column that names each row: its cells are row headers, and the row's checkbox is labelled by it.
+  rowHeader?: string
+  // What the box in the header of a column with the id "select" stands for. Default: "all".
+  selectAll?: "all" | "page"
+  // Shown when there are no rows. Default: "No rows".
+  empty?: string
+} & TableStyle & TableProps
+
+// A Glaze addition with no Bisque part: the whole data table. It writes the header, the rows, the pinned rows, a footer
+// when a column has a `footer`, and a line for no rows. A column with the id "select" holds checkboxes. For cells
+// with markup of your own, write the rows as its children. Pinned rows stay text: for markup in those too, lay the table
+// out by hand.
+//
+//   <DataTable table={table} aria-label="Orders">
+//     {for row in table.rows {
+//       <TableRow row={row}>
+//         {for column in table.columns { <td {...tableCell(column)}>…</td> }}
+//       </TableRow>
+//     }}
+//   </DataTable>
+export component DataTable({ table, window, resizable = false, rowHeader, selectAll, empty = "No rows", children, ...rest }: DataTableProps) {
+  fixed = resizable || window != undefined || table.columns.some(column => column.pinned != undefined)
+  rows = window == undefined ? table.rows : window.rows
+  hasFooter = table.columns.some(column => column.def.footer != undefined)
+  <TableRoot {...rest} table={table} layout={fixed ? "fixed" : "auto"}>
+    {if fixed { <TableColumnGroup table={table} /> }}
+    <TableHead table={table} resizable={resizable} selectAll={selectAll} />
+    {if table.topRows.length > 0 {
+      <tbody class={styles["glaze-table-pinned-rows"]} data-side="top"><Rows table={table} rows={table.topRows} rowHeader={rowHeader} /></tbody>
+    }}
+    {if window == undefined {
+      <tbody>
+        {if isEmptyView(children) { <Rows table={table} rows={rows} rowHeader={rowHeader} /> } else { {children} }}
+        {if rows.length == 0 { <tr><td class={styles["glaze-table-empty"]} colspan={table.columns.length}>{empty}</td></tr> }}
+      </tbody>
+    } else {
+      <TableBody window={window}>
+        {if isEmptyView(children) { <Rows table={table} rows={rows} rowHeader={rowHeader} /> } else { {children} }}
+        {if table.count == 0 { <tr><td class={styles["glaze-table-empty"]} colspan={table.columns.length}>{empty}</td></tr> }}
+      </TableBody>
+    }}
+    {if table.bottomRows.length > 0 {
+      <tbody class={styles["glaze-table-pinned-rows"]} data-side="bottom"><Rows table={table} rows={table.bottomRows} rowHeader={rowHeader} /></tbody>
+    }}
+    {if hasFooter {
+      <tfoot>
+        <tr>
+          {for column in table.columns {
+            <td {...tableCell(column)}>{footerText(column)}</td>
+          }}
+        </tr>
+      </tfoot>
+    }}
+  </TableRoot>
+}
+
+// `footer: true` shows the column's total; anything else is shown as it is.
+fn footerText(column: TableColumnInstance): string =>
+  column.def.footer != true ? `${column.def.footer ?? ""}` : (column.def.text == undefined || column.total == undefined ? `${column.total ?? ""}` : column.def.text(column.total, undefined))

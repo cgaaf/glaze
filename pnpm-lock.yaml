@@ -191,15 +191,12 @@ importers:
       '@solidjs/web':
         specifier: 2.0.4
         version: 2.0.4(solid-js@2.0.4)
-      '@tanstack/table-core':
-        specifier: 9.3.1
-        version: 9.3.1
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
       bisque-ui:
-        specifier: github:cgaaf/bisque#b159291bb90f94caccb3807b8024c360c942c93a
-        version: https://codeload.github.com/cgaaf/bisque/tar.gz/b159291bb90f94caccb3807b8024c360c942c93a(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(@tanstack/table-core@9.3.1)(solid-js@2.0.4)
+        specifier: github:cgaaf/bisque#fbbc490f25dfb47c7fbe573917320542e03c5503
+        version: https://codeload.github.com/cgaaf/bisque/tar.gz/fbbc490f25dfb47c7fbe573917320542e03c5503(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
       lucide-static:
         specifier: 1.95.0
         version: 1.95.0
@@ -761,13 +758,6 @@ packages:
     peerDependencies:
       solid-js: ^2.0.4
 
-  '@tanstack/store@0.11.3':
-    resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
-
-  '@tanstack/table-core@9.3.1':
-    resolution: {integrity: sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==}
-    engines: {node: '>=20'}
-
   '@tsrs/darwin-arm64@7.1.0':
     resolution: {integrity: sha512-n+Wyajwi6dKXjlyUS7Qh3LVUbJTgUEi1y6C+/s0hMt+zzq/E5F0gtqC8WhUHbxhJeYFR7XFD3TzZVO/hC6n3Qg==}
     engines: {node: '>=16.20.0'}
@@ -868,19 +858,15 @@ packages:
       typescript:
         optional: true
 
-  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/b159291bb90f94caccb3807b8024c360c942c93a:
-    resolution: {gitHosted: true, integrity: sha512-PTAE0/qNMUAQqbd7uBWOXFw0gPjWDsJ2IAXvh4g+11zBKbaouDCJUC/oznWPY2uu1aEpIyhZ+kg15b0NMhoU0w==, tarball: https://codeload.github.com/cgaaf/bisque/tar.gz/b159291bb90f94caccb3807b8024c360c942c93a}
+  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/fbbc490f25dfb47c7fbe573917320542e03c5503:
+    resolution: {gitHosted: true, integrity: sha512-9qbKyTpVFAm5v6Uv+Qayk8BEbzC60mZyo88RZb3xcL+fspI5B3PGghQCdqzb+KKt+DM6XnqcdJe98VXoQmZsYA==, tarball: https://codeload.github.com/cgaaf/bisque/tar.gz/fbbc490f25dfb47c7fbe573917320542e03c5503}
     version: 0.0.0
     hasBin: true
     peerDependencies:
       '@reactivescript/runtime': ^0.4.0
       '@solidjs/signals': 2.0.4
       '@solidjs/web': '>=2.0.0-rc.23 <2.0.5'
-      '@tanstack/table-core': ^9.3.1
       solid-js: '>=2.0.0-rc.23 <2.0.5'
-    peerDependenciesMeta:
-      '@tanstack/table-core':
-        optional: true
 
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
@@ -1667,12 +1653,6 @@ snapshots:
       seroval-plugins: 1.8.0(seroval@1.8.1)
       solid-js: 2.0.4
 
-  '@tanstack/store@0.11.3': {}
-
-  '@tanstack/table-core@9.3.1':
-    dependencies:
-      '@tanstack/store': 0.11.3
-
   '@tsrs/darwin-arm64@7.1.0':
     optional: true
 
@@ -1756,14 +1736,12 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/b159291bb90f94caccb3807b8024c360c942c93a(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(@tanstack/table-core@9.3.1)(solid-js@2.0.4):
+  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/fbbc490f25dfb47c7fbe573917320542e03c5503(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4):
     dependencies:
       '@reactivescript/runtime': 0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
       '@solidjs/signals': 2.0.4
       '@solidjs/web': 2.0.4(solid-js@2.0.4)
       solid-js: 2.0.4
-    optionalDependencies:
-      '@tanstack/table-core': 9.3.1
 
   ccount@2.0.1: {}
 

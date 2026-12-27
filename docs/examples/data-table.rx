@@ -1,0 +1,122 @@
+import { createTable } from "../../src/bisque/internal/table.js"
+import { tableCell, TableColumnDef } from "../../src/bisque/table/table.rx"
+import { DataTable, TableRow, TableSelectRow, TableSearch } from "../../src/glaze/data-table.rx"
+import { TableToolbar, TableColumnMenu, TablePagination } from "../../src/glaze/data-table-tools.rx"
+import { SegmentedControlRoot, SegmentedControlItem } from "../../src/glaze/segmented-control.rx"
+
+styles = <style>
+  .menu {
+    margin-inline-start: auto;
+  }
+</style>
+
+export default component Example() {
+  orders = [
+    { id: "K-1042", customer: "Larkspur Supply", status: "Shipped", placed: "2026-11-02", total: 482.5 },
+    { id: "K-1043", customer: "Quill & Co", status: "Glazing", placed: "2026-11-02", total: 96 },
+    { id: "K-1044", customer: "Northgate Café", status: "Delivered", placed: "2026-11-03", total: 1240 },
+    { id: "K-1045", customer: "Fennel Kitchen", status: "Cancelled", placed: "2026-11-03", total: 58.75 },
+    { id: "K-1046", customer: "Harbor Print", status: "Delivered", placed: "2026-11-04", total: 310.2 },
+    { id: "K-1047", customer: "Juniper Hotel", status: "Shipped", placed: "2026-11-05", total: 2150 },
+    { id: "K-1048", customer: "Larkspur Supply", status: "Glazing", placed: "2026-11-06", total: 74.9 },
+    { id: "K-1049", customer: "Tidewater Books", status: "Delivered", placed: "2026-11-06", total: 129 },
+    { id: "K-1050", customer: "Quill & Co", status: "Shipped", placed: "2026-11-08", total: 640 },
+    { id: "K-1051", customer: "Meadow Florist", status: "Delivered", placed: "2026-11-09", total: 890.4 },
+    { id: "K-1052", customer: "Northgate Café", status: "Glazing", placed: "2026-11-10", total: 415 },
+    { id: "K-1053", customer: "Orchard Foods", status: "Cancelled", placed: "2026-11-10", total: 220 },
+    { id: "K-1054", customer: "Harbor Print", status: "Shipped", placed: "2026-11-11", total: 67.3 },
+    { id: "K-1055", customer: "Juniper Hotel", status: "Delivered", placed: "2026-11-12", total: 1785 },
+    { id: "K-1056", customer: "Fennel Kitchen", status: "Glazing", placed: "2026-11-13", total: 142.6 },
+    { id: "K-1057", customer: "Tidewater Books", status: "Shipped", placed: "2026-11-14", total: 38 },
+    { id: "K-1058", customer: "Meadow Florist", status: "Glazing", placed: "2026-11-15", total: 905 },
+    { id: "K-1059", customer: "Orchard Foods", status: "Delivered", placed: "2026-11-16", total: 356.8 },
+    { id: "K-1060", customer: "Cobalt Bistro", status: "Shipped", placed: "2026-11-17", total: 1120 },
+    { id: "K-1061", customer: "Larkspur Supply", status: "Delivered", placed: "2026-11-17", total: 264.15 },
+  ]
+  // Column definitions hold values. A cell with markup of its own is a branch on the column's id, below.
+  columns: TableColumnDef[] = [
+    { id: "select", width: 44, sort: false, hide: false, search: false },
+    { key: "id", header: "Order", hide: false },
+    { key: "customer", header: "Customer" },
+    { key: "status", header: "Status" },
+    { key: "placed", header: "Placed", search: false },
+    { key: "total", header: "Total", align: "end", search: false, text: total => `$${total.toFixed(2)}` },
+  ]
+  table = createTable({
+    rows: orders,
+    columns: columns,
+    defaultState: { pageSize: 5, sort: [{ id: "placed", desc: true }] },
+  })
+  sizes = [5, 10, 20]
+  action setPageSize(value: string | null) {
+    let size = sizes.find(n => `${n}` == value)
+    if (size != undefined) { table.set("pageSize", size) }
+  }
+
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 48rem;
+    }
+    .status {
+      display: inline-flex;
+      padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2);
+      border-radius: var(--radius-full);
+      background-color: var(--muted);
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-weight: var(--weight-medium);
+      &[data-status="Shipped"] {
+        background-color: var(--info-soft);
+        color: var(--info);
+      }
+      &[data-status="Delivered"] {
+        background-color: var(--success-soft);
+        color: var(--success);
+      }
+      &[data-status="Cancelled"] {
+        background-color: var(--destructive-soft);
+        color: var(--destructive);
+      }
+    }
+  </style>
+  <div class="stack">
+    <TableToolbar>
+      <TableSearch table={table} placeholder="Search orders…" aria-label="Search orders" />
+      <TableColumnMenu table={table} class={styles["menu"]} />
+    </TableToolbar>
+
+    <DataTable table={table} selectAll="page" empty="No orders match the search." aria-label="Orders">
+      {for row in table.rows {
+        <TableRow row={row}>
+          {for column in table.columns {
+            {if column.id == "id" {
+              <th scope="row" {...tableCell(column)}>{row.id}</th>
+            } else {
+              <td {...tableCell(column)}>
+                {if column.id == "select" {
+                  <TableSelectRow row={row} aria-label={`Select order ${row.id}`} />
+                } else if column.id == "status" {
+                  <span class="status" data-status={row.data.status}>{row.data.status}</span>
+                } else {
+                  {column.text(row)}
+                }}
+              </td>
+            }}
+          }}
+        </TableRow>
+      }}
+    </DataTable>
+
+    <TablePagination table={table}>
+      <SegmentedControlRoot aria-label="Rows per page" value={`${table.state.pageSize}`} onValueChange={setPageSize}>
+        {for size in sizes {
+          <SegmentedControlItem value={`${size}`}>{size}</SegmentedControlItem>
+        }}
+      </SegmentedControlRoot>
+    </TablePagination>
+  </div>
+}

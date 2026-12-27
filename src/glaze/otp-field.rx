@@ -3,7 +3,7 @@ import {
   OTPFieldInput as BaseOTPFieldInput,
   OTPFieldSeparator as BaseOTPFieldSeparator,
 } from "../bisque/otp-field/otp-field.rx"
-import { inputStyles } from "./input.rx"
+import { inputStyles } from "./internal/input.rx"
 
 styles = <style>
   @layer glaze {

@@ -15,16 +15,16 @@ const ORDERS = Array.from({ length: 23 }, (_, index) => ({
 }));
 
 /**
- * One page of orders. `sort` is a column id, with a leading "-" for descending, or "" for the server's own
+ * One page of orders, from 1. `sort` is a column id, with a leading "-" for descending, or "" for the server's own
  * order.
  */
-export function loadOrders(sort, pageIndex, pageSize) {
+export function loadOrders(sort, page, pageSize) {
   const key = sort.replace(/^-/, "");
   const direction = sort.startsWith("-") ? -1 : 1;
   const sorted = key
     ? ORDERS.toSorted((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0) * direction)
     : ORDERS;
-  const rows = sorted.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize);
+  const rows = sorted.slice((page - 1) * pageSize, page * pageSize);
   return new Promise((resolve) => {
     setTimeout(() => resolve({ rows, total: ORDERS.length }), 700);
   });

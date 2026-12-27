@@ -9,7 +9,7 @@ import {
 } from "../bisque/number-field/number-field.rx"
 import { createSafeProps, guardProps } from "../bisque/internal/props.js"
 import { iconButtonStyles } from "./internal/icon-button.rx"
-import { inputStyles } from "./input.rx"
+import { inputStyles } from "./internal/input.rx"
 
 styles = <style>
   @layer glaze {
