@@ -44,7 +44,7 @@ export default component App() {
 }
 ```
 
-Exclude `**/*.d.rx` in the tsconfig read by `rx-tsc`. Use the Glaze family module for component parts. For headless contexts, types, and behavior functions, import from the adjacent Bisque tree. Date and time families use `Temporal`. The docs conditionally load `temporal-polyfill/full/global` on browsers that need it.
+Exclude `**/*.d.rx` in the tsconfig read by `rx-tsc`. Use the Glaze family module for component parts. For headless contexts, types, and behavior functions, import from the adjacent Bisque tree. Date and time families use `Temporal`, which Safari has since 27.3; for older versions, load a polyfill such as `temporal-polyfill/full/global`.
 
 Table is the one family that needs another package, [TanStack Table](https://tanstack.com/table)'s core. Install it before copying, because `glaze copy` leaves Table out of an app that doesn't have it.
 
