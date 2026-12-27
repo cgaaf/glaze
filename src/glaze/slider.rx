@@ -29,6 +29,9 @@ styles = <style>
         width: calc(var(--spacing) * 7);
         height: var(--slider-length, calc(var(--spacing) * 36));
       }
+      .glaze-slider-root[data-disabled] & {
+        cursor: inherit;
+      }
     }
     .glaze-slider-track {
       flex: 1;
@@ -48,6 +51,11 @@ styles = <style>
       &:global(:has(:focus-visible)) {
         outline: var(--ring-width) solid var(--ring);
         outline-offset: var(--ring-offset);
+      }
+      /* A disabled slider dims once, as a whole. */
+      :global(.glaze-slider-root:not([data-disabled])) &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
       }
     }
     .glaze-slider-control,

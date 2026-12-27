@@ -8,8 +8,8 @@ styles = <style>
       display: grid;
       gap: var(--form-gap);
       min-width: 0;
-      /* A submit button keeps its own width instead of stretching across the form. */
-      > :global(.glaze-button) {
+      /* A button keeps its own width instead of stretching across the form. A select fills it, like any field. */
+      > :global(.glaze-button:not(.glaze-select-trigger)) {
         justify-self: start;
       }
     }

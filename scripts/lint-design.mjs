@@ -57,7 +57,12 @@ for (const file of files) {
   const { code, css = "" } = Object.entries(modules).find(
     ([path]) => resolve(path) === resolve(file),
   )[1];
-  for (const [, name] of code.matchAll(/"([\w-]+)": "tsrx-/g))
+  const scoped = [
+    ...code.matchAll(/"([\w-]+)": "tsrx-/g),
+    // A class that only appears with a state or a descendant isn't in the map, but is scoped all the same.
+    ...css.matchAll(/\.(glaze-[\w-]+)(?=[^\s,{>+~]*\.tsrx-)/g),
+  ];
+  for (const name of new Set(scoped.map((match) => match[1])))
     if (!all.includes(`["${name}"]`) && !source.includes(`:global(.${name}`))
       problems.push(`${file} .${name} is styled here, but no element takes it from the class map`);
   for (const [, selector] of css.matchAll(/\/\* \(unused\) ([\s\S]*?)\*\//g))

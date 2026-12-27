@@ -176,6 +176,81 @@ try {
       return { borderRadius, height };
     });
   assert.deepEqual(themed, { borderRadius: "0px", height: "72px" });
+  // States a part takes over from a shared recipe, or that a later rule could undo.
+  const style = (selector, property, pseudo) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el, [name, of]) => getComputedStyle(el, of)[name], [property, pseudo]);
+  const mark = (selector, ...attributes) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el, names) => names.forEach((name) => el.setAttribute(name, "true")), attributes);
+  const clear = "rgba(0, 0, 0, 0)";
+  await visit("?component=progress");
+  await mark("#demo .glaze-progress-root", "data-indeterminate");
+  assert.notEqual(await style("#demo .glaze-progress-indicator", "animationName"), "none");
+  await mark("#demo", "data-ending-style");
+  assert.equal(await style("#demo .glaze-progress-indicator", "animationName"), "none");
+  await visit("?component=switch");
+  await mark("#demo .glaze-switch-root", "aria-invalid");
+  assert.notEqual(await style("#demo .glaze-switch-root", "borderTopColor"), clear);
+  await visit("?component=radio");
+  await page.locator("#demo").evaluate((demo) => {
+    for (const radio of demo.querySelectorAll("input")) radio.checked = false;
+    demo.querySelector(".glaze-radio-indicator").textContent = "x";
+  });
+  assert.equal(await style("#demo .glaze-radio-indicator", "visibility"), "hidden");
+  await visit("?component=splitter");
+  await mark("#demo .glaze-splitter-handle", "data-disabled");
+  assert.equal(await style("#demo .glaze-splitter-handle", "cursor"), "not-allowed");
+  await visit("?component=collapsible");
+  await page.locator("#demo").evaluate((demo) => {
+    demo.style.setProperty("--accordion-panel-height", "333px");
+    demo.querySelector("details").open = true;
+  });
+  await page.waitForTimeout(500);
+  assert.notEqual(await style("#demo .glaze-collapsible-panel", "height"), "333px");
+  await visit("?component=select");
+  await page.locator("#demo .glaze-select-trigger").evaluate((trigger) => {
+    trigger.style.display = "flex";
+    trigger.parentElement.style.width = "80px";
+  });
+  assert.equal(await style("#demo .glaze-select-trigger", "width"), "80px");
+  await visit("?component=calendar");
+  const day = page.locator("#demo .glaze-calendar-grid button").nth(10);
+  await day.evaluate((button) => button.setAttribute("data-selected", ""));
+  await day.evaluate((button) => button.setAttribute("data-unavailable", ""));
+  await day.hover();
+  await page.waitForTimeout(300);
+  assert.notEqual(await day.evaluate((el) => getComputedStyle(el).backgroundColor), clear);
+  await visit("?component=time-picker");
+  await page.locator("#demo .glaze-time-picker-trigger").click();
+  await page.locator("#demo [role=option]").first().waitFor();
+  await mark("#demo [role=option]", "data-selected", "data-disabled");
+  assert.notEqual(await style("#demo [role=option]", "backgroundColor"), clear);
+  await visit("?component=calendar");
+  await mark("#demo .glaze-calendar-grid button", "data-selected", "data-range-middle");
+  await page.waitForTimeout(300);
+  const chosen = await style("#demo .glaze-calendar-grid button", "backgroundColor");
+  await mark("#demo .glaze-calendar-grid button", "data-range-preview");
+  await page.waitForTimeout(300);
+  assert.notEqual(await style("#demo .glaze-calendar-grid button", "backgroundColor"), chosen);
+  await visit("?component=context-menu");
+  await mark("#demo .glaze-context-menu-trigger", "data-disabled");
+  assert.equal(await style("#demo .glaze-context-menu-trigger", "cursor"), "not-allowed");
+  await visit("?component=slider");
+  await mark("#demo .glaze-slider-thumb", "data-disabled");
+  assert.equal(await style("#demo .glaze-slider-thumb", "opacity"), "0.55");
+  await mark("#demo .glaze-slider-root", "data-disabled");
+  assert.equal(await style("#demo .glaze-slider-thumb", "opacity"), "1");
+  await visit("?component=button");
+  await page.locator("#demo").evaluate((demo) => {
+    demo.dataset.glazeTheme = "";
+    demo.style.setProperty("--font", "serif");
+  });
+  assert.equal(await style("#demo .glaze-button", "fontFamily"), "serif");
   // The thinking orb draws itself in colors it reads from CSS, in both tones, and the voice parts follow a level.
   await visit("?component=thinking-orb");
   for (const orb of ["#demo", "#demo-tones [data-tone=spectrum]"]) {
