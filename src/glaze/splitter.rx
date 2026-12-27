@@ -57,6 +57,10 @@ styles = <style>
         background-size: 100% var(--line);
         cursor: row-resize;
       }
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
       &:hover,
       &[data-dragging] {
         background-color: var(--muted);

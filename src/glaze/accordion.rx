@@ -41,6 +41,7 @@ styles = <style>
     }
     /* Room below the content that folds away with the panel, which padding would not. */
     .glaze-accordion-panel {
+      --panel-height: var(--accordion-panel-height);
       &::after {
         content: "";
         display: block;

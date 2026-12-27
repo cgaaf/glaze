@@ -1,3 +1,18 @@
+/* What every element starts with. In the layer below the recipes, so any of them can replace it. */
+@layer glaze.base.reset {
+  html {
+    accent-color: var(--primary);
+  }
+  /* One focus ring for everything. A part that draws its own replaces it. */
+  :focus-visible {
+    outline: var(--ring-width) solid var(--ring);
+    outline-offset: var(--ring-offset);
+  }
+  ::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+}
 /* Recipes that several components share, as plain classes, so an app can put them on its own elements too. */
 @layer glaze.base {
   /* A see-through surface: a sticky header, a command bar. It has no border width of its own. */

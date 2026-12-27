@@ -85,8 +85,8 @@ pnpm exec glaze copy src/ui
 @import "glaze-ui/styles.css";
 ```
 
-- An app that also uses Tailwind puts `<style>@layer theme, base, glaze, components, utilities;</style>` at the top
-  of its HTML `<head>`, so Tailwind's reset stays below Glaze.
+- An app that also uses Tailwind imports `glaze-ui/tailwind.css` after Tailwind, in place of `glaze-ui/styles.css`, and
+  puts `<style>@layer theme, base, glaze, components, utilities;</style>` at the top of its HTML `<head>`.
 - The tsconfig that `rx-tsc` reads must exclude the copy's `.d.rx` files: `"exclude": ["**/*.d.rx"]`.
 - Date and time families use `Temporal`. Load `temporal-polyfill/full/global` in browsers that lack it.
 - `glaze copy` refuses a directory that exists. To upgrade, copy to a fresh directory and compare or merge. The
@@ -158,10 +158,10 @@ One scale, the `ButtonStyle` type in `button.rx`, is shared by `Button` and ever
 
 The same few rules hold in every family. Match them in the markup you write around the parts.
 
-- **Size and shape.** Controls are 2.25rem tall, 1.75rem at `size="sm"`. Controls use `--radius` (the
-  `rounded-control` utility) and surfaces a slightly larger radius derived from it (`rounded-panel`).
-- **Spacing.** 0.5rem between a label and its control (`gap-2`), 1rem between fields (`gap-4`), 1.25rem above a
-  footer. The footer parts set their own space; don't add a margin to them.
+- **Size and shape.** Controls are 2.25rem tall, 1.75rem at `size="sm"`. Controls use `--radius` and
+  surfaces a slightly larger radius derived from it, `--radius-panel`.
+- **Spacing.** 0.5rem between a label and its control (`--field-gap`), 1rem between fields (`--form-gap`), 1.25rem
+  above a footer (`--footer-gap`). The footer parts set their own space; don't add a margin to them.
 - **Focus.** Text fields draw a solid 2px `--ring` outline over their border, so they keep their footprint.
   Everything else gets a 2px `--ring` outline, 2px away. Don't remove outlines or draw your own.
 - **Motion.** A dialog scales up slightly and sharpens as it opens while the page behind blurs and dims lightly.
@@ -170,8 +170,8 @@ The same few rules hold in every family. Match them in the markup you write arou
 - **Disabled.** 55% opacity and a not-allowed cursor.
 - **Scrollbars.** Any part that scrolls shows a thin scrollbar colored by `--scrollbar-thumb` and
   `--scrollbar-track`. Parts that show scrolling another way hide it: the scroll area draws its own, and time
-  picker columns move with the arrow keys. On your own scroll containers use the `scrollbar-thin` utility, or
-  `scrollbar-none` where something else already shows that the content scrolls.
+  picker columns move with the arrow keys. On your own scroll containers set `scrollbar-width: thin`, or
+  `none` where something else already shows that the content scrolls.
 - **Combobox and Autocomplete.** Put the input and its optional trigger or clear button directly inside
   `InputGroup`. It reserves room for the actions inside the field and keeps the popup aligned with the field.
   Keep the input full width: the popup is anchored to its border box.
@@ -216,7 +216,7 @@ export default component Assistant() {
 
 - `ThinkingOrb` takes `state` (`"thinking"`, `"working"`, `"searching"`, `"listening"`, `"composing"`), `tone`
   (`"mono"` draws in the text color, `"spectrum"` in the theme's glow hues) and `size` (`"sm"`, `"default"`,
-  `"lg"`, or a class such as `size-24`). Use `ThinkingStatus` when there is text to show: it is the live
+  `"lg"`, or set `--orb-size` on the part itself). Use `ThinkingStatus` when there is text to show: it is the live
   region, so keep it mounted and change its text and `state` rather than mounting a new one per step.
 - `VoiceRing` and `VoiceGlow` take `state` (`"idle"`, `"listening"`, `"speaking"`, `"processing"`) and `level`,
   a number from 0 to 1. `createMicrophoneLevel(active)` gives a microphone's level and a status of `"off"`,
@@ -225,7 +225,7 @@ export default component Assistant() {
 - `VoiceGlow` draws the card itself. Put a `Textarea` or `Input` directly inside it and it drops the field's
   own border and background and shows the field's focus ring on the card.
 - These are decoration beside text that says the same thing. Pass `label` only when no such text is shown.
-- All three take their colors from the theme. Don't set colors on them except through `class="text-primary"`
+- All three take their colors from the theme. Don't set colors on them except through `color`
   with `tone="mono"`, or the `--glow-1`, `--glow-2` and `--glow-3` tokens.
 
 ## Table
