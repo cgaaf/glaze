@@ -1,0 +1,52 @@
+{
+  "family": "schedule",
+  "parts": [
+    {
+      "name": "ScheduleRoot",
+      "element": "div",
+      "description": "The grid, with `role=\"grid\"` and the number of all rows. Name it with `aria-label`. It is scrolled by the nearest element that scrolls, or by the page.",
+      "props": [
+        {
+          "name": "schedule",
+          "type": "ScheduleInstance",
+          "default": null,
+          "required": true,
+          "description": "The schedule, from `createSchedule(options)`. The options are `rows`, `columns`, `items`, `cellId(row, column)`, `cellOf(item)`, `rowId`, `itemId` and `layout`. The schedule has `rows`, `columns`, `rowCount` and `scrollTo({ row, item })`."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ScheduleHeader",
+      "element": "div",
+      "description": "The row above the others. Put a `<div role=\"columnheader\">` in it for each column.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ScheduleBody",
+      "element": "div",
+      "description": "Holds the rows, as its own children: for each of `schedule.rows` an element with `{...scheduleRow(row)}`. Its block padding is the room of the rows left out. When `layout` changes, rows and items move for its `transition-duration`, with its `transition-timing-function`.",
+      "props": [
+        {
+          "name": "schedule",
+          "type": "ScheduleInstance",
+          "default": null,
+          "required": true,
+          "description": "The schedule."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\"",
+          "default": "\"default\"",
+          "required": false,
+          "description": "`\"sm\"` is lower and hides the `<small>` in each item. Give the schedule another `layout` with it, and rows and items move to their new places."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

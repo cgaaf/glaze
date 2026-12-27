@@ -1,0 +1,34 @@
+import { popoverGroupTrigger } from "../../../src/bisque/popover/popover.rx"
+import { buttonStyles } from "../../../src/glaze/button.rx"
+import { PopoverRoot, PopoverTriggerGroup, PopoverPopup, PopoverTitle, PopoverDescription } from "../../../src/glaze/popover.rx"
+
+rooms = [
+  { id: "101", name: "Harbor", note: "Seats 8, with a screen and a whiteboard." },
+  { id: "102", name: "Ridge", note: "Seats 4. The door sticks." },
+  { id: "201", name: "Old Mill", note: "Seats 20, booked by the hour." },
+  { id: "202", name: "Airfield", note: "Two phone booths, first come, first served." },
+]
+
+export default component PopoverManyTriggers() {
+  source picked := ""
+  room = rooms.find((each) => each.id == picked)
+
+  <style>
+    .rooms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(var(--spacing) * 2);
+    }
+  </style>
+  <PopoverRoot>
+    <PopoverTriggerGroup class="rooms" onValueChange={(value) => { picked := value }}>
+      {for each in rooms {
+        <button type="button" class={buttonStyles["glaze-button"]} {...popoverGroupTrigger(each.id)}>{each.name}</button>
+      }}
+    </PopoverTriggerGroup>
+    <PopoverPopup sideOffset={8}>
+      <PopoverTitle>{room?.name}</PopoverTitle>
+      <PopoverDescription>{room?.note}</PopoverDescription>
+    </PopoverPopup>
+  </PopoverRoot>
+}

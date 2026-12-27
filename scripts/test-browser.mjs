@@ -478,6 +478,34 @@ try {
   await longTree.getByRole("treeitem", { name: "Book 10000", exact: true }).waitFor();
   assert.ok((await longTree.getByRole("treeitem").count()) < 40);
   // Data table: a sort shows in the header and the rows, a selection in the select-all box, a page in the pages.
+  // A schedule renders what is in view, moves its items when they become compact, and shares one popover.
+  await visit("?component=schedule");
+  const shifts = demo.locator("[data-item]");
+  await shifts.first().waitFor();
+  assert.ok((await shifts.count()) < 200);
+  const line = shifts.first().locator("small");
+  assert.ok(await line.isVisible());
+  const tall = (await shifts.first().boundingBox()).height;
+  await demo.getByRole("switch", { name: "Compact" }).click();
+  await page.waitForFunction(
+    () => !document.getAnimations().some((a) => a.playState === "running"),
+  );
+  assert.equal(await line.isVisible(), false);
+  assert.ok((await shifts.first().boundingBox()).height < tall);
+  // Its tone is a color of the theme, though the demo's own <style> gives the item another class.
+  assert.notEqual(
+    ...(await Promise.all(
+      ["info", "warning"].map((tone) =>
+        demo
+          .locator(`[data-item][data-tone="${tone}"]`)
+          .first()
+          .evaluate((el) => getComputedStyle(el, "::before").backgroundColor),
+      ),
+    )),
+  );
+  await shifts.nth(1).click();
+  assert.equal(await page.locator(".glaze-popover-popup:popover-open").count(), 1);
+  await page.keyboard.press("Escape");
   await visit("?component=data-table");
   const orderCells = () =>
     demo.locator("tbody tr th").evaluateAll((cells) => cells.map((c) => c.textContent));

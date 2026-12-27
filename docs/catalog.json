@@ -135,6 +135,10 @@
     "name": "Radio",
     "description": "A set of native radios of which one is checked."
   },
+  "schedule": {
+    "name": "Schedule",
+    "description": "A grid whose cells hold any number of items, such as a month of shifts. Only what is in view is rendered."
+  },
   "scroll-area": {
     "name": "Scroll Area",
     "description": "A native scroll container with scrollbars you draw yourself."

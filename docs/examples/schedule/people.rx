@@ -1,0 +1,53 @@
+import { createSchedule } from "../../../src/bisque/functions.js"
+import { tooltipGroupTrigger } from "../../../src/bisque/tooltip/tooltip.rx"
+import { scheduleRow, scheduleCell, scheduleItems, scheduleItem } from "../../../src/bisque/schedule/schedule.rx"
+import { ScheduleRoot, ScheduleHeader, ScheduleBody } from "../../../src/glaze/schedule.rx"
+import { TooltipRoot, TooltipTriggerGroup, TooltipPopup } from "../../../src/glaze/tooltip.rx"
+import { makePeople, makeDates, makeRoster, cellOf, cellId } from "../../lib/shifts.js"
+
+export default component SchedulePeople() {
+  source reached := ""
+  people = makePeople()
+  dates = makeDates()
+  shifts = makeRoster()
+  schedule = createSchedule({ rows: people, columns: dates, items: shifts, cellId: cellId, cellOf: cellOf })
+  shift = shifts.find((each) => each.id == reached)
+
+  <style>
+    .roster {
+      width: 100%;
+      --schedule-height: 24rem;
+      --schedule-name-width: 6rem;
+      --schedule-column-width: 3rem;
+    }
+  </style>
+  <div class="roster">
+    <TooltipRoot>
+      <TooltipTriggerGroup onValueChange={(value) => { reached := value }}>
+        <ScheduleRoot schedule={schedule} aria-label="Shifts by person">
+          <ScheduleHeader>
+            <div role="columnheader">Person</div>
+            {for date in schedule.columns { <div role="columnheader">{date.day}</div> }}
+          </ScheduleHeader>
+          <ScheduleBody schedule={schedule}>
+            {for person in schedule.rows {
+              <div {...scheduleRow(person)}>
+                <div role="rowheader">{person.data.name}</div>
+                {for cell in person.cells {
+                  <div {...scheduleCell(cell)}>
+                    <div {...scheduleItems(cell)}>
+                      {for item in cell.items {
+                        <button type="button" {...scheduleItem(item)} {...tooltipGroupTrigger(item.id)} data-tone={item.data.tone}>{item.data.short}</button>
+                      }}
+                    </div>
+                  </div>
+                }}
+              </div>
+            }}
+          </ScheduleBody>
+        </ScheduleRoot>
+      </TooltipTriggerGroup>
+      <TooltipPopup sideOffset={6}>{shift?.person} at {shift?.site}, {shift?.time}</TooltipPopup>
+    </TooltipRoot>
+  </div>
+}

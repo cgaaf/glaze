@@ -88,6 +88,27 @@
       "cssVariables": []
     },
     {
+      "name": "PopoverTriggerGroup",
+      "element": "div",
+      "description": "Holds any number of triggers for this one popover, each a plain button with `{...popoverGroupTrigger(value)}`, in place of a `PopoverTrigger`.",
+      "props": [
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "default": null,
+          "required": false,
+          "description": "Called with the value of the trigger that is pressed, before the popup opens. Show what it stands for in the popup."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-popover-value",
+          "description": ""
+        }
+      ],
+      "cssVariables": []
+    },
+    {
       "name": "PopoverPopup",
       "element": "div",
       "description": "The popup: an element with `popover=\"auto\"`, placed against the trigger with CSS anchor positioning. Style it with `:popover-open`, `::backdrop` and `@starting-style`.",

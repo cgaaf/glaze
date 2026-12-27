@@ -56,6 +56,8 @@ on one. What works:
 - Inside `:is()`, `:where()`, `:not()` and `:has()`, wrap the whole pseudo-class: `&:global(:not(:disabled))`.
 - Wrap what is not a class of the same map: `> :global(svg)`, `:global([data-ending-style]) &`.
 - `@keyframes` names are scoped too.
+- A component with a `<style>` of its own drops the `class` that a spread brings to an element. So a function whose
+  attributes an app spreads can't bring one: style those elements from the part around them, as `schedule.rx` does.
 
 ### Contexts
 

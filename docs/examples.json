@@ -434,6 +434,11 @@
       "id": "controlled",
       "title": "Opening filters from another control",
       "description": "Open the filters from either button. Apply the filter to close the popup and watch the shared open state."
+    },
+    {
+      "id": "many-triggers",
+      "title": "One popover for many buttons",
+      "description": "Press any room, then another. A group of plain buttons shares one popover, which costs far less than a popover each once there are hundreds."
     }
   ],
   "preview-card": [
@@ -460,6 +465,13 @@
       "id": "cards",
       "title": "Choosing a plan from cards",
       "description": "Select a plan by pressing anywhere on its card. The group retains radio-button keyboard navigation."
+    }
+  ],
+  "schedule": [
+    {
+      "id": "people",
+      "title": "Two weeks of 200 people",
+      "description": "Scroll through the people, or hold an arrow key: only the rows in view are in the page. Rest the pointer on a shift for its place and time."
     }
   ],
   "scroll-area": [
