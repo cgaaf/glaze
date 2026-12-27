@@ -1,0 +1,92 @@
+/* Generated from src/glaze/tabs.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-tabs-list {
+  composes: glaze-tabs-list from global;
+}
+.glaze-tabs-tab {
+  composes: glaze-tabs-tab from global;
+}
+.glaze-tabs-indicator {
+  composes: glaze-tabs-indicator from global;
+}
+.glaze-tabs-panel {
+  composes: glaze-tabs-panel from global;
+}
+
+@layer glaze {
+  .glaze-tabs-list {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing);
+    max-width: 100%;
+    padding: var(--spacing);
+    border-radius: var(--radius-panel);
+    background-color: var(--muted);
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  .glaze-tabs-tab {
+    position: relative;
+    z-index: 1;
+    padding: var(--spacing) var(--control-padding);
+    border-radius: var(--radius-control);
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    &:global(:hover:not(:disabled, [data-disabled])) {
+      background-color: var(--card);
+      color: var(--foreground);
+    }
+    &[data-active] {
+      background-color: var(--card);
+      box-shadow: var(--shadow-raised);
+      color: var(--foreground);
+    }
+    /* The indicator is the raised pill itself, sliding between tabs. With one present the active tab drops its own
+       fill so the tab is marked once. */
+    :global(:has(> .glaze-tabs-indicator)) > &[data-active] {
+      background-color: transparent;
+      box-shadow: none;
+    }
+    &:disabled,
+    &[data-disabled],
+    &[aria-disabled="true"] {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+  .glaze-tabs-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* The active tab's box, so the pill stays on it when the tabs wrap onto more than one row. */
+    width: var(--active-tab-width);
+    height: var(--active-tab-height);
+    border-radius: var(--radius-control);
+    background-color: var(--card);
+    box-shadow: var(--shadow-raised);
+    translate: var(--active-tab-left) var(--active-tab-top);
+    pointer-events: none;
+    transition:
+      translate var(--duration-base),
+      width var(--duration-base),
+      height var(--duration-base);
+    :global([data-orientation="vertical"]) > & {
+      inset: 0 var(--spacing) auto;
+      width: auto;
+      translate: 0 var(--active-tab-top);
+    }
+  }
+  .glaze-tabs-panel {
+    margin-top: calc(var(--spacing) * 4);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+}

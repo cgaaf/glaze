@@ -1,0 +1,91 @@
+/* Generated from src/glaze/scroll-area.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-scroll-area-root {
+  composes: glaze-scroll-area-root from global;
+}
+.glaze-scroll-area-viewport {
+  composes: glaze-scroll-area-viewport from global;
+}
+.glaze-scroll-area-content {
+  composes: glaze-scroll-area-content from global;
+}
+.glaze-scroll-area-scrollbar {
+  composes: glaze-scroll-area-scrollbar from global;
+}
+.glaze-scroll-area-thumb {
+  composes: glaze-scroll-area-thumb from global;
+}
+.glaze-scroll-area-corner {
+  composes: glaze-scroll-area-corner from global;
+}
+
+@layer glaze {
+  .glaze-scroll-area-root {
+    position: relative;
+    height: var(--scroll-area-height, 13rem);
+    max-width: 100%;
+    overflow: hidden;
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface);
+  }
+  /* The scroll area draws its own scrollbar, so the native one is hidden rather than doubled. */
+  .glaze-scroll-area-viewport {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    scrollbar-width: none;
+    /* It fills a root that clips, so its focus ring is drawn inside. */
+    &:focus-visible {
+      outline-offset: calc(-1 * var(--ring-width));
+    }
+  }
+  .glaze-scroll-area-content {
+    padding: var(--panel-padding);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .glaze-scroll-area-scrollbar {
+    position: absolute;
+    display: flex;
+    border-radius: var(--radius-full);
+    background-color: var(--muted);
+    opacity: 0;
+    transition: opacity var(--duration-base);
+    &[data-orientation="vertical"] {
+      inset: 3px 2px var(--scroll-area-corner-height, 2px) auto;
+      width: 6px;
+    }
+    &[data-orientation="horizontal"] {
+      inset: auto var(--scroll-area-corner-width, 2px) 2px 3px;
+      height: 6px;
+    }
+    &[data-hovering],
+    &[data-scrolling],
+    .glaze-scroll-area-root:focus-within & {
+      opacity: 1;
+    }
+    &[data-orientation="vertical"]:global(:not([data-has-overflow-y])),
+    &[data-orientation="horizontal"]:global(:not([data-has-overflow-x])) {
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+  .glaze-scroll-area-thumb {
+    border-radius: var(--radius-full);
+    background-color: var(--muted-foreground);
+    &[data-orientation="vertical"] {
+      width: 100%;
+    }
+    &[data-orientation="horizontal"] {
+      height: 100%;
+    }
+  }
+  .glaze-scroll-area-corner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background-color: var(--muted);
+  }
+}

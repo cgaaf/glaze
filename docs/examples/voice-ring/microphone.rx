@@ -1,7 +1,7 @@
 import { VoiceRing } from "../../../src/glaze/voice-ring.rx"
 import { Button } from "../../../src/glaze/button.rx"
 import { Icon } from "../../../src/glaze/icon.rx"
-import { createMicrophoneLevel } from "../../../src/glaze/internal/voice.js"
+import { createMicrophoneLevel } from "../../../src/glaze/functions.js"
 
 export default component VoiceMicrophone() {
   source listening := false

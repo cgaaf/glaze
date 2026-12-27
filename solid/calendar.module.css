@@ -1,0 +1,148 @@
+/* Generated from src/glaze/calendar.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-calendar-root {
+  composes: glaze-calendar-root from global;
+}
+.glaze-calendar-month-label {
+  composes: glaze-calendar-month-label from global;
+}
+.glaze-calendar-previous-month {
+  composes: glaze-calendar-previous-month from global;
+}
+.glaze-calendar-next-month {
+  composes: glaze-calendar-next-month from global;
+}
+.glaze-calendar-month-select {
+  composes: glaze-calendar-month-select from global;
+}
+.glaze-calendar-year-select {
+  composes: glaze-calendar-year-select from global;
+}
+.glaze-calendar-grid {
+  composes: glaze-calendar-grid from global;
+}
+.glaze-calendar-week-number {
+  composes: glaze-calendar-week-number from global;
+}
+
+@layer glaze {
+  .glaze-calendar-root {
+    width: fit-content;
+    max-width: 100%;
+    padding: calc(var(--spacing) * 3);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface);
+    color: var(--foreground);
+    /* Inside a popup the calendar is the popup's content, not a second card. */
+    :global([popover]) & {
+      padding: 0;
+      border: 0;
+      background-color: transparent;
+    }
+  }
+  .glaze-calendar-month-label {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-semibold);
+  }
+  .glaze-calendar-previous-month {
+    --icon: var(--icon-chevron-left);
+  }
+  .glaze-calendar-next-month {
+    --icon: var(--icon-chevron-right);
+  }
+  .glaze-calendar-month-select,
+  .glaze-calendar-year-select {
+    padding-inline: calc(var(--spacing) * 2);
+    border: var(--border-width) solid var(--input);
+    background-color: var(--card);
+    font-weight: var(--weight-medium);
+    &:hover {
+      background-color: var(--muted);
+    }
+  }
+  /* Bisque renders the days, so they are styled from the grid. */
+  .glaze-calendar-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    :global(th) {
+      height: var(--day-size, calc(var(--spacing) * 8));
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-weight: var(--weight-medium);
+    }
+    :global(td) {
+      padding: var(--day-gap, 1px);
+    }
+    :global(button) {
+      width: var(--day-size, calc(var(--spacing) * 8));
+      height: var(--day-size, calc(var(--spacing) * 8));
+      border-radius: var(--radius-control);
+      cursor: pointer;
+      &:global(:hover:where(:not(:disabled, [data-unavailable]))) {
+        background-color: var(--muted);
+      }
+      &:focus-visible {
+        outline-offset: calc(-1 * var(--ring-width));
+      }
+      &[data-outside-month] {
+        color: var(--muted-foreground);
+      }
+      &[data-today] {
+        color: var(--accent);
+        font-weight: var(--weight-semibold);
+        text-decoration-line: underline;
+        text-underline-offset: 4px;
+      }
+      /* Only the two ends of a range are filled. The days between them form a quieter band. */
+      &[data-selected] {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+      }
+      &[data-range-middle] {
+        background-color: var(--muted);
+        color: var(--foreground);
+      }
+      /* While a range is under way, its preview is lighter than a chosen range. */
+      &[data-range-preview] {
+        background-color: color-mix(in oklab, var(--muted) 55%, transparent);
+      }
+      &[data-range-start],
+      &[data-range-end] {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+      }
+      &:disabled {
+        cursor: default;
+        &:global(:not([data-outside-month])) {
+          color: var(--muted-foreground);
+          opacity: var(--disabled-opacity);
+        }
+      }
+      &[data-unavailable] {
+        color: var(--muted-foreground);
+        text-decoration-line: line-through;
+        cursor: not-allowed;
+      }
+    }
+    @media (max-width: 24rem) {
+      &:global(:has([data-week-number])) :global(button) {
+        width: 1.75rem;
+      }
+    }
+  }
+  .glaze-calendar-week-number {
+    height: var(--day-size, calc(var(--spacing) * 8));
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-medium);
+  }
+}

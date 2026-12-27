@@ -1,0 +1,81 @@
+/* Generated from src/glaze/voice-glow.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-voice-glow {
+  composes: glaze-voice-glow from global;
+}
+.glaze-voice-glow-light {
+  composes: glaze-voice-glow-light from global;
+}
+
+@layer glaze {
+  /* A card whose bottom edge is lit from behind its content. */
+  .glaze-voice-glow {
+    --voice-level: 0;
+    --glow-level: var(--voice-level);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface);
+    color: var(--foreground);
+    &[data-state="idle"] {
+      --glow-level: 0;
+    }
+    &[data-state="processing"] {
+      --glow-level: 0.3;
+    }
+    /* The surface is the field's box, so it shows the focus a field inside it has. */
+    > :global(.glaze-input) {
+      border: 0;
+      background-color: transparent;
+      outline: none;
+    }
+    &:global(:has(> .glaze-input:focus-visible)) {
+      outline: var(--ring-width) solid var(--ring);
+      outline-offset: -1px;
+    }
+  }
+  .glaze-voice-glow-light {
+    position: absolute;
+    inset: auto -12% 0;
+    z-index: -1;
+    block-size: calc(48% + var(--glow-level) * 70%);
+    translate: 0 30%;
+    pointer-events: none;
+    background:
+      radial-gradient(34% 100% at 22% 100%, var(--glow-1), transparent 72%),
+      radial-gradient(34% 100% at 52% 100%, var(--glow-2), transparent 72%),
+      radial-gradient(34% 100% at 82% 100%, var(--glow-3), transparent 72%);
+    filter: blur(calc(var(--spacing) * 2.5));
+    opacity: calc(0.4 + var(--glow-level) * 0.55);
+    transition:
+      block-size var(--duration-base) ease-out,
+      opacity var(--duration-slow) ease-out;
+    .glaze-voice-glow[data-state="idle"] > & {
+      opacity: 0;
+    }
+    .glaze-voice-glow[data-state="processing"] > & {
+      animation: sweep var(--sweep-speed, 1.7s) ease-in-out infinite alternate;
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+      /* Closing waits for every animation inside the closing element, and an endless one never ends. */
+      :global([data-ending-style]) & {
+        animation: none;
+      }
+    }
+    @media (forced-colors: active) {
+      display: none;
+    }
+  }
+  @keyframes sweep {
+    from {
+      translate: -16% 30%;
+    }
+    to {
+      translate: 16% 30%;
+    }
+  }
+}

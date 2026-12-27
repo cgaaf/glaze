@@ -1,0 +1,73 @@
+/* Generated from src/glaze/command.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-command-root {
+  composes: glaze-command-root from global;
+}
+.glaze-command-field {
+  composes: glaze-command-field from global;
+}
+.glaze-command-input {
+  composes: glaze-command-input from global;
+}
+.glaze-command-item {
+  composes: glaze-command-item from global;
+}
+.glaze-command-shortcut {
+  composes: glaze-command-shortcut from global;
+}
+.glaze-command-separator {
+  composes: glaze-command-separator from global;
+}
+
+@layer glaze {
+  .glaze-command-root {
+    width: var(--command-width, 100%);
+    max-width: 100%;
+    /* A dialog or a popover is the panel already: it fills that to the edges. */
+    :global(.glaze-popup) > & {
+      width: auto;
+      max-width: none;
+      margin: calc(var(--popup-padding) * -1);
+      border: 0;
+      border-radius: 0;
+      background-color: transparent;
+    }
+  }
+  .glaze-command-field {
+    display: flex;
+    align-items: center;
+    gap: var(--control-gap);
+    padding-inline: calc(var(--list-padding) + var(--item-padding));
+    border-bottom: var(--border-width) solid var(--border);
+    color: var(--muted-foreground);
+    font-size: var(--icon-size);
+  }
+  /* Focus never leaves the field, and the highlighted command shows where the keys are: no ring. */
+  .glaze-command-input {
+    flex: 1;
+    min-width: 0;
+    height: var(--command-input-height, calc(var(--control-height) + var(--spacing) * 2));
+    background: none;
+    color: var(--foreground);
+    font-size: var(--text-sm);
+    outline: none;
+    &::placeholder {
+      color: var(--muted-foreground);
+    }
+  }
+  .glaze-command-item {
+    &[data-pending] {
+      opacity: var(--disabled-opacity);
+    }
+  }
+  .glaze-command-shortcut {
+    margin-inline-start: auto;
+    color: var(--muted-foreground);
+    font-family: inherit;
+    font-size: var(--text-xs);
+  }
+  .glaze-command-separator {
+    margin: var(--list-padding) calc(var(--list-padding) * -1);
+  }
+}

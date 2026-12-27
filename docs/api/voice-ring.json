@@ -18,7 +18,7 @@
           "type": "number",
           "default": "0",
           "required": false,
-          "description": "The voice level from 0 to 1: a microphone's while listening, the reply's while speaking. `createMicrophoneLevel` in `internal/voice.js` gives a microphone's."
+          "description": "The voice level from 0 to 1: a microphone's while listening, the reply's while speaking. `createMicrophoneLevel` in `functions.js` gives a microphone's."
         },
         {
           "name": "tone",

@@ -223,7 +223,7 @@ Three families Glaze draws itself, for an assistant or a voice interface. Read e
 import { ThinkingStatus } from "./ui/glaze/thinking-orb.rx"
 import { VoiceRing } from "./ui/glaze/voice-ring.rx"
 import { Button } from "./ui/glaze/button.rx"
-import { createMicrophoneLevel } from "./ui/glaze/internal/voice.js"
+import { createMicrophoneLevel } from "./ui/glaze/functions.js"
 
 export default component Assistant() {
   source listening := false

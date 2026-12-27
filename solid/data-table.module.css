@@ -1,0 +1,279 @@
+/* Generated from src/glaze/data-table.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-data-table-frame {
+  composes: glaze-data-table-frame from global;
+}
+.glaze-table-root {
+  composes: glaze-table-root from global;
+}
+.glaze-table-header {
+  composes: glaze-table-header from global;
+}
+.glaze-table-row {
+  composes: glaze-table-row from global;
+}
+.glaze-table-pinned-rows {
+  composes: glaze-table-pinned-rows from global;
+}
+.glaze-table-empty {
+  composes: glaze-table-empty from global;
+}
+.glaze-table-sort-trigger {
+  composes: glaze-table-sort-trigger from global;
+}
+.glaze-table-label {
+  composes: glaze-table-label from global;
+}
+.glaze-table-column-resizer {
+  composes: glaze-table-column-resizer from global;
+}
+.glaze-table-expand-trigger {
+  composes: glaze-table-expand-trigger from global;
+}
+.glaze-table-search {
+  composes: glaze-table-search from global;
+}
+.glaze-table-column-filter {
+  composes: glaze-table-column-filter from global;
+}
+
+@layer glaze {
+  /* Clear of the pinned rows and columns too, as of the header. */
+  .glaze-data-table-frame {
+    scroll-padding-block: calc(var(--table-top) + var(--table-top-rows) * var(--row-height))
+      calc(var(--table-bottom) + var(--table-bottom-rows) * var(--row-height));
+    scroll-padding-inline: var(--table-pinned-start) var(--table-pinned-end);
+    &:global(:has(> table > :is(thead, tfoot, [data-side]):focus-within)) {
+      scroll-padding-block: 0;
+    }
+    &:global(:has(:is(th, td)[data-pinned]:focus-within)) {
+      scroll-padding-inline: 0;
+    }
+  }
+  .glaze-table-root {
+    /* A column is as wide as its `<col>` says. One without a width shares what the others leave. */
+    &[data-layout="fixed"] {
+      table-layout: fixed;
+      :global(th),
+      :global(td) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+    /* A pinned column stays put while the rest scrolls under it, so it is the solid card in every finish, with its
+       row's fill laid over it. */
+    :global([data-pinned]) {
+      position: sticky;
+      z-index: 1;
+      background: linear-gradient(var(--cell-fill), var(--cell-fill)), var(--card);
+      --cell-fill: var(--row-state, var(--row-fill, transparent));
+    }
+    :global([data-pinned="start"]) {
+      inset-inline-start: var(--column-offset);
+    }
+    :global([data-pinned="end"]) {
+      inset-inline-end: var(--column-offset);
+    }
+    :global([data-pinned="start"][data-edge]) {
+      border-inline-end: var(--border-width) solid var(--border);
+    }
+    :global([data-pinned="end"][data-edge]) {
+      border-inline-start: var(--border-width) solid var(--border);
+    }
+    /* Cells that can be selected (`tableGrid`). The active one, where the arrow keys start, is framed. */
+    &[role="grid"] :global(td) {
+      cursor: cell;
+      user-select: none;
+      outline-offset: calc(-1 * var(--ring-width));
+    }
+    :global(td[data-selected]) {
+      --cell-fill: var(--table-cell-selected, var(--primary-soft));
+      &:global(:not([data-pinned])) {
+        background-color: var(--cell-fill);
+      }
+      @media (forced-colors: active) {
+        --cell-fill: SelectedItem;
+        color: SelectedItemText;
+      }
+    }
+  }
+  /* What a resizer is placed in. */
+  .glaze-table-header {
+    position: relative;
+  }
+  .glaze-table-row {
+    /* A group's own row reads as a heading for the rows under it. */
+    &[data-group] {
+      --row-fill: var(--table-group-fill, color-mix(in oklab, var(--muted) 30%, transparent));
+      font-weight: var(--weight-medium);
+    }
+  }
+  /* The rows kept at the top and the bottom, whatever is sorted or scrolled. */
+  .glaze-table-pinned-rows {
+    position: sticky;
+    z-index: 2;
+    background-color: var(--card);
+    &[data-side="top"] {
+      inset-block-start: var(--table-top);
+    }
+    &[data-side="bottom"] {
+      inset-block-end: var(--table-bottom);
+      > :global(tr:first-child > *) {
+        border-top: var(--border-width) solid var(--border);
+      }
+    }
+  }
+  .glaze-table-empty {
+    height: var(--table-empty-height, calc(var(--spacing) * 24));
+    color: var(--muted-foreground);
+    text-align: center;
+  }
+  /* The header's text as a quiet button, pulled out by its padding so the text lines up with the cells below. Over a
+     column of numbers the arrow goes first, so the text still does. */
+  .glaze-table-sort-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing);
+    max-width: calc(100% + var(--spacing) * 4);
+    height: var(--control-height-sm);
+    margin-inline: calc(var(--spacing) * -2);
+    padding-inline: calc(var(--spacing) * 2);
+    border-radius: var(--radius-control);
+    color: var(--muted-foreground);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    :global([data-align="end"]) > & {
+      flex-direction: row-reverse;
+    }
+    /* The arrow says how the column is sorted, and that it can be. It turns over when the direction does. */
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 0.875rem;
+      height: 0.875rem;
+      background-color: currentColor;
+      forced-color-adjust: none;
+      mask: var(--icon-chevrons-up-down) center / contain no-repeat;
+      opacity: 0.5;
+      transition: rotate var(--duration-base);
+    }
+    &:hover {
+      background-color: var(--muted);
+      color: var(--foreground);
+    }
+    &[data-sorted] {
+      color: var(--foreground);
+      &::after {
+        mask-image: var(--icon-arrow-up);
+        opacity: 1;
+      }
+    }
+    &[data-sorted="desc"]::after {
+      rotate: 180deg;
+    }
+    /* Its place among several sorted columns. Assistive technology hears the direction from each header. */
+    &[data-sort-place]::before {
+      content: attr(data-sort-place) / "";
+      order: 1;
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+    }
+    /* A column that can't be sorted has a plain heading. */
+    &:disabled {
+      background-color: transparent;
+      color: var(--muted-foreground);
+      cursor: default;
+      &::after {
+        display: none;
+      }
+    }
+  }
+  .glaze-table-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* A strip on the header's end edge, wider than the line it draws so it is easy to grab. */
+  .glaze-table-column-resizer {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: calc(var(--spacing) * 2.5);
+    cursor: col-resize;
+    user-select: none;
+    outline-offset: calc(-1 * var(--ring-width));
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: calc(var(--spacing) * 2.5);
+      inset-inline-end: 0;
+      width: 1px;
+      background-color: var(--border);
+    }
+    &:hover::after,
+    &:focus-visible::after,
+    &[data-resizing]::after {
+      inset-block: 0;
+      width: 2px;
+      background-color: var(--primary);
+    }
+    &[data-disabled] {
+      display: none;
+    }
+  }
+  .glaze-table-expand-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    max-width: 100%;
+    height: var(--control-height-sm);
+    /* Taller than the text, but not so the row. */
+    margin-block: calc(var(--spacing) * -1);
+    /* Rows of a tree step in by their depth. */
+    margin-inline-start: calc(
+      var(--row-depth, 0) * var(--table-indent, calc(var(--spacing) * 5)) - var(--spacing)
+    );
+    padding-inline: var(--spacing);
+    border-radius: var(--radius-control);
+    vertical-align: middle;
+    cursor: pointer;
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: var(--icon-size);
+      height: var(--icon-size);
+      background-color: currentColor;
+      forced-color-adjust: none;
+      mask: var(--icon-chevron-right) center / contain no-repeat;
+      opacity: 0.7;
+      transition: rotate var(--duration-base);
+    }
+    &:dir(rtl)::before {
+      rotate: 180deg;
+    }
+    &[data-expanded]::before {
+      rotate: 90deg;
+    }
+    &:hover {
+      background-color: var(--muted);
+    }
+    /* Nothing under the row: the label stays, in line with its siblings', without the chevron. */
+    &:disabled {
+      background-color: transparent;
+      cursor: default;
+      &::before {
+        visibility: hidden;
+      }
+    }
+  }
+  .glaze-table-search {
+    inline-size: var(--table-search-width, 17rem);
+    max-inline-size: 100%;
+  }
+  .glaze-table-column-filter {
+    width: 100%;
+    min-height: var(--control-height-sm);
+    padding-block: 0;
+    font-weight: 400;
+  }
+}

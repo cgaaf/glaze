@@ -1,0 +1,36 @@
+/* Generated from src/glaze/context-menu.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-context-menu-trigger {
+  composes: glaze-context-menu-trigger from global;
+}
+.glaze-context-menu-popup {
+  composes: glaze-context-menu-popup from global;
+}
+
+@layer glaze {
+  .glaze-context-menu-trigger {
+    display: grid;
+    place-items: center;
+    min-height: calc(var(--spacing) * 28);
+    padding-inline: calc(var(--spacing) * 5);
+    border: var(--border-width) dashed var(--input);
+    border-radius: var(--radius-panel);
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    &[data-popup-open] {
+      background-color: var(--muted);
+    }
+    &[data-disabled] {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+  /* An arrow sits across the popup's edge, so a popup that has one can't clip it. */
+  .glaze-context-menu-popup {
+    &:global(:has(> .glaze-arrow)) {
+      overflow: visible;
+    }
+  }
+}

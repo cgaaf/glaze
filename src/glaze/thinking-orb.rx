@@ -2,7 +2,7 @@ import { createOrb } from "./internal/orb.js"
 
 styles = <style>
   @layer glaze {
-    /* One canvas. internal/orb.js draws the dots in the canvas's own `color`, or for the spectrum tone in three colors
+    /* One canvas. internal/impl/orb.ts draws the dots in the canvas's own `color`, or for the spectrum tone in three colors
        carried by SVG paint properties, which compute to a color on any element and paint nothing on an HTML one. So
        every color here resolves in the theme and mode the orb sits in. */
     .glaze-thinking-orb {

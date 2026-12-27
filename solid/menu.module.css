@@ -1,0 +1,15 @@
+/* Generated from src/glaze/menu.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-menu-popup {
+  composes: glaze-menu-popup from global;
+}
+
+@layer glaze {
+  /* An arrow sits across the popup's edge, so a popup that has one can't clip it. */
+  .glaze-menu-popup {
+    &:global(:has(> .glaze-arrow)) {
+      overflow: visible;
+    }
+  }
+}

@@ -150,7 +150,7 @@ Three families have no Bisque counterpart. They take their colors from the theme
 ```rx
 import { ThinkingStatus } from "./ui/glaze/thinking-orb.rx"
 import { VoiceRing } from "./ui/glaze/voice-ring.rx"
-import { createMicrophoneLevel } from "./ui/glaze/internal/voice.js"
+import { createMicrophoneLevel } from "./ui/glaze/functions.js"
 
 export default component Assistant() {
   source listening := false

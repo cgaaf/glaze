@@ -1,0 +1,121 @@
+/* Generated from src/glaze/internal/popup.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-popup {
+  composes: glaze-popup from global;
+}
+.glaze-anchored {
+  composes: glaze-anchored from global;
+}
+.glaze-arrow {
+  composes: glaze-arrow from global;
+}
+.glaze-title {
+  composes: glaze-title from global;
+}
+.glaze-description {
+  composes: glaze-description from global;
+}
+.glaze-footer {
+  composes: glaze-footer from global;
+}
+
+@layer glaze.base {
+  .glaze-popup {
+    max-height: 85dvh;
+    padding: var(--popup-padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  /* Move a few pixels from the anchor. The settled box stays at native size. */
+  .glaze-anchored {
+    &[popover] {
+      --enter-x: 0px;
+      --enter-y: calc(-1 * var(--enter-distance));
+      opacity: 0;
+      translate: var(--enter-x) var(--enter-y);
+      transition:
+        opacity var(--duration-exit) var(--ease-exit),
+        translate var(--duration-exit) var(--ease-exit);
+      /* Keeping display without the top layer loses the native anchor on exit. */
+      @supports (overlay: auto) {
+        transition-property: opacity, translate, display, overlay;
+        transition-behavior: normal, normal, allow-discrete, allow-discrete;
+      }
+      pointer-events: none;
+    }
+    &[data-side="top"] {
+      --enter-y: var(--enter-distance);
+    }
+    &[data-side="left"] {
+      --enter-x: var(--enter-distance);
+      --enter-y: 0px;
+    }
+    &[data-side="right"] {
+      --enter-x: calc(-1 * var(--enter-distance));
+      --enter-y: 0px;
+    }
+    &:popover-open {
+      opacity: 1;
+      translate: 0 0;
+      transition-duration: var(--duration-base);
+      transition-timing-function: var(--ease-enter);
+      pointer-events: auto;
+      @starting-style {
+        opacity: 0;
+        translate: var(--enter-x) var(--enter-y);
+      }
+    }
+  }
+
+  .glaze-arrow {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: var(--border-width) solid var(--border);
+    border-right: 0;
+    border-bottom: 0;
+    /* The card, not the popup's glass: an arrow has no backdrop of its own to blur. */
+    background: var(--card);
+    rotate: 45deg;
+    &[data-side="top"] {
+      rotate: 225deg;
+    }
+    &[data-side="left"] {
+      rotate: 135deg;
+    }
+    &[data-side="right"] {
+      rotate: -45deg;
+    }
+  }
+
+  .glaze-title {
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.025em;
+    /* A description sets its own distance from the title. Anything else that follows needs room. */
+    &:global(:not(:last-child, :has(+ .glaze-description))) {
+      margin-bottom: calc(var(--spacing) * 3);
+    }
+  }
+  .glaze-description {
+    margin-top: var(--spacing);
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    /* Space only before content that follows: a popup that ends with its description keeps even padding. */
+    &:global(:not(:last-child)) {
+      margin-bottom: calc(var(--spacing) * 4);
+    }
+  }
+  .glaze-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--control-gap);
+    margin-top: var(--footer-gap);
+  }
+}

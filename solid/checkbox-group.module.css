@@ -1,0 +1,14 @@
+/* Generated from src/glaze/checkbox-group.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-checkbox-group {
+  composes: glaze-checkbox-group from global;
+}
+
+@layer glaze {
+  .glaze-checkbox-group {
+    display: grid;
+    gap: var(--field-gap);
+    min-width: 0;
+  }
+}

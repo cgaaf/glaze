@@ -1,0 +1,35 @@
+/* Generated from src/glaze/skeleton.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-skeleton {
+  composes: glaze-skeleton from global;
+}
+
+@layer glaze {
+  .glaze-skeleton {
+    display: block;
+    min-height: 1em;
+    border-radius: var(--radius-control);
+    background-color: var(--muted);
+    animation: breathe var(--skeleton-speed, 1.6s) ease-in-out infinite alternate;
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+    &[data-shape="text"] {
+      min-height: 0;
+      height: 1lh;
+      background: linear-gradient(var(--muted)) center / 100% 0.7em no-repeat;
+    }
+    &[data-shape="circle"] {
+      flex: none;
+      width: var(--avatar-size, calc(var(--spacing) * 10));
+      aspect-ratio: 1;
+      border-radius: var(--radius-full);
+    }
+  }
+  @keyframes breathe {
+    to {
+      opacity: 0.5;
+    }
+  }
+}

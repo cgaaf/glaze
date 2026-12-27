@@ -1,0 +1,25 @@
+/* Generated from src/glaze/data-table-tools.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-table-toolbar {
+  composes: glaze-table-toolbar from global;
+}
+.glaze-table-summary {
+  composes: glaze-table-summary from global;
+}
+
+@layer glaze {
+  .glaze-table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--control-gap);
+  }
+  /* What it says is pushed to the start, and the pages to the end. */
+  .glaze-table-summary {
+    margin-inline-end: auto;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+}

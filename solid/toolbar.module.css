@@ -1,0 +1,17 @@
+/* Generated from src/glaze/toolbar.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-toolbar-root {
+  composes: glaze-toolbar-root from global;
+}
+
+@layer glaze {
+  .glaze-toolbar-root {
+    /* A group inside a toolbar shares the toolbar's frame instead of drawing a second one. */
+    :global(.glaze-toggle-group) {
+      padding: 0;
+      border: 0;
+      background-color: transparent;
+    }
+  }
+}

@@ -1,0 +1,13 @@
+/* Generated from src/glaze/date-range-picker.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-date-range-picker-group {
+  composes: glaze-date-range-picker-group from global;
+}
+
+@layer glaze {
+  .glaze-date-range-picker-group {
+    display: flex;
+    gap: var(--spacing);
+  }
+}

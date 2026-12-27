@@ -1,0 +1,22 @@
+/* Generated from src/glaze/autocomplete.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-autocomplete-input {
+  composes: glaze-autocomplete-input from global;
+}
+.glaze-autocomplete-value {
+  composes: glaze-autocomplete-value from global;
+}
+
+@layer glaze {
+  /* The same width with or without an InputGroup around it. */
+  .glaze-autocomplete-input {
+    inline-size: var(--input-group-width, 17rem);
+    max-inline-size: 100%;
+  }
+  .glaze-autocomplete-value {
+    &[data-placeholder] {
+      color: var(--muted-foreground);
+    }
+  }
+}
