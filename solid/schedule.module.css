@@ -98,6 +98,8 @@
         border: 0 solid var(--border);
         border-block-end-width: var(--border-width);
         border-inline-start-width: var(--border-width);
+        /* Rows that move go over what is new above them, which shows as they leave. */
+        background-color: var(--card);
       }
       &:first-child::before {
         border-inline-start-width: 0;

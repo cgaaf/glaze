@@ -469,9 +469,14 @@
   ],
   "schedule": [
     {
-      "id": "people",
-      "title": "Two weeks of 200 people",
-      "description": "Scroll through the people, or hold an arrow key: only the rows in view are in the page. Rest the pointer on a shift for its place and time."
+      "id": "calendar",
+      "title": "A calendar to try",
+      "description": "Search, pick kinds of events, open a day or all of them, then turn it up to 500 events a day. The line above the grid says how long each press took to reach the screen, and how many events are in the page."
+    },
+    {
+      "id": "rooms",
+      "title": "Two weeks of 200 rooms",
+      "description": "Scroll through the rooms, or hold an arrow key: only the rows in view are in the page. Rest the pointer on a booking for what it is."
     }
   ],
   "scroll-area": [

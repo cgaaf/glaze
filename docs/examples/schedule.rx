@@ -4,7 +4,7 @@ import { PopoverRoot, PopoverTriggerGroup, PopoverPopup, PopoverTitle, PopoverDe
 import { scheduleRow, scheduleCell, scheduleItems, scheduleItem } from "../../src/bisque/schedule/schedule.rx"
 import { ScheduleRoot, ScheduleHeader, ScheduleBody } from "../../src/glaze/schedule.rx"
 import { SwitchRoot, SwitchThumb } from "../../src/glaze/switch.rx"
-import { makeShifts, dayOf, dayKey } from "../lib/shifts.js"
+import { makeEvents, dayOf, dayKey } from "../lib/events.js"
 
 export default component Example() {
   source compact := false
@@ -12,17 +12,17 @@ export default component Example() {
   first = parseDate("2027-03-01", undefined)
   weeks = first == undefined ? [] : monthGrid(first.toPlainYearMonth(), { locale: "en-US" })
   weekdays = weekdayNames("en-US", "short", 7)
-  shifts = makeShifts(weeks)
+  events = makeEvents(weeks, 18)
   schedule = createSchedule({
     rows: weeks,
     columns: weekdays,
-    items: shifts,
+    items: events,
     cellId: dayKey,
     cellOf: dayOf,
     layout: compact ? "compact" : "expanded",
   })
-  // One popover for every shift: it shows the one that was pressed.
-  shift = shifts.find((each) => each.id == picked)
+  // One popover for every event: it shows the one that was pressed.
+  event = events.find((each) => each.id == picked)
 
   <style>
     .stack {
@@ -53,7 +53,7 @@ export default component Example() {
     </label>
     <PopoverRoot>
       <PopoverTriggerGroup onValueChange={(value) => { picked := value }}>
-        <ScheduleRoot schedule={schedule} aria-label="Shifts in March">
+        <ScheduleRoot schedule={schedule} aria-label="Events in March">
           <ScheduleHeader>
             {for day in schedule.columns { <div role="columnheader" aria-label={day.name}>{day.label}</div> }}
           </ScheduleHeader>
@@ -66,8 +66,8 @@ export default component Example() {
                     <div {...scheduleItems(cell)}>
                       {for item in cell.items {
                         <button {...scheduleItem(item)} {...popoverGroupTrigger(item.id)} data-tone={item.data.tone}>
-                          {item.data.person}
-                          <small>{item.data.site}</small>
+                          {item.data.title}
+                          <small>{item.data.place}</small>
                         </button>
                       }}
                     </div>
@@ -79,8 +79,8 @@ export default component Example() {
         </ScheduleRoot>
       </PopoverTriggerGroup>
       <PopoverPopup side="right" align="start" sideOffset={6}>
-        <PopoverTitle>{shift?.person}</PopoverTitle>
-        <PopoverDescription>{shift?.time} at {shift?.site}</PopoverDescription>
+        <PopoverTitle>{event?.title}</PopoverTitle>
+        <PopoverDescription>{event?.time} at the {event?.place}</PopoverDescription>
       </PopoverPopup>
     </PopoverRoot>
   </div>

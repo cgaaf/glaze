@@ -137,7 +137,7 @@
   },
   "schedule": {
     "name": "Schedule",
-    "description": "A grid whose cells hold any number of items, such as a month of shifts. Only what is in view is rendered."
+    "description": "A grid whose cells hold any number of items, such as a month of events. Only what is in view is rendered."
   },
   "scroll-area": {
     "name": "Scroll Area",

@@ -21,10 +21,12 @@ export default component PopoverManyTriggers() {
     }
   </style>
   <PopoverRoot>
-    <PopoverTriggerGroup class="rooms" onValueChange={(value) => { picked := value }}>
-      {for each in rooms {
-        <button type="button" class={buttonStyles["glaze-button"]} {...popoverGroupTrigger(each.id)}>{each.name}</button>
-      }}
+    <PopoverTriggerGroup onValueChange={(value) => { picked := value }}>
+      <div class="rooms">
+        {for each in rooms {
+          <button type="button" class={buttonStyles["glaze-button"]} {...popoverGroupTrigger(each.id)}>{each.name}</button>
+        }}
+      </div>
     </PopoverTriggerGroup>
     <PopoverPopup sideOffset={8}>
       <PopoverTitle>{room?.name}</PopoverTitle>

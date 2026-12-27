@@ -1,10 +1,10 @@
 // Generated from src/glaze/schedule.rx: change that.
 
-// A month of shifts, a week, or people by dates: a grid whose cells hold any number of items, of which only what is in
+// A month of events, a week, or rooms by dates: a grid whose cells hold any number of items, of which only what is in
 // view is in the page. `createSchedule` (from ../bisque/functions.js) holds what that is. Rows, cells and items are plain
 // elements with the attributes of a function from ../bisque/schedule/schedule.rx, because there are hundreds of them:
 //
-//   <ScheduleRoot schedule={schedule} aria-label="Shifts">
+//   <ScheduleRoot schedule={schedule} aria-label="Events">
 //     <ScheduleHeader>{for day in schedule.columns { <div role="columnheader">{day.label}</div> }}</ScheduleHeader>
 //     <ScheduleBody schedule={schedule}>
 //       {for row in schedule.rows {
@@ -22,7 +22,7 @@
 //     </ScheduleBody>
 //   </ScheduleRoot>
 //
-// A row that stands for a person starts with a `<div role="rowheader">`, as wide as `--schedule-name-width`, which is set
+// A row that stands for a room or a person starts with a `<div role="rowheader">`, as wide as `--schedule-name-width`, which is set
 // around the schedule. What is in a cell beside its items, such as a day's number, is small and quiet. A `<small>` in an
 // item is its second line, and `data-tone` gives it the color of a status: "success", "warning", "info" or "destructive".
 //

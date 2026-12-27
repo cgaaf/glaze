@@ -3,41 +3,41 @@ import { tooltipGroupTrigger } from "../../../src/bisque/tooltip/tooltip.rx"
 import { scheduleRow, scheduleCell, scheduleItems, scheduleItem } from "../../../src/bisque/schedule/schedule.rx"
 import { ScheduleRoot, ScheduleHeader, ScheduleBody } from "../../../src/glaze/schedule.rx"
 import { TooltipRoot, TooltipTriggerGroup, TooltipPopup } from "../../../src/glaze/tooltip.rx"
-import { makePeople, makeDates, makeRoster, cellOf, cellId } from "../../lib/shifts.js"
+import { makeRooms, makeDates, makeBookings, cellOf, cellId } from "../../lib/events.js"
 
-export default component SchedulePeople() {
+export default component ScheduleRooms() {
   source reached := ""
-  people = makePeople()
+  rooms = makeRooms()
   dates = makeDates()
-  shifts = makeRoster()
-  schedule = createSchedule({ rows: people, columns: dates, items: shifts, cellId: cellId, cellOf: cellOf })
-  shift = shifts.find((each) => each.id == reached)
+  bookings = makeBookings()
+  schedule = createSchedule({ rows: rooms, columns: dates, items: bookings, cellId: cellId, cellOf: cellOf })
+  booking = bookings.find((each) => each.id == reached)
 
   <style>
-    .roster {
+    .rooms {
       width: 100%;
       --schedule-height: 24rem;
       --schedule-name-width: 6rem;
       --schedule-column-width: 3rem;
     }
   </style>
-  <div class="roster">
+  <div class="rooms">
     <TooltipRoot>
       <TooltipTriggerGroup onValueChange={(value) => { reached := value }}>
-        <ScheduleRoot schedule={schedule} aria-label="Shifts by person">
+        <ScheduleRoot schedule={schedule} aria-label="Bookings by room">
           <ScheduleHeader>
-            <div role="columnheader">Person</div>
+            <div role="columnheader">Room</div>
             {for date in schedule.columns { <div role="columnheader">{date.day}</div> }}
           </ScheduleHeader>
           <ScheduleBody schedule={schedule}>
-            {for person in schedule.rows {
-              <div {...scheduleRow(person)}>
-                <div role="rowheader">{person.data.name}</div>
-                {for cell in person.cells {
+            {for room in schedule.rows {
+              <div {...scheduleRow(room)}>
+                <div role="rowheader">{room.data.name}</div>
+                {for cell in room.cells {
                   <div {...scheduleCell(cell)}>
                     <div {...scheduleItems(cell)}>
                       {for item in cell.items {
-                        <button type="button" {...scheduleItem(item)} {...tooltipGroupTrigger(item.id)} data-tone={item.data.tone}>{item.data.short}</button>
+                        <button type="button" {...scheduleItem(item)} {...tooltipGroupTrigger(item.id)} data-tone={item.data.tone}>{item.data.time}</button>
                       }}
                     </div>
                   </div>
@@ -47,7 +47,7 @@ export default component SchedulePeople() {
           </ScheduleBody>
         </ScheduleRoot>
       </TooltipTriggerGroup>
-      <TooltipPopup sideOffset={6}>{shift?.person} at {shift?.site}, {shift?.time}</TooltipPopup>
+      <TooltipPopup sideOffset={6}>{booking?.title}, {booking?.time}, {booking?.room}</TooltipPopup>
     </TooltipRoot>
   </div>
 }
