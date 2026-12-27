@@ -519,6 +519,43 @@ try {
   assert.equal(await card.getAttribute("aria-disabled"), "true");
   await card.evaluate((el) => el.click());
   assert.equal(await custom.locator("output").textContent(), "Items added: 1");
+  // The info tip opens by key, says what it is about, and gives the focus back.
+  await visit("?component=info-tip");
+  const about = page.locator("#demo").getByRole("button", { name: "About Cone rating" });
+  await about.focus();
+  await page.keyboard.press("Enter");
+  const tip = page.locator("#demo").getByRole("dialog", { name: "Cone rating" });
+  await tip.waitFor();
+  await page.keyboard.press("Escape");
+  await tip.waitFor({ state: "hidden" });
+  assert.ok(await about.evaluate((el) => el === document.activeElement));
+  // A row with a link opens it from anywhere, except from the row's own actions.
+  await visit("?component=item");
+  await page
+    .locator("#demo")
+    .getByRole("listitem")
+    .first()
+    .click({ position: { x: 200, y: 8 } });
+  assert.equal(new URL(page.url()).hash, "#item");
+  await visit("?component=item");
+  const rows = page.locator("#demo-people");
+  await rows.getByRole("button", { name: "Actions for Lee Park" }).click();
+  await rows.getByRole("menuitem", { name: "Remove" }).click();
+  assert.equal(await rows.locator("output").textContent(), "Remove Lee Park");
+  assert.equal(new URL(page.url()).hash, "");
+  // No match says so, and clearing the search brings the list back.
+  await visit("?component=empty");
+  const empty = page.locator("#demo-no-matches");
+  await empty.getByRole("status").waitFor();
+  await empty.getByRole("button", { name: "Clear the search" }).click();
+  assert.equal(await empty.getByRole("listitem").count(), 3);
+  assert.equal(await empty.getByRole("searchbox").inputValue(), "");
+  // A failure is an alert, and the retry replaces it.
+  await visit("?component=alert");
+  const failure = page.locator("#demo-retry");
+  await failure.getByRole("alert").getByRole("button", { name: "Try again" }).click();
+  await failure.getByRole("status").waitFor();
+  assert.equal(await failure.getByRole("alert").count(), 0);
   await page.setViewportSize({ width: 320, height: 740 });
   await visit("");
   if (process.env.SCREENSHOTS)

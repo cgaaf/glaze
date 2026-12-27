@@ -1,0 +1,10 @@
+import { SearchField } from "../../src/glaze/search-field.rx"
+
+export default component Example() {
+  source term := ""
+  <style>.stack { display: grid; gap: 0.5rem; }</style>
+  <div class="stack">
+    <SearchField aria-label="Search members" placeholder="Name or email" value={term} onValueChange={(next) => { term := next }} />
+    <output>{term == "" ? "Showing everybody" : "Looking for " + term}</output>
+  </div>
+}

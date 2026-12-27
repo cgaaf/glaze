@@ -1,0 +1,103 @@
+import { DivProps, HeadingProps, ParagraphProps } from "../bisque/internal/types.rx"
+import { panelStyles } from "./internal/panel.rx"
+
+styles = <style>
+  @layer glaze.parts {
+    .glaze-card-root {
+      --card-inset: var(--card-padding, calc(var(--spacing) * 5));
+      display: flex;
+      flex-direction: column;
+      gap: var(--card-inset);
+      min-width: 0;
+      padding-block: var(--card-inset);
+      color: var(--foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      &[data-size="sm"] {
+        --card-inset: var(--card-padding, calc(var(--spacing) * 3.5));
+      }
+      > :global(img:first-child) {
+        margin-top: calc(var(--card-inset) * -1);
+      }
+      > :global(ul:last-child) {
+        margin-bottom: calc(var(--card-inset) * -1);
+      }
+    }
+    .glaze-card-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--spacing) calc(var(--spacing) * 4);
+      padding-inline: var(--card-inset);
+    }
+    .glaze-card-title {
+      grid-column: 1;
+      margin: 0;
+      font-size: var(--text-base);
+      line-height: var(--leading-base);
+      font-weight: var(--weight-semibold);
+    }
+    .glaze-card-description {
+      grid-column: 1;
+      margin: 0;
+      color: var(--muted-foreground);
+    }
+    .glaze-card-action {
+      grid-area: 1 / 2 / span 2;
+      align-self: start;
+    }
+    .glaze-card-content {
+      min-width: 0;
+      padding-inline: var(--card-inset);
+    }
+    .glaze-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: end;
+      gap: var(--control-gap);
+      padding-inline: var(--card-inset);
+    }
+  }
+</style>
+
+export type CardRootProps = {
+  // `sm` has less room inside.
+  size?: "default" | "sm"
+} & DivProps
+
+// A panel that holds one thing. A card never holds another card. What goes edge to edge (a picture, a table, a
+// list of rows) sits directly in it; the rest goes in CardContent, which keeps the card's padding.
+export component CardRoot({ size = "default", children, ...rest }: CardRootProps) {
+  <div {...rest} class={[panelStyles["glaze-panel"], styles["glaze-card-root"], rest.class]} data-size={size}>{children}</div>
+}
+
+// The title and its description, with a CardAction at the end of the row.
+export component CardHeader({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-card-header"], rest.class]}>{children}</div>
+}
+
+export type CardTitleProps = {
+  // Its place in the page's outline.
+  level?: 2 | 3 | 4 | 5 | 6
+} & HeadingProps
+
+export component CardTitle({ level = 3, children, ...rest }: CardTitleProps) {
+  <h3 {...rest} class={[styles["glaze-card-title"], rest.class]} aria-level={level == 3 ? undefined : level}>{children}</h3>
+}
+
+export component CardDescription({ children, ...rest }: ParagraphProps) {
+  <p {...rest} class={[styles["glaze-card-description"], rest.class]}>{children}</p>
+}
+
+export component CardAction({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-card-action"], rest.class]}>{children}</div>
+}
+
+export component CardContent({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-card-content"], rest.class]}>{children}</div>
+}
+
+// The card's actions. Put the primary one last.
+export component CardFooter({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-card-footer"], rest.class]}>{children}</div>
+}

@@ -1,0 +1,50 @@
+{
+  "family": "breadcrumb",
+  "parts": [
+    {
+      "name": "BreadcrumbRoot",
+      "element": "nav",
+      "description": "Where this page is, and the way back up: a `<nav>` around an ordered list. Name each trail with `aria-label` when a page has more than one.",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"heading\"",
+          "default": "\"default\"",
+          "required": false,
+          "description": "`heading` sets the trail at the size of a page’s title."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "BreadcrumbItem",
+      "element": "li",
+      "description": "One step. The mark before every step but the first is `--breadcrumb-separator`, and is not read out.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": [
+        {
+          "name": "--breadcrumb-separator",
+          "description": "The mark between steps, as a CSS string. Default: `\"/\"`."
+        }
+      ]
+    },
+    {
+      "name": "BreadcrumbLink",
+      "element": "a",
+      "description": "A link to a page above this one.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "BreadcrumbPage",
+      "element": "span",
+      "description": "The page itself: not a link, and marked as the current one.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

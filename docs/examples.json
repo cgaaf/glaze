@@ -762,5 +762,66 @@
       "title": "Choosing a tone and a size",
       "description": "The ring takes the palette's glow hues, or the text color with `mono`. Each size keeps the same proportions."
     }
-  ]
+  ],
+  "alert": [
+    {
+      "id": "retry",
+      "title": "Offering a retry",
+      "description": "Put what can be done about a failure in `AlertActions`, under the words. A warning or a failure is announced when it appears; the success that replaces it says so with `role=\"status\"`."
+    },
+    {
+      "id": "tones",
+      "title": "Choosing a tone",
+      "description": "Each tone has its own symbol. Pass `icon` for another."
+    }
+  ],
+  "badge": [
+    {
+      "id": "variants",
+      "title": "Changing the emphasis",
+      "description": "Fill a badge that must be seen first, tint the everyday ones, and outline the quiet ones."
+    }
+  ],
+  "breadcrumb": [
+    {
+      "id": "heading",
+      "title": "Using the trail as the title",
+      "description": "A page opened from a list needs one heading. Put the page’s title in the last step at `size=\"heading\"`, and the list’s name before it is the way back."
+    }
+  ],
+  "card": [
+    {
+      "id": "list",
+      "title": "Holding a list edge to edge",
+      "description": "A list, a table or a picture sits directly in the card and reaches its edges."
+    }
+  ],
+  "description-list": [],
+  "empty": [
+    {
+      "id": "no-matches",
+      "title": "Recovering from a search",
+      "description": "A search with no matches names what was searched for and offers to clear it."
+    }
+  ],
+  "info-tip": [],
+  "item": [
+    {
+      "id": "people",
+      "title": "Adding actions to a row",
+      "description": "The whole row opens the person’s page. Controls in `ItemActions` stay their own."
+    }
+  ],
+  "page-header": [],
+  "search-field": [],
+  "section": [],
+  "skeleton": [
+    {
+      "id": "swap",
+      "title": "Keeping rows still",
+      "description": "Give each line of text a `text` skeleton. The rows keep their height when the words arrive."
+    }
+  ],
+  "spinner": [],
+  "text-link": []
 }

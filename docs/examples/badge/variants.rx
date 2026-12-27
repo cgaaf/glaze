@@ -1,0 +1,18 @@
+import { Badge } from "../../../src/glaze/badge.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+
+export default component BadgeVariants() {
+  <style>
+    .rows { display: grid; gap: 0.75rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  </style>
+  <div class="rows">
+    {for variant in ["default", "secondary", "outline"] {
+      <div class="row">
+        <Badge variant={variant == "default" ? "default" : variant == "outline" ? "outline" : "secondary"}>Version 2</Badge>
+        <Badge variant={variant == "default" ? "default" : variant == "outline" ? "outline" : "secondary"} tone="success"><Icon name="check" />Signed</Badge>
+        <Badge variant={variant == "default" ? "default" : variant == "outline" ? "outline" : "secondary"} tone="destructive">Refused</Badge>
+      </div>
+    }}
+  </div>
+}

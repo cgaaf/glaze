@@ -1,0 +1,134 @@
+import { AnchorProps, DivProps, ListProps, ListItemProps, SpanProps } from "../bisque/internal/types.rx"
+import { panelStyles } from "./internal/panel.rx"
+import { Icon } from "./icon.rx"
+
+styles = <style>
+  @layer glaze.parts {
+    .glaze-item-group {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      list-style: none;
+    }
+    .glaze-item-root {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 3);
+      min-height: var(--row-height);
+      padding: calc(var(--spacing) * 2.5) var(--card-inset, var(--panel-padding));
+      &:global(:not(:first-child)) {
+        border-top: var(--border-width) solid var(--border);
+      }
+    }
+    .glaze-item-media {
+      display: inline-grid;
+      flex: none;
+      place-items: center;
+      color: var(--muted-foreground);
+      font-size: calc(var(--icon-size) * 1.125);
+    }
+    .glaze-item-content {
+      display: grid;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .glaze-item-title {
+      font-weight: var(--weight-medium);
+    }
+    .glaze-item-description {
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-variant-numeric: tabular-nums;
+    }
+    .glaze-item-link {
+      color: inherit;
+      text-decoration: none;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+      &:hover::after {
+        background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+      }
+      &:focus-visible {
+        outline: none;
+      }
+      &:focus-visible::after {
+        outline: var(--ring-width) solid var(--ring);
+        outline-offset: calc(var(--ring-width) * -1);
+      }
+    }
+    .glaze-item-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .glaze-item-chevron {
+      display: inline-grid;
+      flex: none;
+      color: var(--muted-foreground);
+      font-size: var(--icon-size);
+      &:dir(rtl) {
+        scale: -1 1;
+      }
+    }
+  }
+</style>
+
+export type ItemGroupProps = {
+  // `card` draws the rows as one panel. `plain` leaves them on what is behind, such as inside a CardRoot.
+  variant?: "card" | "plain"
+} & ListProps
+
+// Rows of things: people, tasks, files. It is a `<ul>`, with a hairline between rows.
+export component ItemGroup({ variant = "card", children, ...rest }: ItemGroupProps) {
+  <ul role="list" {...rest} class={[variant == "card" ? panelStyles["glaze-panel"] : undefined, styles["glaze-item-group"], rest.class]} data-variant={variant}>{children}</ul>
+}
+
+// One row: ItemMedia, ItemContent, then ItemActions or an ItemChevron.
+export component ItemRoot({ children, ...rest }: ListItemProps) {
+  <li {...rest} class={[styles["glaze-item-root"], rest.class]}>{children}</li>
+}
+
+// A portrait or a symbol at the start of the row.
+export component ItemMedia({ children, ...rest }: SpanProps) {
+  <span {...rest} class={[styles["glaze-item-media"], rest.class]}>{children}</span>
+}
+
+export component ItemContent({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-item-content"], rest.class]}>{children}</div>
+}
+
+export component ItemTitle({ children, ...rest }: SpanProps) {
+  <span {...rest} class={[styles["glaze-item-title"], rest.class]}>{children}</span>
+}
+
+// One quiet line under the title: when, where, a level.
+export component ItemDescription({ children, ...rest }: SpanProps) {
+  <span {...rest} class={[styles["glaze-item-description"], rest.class]}>{children}</span>
+}
+
+// Makes the whole row open a page. Put it in the ItemTitle, around the words that name the row: they are what a
+// screen reader says, and ItemActions stay their own controls above it.
+export component ItemLink({ children, ...rest }: AnchorProps) {
+  <a {...rest} class={[styles["glaze-item-link"], rest.class]}>{children}</a>
+}
+
+// Controls of the row's own. In a row with an ItemLink they are above it, so pressing one doesn't open the page.
+export component ItemActions({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-item-actions"], rest.class]}>{children}</div>
+}
+
+// The mark at the end of a row that opens a page.
+export component ItemChevron({ children, ...rest }: SpanProps) {
+  <span aria-hidden="true" {...rest} class={[styles["glaze-item-chevron"], rest.class]}><Icon name="chevron-right" /></span>
+}

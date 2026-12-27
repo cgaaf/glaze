@@ -1,0 +1,40 @@
+// What a status means. Its colors are the theme's variables of the same name.
+export type Tone = "default" | "success" | "warning" | "info" | "destructive"
+
+// The colors of a tone, for a part that carries `data-tone`: --tone and --on-tone to fill with, --tone-soft,
+// --tone-text and --tone-border for the quiet forms.
+export toneStyles = <style>
+  @layer glaze.base {
+    .glaze-tone {
+      --tone: var(--primary);
+      --on-tone: var(--primary-foreground);
+      --tone-soft: var(--muted);
+      --tone-text: var(--foreground);
+      --tone-border: var(--border);
+      &[data-tone="success"] {
+        --tone: var(--success);
+        --on-tone: var(--success-foreground);
+        --tone-soft: var(--success-soft);
+      }
+      &[data-tone="warning"] {
+        --tone: var(--warning);
+        --on-tone: var(--warning-foreground);
+        --tone-soft: var(--warning-soft);
+      }
+      &[data-tone="info"] {
+        --tone: var(--info);
+        --on-tone: var(--info-foreground);
+        --tone-soft: var(--info-soft);
+      }
+      &[data-tone="destructive"] {
+        --tone: var(--destructive);
+        --on-tone: var(--destructive-foreground);
+        --tone-soft: var(--destructive-soft);
+      }
+      &:global(:not([data-tone="default"])) {
+        --tone-text: color-mix(in oklab, var(--tone) 72%, var(--foreground));
+        --tone-border: color-mix(in oklab, var(--tone) 40%, var(--border));
+      }
+    }
+  }
+</style>

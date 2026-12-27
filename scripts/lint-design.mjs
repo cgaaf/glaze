@@ -12,7 +12,11 @@ const report = (file, text, index, message) =>
   problems.push(`${file}:${text.slice(0, index).split("\n").length} ${message}`);
 
 const declared = new Set();
-for (const file of [...globSync("styles/*.css"), ...globSync("src/bisque/**/*.{rx,js,ts}")])
+for (const file of [
+  ...globSync("styles/*.css"),
+  ...globSync("src/glaze/internal/*.rx"),
+  ...globSync("src/bisque/**/*.{rx,js,ts}"),
+])
   for (const [name] of readFileSync(file, "utf8").matchAll(/--[a-z][\w-]*/g)) declared.add(name);
 
 const files = globSync("src/glaze/**/*.rx", { exclude: ["**/*.d.rx"] });

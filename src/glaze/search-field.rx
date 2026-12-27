@@ -1,0 +1,38 @@
+import { Input } from "./input.rx"
+import { Icon } from "./icon.rx"
+
+styles = <style>
+  @layer glaze.parts {
+    .glaze-search-field {
+      position: relative;
+      display: block;
+      width: var(--search-field-width, 17rem);
+      max-width: 100%;
+      > :global(input) {
+        width: 100%;
+        padding-inline-start: calc(var(--control-padding) + var(--icon-size) + var(--control-gap));
+      }
+    }
+    .glaze-search-field-icon {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: var(--control-padding);
+      display: grid;
+      align-content: center;
+      color: var(--muted-foreground);
+      font-size: var(--icon-size);
+      pointer-events: none;
+    }
+  }
+</style>
+
+export type SearchFieldProps = Parameters<typeof Input>[0]
+
+// A search box: a native `<input type="search">`, a FieldRoot's control like Input, with a magnifier inside its
+// start. `class` and `style` go on the box; everything else goes on the input. Name it with a FieldLabel or `aria-label`.
+export component SearchField({ class: className, style, ...rest }: SearchFieldProps) {
+  <span class={[styles["glaze-search-field"], className]} style={style}>
+    <Input type="search" autocomplete="off" {...rest} />
+    <span class={styles["glaze-search-field-icon"]}><Icon name="search" /></span>
+  </span>
+}

@@ -1,0 +1,23 @@
+import { ItemGroup, ItemRoot, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemLink, ItemChevron } from "../../src/glaze/item.rx"
+import { Icon } from "../../src/glaze/icon.rx"
+
+export default component Example() {
+  <ItemGroup>
+    <ItemRoot>
+      <ItemMedia><Icon name="calendar" /></ItemMedia>
+      <ItemContent>
+        <ItemTitle><ItemLink href="#item">Answer two invitations</ItemLink></ItemTitle>
+        <ItemDescription>The first is for Friday</ItemDescription>
+      </ItemContent>
+      <ItemChevron />
+    </ItemRoot>
+    <ItemRoot>
+      <ItemMedia><Icon name="users" /></ItemMedia>
+      <ItemContent>
+        <ItemTitle><ItemLink href="#item">Review a request to join</ItemLink></ItemTitle>
+        <ItemDescription>Sent yesterday</ItemDescription>
+      </ItemContent>
+      <ItemChevron />
+    </ItemRoot>
+  </ItemGroup>
+}

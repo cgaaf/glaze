@@ -1,0 +1,80 @@
+import { AnchorProps, ListItemProps, NavProps, SpanProps } from "../bisque/internal/types.rx"
+
+styles = <style>
+  @layer glaze.parts {
+    .glaze-breadcrumb-root {
+      min-width: 0;
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      &[data-size="heading"] {
+        font-size: var(--section-title-size, 1.125rem);
+        line-height: var(--leading-base);
+        font-weight: var(--weight-medium);
+      }
+    }
+    .glaze-breadcrumb-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing) calc(var(--spacing) * 2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .glaze-breadcrumb-item {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 2);
+      min-width: 0;
+      overflow-wrap: anywhere;
+      &:global(:not(:first-child))::before {
+        content: var(--breadcrumb-separator, "/") / "";
+        color: var(--input);
+        font-weight: normal;
+      }
+    }
+    .glaze-breadcrumb-link {
+      border-radius: var(--radius-mark);
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 0.25em;
+      &:hover {
+        color: var(--foreground);
+        text-decoration: underline;
+      }
+    }
+    .glaze-breadcrumb-page {
+      min-width: 0;
+      color: var(--foreground);
+    }
+  }
+</style>
+
+export type BreadcrumbRootProps = {
+  // `heading` sets the trail at the size of a page's title, for a page opened from a list: put a PageHeaderTitle
+  // in its BreadcrumbPage and the trail is both the title and the way back.
+  size?: "default" | "heading"
+} & NavProps
+
+// Where this page is, and the way back up: a `<nav>` around an ordered list. Name each trail with `aria-label` when
+// a page has more than one.
+export component BreadcrumbRoot({ size = "default", children, ...rest }: BreadcrumbRootProps) {
+  <nav aria-label="Breadcrumb" {...rest} class={[styles["glaze-breadcrumb-root"], rest.class]} data-size={size}>
+    <ol class={styles["glaze-breadcrumb-list"]} role="list">{children}</ol>
+  </nav>
+}
+
+// One step. The mark before every step but the first is `--breadcrumb-separator`, and is not read out.
+export component BreadcrumbItem({ children, ...rest }: ListItemProps) {
+  <li {...rest} class={[styles["glaze-breadcrumb-item"], rest.class]}>{children}</li>
+}
+
+export component BreadcrumbLink({ children, ...rest }: AnchorProps) {
+  <a {...rest} class={[styles["glaze-breadcrumb-link"], rest.class]}>{children}</a>
+}
+
+// The page itself: not a link, and marked as the current one.
+export component BreadcrumbPage({ children, ...rest }: SpanProps) {
+  <span aria-current="page" {...rest} class={[styles["glaze-breadcrumb-page"], rest.class]}>{children}</span>
+}

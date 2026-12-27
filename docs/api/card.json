@@ -1,0 +1,82 @@
+{
+  "family": "card",
+  "parts": [
+    {
+      "name": "CardRoot",
+      "element": "div",
+      "description": "A panel that holds one thing. A card never holds another card. What goes edge to edge (a picture, a table, a list of rows) sits directly in it; the rest goes in CardContent, which keeps the card's padding.",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\"",
+          "default": "\"default\"",
+          "required": false,
+          "description": "`sm` has less room inside."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        {
+          "name": "--card-padding",
+          "description": "The room inside the card, and between its parts."
+        }
+      ]
+    },
+    {
+      "name": "CardHeader",
+      "element": "div",
+      "description": "The title and its description, with a CardAction at the end of the row.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "CardTitle",
+      "element": "h3",
+      "description": "The card’s heading.",
+      "props": [
+        {
+          "name": "level",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "3",
+          "required": false,
+          "description": "The heading’s level in the page’s outline, from 2 to 6."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "CardDescription",
+      "element": "p",
+      "description": "A quiet line under the title.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "CardAction",
+      "element": "div",
+      "description": "What stands at the end of the title’s row: a badge, a menu.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "CardContent",
+      "element": "div",
+      "description": "What the card says, inside its padding.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "CardFooter",
+      "element": "div",
+      "description": "The card's actions. Put the primary one last.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

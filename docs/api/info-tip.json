@@ -1,0 +1,35 @@
+{
+  "family": "info-tip",
+  "parts": [
+    {
+      "name": "InfoTip",
+      "element": "button",
+      "description": "Help that isn't needed at every visit, one press away: a quiet button beside the heading, label or control it explains. It opens on a press and not on hover, so it works by touch and can hold a link.",
+      "props": [
+        {
+          "name": "about",
+          "type": "string",
+          "default": null,
+          "required": true,
+          "description": "What is explained, as it is written on the screen: the popover’s title, and the button’s name after \"About\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The button’s whole name, for another language."
+        },
+        {
+          "name": "children",
+          "type": "View",
+          "default": null,
+          "required": true,
+          "description": "The explanation, in a sentence or two."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

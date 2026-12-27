@@ -1,0 +1,35 @@
+import { SpanProps } from "../bisque/internal/types.rx"
+
+styles = <style>
+  @layer glaze.parts {
+    .glaze-spinner {
+      display: inline-block;
+      flex: none;
+      width: 1em;
+      height: 1em;
+      border: 0.125em solid color-mix(in oklab, currentColor 25%, transparent);
+      border-top-color: currentColor;
+      border-radius: var(--radius-full);
+      animation: turn var(--spinner-duration, calc(0.8s * var(--motion))) linear infinite;
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+    @keyframes turn {
+      to {
+        rotate: 1turn;
+      }
+    }
+  }
+</style>
+
+export type SpinnerProps = {
+  // Names what is awaited for assistive technology, and announces it. Leave it out when text beside the spinner
+  // says the same thing.
+  label?: string
+} & SpanProps
+
+// A ring that turns while something is awaited. It is the size of the text around it and takes its color.
+export component Spinner({ label, ...rest }: SpinnerProps) {
+  <span {...rest} class={[styles["glaze-spinner"], rest.class]} role={label == undefined ? undefined : "status"} aria-label={label} aria-hidden={label == undefined ? "true" : undefined} />
+}

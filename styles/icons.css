@@ -383,3 +383,27 @@
 [data-glaze="icon"][data-icon="pin"] {
   --glaze-icon: url("./icons/pin.svg");
 }
+[data-glaze="icon"][data-icon="circle-alert"] {
+  --glaze-icon: url("./icons/circle-alert.svg");
+}
+[data-glaze="icon"][data-icon="triangle-alert"] {
+  --glaze-icon: url("./icons/triangle-alert.svg");
+}
+[data-glaze="icon"][data-icon="info"] {
+  --glaze-icon: url("./icons/info.svg");
+}
+[data-glaze="icon"][data-icon="circle-check"] {
+  --glaze-icon: url("./icons/circle-check.svg");
+}
+[data-glaze="icon"][data-icon="ellipsis"] {
+  --glaze-icon: url("./icons/ellipsis.svg");
+}
+[data-glaze="icon"][data-icon="rotate-cw"] {
+  --glaze-icon: url("./icons/rotate-cw.svg");
+}
+[data-glaze="icon"][data-icon="inbox"] {
+  --glaze-icon: url("./icons/inbox.svg");
+}
+[data-glaze="icon"][data-icon="users"] {
+  --glaze-icon: url("./icons/users.svg");
+}

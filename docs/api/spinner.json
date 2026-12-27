@@ -1,0 +1,21 @@
+{
+  "family": "spinner",
+  "parts": [
+    {
+      "name": "Spinner",
+      "element": "span",
+      "description": "A ring that turns while something is awaited. It is the size of the text around it and takes its color.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "Names what is awaited and makes the spinner a live region. Without it the spinner is hidden from assistive technology, for use beside text."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

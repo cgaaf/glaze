@@ -1,0 +1,59 @@
+import { DivProps } from "../bisque/internal/types.rx"
+import { panelStyles } from "./internal/panel.rx"
+
+styles = <style>
+  @layer glaze.parts {
+    .glaze-description-list-root {
+      container-type: inline-size;
+      min-width: 0;
+      margin: 0;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
+    .glaze-description-list-item {
+      display: grid;
+      gap: calc(var(--spacing) * 0.5) calc(var(--spacing) * 4);
+      padding: calc(var(--spacing) * 3) var(--card-inset, var(--panel-padding));
+      &:global(:not(:first-child)) {
+        border-top: var(--border-width) solid var(--border);
+      }
+      @container (width >= 28rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      }
+    }
+    .glaze-description-list-term {
+      color: var(--muted-foreground);
+    }
+    .glaze-description-list-details {
+      margin: 0;
+      font-weight: var(--weight-medium);
+      overflow-wrap: anywhere;
+    }
+  }
+</style>
+
+// No aliases for <dl>, <dt> and <dd> in Bisque's types.rx.
+export type DescriptionListProps = {
+  // `card` draws the list as one panel. `plain` leaves it on what is behind.
+  variant?: "card" | "plain"
+} & import("../bisque/internal/impl/types.ts").ElementProps<"dl">
+export type DescriptionTermProps = import("../bisque/internal/impl/types.ts").ElementProps<"dt">
+export type DescriptionDetailsProps = import("../bisque/internal/impl/types.ts").ElementProps<"dd">
+
+// What a record says, a line for each: a `<dl>` with each label beside its value, or above it where the list is narrow.
+export component DescriptionListRoot({ variant = "card", children, ...rest }: DescriptionListProps) {
+  <dl {...rest} class={[variant == "card" ? panelStyles["glaze-panel"] : undefined, styles["glaze-description-list-root"], rest.class]} data-variant={variant}>{children}</dl>
+}
+
+// One label and its value.
+export component DescriptionListItem({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-description-list-item"], rest.class]}>{children}</div>
+}
+
+export component DescriptionListTerm({ children, ...rest }: DescriptionTermProps) {
+  <dt {...rest} class={[styles["glaze-description-list-term"], rest.class]}>{children}</dt>
+}
+
+export component DescriptionListDetails({ children, ...rest }: DescriptionDetailsProps) {
+  <dd {...rest} class={[styles["glaze-description-list-details"], rest.class]}>{children}</dd>
+}

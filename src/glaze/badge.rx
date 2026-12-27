@@ -1,0 +1,44 @@
+import { SpanProps } from "../bisque/internal/types.rx"
+import { Tone, toneStyles } from "./internal/tone.rx"
+
+styles = <style>
+  @layer glaze.parts {
+    .glaze-badge {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      gap: var(--spacing);
+      width: fit-content;
+      max-width: 100%;
+      padding: calc(var(--spacing) * 0.5) var(--item-padding);
+      border: var(--border-width) solid transparent;
+      border-radius: var(--badge-radius, var(--radius-full));
+      background-color: var(--tone);
+      color: var(--on-tone);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-weight: var(--weight-medium);
+      white-space: nowrap;
+      &[data-variant="secondary"] {
+        background-color: var(--tone-soft);
+        color: var(--tone-text);
+      }
+      &[data-variant="outline"] {
+        border-color: var(--tone-border);
+        background-color: transparent;
+        color: var(--tone-text);
+      }
+    }
+  }
+</style>
+
+export type BadgeProps = {
+  // How loud it is: filled, softly tinted, or outlined.
+  variant?: "default" | "secondary" | "outline"
+  tone?: Tone
+} & SpanProps
+
+// A short label for a state or a category. Say the state in words: the color is never the only sign of it.
+export component Badge({ variant = "secondary", tone = "default", children, ...rest }: BadgeProps) {
+  <span {...rest} class={[toneStyles["glaze-tone"], styles["glaze-badge"], rest.class]} data-variant={variant} data-tone={tone}>{children}</span>
+}

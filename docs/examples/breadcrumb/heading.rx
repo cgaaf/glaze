@@ -1,0 +1,13 @@
+import { BreadcrumbRoot, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage } from "../../../src/glaze/breadcrumb.rx"
+import { PageHeaderRoot, PageHeaderTitle, PageHeaderActions } from "../../../src/glaze/page-header.rx"
+import { Badge } from "../../../src/glaze/badge.rx"
+
+export default component BreadcrumbHeading() {
+  <PageHeaderRoot>
+    <BreadcrumbRoot size="heading" aria-label="Member breadcrumb">
+      <BreadcrumbItem><BreadcrumbLink href="#heading">Members</BreadcrumbLink></BreadcrumbItem>
+      <BreadcrumbItem><BreadcrumbPage><PageHeaderTitle aria-level={3}>Sam Rivera</PageHeaderTitle></BreadcrumbPage></BreadcrumbItem>
+    </BreadcrumbRoot>
+    <PageHeaderActions><Badge tone="success">Active</Badge></PageHeaderActions>
+  </PageHeaderRoot>
+}

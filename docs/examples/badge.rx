@@ -1,0 +1,12 @@
+import { Badge } from "../../src/glaze/badge.rx"
+
+export default component Example() {
+  <style>.row { display: flex; flex-wrap: wrap; gap: 0.5rem; }</style>
+  <div class="row">
+    <Badge>Draft</Badge>
+    <Badge tone="success">Active</Badge>
+    <Badge tone="warning">Waiting</Badge>
+    <Badge tone="info">Scheduled</Badge>
+    <Badge tone="destructive">Overdue</Badge>
+  </div>
+}

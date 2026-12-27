@@ -1,0 +1,24 @@
+import { AnchorProps } from "../bisque/internal/types.rx"
+
+styles = <style>
+  @layer glaze.parts {
+    .glaze-text-link {
+      border-radius: var(--radius-mark);
+      color: var(--primary);
+      font-weight: var(--weight-medium);
+      text-decoration: none;
+      text-underline-offset: 0.25em;
+      &:hover {
+        text-decoration: underline;
+      }
+      :global(p) & {
+        text-decoration: underline;
+      }
+    }
+  }
+</style>
+
+// A link on its own or in a sentence, in the theme's primary color.
+export component TextLink({ children, ...rest }: AnchorProps) {
+  <a {...rest} class={[styles["glaze-text-link"], rest.class]}>{children}</a>
+}

@@ -10,20 +10,24 @@ import finishAttribute from "../snippets/finish.css.txt?highlighted";
 export const families: Record<string, { name: string; description: string }> = catalog;
 export const groups: Record<string, string[]> = {
   "Inputs & forms":
-    "button checkbox checkbox-group combobox autocomplete field fieldset file-upload form input listbox number-field otp-field radio segmented-control select slider switch tags-input toggle toggle-group tree".split(
+    "button checkbox checkbox-group combobox autocomplete field fieldset file-upload form input listbox number-field otp-field radio search-field segmented-control select slider switch tags-input toggle toggle-group tree".split(
       " ",
     ),
   Navigation:
-    "accordion collapsible menu menubar navigation-menu pagination table-of-contents tabs toolbar".split(
+    "accordion breadcrumb collapsible menu menubar navigation-menu pagination table-of-contents tabs text-link toolbar".split(
       " ",
     ),
-  Overlays: "alert-dialog context-menu dialog drawer popover preview-card tooltip".split(" "),
+  Overlays: "alert-dialog context-menu dialog drawer info-tip popover preview-card tooltip".split(
+    " ",
+  ),
   "Date & time":
     "calendar date-field date-picker date-range-picker time-field time-picker time-range-picker".split(
       " ",
     ),
   "Display & layout":
-    "avatar meter progress scroll-area separator sortable splitter table toast".split(" "),
+    "alert avatar badge card description-list empty item meter page-header progress scroll-area section separator skeleton sortable spinner splitter table toast".split(
+      " ",
+    ),
   "AI & voice": "thinking-orb voice-glow voice-ring".split(" "),
 };
 export function escape(text: string) {
