@@ -335,6 +335,8 @@ These are Bisque's behavior, unchanged: `FieldRoot` connects a control to its `F
 and `FieldError`; `Form` validates on submit and waits for `onFormSubmit`; controls submit through `name`;
 `ComboboxRoot`, `AutocompleteRoot` and `SelectRoot` take `loading` while options are on their way. Glaze styles
 the invalid state of a field and the empty state of an option list.
+A dialog's, menu's or popover's content is rendered when it first opens (a combobox's options when its input is
+first focused), and stays after that. A field the form needs before then belongs outside the popup.
 For the patterns, read the `server.rx` examples in `node_modules/glaze-ui/docs/examples/<family>/` and
 `button/request.rx` beside them, which shows pending, failure and retry on a button.
 
