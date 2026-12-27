@@ -60,6 +60,7 @@ try {
       ["remove rows", "#rows"],
       ["add rows", "#rows"],
       ["open a menu", "button.menu"],
+      ["open 300 options", "[aria-label='Show options']"],
     ]) {
       const before = await metrics();
       // Until the task after the click: the update runs in the click's microtasks.

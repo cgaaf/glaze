@@ -155,7 +155,6 @@ function variables(list: [name: string, fallback: string][]) {
   );
 }
 async function mount(program: Program, root: Element) {
-  if (typeof globalThis.Temporal === "undefined") await import("temporal-polyfill/full/global");
   const app = createApp({ root });
   app.mount(program.default(app));
 }

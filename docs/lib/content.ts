@@ -119,7 +119,7 @@ export function installation() {
     codeBlock(installCommands, "Terminal") +
     `<h2>Configure Vite</h2>` +
     codeBlock(viteConfig, "vite.config.ts") +
-    `<p>Import your stylesheet from the app entry. In the tsconfig used by <code translate="no">rx-tsc</code>, exclude <code translate="no">**/*.d.rx</code>. Date and time components use the browser’s Temporal API. The docs load <code translate="no">temporal-polyfill/full/global</code> on browsers that need it.</p>` +
+    `<p>Import your stylesheet from the app entry. In the tsconfig used by <code translate="no">rx-tsc</code>, exclude <code translate="no">**/*.d.rx</code>. Date and time components use the browser’s Temporal API, which Safari has since 27.3. For older versions, load a polyfill such as <code translate="no">temporal-polyfill/full/global</code>.</p>` +
     codeBlock(appStylesheet, "app.css") +
     `<h2>Use a component</h2>` +
     codeBlock(appComponent, "src/app.rx") +
