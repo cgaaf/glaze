@@ -1,0 +1,45 @@
+import { TokenInput as BaseTokenInput } from "../bisque/token-input/token-input.rx"
+import { inputStyles } from "./internal/input.rx"
+import { textareaStyles } from "./textarea.rx"
+
+export tokenInputStyles = <style>
+  @layer glaze {
+    /* A text area to look at: the same lines, and it grows with its text the same way. */
+    .glaze-token-input {
+      overflow: auto;
+      resize: none;
+      cursor: text;
+      &[data-empty]::before {
+        content: attr(aria-placeholder);
+        float: left;
+        height: 0;
+        color: var(--muted-foreground);
+        pointer-events: none;
+      }
+      &[data-disabled] {
+        cursor: inherit;
+      }
+      /* A token says its type in data-token. */
+      :global([data-token]) {
+        padding: 0.1em 0.35em;
+        border-radius: var(--radius-mark);
+        background-color: var(--muted);
+        font-weight: var(--weight-medium);
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+      :global([data-token="mention"]) {
+        background-color: var(--primary-soft);
+        color: var(--primary);
+        &::before {
+          content: "@";
+        }
+      }
+    }
+  }
+</style>
+
+// Text with tokens in it. A mention has its @ and the primary color; style another type by `[data-token="file"]`.
+export component TokenInput(props: Parameters<typeof BaseTokenInput>[0]) {
+  <BaseTokenInput {...props} class={[inputStyles["glaze-input"], textareaStyles["glaze-textarea"], tokenInputStyles["glaze-token-input"], props.class]} />
+}

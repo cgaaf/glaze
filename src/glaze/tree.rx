@@ -5,7 +5,7 @@ import {
 } from "../bisque/tree/tree.rx"
 import { itemStyles } from "./internal/item.rx"
 
-styles = <style>
+export treeStyles = <style>
   @layer glaze {
     .glaze-tree-root {
       border: var(--border-width) solid var(--border);
@@ -44,13 +44,13 @@ styles = <style>
 </style>
 
 export component TreeRoot(props: Parameters<typeof BaseTreeRoot>[0]) {
-  <BaseTreeRoot {...props} class={[itemStyles["glaze-list"], styles["glaze-tree-root"], props.class]}>{props.children}</BaseTreeRoot>
+  <BaseTreeRoot {...props} class={[itemStyles["glaze-list"], treeStyles["glaze-tree-root"], props.class]}>{props.children}</BaseTreeRoot>
 }
 
 export component TreeItem(props: Parameters<typeof BaseTreeItem>[0]) {
-  <BaseTreeItem {...props} class={[itemStyles["glaze-item"], styles["glaze-tree-item"], props.class]}>{props.children}</BaseTreeItem>
+  <BaseTreeItem {...props} class={[itemStyles["glaze-item"], treeStyles["glaze-tree-item"], props.class]}>{props.children}</BaseTreeItem>
 }
 
 export component TreeItemToggle(props: Parameters<typeof BaseTreeItemToggle>[0]) {
-  <BaseTreeItemToggle {...props} class={["glaze-glyph", styles["glaze-tree-item-toggle"], props.class]}>{props.children}</BaseTreeItemToggle>
+  <BaseTreeItemToggle {...props} class={["glaze-glyph", treeStyles["glaze-tree-item-toggle"], props.class]}>{props.children}</BaseTreeItemToggle>
 }

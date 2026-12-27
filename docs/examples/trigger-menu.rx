@@ -1,0 +1,36 @@
+import { TriggerMenuRoot, TriggerMenuTextarea, TriggerMenuPopup, TriggerMenuList, TriggerMenuItem } from "../../src/glaze/trigger-menu.rx"
+import { FieldRoot, FieldLabel } from "../../src/glaze/field.rx"
+
+export default component Example() {
+  <style>
+    .stack {
+      width: calc(var(--spacing) * 96);
+      max-width: 100%;
+    }
+    .note {
+      margin-inline-start: auto;
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+    }
+  </style>
+  <div class="stack">
+    <TriggerMenuRoot triggers={[{ char: "@", spaces: true }, { char: "/", boundary: "start" }]}>
+      <FieldRoot>
+        <FieldLabel>Comment</FieldLabel>
+        <TriggerMenuTextarea placeholder="Type @ to mention someone, or / for a command" />
+        <TriggerMenuPopup>
+          <TriggerMenuList trigger="@" aria-label="People">
+            <TriggerMenuItem value="hollis">Hollis Grant</TriggerMenuItem>
+            <TriggerMenuItem value="ines">Inès Moreau</TriggerMenuItem>
+            <TriggerMenuItem value="kwame">Kwame Boateng</TriggerMenuItem>
+            <TriggerMenuItem value="sofia">Sofia Lind</TriggerMenuItem>
+          </TriggerMenuList>
+          <TriggerMenuList trigger="/" aria-label="Commands">
+            <TriggerMenuItem value="today" label="today" insert="27 December">today <span class="note">27 December</span></TriggerMenuItem>
+            <TriggerMenuItem value="thanks" label="thanks" insert="Thank you for looking into this!">thanks <span class="note">A short thank you</span></TriggerMenuItem>
+          </TriggerMenuList>
+        </TriggerMenuPopup>
+      </FieldRoot>
+    </TriggerMenuRoot>
+  </div>
+}

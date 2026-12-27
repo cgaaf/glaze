@@ -314,5 +314,29 @@
   "timeline": {
     "name": "Timeline",
     "description": "Dated events in order, such as an activity feed or the progress of an order."
+  },
+  "trigger-menu": {
+    "name": "Trigger Menu",
+    "description": "Suggestions while someone writes: people after an @, commands after a slash."
+  },
+  "token-input": {
+    "name": "Token Input",
+    "description": "A text with tokens in it, such as people who are mentioned and files that are attached."
+  },
+  "color-picker": {
+    "name": "Color Picker",
+    "description": "Chooses a color from an area and sliders, as text, or from presets."
+  },
+  "carousel": {
+    "name": "Carousel",
+    "description": "Slides that show a page at a time, by scrolling."
+  },
+  "waterfall": {
+    "name": "Waterfall",
+    "description": "Spans of time on a shared axis, such as a trace, a page's requests or the steps of a build."
+  },
+  "image-cropper": {
+    "name": "Image Cropper",
+    "description": "Chooses the part of an image to keep."
   }
 }

@@ -1,0 +1,60 @@
+import { TriggerMenuRoot, TriggerMenuTokenInput, TriggerMenuPopup, TriggerMenuList, TriggerMenuGroup, TriggerMenuGroupLabel, TriggerMenuItem, TriggerMenuEmpty, TriggerMenuStatus, TriggerMenuButton } from "../../../src/glaze/trigger-menu.rx"
+import { triggerMenu } from "../../../src/bisque/trigger-menu/trigger-menu.rx"
+import { Button } from "../../../src/glaze/button.rx"
+import { FieldRoot, FieldLabel } from "../../../src/glaze/field.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+
+// How many match, from the `triggerMenu` context.
+component Status() {
+  c = use triggerMenu
+  <TriggerMenuStatus>{c.count == 1 ? "1 suggestion" : `${c.count} suggestions`}</TriggerMenuStatus>
+}
+
+export default component Example() {
+  <style>
+    .stack {
+      width: calc(var(--spacing) * 96);
+      max-width: 100%;
+    }
+    .bar {
+      display: flex;
+      gap: var(--spacing);
+    }
+    .bar :global(button:last-child) {
+      margin-inline-start: auto;
+    }
+  </style>
+  <div class="stack">
+    <TriggerMenuRoot triggers={[{ char: "@", spaces: true }, { char: "#", type: "file" }]}>
+      <FieldRoot name="message">
+        <FieldLabel>Message</FieldLabel>
+        <TriggerMenuTokenInput placeholder="Write a message" defaultValue="Ask [@Hollis Grant](mention:hollis) about [@routes.ts](file:src/routes.ts) " />
+        <Status />
+        <div class="bar">
+          <TriggerMenuButton trigger="@"><Icon name="users" />Mention</TriggerMenuButton>
+          <TriggerMenuButton trigger="#"><Icon name="file" />File</TriggerMenuButton>
+          <Button variant="default" size="sm">Send</Button>
+        </div>
+        <TriggerMenuPopup>
+          <TriggerMenuList trigger="@" aria-label="People">
+            <TriggerMenuGroup>
+              <TriggerMenuGroupLabel>In this chat</TriggerMenuGroupLabel>
+              <TriggerMenuItem value="hollis">Hollis Grant</TriggerMenuItem>
+              <TriggerMenuItem value="ines">Inès Moreau</TriggerMenuItem>
+            </TriggerMenuGroup>
+            <TriggerMenuGroup>
+              <TriggerMenuGroupLabel>Everyone else</TriggerMenuGroupLabel>
+              <TriggerMenuItem value="kwame">Kwame Boateng</TriggerMenuItem>
+            </TriggerMenuGroup>
+          </TriggerMenuList>
+          <TriggerMenuList trigger="#" aria-label="Files">
+            <TriggerMenuItem value="src/routes.ts">routes.ts</TriggerMenuItem>
+            <TriggerMenuItem value="src/server.ts">server.ts</TriggerMenuItem>
+            <TriggerMenuItem value="README.md">README.md</TriggerMenuItem>
+          </TriggerMenuList>
+          <TriggerMenuEmpty>Nothing found.</TriggerMenuEmpty>
+        </TriggerMenuPopup>
+      </FieldRoot>
+    </TriggerMenuRoot>
+  </div>
+}

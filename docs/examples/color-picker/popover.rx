@@ -1,0 +1,22 @@
+import { ColorPickerRoot, ColorPickerPanel, ColorPickerArea, ColorPickerAreaThumb, ColorPickerSlider, ColorPickerSwatch, ColorPickerInput } from "../../../src/glaze/color-picker.rx"
+import { PopoverRoot, PopoverTrigger, PopoverPopup } from "../../../src/glaze/popover.rx"
+import { FieldRoot, FieldLabel } from "../../../src/glaze/field.rx"
+
+export default component Example() {
+  source color := "#f59e0b"
+  <FieldRoot name="background">
+    <FieldLabel>Background</FieldLabel>
+    <ColorPickerRoot value={color} onValueChange={(next) => { color := next }}>
+      <PopoverRoot>
+        <PopoverTrigger><ColorPickerSwatch aria-hidden="true" />{color}</PopoverTrigger>
+        <PopoverPopup align="start" aria-label="Background">
+          <ColorPickerPanel>
+            <ColorPickerArea><ColorPickerAreaThumb /></ColorPickerArea>
+            <ColorPickerSlider />
+            <ColorPickerInput aria-label="Color" />
+          </ColorPickerPanel>
+        </PopoverPopup>
+      </PopoverRoot>
+    </ColorPickerRoot>
+  </FieldRoot>
+}

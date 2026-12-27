@@ -1,0 +1,22 @@
+import { TokenInput } from "../../../src/glaze/token-input.rx"
+
+styles = <style>
+  .template {
+    width: calc(var(--spacing) * 96);
+    max-width: 100%;
+    --textarea-min-lines: 2;
+    :global([data-token="field"]) {
+      background-color: var(--info-soft);
+      color: var(--info);
+    }
+    :global([data-token="link"]) {
+      background-color: transparent;
+      color: var(--primary);
+      text-decoration: underline;
+    }
+  }
+</style>
+
+export default component Example() {
+  <TokenInput class={styles["template"]} aria-label="Welcome message" defaultValue="Hello [@first name](field:first_name), your order is on its way. [@Follow it here](link:track)" />
+}
