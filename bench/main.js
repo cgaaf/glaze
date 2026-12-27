@@ -1,5 +1,5 @@
 import { createApp } from "@reactivescript/runtime";
-import "./app.css";
+import "../styles/index.css";
 import main from "./app.rx";
 
 performance.mark("start");

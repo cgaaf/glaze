@@ -23,8 +23,8 @@ export spinnerStyles = <style>
       &[data-pending] {
         position: relative;
         -webkit-text-fill-color: transparent;
-        opacity: 1;
-        cursor: progress;
+        /* Waiting is not being disabled: it keeps its color. */
+        --disabled-opacity: 1;
         > :global(*) {
           opacity: 0;
         }
