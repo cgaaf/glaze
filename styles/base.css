@@ -1,15 +1,54 @@
-/* Two recipes for an app's own elements, as classes. The components use the first one too. */
+/* Recipes that several components share, as plain classes, so an app can put them on its own elements too. */
 @layer glaze.base {
-  /* A floating surface: a sticky header, a command bar. */
+  /* A see-through surface: a sticky header, a command bar. It has no border width of its own. */
   .glaze-glass {
     background-color: var(--glass);
     border-color: var(--glass-border);
     backdrop-filter: var(--glass-filter);
     box-shadow: var(--glass-edge);
   }
+  /* The same glass, floating above the page: a popup, a menu, a toast. */
+  .glaze-floating {
+    background-color: var(--glass);
+    border: var(--border-width) solid var(--glass-border);
+    border-radius: var(--radius-panel);
+    backdrop-filter: var(--glass-filter);
+    box-shadow: var(--glass-edge), var(--shadow);
+    color: var(--foreground);
+  }
   /* The element that holds the page's background color. */
   .glaze-wash {
     background-image: var(--wash-image);
     background-attachment: fixed;
+  }
+  /* A line between things: the separator of every component that has one. */
+  .glaze-separator {
+    flex-shrink: 0;
+    height: var(--border-width);
+    margin-block: var(--spacing);
+    background-color: var(--border);
+    &[aria-orientation="vertical"],
+    &[data-orientation="vertical"] {
+      width: var(--border-width);
+      height: calc(var(--spacing) * 5);
+      margin: 0 var(--spacing);
+    }
+  }
+  /* The text of a label follows its disabled checkbox, radio or switch. */
+  label:has(.glaze-check:disabled) {
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+  }
+  /* For a screen reader only. */
+  .glaze-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border-width: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

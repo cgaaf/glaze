@@ -1,0 +1,26 @@
+// Controls side by side: a toolbar, a toggle group, a menubar, pages. A framed bar is a panel, and the buttons in it
+// drop their own border.
+export barStyles = <style>
+  @layer glaze.base {
+    .glaze-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing);
+      max-width: 100%;
+      &[data-orientation="vertical"] {
+        flex-direction: column;
+      }
+    }
+    .glaze-bar-frame {
+      padding: var(--spacing);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-panel);
+      background-color: var(--surface);
+      :global(button),
+      :global(a) {
+        border-color: transparent;
+      }
+    }
+  }
+</style>

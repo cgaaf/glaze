@@ -61,6 +61,7 @@
     --enter-scale: 0.96;
     --enter-blur: 4px;
     --enter-distance: 3px;
+    --enter-slide: 1rem;
     --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
     --ease-exit: ease-in;
     --ease-move: ease;
@@ -354,6 +355,7 @@
       --enter-scale: 1 !important;
       --enter-blur: 0px !important;
       --enter-distance: 0px !important;
+      --enter-slide: 0px !important;
     }
   }
   [data-glaze-mode="dark"] {

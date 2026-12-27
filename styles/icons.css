@@ -1,409 +1,87 @@
-[data-glaze="icon"] {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  flex: none;
-  background: currentColor;
-  mask: var(--glaze-icon) center/contain no-repeat;
-}
-[data-glaze="icon"][data-icon="check"] {
-  --glaze-icon: url("./icons/check.svg");
-}
-[data-glaze="icon"][data-icon="minus"] {
-  --glaze-icon: url("./icons/minus.svg");
-}
-[data-glaze="icon"][data-icon="plus"] {
-  --glaze-icon: url("./icons/plus.svg");
-}
-[data-glaze="icon"][data-icon="x"] {
-  --glaze-icon: url("./icons/x.svg");
-}
-[data-glaze="icon"][data-icon="chevron-down"] {
-  --glaze-icon: url("./icons/chevron-down.svg");
-}
-[data-glaze="icon"][data-icon="chevron-left"] {
-  --glaze-icon: url("./icons/chevron-left.svg");
-}
-[data-glaze="icon"][data-icon="chevron-right"] {
-  --glaze-icon: url("./icons/chevron-right.svg");
-}
-[data-glaze="icon"][data-icon="chevrons-up-down"] {
-  --glaze-icon: url("./icons/chevrons-up-down.svg");
-}
-[data-glaze="icon"][data-icon="calendar"] {
-  --glaze-icon: url("./icons/calendar.svg");
-}
-[data-glaze="icon"][data-icon="clock"] {
-  --glaze-icon: url("./icons/clock.svg");
-}
-[data-glaze="icon"][data-icon="grip-vertical"] {
-  --glaze-icon: url("./icons/grip-vertical.svg");
-}
-[data-glaze="icon"][data-icon="bold"] {
-  --glaze-icon: url("./icons/bold.svg");
-}
-[data-glaze="icon"][data-icon="italic"] {
-  --glaze-icon: url("./icons/italic.svg");
-}
-[data-glaze="icon"][data-icon="underline"] {
-  --glaze-icon: url("./icons/underline.svg");
-}
-[data-glaze="icon"][data-icon="align-left"] {
-  --glaze-icon: url("./icons/align-left.svg");
-}
-[data-glaze="icon"][data-icon="align-center"] {
-  --glaze-icon: url("./icons/align-center.svg");
-}
-[data-glaze="icon"][data-icon="align-right"] {
-  --glaze-icon: url("./icons/align-right.svg");
-}
-[data-glaze="icon"][data-icon="heart"] {
-  --glaze-icon: url("./icons/heart.svg");
-}
-[data-glaze="icon"][data-icon="image"] {
-  --glaze-icon: url("./icons/image.svg");
-}
-[data-glaze="icon"][data-icon="upload"] {
-  --glaze-icon: url("./icons/upload.svg");
-}
-[data-glaze="icon"][data-icon="file"] {
-  --glaze-icon: url("./icons/file.svg");
-}
-[data-glaze="icon"][data-icon="settings"] {
-  --glaze-icon: url("./icons/settings.svg");
-}
-[data-glaze="icon"][data-icon="arrow-up-right"] {
-  --glaze-icon: url("./icons/arrow-up-right.svg");
-}
-[data-glaze="icon"][data-icon="arrow-right"] {
-  --glaze-icon: url("./icons/arrow-right.svg");
-}
-[data-glaze="icon"][data-icon="layers-3"] {
-  --glaze-icon: url("./icons/layers-3.svg");
-}
-[data-glaze="icon"][data-icon="palette"] {
-  --glaze-icon: url("./icons/palette.svg");
-}
-[data-glaze="icon"][data-icon="book-open"] {
-  --glaze-icon: url("./icons/book-open.svg");
-}
-[data-glaze="icon"][data-icon="search"] {
-  --glaze-icon: url("./icons/search.svg");
-}
-[data-glaze="icon"][data-icon="menu"] {
-  --glaze-icon: url("./icons/menu.svg");
-}
-[data-glaze="icon"][data-icon="sun"] {
-  --glaze-icon: url("./icons/sun.svg");
-}
-[data-glaze="icon"][data-icon="moon"] {
-  --glaze-icon: url("./icons/moon.svg");
-}
-[data-glaze="icon"][data-icon="monitor"] {
-  --glaze-icon: url("./icons/monitor.svg");
-}
-[data-glaze="icon"][data-icon="sliders-horizontal"] {
-  --glaze-icon: url("./icons/sliders-horizontal.svg");
-}
-[data-glaze="icon"][data-icon="copy"] {
-  --glaze-icon: url("./icons/copy.svg");
-}
-[data-glaze="icon"][data-icon="panels-top-left"] {
-  --glaze-icon: url("./icons/panels-top-left.svg");
-}
-[data-glaze="icon"][data-icon="code-xml"] {
-  --glaze-icon: url("./icons/code-xml.svg");
-}
-[data-glaze="icon"][data-icon="circle-dot"] {
-  --glaze-icon: url("./icons/circle-dot.svg");
-}
-[data-glaze="icon"][data-icon="swatch-book"] {
-  --glaze-icon: url("./icons/swatch-book.svg");
-}
-[data-glaze="icon"][data-icon="command"] {
-  --glaze-icon: url("./icons/command.svg");
-}
-[data-glaze="icon"][data-icon="component"] {
-  --glaze-icon: url("./icons/component.svg");
-}
-[data-glaze="icon"][data-icon="download"] {
-  --glaze-icon: url("./icons/download.svg");
-}
-[data-glaze="icon"][data-icon="keyboard"] {
-  --glaze-icon: url("./icons/keyboard.svg");
-}
-[data-glaze="icon"][data-icon="square-mouse-pointer"] {
-  --glaze-icon: url("./icons/square-mouse-pointer.svg");
-}
-[data-glaze="icon"][data-icon="toggle-right"] {
-  --glaze-icon: url("./icons/toggle-right.svg");
-}
-[data-glaze="icon"][data-icon="panel-left"] {
-  --glaze-icon: url("./icons/panel-left.svg");
-}
-[data-glaze="icon"][data-icon="list-filter"] {
-  --glaze-icon: url("./icons/list-filter.svg");
-}
-[data-glaze="icon"][data-icon="circle-help"] {
-  --glaze-icon: url("./icons/circle-help.svg");
-}
-[data-glaze="icon"][data-icon="eye"] {
-  --glaze-icon: url("./icons/eye.svg");
-}
-[data-glaze="icon"][data-icon="package"] {
-  --glaze-icon: url("./icons/package.svg");
-}
-[data-glaze="icon"][data-icon="box"] {
-  --glaze-icon: url("./icons/box.svg");
-}
-[data-glaze="select-icon"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/chevrons-up-down.svg") center/contain no-repeat;
-}
-[data-glaze="navigation-menu-icon"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/chevron-down.svg") center/contain no-repeat;
-}
-[data-glaze="menu-submenu-trigger"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/chevron-right.svg") center/contain no-repeat;
-}
-[data-glaze="tree-item-toggle"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/chevron-right.svg") center/contain no-repeat;
-}
-[data-glaze="context-menu-submenu-trigger"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/chevron-right.svg") center/contain no-repeat;
-}
-[data-glaze="select-item-indicator"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/check.svg") center/contain no-repeat;
-}
-[data-glaze="listbox-item-indicator"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/check.svg") center/contain no-repeat;
-}
-[data-glaze="combobox-item-indicator"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/check.svg") center/contain no-repeat;
-}
-[data-glaze="calendar-next-month"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/chevron-right.svg") center/contain no-repeat;
-}
-[data-glaze="calendar-previous-month"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/chevron-left.svg") center/contain no-repeat;
-}
-[data-glaze="combobox-trigger"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/chevron-down.svg") center/contain no-repeat;
-}
-[data-glaze="autocomplete-trigger"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/chevron-down.svg") center/contain no-repeat;
-}
-[data-glaze="number-field-increment"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/plus.svg") center/contain no-repeat;
-}
-[data-glaze="number-field-decrement"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/minus.svg") center/contain no-repeat;
-}
-[data-glaze="date-picker-trigger"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/calendar.svg") center/contain no-repeat;
-}
-[data-glaze="date-range-picker-trigger"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/calendar.svg") center/contain no-repeat;
-}
-[data-glaze="time-picker-trigger"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/clock.svg") center/contain no-repeat;
-}
-[data-glaze="sortable-handle"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/grip-vertical.svg") center/contain no-repeat;
-}
-[data-glaze="toast-close"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/x.svg") center/contain no-repeat;
-}
-[data-glaze="combobox-clear"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/x.svg") center/contain no-repeat;
-}
-[data-glaze="autocomplete-clear"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/x.svg") center/contain no-repeat;
-}
-[data-glaze="tags-input-tag-remove"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/x.svg") center/contain no-repeat;
-}
-[data-glaze="tags-input-clear"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/x.svg") center/contain no-repeat;
-}
-[data-glaze="combobox-chip-remove"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/x.svg") center/contain no-repeat;
-}
-[data-glaze="file-upload-item-remove"]:empty::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: url("./icons/x.svg") center/contain no-repeat;
-}
-[data-glaze="icon"][data-icon="bell"] {
-  --glaze-icon: url("./icons/bell.svg");
-}
-[data-glaze="icon"][data-icon="mic"] {
-  --glaze-icon: url("./icons/mic.svg");
-}
-[data-glaze="icon"][data-icon="arrow-up"] {
-  --glaze-icon: url("./icons/arrow-up.svg");
-}
-[data-glaze="icon"][data-icon="square"] {
-  --glaze-icon: url("./icons/square.svg");
-}
-[data-glaze="icon"][data-icon="trash-2"] {
-  --glaze-icon: url("./icons/trash-2.svg");
-}
-[data-glaze="icon"][data-icon="log-out"] {
-  --glaze-icon: url("./icons/log-out.svg");
-}
-[data-glaze="icon"][data-icon="pencil"] {
-  --glaze-icon: url("./icons/pencil.svg");
-}
-[data-glaze="icon"][data-icon="arrow-down"] {
-  --glaze-icon: url("./icons/arrow-down.svg");
-}
-[data-glaze="icon"][data-icon="pin"] {
-  --glaze-icon: url("./icons/pin.svg");
-}
-[data-glaze="icon"][data-icon="circle-alert"] {
-  --glaze-icon: url("./icons/circle-alert.svg");
-}
-[data-glaze="icon"][data-icon="triangle-alert"] {
-  --glaze-icon: url("./icons/triangle-alert.svg");
-}
-[data-glaze="icon"][data-icon="info"] {
-  --glaze-icon: url("./icons/info.svg");
-}
-[data-glaze="icon"][data-icon="circle-check"] {
-  --glaze-icon: url("./icons/circle-check.svg");
-}
-[data-glaze="icon"][data-icon="ellipsis"] {
-  --glaze-icon: url("./icons/ellipsis.svg");
-}
-[data-glaze="icon"][data-icon="rotate-cw"] {
-  --glaze-icon: url("./icons/rotate-cw.svg");
-}
-[data-glaze="icon"][data-icon="inbox"] {
-  --glaze-icon: url("./icons/inbox.svg");
-}
-[data-glaze="icon"][data-icon="users"] {
-  --glaze-icon: url("./icons/users.svg");
+/* Every icon is a variable, so a theme can swap one: `--icon-check: url("./my-check.svg")`. `Icon` shows any of
+   them by name. The drawings are Lucide's (styles/icons/LICENSE). */
+@layer glaze.theme {
+  :root {
+    --icon-check: url("./icons/check.svg");
+    --icon-minus: url("./icons/minus.svg");
+    --icon-plus: url("./icons/plus.svg");
+    --icon-x: url("./icons/x.svg");
+    --icon-chevron-down: url("./icons/chevron-down.svg");
+    --icon-chevron-left: url("./icons/chevron-left.svg");
+    --icon-chevron-right: url("./icons/chevron-right.svg");
+    --icon-chevrons-up-down: url("./icons/chevrons-up-down.svg");
+    --icon-calendar: url("./icons/calendar.svg");
+    --icon-clock: url("./icons/clock.svg");
+    --icon-grip-vertical: url("./icons/grip-vertical.svg");
+    --icon-bold: url("./icons/bold.svg");
+    --icon-italic: url("./icons/italic.svg");
+    --icon-underline: url("./icons/underline.svg");
+    --icon-align-left: url("./icons/align-left.svg");
+    --icon-align-center: url("./icons/align-center.svg");
+    --icon-align-right: url("./icons/align-right.svg");
+    --icon-heart: url("./icons/heart.svg");
+    --icon-image: url("./icons/image.svg");
+    --icon-upload: url("./icons/upload.svg");
+    --icon-file: url("./icons/file.svg");
+    --icon-settings: url("./icons/settings.svg");
+    --icon-arrow-up-right: url("./icons/arrow-up-right.svg");
+    --icon-arrow-right: url("./icons/arrow-right.svg");
+    --icon-layers-3: url("./icons/layers-3.svg");
+    --icon-palette: url("./icons/palette.svg");
+    --icon-book-open: url("./icons/book-open.svg");
+    --icon-search: url("./icons/search.svg");
+    --icon-menu: url("./icons/menu.svg");
+    --icon-sun: url("./icons/sun.svg");
+    --icon-moon: url("./icons/moon.svg");
+    --icon-monitor: url("./icons/monitor.svg");
+    --icon-sliders-horizontal: url("./icons/sliders-horizontal.svg");
+    --icon-copy: url("./icons/copy.svg");
+    --icon-panels-top-left: url("./icons/panels-top-left.svg");
+    --icon-code-xml: url("./icons/code-xml.svg");
+    --icon-circle-dot: url("./icons/circle-dot.svg");
+    --icon-swatch-book: url("./icons/swatch-book.svg");
+    --icon-command: url("./icons/command.svg");
+    --icon-component: url("./icons/component.svg");
+    --icon-download: url("./icons/download.svg");
+    --icon-keyboard: url("./icons/keyboard.svg");
+    --icon-square-mouse-pointer: url("./icons/square-mouse-pointer.svg");
+    --icon-toggle-right: url("./icons/toggle-right.svg");
+    --icon-panel-left: url("./icons/panel-left.svg");
+    --icon-list-filter: url("./icons/list-filter.svg");
+    --icon-circle-help: url("./icons/circle-help.svg");
+    --icon-eye: url("./icons/eye.svg");
+    --icon-package: url("./icons/package.svg");
+    --icon-box: url("./icons/box.svg");
+    --icon-bell: url("./icons/bell.svg");
+    --icon-mic: url("./icons/mic.svg");
+    --icon-arrow-up: url("./icons/arrow-up.svg");
+    --icon-square: url("./icons/square.svg");
+    --icon-trash-2: url("./icons/trash-2.svg");
+    --icon-log-out: url("./icons/log-out.svg");
+    --icon-pencil: url("./icons/pencil.svg");
+    --icon-arrow-down: url("./icons/arrow-down.svg");
+    --icon-pin: url("./icons/pin.svg");
+    --icon-circle-alert: url("./icons/circle-alert.svg");
+    --icon-triangle-alert: url("./icons/triangle-alert.svg");
+    --icon-info: url("./icons/info.svg");
+    --icon-circle-check: url("./icons/circle-check.svg");
+    --icon-ellipsis: url("./icons/ellipsis.svg");
+    --icon-rotate-cw: url("./icons/rotate-cw.svg");
+    --icon-inbox: url("./icons/inbox.svg");
+    --icon-users: url("./icons/users.svg");
+  }
+}
+@layer glaze.base {
+  /* `glaze-glyph` is for a part that draws an icon of its own until it is given content. */
+  .glaze-icon,
+  .glaze-glyph:empty::after {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+    forced-color-adjust: none;
+  }
 }
