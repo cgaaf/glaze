@@ -2,6 +2,12 @@ import { ThinkingStatus, ThinkingState } from "../../../src/glaze/thinking-orb.r
 import { Button } from "../../../src/glaze/button.rx"
 import { after } from "../../lib/wait.js"
 
+styles = <style>
+  .status {
+    width: fit-content;
+  }
+</style>
+
 type Step = { state: ThinkingState; label: string }
 
 export default component ThinkingConversation() {
@@ -19,13 +25,27 @@ export default component ThinkingConversation() {
   }
   running = step > 0 && step < 4
   current = steps[step - 1] ?? steps[0]
-  <div class="grid gap-3">
-    <p class="ms-auto w-fit rounded-panel bg-muted px-3 py-2 text-sm">Why did the last glaze firing craze?</p>
-    <ThinkingStatus class="w-fit" hidden={!running} state={current.state}>{running ? current.label : ""}</ThinkingStatus>
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .panel {
+      width: fit-content;
+      margin-inline-start: auto;
+      padding-inline: calc(var(--spacing) * 3);
+      padding-block: calc(var(--spacing) * 2);
+      border-radius: var(--radius-panel);
+      background-color: var(--muted);
+    }
+  </style>
+  <div class="stack">
+    <p class="panel">Why did the last glaze firing craze?</p>
+    <ThinkingStatus class={styles["status"]} hidden={!running} state={current.state}>{running ? current.label : ""}</ThinkingStatus>
     {if step == 4 {
-      <p class="text-sm">The kiln cooled from 1222 °C to 600 °C in under two hours. Slowing that to four hours lets the glaze and the clay shrink together.</p>
+      <p>The kiln cooled from 1222 °C to 600 °C in under two hours. Slowing that to four hours lets the glaze and the clay shrink together.</p>
     }}
-    <Button class="w-fit" variant="outline" disabled={running} onClick={() => { step := 0; advance() }}>
+    <Button class={styles["status"]} variant="outline" disabled={running} onClick={() => { step := 0; advance() }}>
       {step == 4 ? "Ask again" : "Ask"}
     </Button>
   </div>

@@ -12,8 +12,29 @@ component Segments() {
 }
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
-    <span class="text-sm font-medium" id="time-picker-hero-label">Reminder</span>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .name {
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-weight: var(--weight-medium);
+    }
+    .total {
+      display: grid;
+      gap: var(--field-gap);
+      margin-top: calc(var(--spacing) * 2);
+      padding-top: calc(var(--spacing) * 2);
+      border-top: var(--border-width) solid var(--border);
+    }
+  </style>
+  <div class="stack">
+    <span class="label" id="time-picker-hero-label">Reminder</span>
     <TimePickerRoot locale="en-US" minuteStep={5} defaultValue={parseTime("09:30")}>
       <TimePickerField aria-labelledby="time-picker-hero-label">
         <TimeFieldInput><Segments /></TimeFieldInput>
@@ -22,13 +43,13 @@ export default component Example() {
         </TimePickerTrigger>
       </TimePickerField>
       <TimePickerPopup align="center" sideOffset={6}>
-        <div class="grid gap-2">
-          <span class="text-xs font-medium" id="reminder-hour">Hour</span>
+        <div class="stack">
+          <span class="name" id="reminder-hour">Hour</span>
           <TimePickerHours gridColumns={6} aria-labelledby="reminder-hour" />
           <TimePickerDayPeriod gridColumns={2} aria-orientation="horizontal" />
         </div>
-        <div class="mt-2 grid gap-2 border-t border-border pt-2">
-          <span class="text-xs font-medium" id="reminder-minute">Minute</span>
+        <div class="total">
+          <span class="name" id="reminder-minute">Minute</span>
           <TimePickerMinutes gridColumns={6} aria-labelledby="reminder-minute" />
         </div>
       </TimePickerPopup>

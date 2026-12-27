@@ -3,10 +3,35 @@ import { Button } from "../../../src/glaze/button.rx"
 // Loudest to quietest. The destructive row draws each emphasis in the destructive color.
 export default component ButtonVariants() {
   source pressed := "Nothing yet"
-  <div class="grid min-w-0 gap-4">
-    <div class="grid gap-2">
-      <span class="text-xs font-medium text-muted-foreground">Default tone</span>
-      <div class="flex flex-wrap items-center gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .group {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-weight: var(--weight-medium);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <div class="group">
+      <span class="label">Default tone</span>
+      <div class="row">
         <Button onClick={() => { pressed := "Default" }}>Default</Button>
         <Button variant="secondary" onClick={() => { pressed := "Secondary" }}>Secondary</Button>
         <Button variant="outline" onClick={() => { pressed := "Outline" }}>Outline</Button>
@@ -14,9 +39,9 @@ export default component ButtonVariants() {
         <Button variant="link" onClick={() => { pressed := "Link" }}>Link</Button>
       </div>
     </div>
-    <div class="grid gap-2">
-      <span class="text-xs font-medium text-muted-foreground">Destructive tone</span>
-      <div class="flex flex-wrap items-center gap-2">
+    <div class="group">
+      <span class="label">Destructive tone</span>
+      <div class="row">
         <Button variant="destructive" onClick={() => { pressed := "Destructive" }}>Destructive</Button>
         <Button variant="secondary" tone="destructive" onClick={() => { pressed := "Secondary, destructive" }}>Secondary</Button>
         <Button variant="outline" tone="destructive" onClick={() => { pressed := "Outline, destructive" }}>Outline</Button>
@@ -24,6 +49,6 @@ export default component ButtonVariants() {
         <Button variant="link" tone="destructive" onClick={() => { pressed := "Link, destructive" }}>Link</Button>
       </div>
     </div>
-    <output class="text-sm text-muted-foreground">Last pressed: {pressed}</output>
+    <output class="note">Last pressed: {pressed}</output>
   </div>
 }

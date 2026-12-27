@@ -1,18 +1,39 @@
 import { SpanProps } from "../bisque/internal/types.rx"
 
-styles = <style>
-  @layer glaze.parts {
-    .glaze-spinner {
-      display: inline-block;
-      flex: none;
-      width: 1em;
-      height: 1em;
-      border: 0.125em solid color-mix(in oklab, currentColor 25%, transparent);
-      border-top-color: currentColor;
-      border-radius: var(--radius-full);
-      animation: turn var(--spinner-duration, calc(0.8s * var(--motion))) linear infinite;
-      @media (prefers-reduced-motion: reduce) {
-        animation: none;
+// A turning ring: a Spinner, or on a button with `data-pending`, in place of its content, which keeps its room and
+// its name.
+export spinnerStyles = <style>
+  @layer glaze.base {
+    .glaze-ring {
+      &:global(.glaze-spinner),
+      &[data-pending]::after {
+        content: "";
+        display: inline-block;
+        flex: none;
+        width: 1em;
+        height: 1em;
+        border: 0.125em solid color-mix(in oklab, currentColor 25%, transparent);
+        border-top-color: currentColor;
+        border-radius: var(--radius-full);
+        animation: turn var(--spinner-speed, 0.8s) linear infinite;
+        @media (prefers-reduced-motion: reduce) {
+          animation: none;
+        }
+      }
+      &[data-pending] {
+        position: relative;
+        -webkit-text-fill-color: transparent;
+        opacity: 1;
+        cursor: progress;
+        > :global(*) {
+          opacity: 0;
+        }
+      }
+      &[data-pending]::after {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        font-size: var(--icon-size);
       }
     }
     @keyframes turn {
@@ -31,5 +52,5 @@ export type SpinnerProps = {
 
 // A ring that turns while something is awaited. It is the size of the text around it and takes its color.
 export component Spinner({ label, ...rest }: SpinnerProps) {
-  <span {...rest} class={[styles["glaze-spinner"], rest.class]} role={label == undefined ? undefined : "status"} aria-label={label} aria-hidden={label == undefined ? "true" : undefined} />
+  <span {...rest} class={[spinnerStyles["glaze-ring"], "glaze-spinner", rest.class]} role={label == undefined ? undefined : "status"} aria-label={label} aria-hidden={label == undefined ? "true" : undefined} />
 }

@@ -2,10 +2,23 @@ import { FieldRoot, FieldLabel } from "../../src/glaze/field.rx"
 import { SliderRoot, SliderValue, SliderControl, SliderTrack, SliderIndicator, SliderThumb } from "../../src/glaze/slider.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+  </style>
+  <div class="stack">
     <FieldRoot>
       <SliderRoot defaultValue={40}>
-        <div class="mb-2 flex items-center justify-between gap-2">
+        <div class="bar">
           <FieldLabel>Volume</FieldLabel>
           <SliderValue />
         </div>

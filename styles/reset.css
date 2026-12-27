@@ -1,6 +1,6 @@
 /* The browser defaults the components start from, in the lowest layer, so any style of an app's own wins.
    Adapted from Tailwind CSS's Preflight (MIT). */
-@layer glaze.reset {
+@layer glaze.base.reset {
   *,
   ::before,
   ::after,

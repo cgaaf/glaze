@@ -1,11 +1,28 @@
 import { SplitterRoot, SplitterPanel, SplitterHandle } from "../../src/glaze/splitter.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .title {
+      margin-bottom: var(--spacing);
+      font-weight: var(--weight-semibold);
+    }
+    .list {
+      display: grid;
+      gap: var(--spacing);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <SplitterRoot>
       <SplitterPanel id="files" defaultSize={25} minSize={15} maxSize={40}>
-        <p class="mb-1 font-semibold">Files</p>
-        <ul class="grid gap-1">
+        <p class="title">Files</p>
+        <ul class="list">
           <li>index.html</li>
           <li>styles.css</li>
           <li>notes.md</li>
@@ -13,13 +30,13 @@ export default component Example() {
       </SplitterPanel>
       <SplitterHandle aria-label="Resize files" />
       <SplitterPanel id="editor" minSize={30}>
-        <p class="mb-1 font-semibold">notes.md</p>
-        <p class="text-sm text-muted-foreground">Drag a bar, or focus it and press the arrow keys, Home or End.</p>
+        <p class="title">notes.md</p>
+        <p class="note">Drag a bar, or focus it and press the arrow keys, Home or End.</p>
       </SplitterPanel>
       <SplitterHandle aria-label="Resize preview" />
       <SplitterPanel id="preview" defaultSize={30} minSize={20}>
-        <p class="mb-1 font-semibold">Preview</p>
-        <p class="text-sm text-muted-foreground">A double-click on a bar puts the sizes back.</p>
+        <p class="title">Preview</p>
+        <p class="note">A double-click on a bar puts the sizes back.</p>
       </SplitterPanel>
     </SplitterRoot>
   </div>

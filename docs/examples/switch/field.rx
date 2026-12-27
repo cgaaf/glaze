@@ -1,17 +1,36 @@
 import { SwitchRoot, SwitchThumb } from "../../../src/glaze/switch.rx"
 import { FieldRoot, FieldLabel, FieldDescription } from "../../../src/glaze/field.rx"
 
+styles = <style>
+  .field {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 4);
+  }
+</style>
+
 export default component SwitchField() {
-  <div class="grid min-w-0 gap-4">
-    <FieldRoot class="flex items-start justify-between gap-4" name="backups">
-      <div class="grid gap-1">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .group {
+      display: grid;
+      gap: var(--spacing);
+    }
+  </style>
+  <div class="stack">
+    <FieldRoot class={styles["field"]} name="backups">
+      <div class="group">
         <FieldLabel>Automatic backups</FieldLabel>
         <FieldDescription>Copy your files to the cloud every night.</FieldDescription>
       </div>
       <SwitchRoot defaultChecked><SwitchThumb /></SwitchRoot>
     </FieldRoot>
-    <FieldRoot class="flex items-start justify-between gap-4" name="sync" disabled>
-      <div class="grid gap-1">
+    <FieldRoot class={styles["field"]} name="sync" disabled>
+      <div class="group">
         <FieldLabel>Sync over mobile data</FieldLabel>
         <FieldDescription>Available on the Team plan.</FieldDescription>
       </div>

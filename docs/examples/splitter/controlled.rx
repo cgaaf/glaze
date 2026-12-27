@@ -4,19 +4,44 @@ import { SplitterRoot, SplitterPanel, SplitterHandle } from "../../../src/glaze/
 export default component SplitterControlled() {
   source sizes: number[] := [50, 50]
   source committed: number[] := [50, 50]
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--control-gap);
+    }
+    .facts {
+      display: grid;
+      gap: var(--spacing);
+    }
+    .line {
+      display: flex;
+      gap: var(--control-gap);
+    }
+    .term {
+      color: var(--muted-foreground);
+    }
+    .detail {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+  <div class="stack">
     <SplitterRoot sizes={sizes} onSizesChange={(next) => { sizes := next }} onSizesCommit={(next) => { committed := next }}>
       <SplitterPanel id="left">Left</SplitterPanel>
       <SplitterHandle aria-label="Resize" />
       <SplitterPanel id="right">Right</SplitterPanel>
     </SplitterRoot>
-    <div class="flex flex-wrap gap-2">
+    <div class="row">
       <Button variant="outline" size="sm" onClick={() => { sizes := [25, 75] }}>25 / 75</Button>
       <Button variant="outline" size="sm" onClick={() => { sizes := [50, 50] }}>50 / 50</Button>
     </div>
-    <dl class="grid gap-1 text-sm">
-      <div class="flex gap-2"><dt class="text-muted-foreground">onSizesChange</dt><dd class="tabular-nums">{sizes.map((size) => size.toFixed(1)).join(" / ")}</dd></div>
-      <div class="flex gap-2"><dt class="text-muted-foreground">onSizesCommit</dt><dd class="tabular-nums">{committed.map((size) => size.toFixed(1)).join(" / ")}</dd></div>
+    <dl class="facts">
+      <div class="line"><dt class="term">onSizesChange</dt><dd class="detail">{sizes.map((size) => size.toFixed(1)).join(" / ")}</dd></div>
+      <div class="line"><dt class="term">onSizesCommit</dt><dd class="detail">{committed.map((size) => size.toFixed(1)).join(" / ")}</dd></div>
     </dl>
   </div>
 }

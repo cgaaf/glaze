@@ -4,20 +4,46 @@ import {
   RadioIndicator as BaseRadioIndicator,
 } from "../bisque/radio/radio.rx"
 import { createSafeProps, guardProps } from "../bisque/internal/props.js"
+import { checkStyles } from "./internal/check.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-radio-group {
+      display: grid;
+      gap: var(--field-gap);
+      min-width: 0;
+    }
+    .glaze-radio-root {
+      border-radius: var(--radius-full);
+      &::before {
+        content: "";
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: var(--radius-full);
+        background-color: var(--primary-foreground);
+        scale: 0;
+        transition: scale var(--duration-fast);
+      }
+      &:checked::before {
+        scale: 1;
+      }
+    }
+  }
+</style>
 
 export component RadioGroup(props: Parameters<typeof BaseRadioGroup>[0]) {
   // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
   safe: Parameters<typeof BaseRadioGroup>[0] = createSafeProps()
   _safe = guardProps(safe, props, [], [])
-  <BaseRadioGroup {...safe} data-glaze="radio-group">{props.children}</BaseRadioGroup>
+  <BaseRadioGroup {...safe} class={[styles["glaze-radio-group"], props.class]}>{props.children}</BaseRadioGroup>
 }
 
 export component RadioRoot(props: Parameters<typeof BaseRadioRoot>[0]) {
-  <span data-glaze="radio-shell">
-    <BaseRadioRoot {...props} data-glaze="radio-root">{props.children}</BaseRadioRoot>
+  <span class={[checkStyles["glaze-check-shell"], "glaze-radio-shell"]}>
+    <BaseRadioRoot {...props} class={[checkStyles["glaze-check"], styles["glaze-radio-root"], props.class]}>{props.children}</BaseRadioRoot>
   </span>
 }
 
 export component RadioIndicator(props: Parameters<typeof BaseRadioIndicator>[0]) {
-  <BaseRadioIndicator {...props} data-glaze="radio-indicator">{props.children}</BaseRadioIndicator>
+  <BaseRadioIndicator {...props} class={[checkStyles["glaze-check-indicator"], "glaze-radio-indicator", props.class]}>{props.children}</BaseRadioIndicator>
 }

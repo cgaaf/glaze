@@ -2,30 +2,49 @@ import { Icon } from "../../src/glaze/icon.rx"
 import { FieldRoot, FieldLabel } from "../../src/glaze/field.rx"
 import { ListboxRoot, ListboxItem, ListboxItemText, ListboxItemIndicator } from "../../src/glaze/listbox.rx"
 
+styles = <style>
+  .listbox {
+    width: calc(var(--spacing) * 64);
+    max-width: 100%;
+  }
+</style>
+
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .meta {
+      margin-inline-start: auto;
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
+  </style>
+  <div class="stack">
     <FieldRoot>
       <FieldLabel>Delivery</FieldLabel>
-      <ListboxRoot class="w-64 max-w-full" defaultValue="standard">
+      <ListboxRoot class={styles["listbox"]} defaultValue="standard">
         <ListboxItem value="standard">
           <ListboxItemIndicator><Icon name="check" /></ListboxItemIndicator>
           <ListboxItemText>Standard</ListboxItemText>
-          <span class="ms-auto text-xs text-muted-foreground">3–5 days</span>
+          <span class="meta">3–5 days</span>
         </ListboxItem>
         <ListboxItem value="express">
           <ListboxItemIndicator><Icon name="check" /></ListboxItemIndicator>
           <ListboxItemText>Express</ListboxItemText>
-          <span class="ms-auto text-xs text-muted-foreground">1–2 days</span>
+          <span class="meta">1–2 days</span>
         </ListboxItem>
         <ListboxItem value="pickup">
           <ListboxItemIndicator><Icon name="check" /></ListboxItemIndicator>
           <ListboxItemText>Pick up in store</ListboxItemText>
-          <span class="ms-auto text-xs text-muted-foreground">Today</span>
+          <span class="meta">Today</span>
         </ListboxItem>
         <ListboxItem value="drone" disabled>
           <ListboxItemIndicator><Icon name="check" /></ListboxItemIndicator>
           <ListboxItemText>Drone</ListboxItemText>
-          <span class="ms-auto text-xs text-muted-foreground">Unavailable</span>
+          <span class="meta">Unavailable</span>
         </ListboxItem>
       </ListboxRoot>
     </FieldRoot>

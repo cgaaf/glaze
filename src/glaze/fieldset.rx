@@ -3,10 +3,35 @@ import {
   FieldsetLegend as BaseFieldsetLegend,
 } from "../bisque/fieldset/fieldset.rx"
 
+styles = <style>
+  @layer glaze {
+    .glaze-fieldset-root {
+      display: grid;
+      gap: var(--form-gap);
+      min-width: 0;
+      /* A disabled fieldset dims once. Its disabled descendants don't dim again on top of it. */
+      &:disabled {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+        :global(:is(:disabled, [data-disabled], [aria-disabled="true"])) {
+          opacity: 1;
+        }
+      }
+    }
+    .glaze-fieldset-legend {
+      margin-bottom: calc(var(--spacing) * 3);
+      color: var(--foreground);
+      font-size: var(--text-base);
+      line-height: var(--leading-base);
+      font-weight: var(--weight-semibold);
+    }
+  }
+</style>
+
 export component FieldsetRoot(props: Parameters<typeof BaseFieldsetRoot>[0]) {
-  <BaseFieldsetRoot {...props} data-glaze="fieldset-root">{props.children}</BaseFieldsetRoot>
+  <BaseFieldsetRoot {...props} class={[styles["glaze-fieldset-root"], props.class]}>{props.children}</BaseFieldsetRoot>
 }
 
 export component FieldsetLegend(props: Parameters<typeof BaseFieldsetLegend>[0]) {
-  <BaseFieldsetLegend {...props} data-glaze="fieldset-legend">{props.children}</BaseFieldsetLegend>
+  <BaseFieldsetLegend {...props} class={[styles["glaze-fieldset-legend"], props.class]}>{props.children}</BaseFieldsetLegend>
 }

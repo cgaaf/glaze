@@ -2,6 +2,12 @@ import { SplitterRoot, SplitterPanel, SplitterHandle } from "../../../src/glaze/
 import { Button } from "../../../src/glaze/button.rx"
 import { dropNetwork, saveSetting, messageOf } from "../../lib/settings-server.js"
 
+styles = <style>
+  .button {
+    justify-self: start;
+  }
+</style>
+
 export default component SplitterSaving() {
   // The last layout sent to the server. `pending? saved` is true while its save is out.
   source saved: number[] := [40, 60]
@@ -16,13 +22,22 @@ export default component SplitterSaving() {
       failure := messageOf(error)
     }
   }
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <SplitterRoot defaultSizes={[40, 60]} onSizesCommit={saveLayout}>
       <SplitterPanel id="list">Inbox</SplitterPanel>
       <SplitterHandle aria-label="Resize inbox" />
       <SplitterPanel id="reader">Message</SplitterPanel>
     </SplitterRoot>
-    <Button class="justify-self-start" variant="outline" onClick={() => { dropNetwork() }}>Drop the network for 3 seconds</Button>
-    <p role="status" class="text-sm text-muted-foreground">{failure != "" ? failure : pending? saved ? "Saving the layout…" : `Saved: ${saved.map((size) => size.toFixed(0)).join(" / ")}`}</p>
+    <Button class={styles["button"]} variant="outline" onClick={() => { dropNetwork() }}>Drop the network for 3 seconds</Button>
+    <p role="status" class="note">{failure != "" ? failure : pending? saved ? "Saving the layout…" : `Saved: ${saved.map((size) => size.toFixed(0)).join(" / ")}`}</p>
   </div>
 }

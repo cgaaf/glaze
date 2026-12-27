@@ -71,7 +71,7 @@
     {
       "id": "loading",
       "title": "Keeping focus while saving",
-      "description": "Activate Save draft with the keyboard. The button keeps focus and ignores additional presses until the save finishes."
+      "description": "Activate Save draft with the keyboard. With `pending`, the button keeps its size and the focus, and ignores presses until the save finishes."
     },
     {
       "id": "request",

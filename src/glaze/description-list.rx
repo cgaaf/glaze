@@ -2,7 +2,7 @@ import { DivProps } from "../bisque/internal/types.rx"
 import { panelStyles } from "./internal/panel.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-description-list-root {
       container-type: inline-size;
       min-width: 0;

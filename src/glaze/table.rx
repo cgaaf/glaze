@@ -14,6 +14,222 @@ import {
 } from "../bisque/table/table.rx"
 import { TableProps } from "../bisque/internal/types.rx"
 import { Icon } from "./icon.rx"
+import { barStyles } from "./internal/bar.rx"
+import { checkStyles } from "./internal/check.rx"
+import { checkboxStyles } from "./checkbox.rx"
+import { inputStyles } from "./input.rx"
+
+styles = <style>
+  @layer glaze {
+    /* The frame is the panel: it scrolls sideways, and the table inside has no outer border of its own. */
+    .glaze-table-frame {
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-panel);
+      background-color: var(--surface);
+    }
+    /* Borders are drawn per cell, which a sticky cell needs to keep its own. */
+    .glaze-table-root {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      color: var(--foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-variant-numeric: tabular-nums;
+      :global(th),
+      :global(td) {
+        padding-inline: var(--cell-padding);
+        border-bottom: var(--border-width) solid var(--border);
+        text-align: start;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+      :global(th) {
+        --row-fill: color-mix(in oklab, var(--muted) 55%, transparent);
+        position: relative;
+        height: calc(var(--row-height) - var(--spacing));
+        background-color: var(--row-fill);
+        color: var(--muted-foreground);
+        font-weight: var(--weight-medium);
+      }
+      :global(td) {
+        height: var(--row-height);
+        padding-block: calc(var(--spacing) * 1.5);
+      }
+      > :global(:last-child > tr:last-child > *) {
+        border-bottom: 0;
+      }
+      /* A row's fill is a variable, so a pinned cell can repeat it. A selected row keeps its tint while hovered. */
+      :global(tbody tr) {
+        --row-fill: transparent;
+        background-color: var(--row-fill);
+        /* A group's own row reads as a heading for the rows under it. */
+        &[data-grouped] {
+          --row-fill: color-mix(in oklab, var(--muted) 30%, transparent);
+          font-weight: var(--weight-medium);
+        }
+        &:hover {
+          --row-fill: color-mix(in oklab, var(--muted) 45%, transparent);
+        }
+        &[data-selected] {
+          --row-fill: color-mix(in oklab, var(--primary) 9%, transparent);
+        }
+      }
+      /* A pinned column stays put while the rest scrolls under it, so it is the solid card in every finish, with its
+         row's fill laid over it. */
+      :global([data-pinned]) {
+        position: sticky;
+        z-index: 1;
+        background:
+          linear-gradient(var(--row-fill, transparent), var(--row-fill, transparent)), var(--card);
+        &[data-pinned="start"] {
+          inset-inline-start: var(--column-start);
+          border-inline-end: var(--border-width) solid var(--border);
+        }
+        &[data-pinned="end"] {
+          inset-inline-end: var(--column-end);
+          border-inline-start: var(--border-width) solid var(--border);
+        }
+      }
+      /* A column is exactly the size the table holds for it, which resizing needs. The frame scrolls the rest. */
+      &[data-layout="fixed"] {
+        width: max-content;
+        min-inline-size: 100%;
+        table-layout: fixed;
+        .glaze-table-column-header,
+        .glaze-table-cell {
+          inline-size: var(--column-size);
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+    /* Rows of a tree, and rows under a group, step in by their depth. */
+    .glaze-table-row {
+      &[data-depth="1"] > :global(:first-child) {
+        padding-inline-start: calc(var(--spacing) * 8);
+      }
+      &[data-depth="2"] > :global(:first-child) {
+        padding-inline-start: calc(var(--spacing) * 13);
+      }
+      &[data-depth="3"] > :global(:first-child) {
+        padding-inline-start: calc(var(--spacing) * 18);
+      }
+    }
+    /* The header's text as a quiet button, pulled out by its padding so the text lines up with the cells below. */
+    .glaze-table-sort-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 1.5);
+      height: var(--item-height);
+      margin-inline: calc(var(--spacing) * -2);
+      padding-inline: calc(var(--spacing) * 2);
+      border-radius: var(--radius-control);
+      color: var(--muted-foreground);
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+      > :global(.glaze-icon) {
+        width: 0.875rem;
+        height: 0.875rem;
+        opacity: 0.5;
+      }
+      &:hover {
+        background-color: var(--muted);
+        color: var(--foreground);
+      }
+      &[data-sorted] {
+        color: var(--foreground);
+        > :global(.glaze-icon) {
+          opacity: 1;
+        }
+      }
+      /* A column that can't be sorted has a plain heading: no arrow. */
+      &:disabled {
+        background-color: transparent;
+        color: var(--muted-foreground);
+        cursor: default;
+        > :global(.glaze-icon) {
+          display: none;
+        }
+      }
+    }
+    /* A strip on the header's end edge, wider than the line it draws so it is easy to grab. */
+    .glaze-table-column-resizer {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: calc(var(--spacing) * 2.5);
+      cursor: col-resize;
+      user-select: none;
+      outline-offset: calc(-1 * var(--ring-width));
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block: calc(var(--spacing) * 2.5);
+        inset-inline-end: 0;
+        width: 1px;
+        background-color: var(--border);
+      }
+      &:hover::after,
+      &:focus-visible::after,
+      &[data-resizing]::after {
+        inset-block: 0;
+        width: 2px;
+        background-color: var(--primary);
+      }
+      &[data-disabled] {
+        display: none;
+      }
+    }
+    .glaze-table-expand-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 1.5);
+      height: calc(var(--spacing) * 7);
+      margin-inline-start: calc(var(--spacing) * -1);
+      padding-inline: var(--spacing);
+      border-radius: var(--radius-control);
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+      > :global(.glaze-icon) {
+        width: var(--icon-size);
+        height: var(--icon-size);
+        color: var(--muted-foreground);
+        transition: rotate var(--duration-base);
+      }
+      &:dir(rtl) > :global(.glaze-icon) {
+        rotate: 180deg;
+      }
+      &[aria-expanded="true"] > :global(.glaze-icon) {
+        rotate: 90deg;
+      }
+      &:hover {
+        background-color: var(--muted);
+      }
+      /* Nothing under the row: the label stays, in line with its siblings', without the chevron. */
+      &:disabled {
+        background-color: transparent;
+        cursor: default;
+        > :global(.glaze-icon) {
+          visibility: hidden;
+        }
+      }
+    }
+    .glaze-table-global-filter {
+      inline-size: var(--input-group-width, 17rem);
+      max-inline-size: 100%;
+    }
+    .glaze-table-column-filter {
+      width: 100%;
+      min-height: var(--item-height);
+      padding-block: var(--spacing);
+      font-weight: 400;
+    }
+  }
+</style>
 
 // A data table. Bisque's Table has no root: the browser's `<table>` is the table, and `createTable` from
 // ../bisque/internal/table.js (TanStack Table's core) holds its state. Glaze adds the one part a styled table
@@ -30,73 +246,73 @@ export type TableRootProps = {
 // A Glaze addition with no Bisque part: the `<table>`, inside a frame that scrolls sideways when the table is
 // wider than its place. Attributes go to the `<table>`.
 export component TableRoot({ layout = "auto", children, ...rest }: TableRootProps) {
-  <div data-glaze="table-frame">
-    <table {...rest} data-glaze="table-root" data-layout={layout}>{children}</table>
+  <div class={styles["glaze-table-frame"]}>
+    <table {...rest} class={[styles["glaze-table-root"], rest.class]} data-layout={layout}>{children}</table>
   </div>
 }
 
 export component TableColumnHeader(props: Parameters<typeof BaseTableColumnHeader>[0]) {
-  <BaseTableColumnHeader {...props} data-glaze="table-column-header">{props.children}</BaseTableColumnHeader>
+  <BaseTableColumnHeader {...props} class={[styles["glaze-table-column-header"], props.class]}>{props.children}</BaseTableColumnHeader>
 }
 
 // The arrow says how the column is sorted, and that it can be: it is drawn here, so a header needs only its text.
 export component TableSortTrigger(props: Parameters<typeof BaseTableSortTrigger>[0]) {
   sorted = props.column.getIsSorted()
-  <BaseTableSortTrigger {...props} data-glaze="table-sort-trigger">
+  <BaseTableSortTrigger {...props} class={[styles["glaze-table-sort-trigger"], props.class]}>
     {props.children}
     <Icon name={sorted == "asc" ? "arrow-up" : (sorted == "desc" ? "arrow-down" : "chevrons-up-down")} />
   </BaseTableSortTrigger>
 }
 
 export component TableColumnResizer(props: Parameters<typeof BaseTableColumnResizer>[0]) {
-  <BaseTableColumnResizer {...props} data-glaze="table-column-resizer">{props.children}</BaseTableColumnResizer>
+  <BaseTableColumnResizer {...props} class={[styles["glaze-table-column-resizer"], props.class]}>{props.children}</BaseTableColumnResizer>
 }
 
 export component TableRow(props: Parameters<typeof BaseTableRow>[0]) {
-  <BaseTableRow {...props} data-glaze="table-row">{props.children}</BaseTableRow>
+  <BaseTableRow {...props} class={[styles["glaze-table-row"], props.class]}>{props.children}</BaseTableRow>
 }
 
 export component TableCell(props: Parameters<typeof BaseTableCell>[0]) {
-  <BaseTableCell {...props} data-glaze="table-cell">{props.children}</BaseTableCell>
+  <BaseTableCell {...props} class={[styles["glaze-table-cell"], props.class]}>{props.children}</BaseTableCell>
 }
 
 // The three checkboxes are Glaze checkboxes: the same shell and box as CheckboxRoot.
 export component TableSelectRow(props: Parameters<typeof BaseTableSelectRow>[0]) {
-  <span data-glaze="checkbox-shell">
-    <BaseTableSelectRow {...props} data-glaze="checkbox-root">{props.children}</BaseTableSelectRow>
+  <span class={[checkStyles["glaze-check-shell"], "glaze-checkbox-shell"]}>
+    <BaseTableSelectRow {...props} class={[checkStyles["glaze-check"], checkboxStyles["glaze-checkbox-root"], props.class]}>{props.children}</BaseTableSelectRow>
   </span>
 }
 
 export component TableSelectAll(props: Parameters<typeof BaseTableSelectAll>[0]) {
-  <span data-glaze="checkbox-shell">
-    <BaseTableSelectAll {...props} data-glaze="checkbox-root">{props.children}</BaseTableSelectAll>
+  <span class={[checkStyles["glaze-check-shell"], "glaze-checkbox-shell"]}>
+    <BaseTableSelectAll {...props} class={[checkStyles["glaze-check"], checkboxStyles["glaze-checkbox-root"], props.class]}>{props.children}</BaseTableSelectAll>
   </span>
 }
 
 // The chevron turns when the row opens. A row with nothing under it keeps the chevron's space, so the labels
 // of a tree line up.
 export component TableExpandTrigger(props: Parameters<typeof BaseTableExpandTrigger>[0]) {
-  <BaseTableExpandTrigger {...props} data-glaze="table-expand-trigger">
+  <BaseTableExpandTrigger {...props} class={[styles["glaze-table-expand-trigger"], props.class]}>
     <Icon name="chevron-right" />
     {props.children}
   </BaseTableExpandTrigger>
 }
 
 export component TableColumnFilter(props: Parameters<typeof BaseTableColumnFilter>[0]) {
-  <BaseTableColumnFilter {...props} data-glaze="table-column-filter">{props.children}</BaseTableColumnFilter>
+  <BaseTableColumnFilter {...props} class={[inputStyles["glaze-input"], styles["glaze-table-column-filter"], props.class]}>{props.children}</BaseTableColumnFilter>
 }
 
 export component TableGlobalFilter(props: Parameters<typeof BaseTableGlobalFilter>[0]) {
-  <BaseTableGlobalFilter {...props} data-glaze="table-global-filter">{props.children}</BaseTableGlobalFilter>
+  <BaseTableGlobalFilter {...props} class={[inputStyles["glaze-input"], styles["glaze-table-global-filter"], props.class]}>{props.children}</BaseTableGlobalFilter>
 }
 
 export component TableColumnToggle(props: Parameters<typeof BaseTableColumnToggle>[0]) {
-  <span data-glaze="checkbox-shell">
-    <BaseTableColumnToggle {...props} data-glaze="checkbox-root">{props.children}</BaseTableColumnToggle>
+  <span class={[checkStyles["glaze-check-shell"], "glaze-checkbox-shell"]}>
+    <BaseTableColumnToggle {...props} class={[checkStyles["glaze-check"], checkboxStyles["glaze-checkbox-root"], props.class]}>{props.children}</BaseTableColumnToggle>
   </span>
 }
 
 // A Glaze PaginationRoot whose page is the table's: put Pagination's parts inside it.
 export component TablePagination(props: Parameters<typeof BaseTablePagination>[0]) {
-  <BaseTablePagination {...props} data-glaze="pagination-root">{props.children}</BaseTablePagination>
+  <BaseTablePagination {...props} class={[barStyles["glaze-bar"], "glaze-pagination-root", props.class]}>{props.children}</BaseTablePagination>
 }

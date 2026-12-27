@@ -7,6 +7,8 @@ import {
   DatePickerMonthFollower as BaseDatePickerMonthFollower,
   DatePickerCalendar as BaseDatePickerCalendar,
 } from "../bisque/date-picker/date-picker.rx"
+import { dateStyles } from "./internal/date.rx"
+import { popupStyles } from "./internal/popup.rx"
 
 export component DatePickerRoot(props: Parameters<typeof BaseDatePickerRoot>[0]) {
   <BaseDatePickerRoot {...props}>{props.children}</BaseDatePickerRoot>
@@ -17,15 +19,15 @@ export component DatePickerFieldState(props: Parameters<typeof BaseDatePickerFie
 }
 
 export component DatePickerGroup(props: Parameters<typeof BaseDatePickerGroup>[0]) {
-  <BaseDatePickerGroup {...props} data-glaze="date-picker-group">{props.children}</BaseDatePickerGroup>
+  <BaseDatePickerGroup {...props} class={[dateStyles["glaze-date-frame"], "glaze-date-picker-group", props.class]}>{props.children}</BaseDatePickerGroup>
 }
 
 export component DatePickerTrigger(props: Parameters<typeof BaseDatePickerTrigger>[0]) {
-  <BaseDatePickerTrigger {...props} data-glaze="date-picker-trigger">{props.children}</BaseDatePickerTrigger>
+  <BaseDatePickerTrigger {...props} class={["glaze-glyph", dateStyles["glaze-date-button"], "glaze-date-picker-trigger", props.class]}>{props.children}</BaseDatePickerTrigger>
 }
 
 export component DatePickerPopup(props: Parameters<typeof BaseDatePickerPopup>[0]) {
-  <BaseDatePickerPopup {...props} data-glaze="date-picker-popup">{props.children}</BaseDatePickerPopup>
+  <BaseDatePickerPopup {...props} class={["glaze-floating", popupStyles["glaze-popup"], popupStyles["glaze-anchored"], dateStyles["glaze-date-popup"], "glaze-date-picker-popup", props.class]}>{props.children}</BaseDatePickerPopup>
 }
 
 export component DatePickerMonthFollower(props: Parameters<typeof BaseDatePickerMonthFollower>[0]) {
@@ -33,5 +35,5 @@ export component DatePickerMonthFollower(props: Parameters<typeof BaseDatePicker
 }
 
 export component DatePickerCalendar(props: Parameters<typeof BaseDatePickerCalendar>[0]) {
-  <BaseDatePickerCalendar {...props} data-glaze="date-picker-calendar">{props.children}</BaseDatePickerCalendar>
+  <BaseDatePickerCalendar {...props} class={["glaze-date-picker-calendar", props.class]}>{props.children}</BaseDatePickerCalendar>
 }

@@ -4,7 +4,24 @@ import { MenuRoot, MenuTrigger, MenuPopup, MenuItem, MenuCheckboxItem } from "..
 export default component EditorPanels() {
   source outline := true
   source documentName := "Meeting notes"
-  <div class="grid gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .panel {
+      display: grid;
+      gap: var(--spacing);
+      padding: calc(var(--spacing) * 4);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-panel);
+      background-color: var(--card);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <MenubarRoot aria-label="Document">
       <MenuRoot>
         <MenuTrigger>Document</MenuTrigger>
@@ -21,9 +38,9 @@ export default component EditorPanels() {
         </MenuPopup>
       </MenuRoot>
     </MenubarRoot>
-    <div class="grid gap-1 rounded-panel border border-border bg-card p-4 text-sm">
+    <div class="panel">
       <strong>{documentName}</strong>
-      {if outline { <p class="text-muted-foreground">Outline · Introduction</p> }}
+      {if outline { <p class="note">Outline · Introduction</p> }}
     </div>
   </div>
 }

@@ -3,7 +3,7 @@ import { panelStyles } from "./internal/panel.rx"
 import { Icon } from "./icon.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-item-group {
       min-width: 0;
       margin: 0;

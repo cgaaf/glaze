@@ -2,7 +2,7 @@ import { DivProps, HeadingProps, ParagraphProps } from "../bisque/internal/types
 import { panelStyles } from "./internal/panel.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-card-root {
       --card-inset: var(--card-padding, calc(var(--spacing) * 5));
       display: flex;

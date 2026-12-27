@@ -5,10 +5,15 @@ import { toast } from "../../src/bisque/toast/toast.rx"
 
 component Toasts() {
   c = use toast
+  <style>
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
   for t in c.toasts {
     <ToastRoot toast={t}>
       <ToastContent>
-        <div class="text-sm text-muted-foreground">
+        <div class="note">
           <ToastTitle />
           <ToastDescription />
         </div>
@@ -32,7 +37,13 @@ component SaveButton() {
 }
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     <ToastProvider>
       <SaveButton />
       <ToastViewport>

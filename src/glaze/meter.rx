@@ -5,23 +5,43 @@ import {
   MeterValue as BaseMeterValue,
   MeterLabel as BaseMeterLabel,
 } from "../bisque/meter/meter.rx"
+import { gaugeStyles } from "./internal/gauge.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-meter-track {
+      grid-column: span 2;
+    }
+    /* A meter reports a measurement and a progress bar a task, so they take different hues. */
+    .glaze-meter-indicator {
+      background-color: var(--accent);
+      transition: width var(--duration-slow);
+    }
+    .glaze-meter-label {
+      color: var(--foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-weight: var(--weight-medium);
+    }
+  }
+</style>
 
 export component MeterRoot(props: Parameters<typeof BaseMeterRoot>[0]) {
-  <BaseMeterRoot {...props} data-glaze="meter-root">{props.children}</BaseMeterRoot>
+  <BaseMeterRoot {...props} class={[gaugeStyles["glaze-gauge"], "glaze-meter-root", props.class]}>{props.children}</BaseMeterRoot>
 }
 
 export component MeterTrack(props: Parameters<typeof BaseMeterTrack>[0]) {
-  <BaseMeterTrack {...props} data-glaze="meter-track">{props.children}</BaseMeterTrack>
+  <BaseMeterTrack {...props} class={[gaugeStyles["glaze-gauge-track"], styles["glaze-meter-track"], props.class]}>{props.children}</BaseMeterTrack>
 }
 
 export component MeterIndicator(props: Parameters<typeof BaseMeterIndicator>[0]) {
-  <BaseMeterIndicator {...props} data-glaze="meter-indicator">{props.children}</BaseMeterIndicator>
+  <BaseMeterIndicator {...props} class={[gaugeStyles["glaze-gauge-fill"], styles["glaze-meter-indicator"], props.class]}>{props.children}</BaseMeterIndicator>
 }
 
 export component MeterValue(props: Parameters<typeof BaseMeterValue>[0]) {
-  <BaseMeterValue {...props} data-glaze="meter-value" />
+  <BaseMeterValue {...props} class={[gaugeStyles["glaze-gauge-value"], "glaze-meter-value", props.class]} />
 }
 
 export component MeterLabel(props: Parameters<typeof BaseMeterLabel>[0]) {
-  <BaseMeterLabel {...props} data-glaze="meter-label">{props.children}</BaseMeterLabel>
+  <BaseMeterLabel {...props} class={[styles["glaze-meter-label"], props.class]}>{props.children}</BaseMeterLabel>
 }

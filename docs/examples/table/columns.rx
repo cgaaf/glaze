@@ -3,6 +3,15 @@ import { TableRoot, TableColumnHeader, TableColumnResizer, TableRow, TableCell }
 import { Button } from "../../../src/glaze/button.rx"
 import { Icon } from "../../../src/glaze/icon.rx"
 
+styles = <style>
+  .pin {
+    color: var(--muted-foreground);
+    &[aria-pressed="true"] {
+      color: var(--primary);
+    }
+  }
+</style>
+
 export default component TableColumns() {
   firings = [
     { id: "f1", kiln: "Front kiln", program: "Bisque 04", clay: "Stoneware", cone: "04", peak: 1060, hours: 9.5, pieces: 42 },
@@ -31,18 +40,38 @@ export default component TableColumns() {
   })
   ids = table.getRowModel().rows.map(row => row.id)
 
-  <div class="grid w-full max-w-xl justify-items-start gap-3">
+  <style>
+    .stack {
+      display: grid;
+      justify-items: start;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 36rem;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing);
+    }
+    .clip {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  </style>
+  <div class="stack">
     <TableRoot layout="fixed" aria-label="Firings">
       <thead>
         <tr>
           {for header in table.getFlatHeaders() {
             <TableColumnHeader header={header}>
-              <span class="flex items-center justify-between gap-1">
-                <span class="truncate">{header.column.columnDef.header}</span>
+              <span class="bar">
+                <span class="clip">{header.column.columnDef.header}</span>
                 <Button
                   variant="ghost"
                   size="icon-xs"
-                  class={header.column.getIsPinned() == "start" ? "text-primary" : "text-muted-foreground"}
+                  class={styles["pin"]}
                   aria-pressed={header.column.getIsPinned() == "start" ? "true" : "false"}
                   aria-label={`Pin ${header.column.columnDef.header}`}
                   onClick={() => { header.column.pin(header.column.getIsPinned() == "start" ? false : "start") }}

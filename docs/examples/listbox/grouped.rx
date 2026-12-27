@@ -1,7 +1,13 @@
 import { ListboxRoot, ListboxItem, ListboxGroup, ListboxGroupLabel } from "../../../src/glaze/listbox.rx"
 
 export default component ListboxGrouped() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <ListboxRoot aria-label="Time zone" defaultValue="europe-paris">
       <ListboxGroup>
         <ListboxGroupLabel>Europe</ListboxGroupLabel>

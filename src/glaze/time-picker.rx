@@ -10,6 +10,59 @@ import {
   TimePickerDayPeriod as BaseTimePickerDayPeriod,
   TimePickerOptions as BaseTimePickerOptions,
 } from "../bisque/time-picker/time-picker.rx"
+import { dateStyles } from "./internal/date.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-time-picker-trigger {
+      --icon: var(--icon-clock);
+    }
+    /* A column is a listbox the arrow keys move through, clipped mid-option to show there is more. Side by side, their
+       scrollbars would crowd the popup, so they stay hidden. Bisque renders the options. */
+    .glaze-time-picker-column {
+      display: grid;
+      align-content: start;
+      gap: calc(var(--spacing) * 0.5);
+      max-height: var(--list-max-height, calc(var(--spacing) * 56));
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-variant-numeric: tabular-nums;
+      &[data-time-grid-columns] {
+        grid-template-columns: repeat(attr(data-time-grid-columns type(<integer>), 1), minmax(0, 1fr));
+      }
+      > :global([role="option"]) {
+        min-width: calc(var(--spacing) * 8);
+        padding: var(--spacing);
+        border-radius: var(--radius-control);
+        text-align: center;
+        cursor: pointer;
+        &:hover {
+          background-color: var(--muted);
+        }
+        &:focus-visible {
+          outline-offset: calc(-1 * var(--ring-width));
+        }
+        &[data-selected] {
+          background-color: var(--primary);
+          color: var(--primary-foreground);
+        }
+        /* Outside min and max: disabled, not hidden. */
+        &[data-disabled] {
+          background-color: transparent;
+          opacity: 0.4;
+          cursor: default;
+        }
+      }
+    }
+    .glaze-time-picker-options {
+      scrollbar-width: thin;
+    }
+  }
+</style>
 
 // Explicit props let ReactiveScript trace the required timePicker context across this provider.
 export component TimePickerRoot(props: TimePickerRootProps) {
@@ -40,33 +93,33 @@ export component TimePickerRoot(props: TimePickerRootProps) {
 }
 
 export component TimePickerField(props: Parameters<typeof BaseTimePickerField>[0]) {
-  <BaseTimePickerField {...props} data-glaze="time-picker-field">{props.children}</BaseTimePickerField>
+  <BaseTimePickerField {...props} class={[dateStyles["glaze-date-frame"], "glaze-time-picker-field", props.class]}>{props.children}</BaseTimePickerField>
 }
 
 export component TimePickerTrigger(props: Parameters<typeof BaseTimePickerTrigger>[0]) {
-  <BaseTimePickerTrigger {...props} data-glaze="time-picker-trigger">{props.children}</BaseTimePickerTrigger>
+  <BaseTimePickerTrigger {...props} class={["glaze-glyph", dateStyles["glaze-date-button"], styles["glaze-time-picker-trigger"], props.class]}>{props.children}</BaseTimePickerTrigger>
 }
 
 export component TimePickerPopup(props: Parameters<typeof BaseTimePickerPopup>[0]) {
-  <BaseTimePickerPopup {...props} data-glaze="time-picker-popup">{props.children}</BaseTimePickerPopup>
+  <BaseTimePickerPopup {...props} class={["glaze-floating", popupStyles["glaze-popup"], popupStyles["glaze-anchored"], dateStyles["glaze-date-popup"], "glaze-time-picker-popup", props.class]}>{props.children}</BaseTimePickerPopup>
 }
 
 export component TimePickerHours(props: Parameters<typeof BaseTimePickerHours>[0]) {
-  <BaseTimePickerHours {...props} data-glaze="time-picker-hours" />
+  <BaseTimePickerHours {...props} class={[styles["glaze-time-picker-column"], "glaze-time-picker-hours", props.class]} />
 }
 
 export component TimePickerMinutes(props: Parameters<typeof BaseTimePickerMinutes>[0]) {
-  <BaseTimePickerMinutes {...props} data-glaze="time-picker-minutes" />
+  <BaseTimePickerMinutes {...props} class={[styles["glaze-time-picker-column"], "glaze-time-picker-minutes", props.class]} />
 }
 
 export component TimePickerSeconds(props: Parameters<typeof BaseTimePickerSeconds>[0]) {
-  <BaseTimePickerSeconds {...props} data-glaze="time-picker-seconds" />
+  <BaseTimePickerSeconds {...props} class={[styles["glaze-time-picker-column"], "glaze-time-picker-seconds", props.class]} />
 }
 
 export component TimePickerDayPeriod(props: Parameters<typeof BaseTimePickerDayPeriod>[0]) {
-  <BaseTimePickerDayPeriod {...props} data-glaze="time-picker-day-period" />
+  <BaseTimePickerDayPeriod {...props} class={[styles["glaze-time-picker-column"], "glaze-time-picker-day-period", props.class]} />
 }
 
 export component TimePickerOptions(props: Parameters<typeof BaseTimePickerOptions>[0]) {
-  <BaseTimePickerOptions {...props} data-glaze="time-picker-options" />
+  <BaseTimePickerOptions {...props} class={[styles["glaze-time-picker-column"], styles["glaze-time-picker-options"], props.class]} />
 }

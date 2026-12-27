@@ -1,7 +1,7 @@
 import { DivProps, HeadingProps, ParagraphProps } from "../bisque/internal/types.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-page-header-root {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;

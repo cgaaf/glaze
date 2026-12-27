@@ -39,14 +39,32 @@ component PublishButton() {
       address := ""
     }
   }
-  <div class="flex flex-wrap items-center justify-between gap-2">
+  <style>
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="bar">
     <Button variant="outline" type="button" disabled={pending? address} onClick={publish}>Publish post</Button>
-    {if address != "" { <span class="text-sm text-muted-foreground">Live at {address}</span> }}
+    {if address != "" { <span class="note">Live at {address}</span> }}
   </div>
 }
 
 export default component ToastPromise() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <ToastProvider>
       <PublishButton />
       <ToastViewport aria-label="Request notifications">

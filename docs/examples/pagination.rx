@@ -1,20 +1,29 @@
+import { buttonStyles } from "../../src/glaze/button.rx"
 import { Icon } from "../../src/glaze/icon.rx"
-import { PaginationRoot, PaginationEllipsis } from "../../src/glaze/pagination.rx"
+import { PaginationRoot, PaginationEllipsis, paginationStyles } from "../../src/glaze/pagination.rx"
 import { pagination, paginationItem, paginationPrevious, paginationNext } from "../../src/bisque/pagination/pagination.rx"
 import { currentPage, pageHref } from "../lib/pagination-location.js"
 
 component PageLink(props: { value: number }) {
   c = use pagination
   link = paginationItem(c, { value: props.value, href: pageHref(props.value) })
-  <a {...link} data-glaze="pagination-item">{props.value}</a>
+  <a {...link} class={[buttonStyles["glaze-button"], paginationStyles["glaze-pagination-item"]]}>{props.value}</a>
 }
 
 component PageLinks() {
   c = use pagination
   previous = paginationPrevious(c, { href: pageHref(c.page - 1) })
   next = paginationNext(c, { href: pageHref(c.page + 1) })
-  <a {...previous} data-glaze="pagination-previous" aria-label="Previous page"><Icon name="chevron-left" /></a>
-  <ul class="flex flex-wrap items-center gap-1">
+  <style>
+    .list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing);
+    }
+  </style>
+  <a {...previous} class={buttonStyles["glaze-button"]} aria-label="Previous page"><Icon name="chevron-left" /></a>
+  <ul class="list">
     {for item in c.items {
       <li>
         {if item.type == "page" {
@@ -25,11 +34,17 @@ component PageLinks() {
       </li>
     }}
   </ul>
-  <a {...next} data-glaze="pagination-next" aria-label="Next page"><Icon name="chevron-right" /></a>
+  <a {...next} class={buttonStyles["glaze-button"]} aria-label="Next page"><Icon name="chevron-right" /></a>
 }
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     <PaginationRoot count={240} pageSize={10} page={currentPage()}>
       <PageLinks />
     </PaginationRoot>

@@ -3,13 +3,26 @@ import { Button } from "../../../src/glaze/button.rx"
 import { ToastProvider, ToastViewport, ToastRoot, ToastContent, ToastTitle, ToastAction, ToastClose } from "../../../src/glaze/toast.rx"
 import { toast } from "../../../src/bisque/toast/toast.rx"
 
+styles = <style>
+  .content {
+    align-items: center;
+  }
+</style>
+
 component Toasts() {
   c = use toast
+  <style>
+    .row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing);
+    }
+  </style>
   for t in c.toasts {
     <ToastRoot toast={t}>
-      <ToastContent class="items-center">
+      <ToastContent class={styles["content"]}>
         <ToastTitle />
-        <div class="flex items-center gap-1">
+        <div class="row">
           <ToastAction size="sm" />
           <ToastClose aria-label="Close">
             <Icon name="x" />
@@ -32,18 +45,36 @@ component Inbox() {
     // The same id again replaces the toast that is showing instead of adding another.
     c.manager.add({ id: "archived", title: "Conversation archived", timeout: 8000, actionProps: { children: "Undo", onClick: undo } })
   }
-  <div class="flex flex-wrap items-center justify-between gap-2">
+  <style>
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="bar">
     {if archived {
-      <span class="text-sm text-muted-foreground">Nothing left in the inbox.</span>
+      <span class="note">Nothing left in the inbox.</span>
     } else {
-      <span class="text-sm text-muted-foreground">Planning notes for the spring offsite</span>
+      <span class="note">Planning notes for the spring offsite</span>
       <Button variant="outline" type="button" onClick={archive}>Archive</Button>
     }}
   </div>
 }
 
 export default component ToastUndo() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <ToastProvider>
       <Inbox />
       <ToastViewport aria-label="Undo notifications">

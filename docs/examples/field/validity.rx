@@ -4,7 +4,12 @@ import { fieldValidity } from "../../../src/bisque/field/field.rx"
 
 component ValidationStatus() {
   state = use fieldValidity
-  <output class="text-sm text-muted-foreground">{state.validity.valid == null ? "Not checked yet" : state.validity.valid ? "Ready to submit" : state.error}</output>
+  <style>
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <output class="note">{state.validity.valid == null ? "Not checked yet" : state.validity.valid ? "Ready to submit" : state.error}</output>
 }
 
 export default component WebsiteField() {

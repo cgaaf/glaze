@@ -6,24 +6,95 @@ import {
 } from "../bisque/sortable/sortable.rx"
 import { createSafeProps, guardProps } from "../bisque/internal/props.js"
 
+styles = <style>
+  @layer glaze {
+    .glaze-sortable-root {
+      display: grid;
+      gap: calc(var(--spacing) * 1.5);
+      &[data-orientation="horizontal"] {
+        display: flex;
+      }
+      &[data-drop-target] {
+        outline: 1px dashed var(--ring);
+        outline-offset: 3px;
+      }
+    }
+    .glaze-sortable-item {
+      display: flex;
+      align-items: center;
+      gap: var(--control-gap);
+      padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-control);
+      background-color: var(--surface);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      translate: var(--sortable-x, 0px) var(--sortable-y, 0px);
+      &[data-shifted],
+      &[data-dragging="keyboard"] {
+        transition: translate var(--duration-base) ease-out;
+      }
+      &[data-dragging],
+      &[data-lifted] {
+        border-color: var(--primary);
+        background-color: var(--muted);
+      }
+      &[data-dragging] {
+        position: relative;
+        z-index: 1;
+        box-shadow: var(--shadow);
+      }
+      /* An item that is its own handle. */
+      &[data-bisque-sortable-handle] {
+        cursor: grab;
+        &[data-dragging] {
+          cursor: grabbing;
+        }
+      }
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    .glaze-sortable-handle {
+      --icon: var(--icon-grip-vertical);
+      display: grid;
+      place-items: center;
+      width: calc(var(--spacing) * 7);
+      height: calc(var(--spacing) * 7);
+      border-radius: var(--radius-control);
+      color: var(--muted-foreground);
+      cursor: grab;
+      &:active {
+        cursor: grabbing;
+      }
+      &:disabled,
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+  }
+</style>
+
 export component SortableGroup(props: Parameters<typeof BaseSortableGroup>[0]) {
   // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
   safe: Parameters<typeof BaseSortableGroup>[0] = createSafeProps()
   _safe = guardProps(safe, props, [], [])
-  <BaseSortableGroup {...safe} data-glaze="sortable-group">{props.children}</BaseSortableGroup>
+  <BaseSortableGroup {...safe} class={["glaze-sortable-group", props.class]}>{props.children}</BaseSortableGroup>
 }
 
 export component SortableRoot(props: Parameters<typeof BaseSortableRoot>[0]) {
   // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
   safe: Parameters<typeof BaseSortableRoot>[0] = createSafeProps()
   _safe = guardProps(safe, props, [], [])
-  <BaseSortableRoot {...safe} data-glaze="sortable-root">{props.children}</BaseSortableRoot>
+  <BaseSortableRoot {...safe} class={[styles["glaze-sortable-root"], props.class]}>{props.children}</BaseSortableRoot>
 }
 
 export component SortableItem(props: Parameters<typeof BaseSortableItem>[0]) {
-  <BaseSortableItem {...props} data-glaze="sortable-item">{props.children}</BaseSortableItem>
+  <BaseSortableItem {...props} class={[styles["glaze-sortable-item"], props.class]}>{props.children}</BaseSortableItem>
 }
 
 export component SortableHandle(props: Parameters<typeof BaseSortableHandle>[0]) {
-  <BaseSortableHandle {...props} data-glaze="sortable-handle">{props.children}</BaseSortableHandle>
+  <BaseSortableHandle {...props} class={["glaze-glyph", styles["glaze-sortable-handle"], props.class]}>{props.children}</BaseSortableHandle>
 }

@@ -2,7 +2,7 @@ import { PopoverRoot, PopoverTrigger, PopoverPopup, PopoverTitle } from "./popov
 import { Icon } from "./icon.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-info-tip-text {
       color: var(--muted-foreground);
       font-size: var(--text-sm);

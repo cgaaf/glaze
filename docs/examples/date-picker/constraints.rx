@@ -20,7 +20,16 @@ component CalendarIcon() {
 
 // The calendar's header and grid, inside the picker's calendar.
 component Month() {
-  <div class="mb-2 flex items-center justify-between gap-2">
+  <style>
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+  </style>
+  <div class="bar">
     <CalendarPreviousMonth />
     <CalendarMonthLabel />
     <CalendarNextMonth />
@@ -37,8 +46,17 @@ fn closed(date: PlainDate): boolean => date.dayOfWeek >= 6
 export default component DatePickerConstraints() {
   // Bookable from tomorrow, for the next eight weeks.
   start = today(undefined, undefined)
-  <div class="grid min-w-0 gap-2">
-    <span class="text-sm font-medium" id="date-picker-constraints-label">Collection day</span>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+  </style>
+  <div class="stack">
+    <span class="label" id="date-picker-constraints-label">Collection day</span>
     <DatePickerRoot locale="en-GB" min={start.add({ days: 1 })} max={start.add({ weeks: 8 })} isDateUnavailable={closed}>
       <DatePickerGroup aria-labelledby="date-picker-constraints-label">
         <DateFieldInput><Segments /></DateFieldInput>

@@ -189,6 +189,9 @@ The same few rules hold in every family. Match them in the markup you write arou
 - `NativeSelect` is the browser's select in a box: `class` and `style` go on the box, `size="sm"` fits it to a row. Use it
   for a short list of plain words, and `Select` or `Combobox` for options with pictures, search or loading. For its
   options write plain `<option>` and `<optgroup>`.
+- `<Button pending={saving}>` waits: a spinner stands in place of the words at the same size, the button keeps the focus
+  and ignores presses. Don't change the label or build a spinner yourself.
+- `AvatarRoot` takes `size` (`"sm"`, `"default"`, `"lg"`), and `AvatarGroup` overlaps several.
 - Set the heading a `CardTitle` or `SectionTitle` renders with `level`, to fit the page's outline.
 
 ## AI and voice

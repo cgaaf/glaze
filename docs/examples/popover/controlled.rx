@@ -5,12 +5,27 @@ import { PopoverRoot, PopoverTrigger, PopoverPopup, PopoverTitle, PopoverClose, 
 
 export default component PopoverControlled() {
   source open := false
-  <div class="grid min-w-0 justify-items-start gap-3">
+  <style>
+    .stack {
+      display: grid;
+      justify-items: start;
+      gap: calc(var(--spacing) * 3);
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <PopoverRoot open={open} onOpenChange={(next) => { open := next }}>
       <PopoverTrigger>Filters</PopoverTrigger>
       <PopoverPopup align="start" sideOffset={8}>
         <PopoverTitle>Filters</PopoverTitle>
-        <label class="flex items-center gap-2 text-sm">
+        <label class="option">
           <CheckboxRoot>
             <CheckboxIndicator>
               <Icon name="check" />
@@ -24,6 +39,6 @@ export default component PopoverControlled() {
       </PopoverPopup>
     </PopoverRoot>
     <Button variant="outline" type="button" onClick={() => { open := true }}>Open from here</Button>
-    <output class="text-sm text-muted-foreground">{open ? "open" : "closed"}</output>
+    <output class="note">{open ? "open" : "closed"}</output>
   </div>
 }

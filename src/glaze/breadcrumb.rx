@@ -1,7 +1,7 @@
 import { AnchorProps, ListItemProps, NavProps, SpanProps } from "../bisque/internal/types.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-breadcrumb-root {
       min-width: 0;
       color: var(--muted-foreground);

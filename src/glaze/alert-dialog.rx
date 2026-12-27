@@ -7,33 +7,43 @@ import {
   AlertDialogClose as BaseAlertDialogClose,
 } from "../bisque/alert-dialog/alert-dialog.rx"
 import { DivProps } from "../bisque/internal/types.rx"
-import { ButtonStyle } from "./button.rx"
+import { buttonStyles, ButtonStyle } from "./button.rx"
+import { modalStyles } from "./internal/modal.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-alert-dialog-popup {
+      width: var(--dialog-width, min(26rem, calc(100vw - 2rem)));
+    }
+  }
+</style>
 
 export component AlertDialogRoot(props: Parameters<typeof BaseAlertDialogRoot>[0]) {
   <BaseAlertDialogRoot {...props}>{props.children}</BaseAlertDialogRoot>
 }
 
 export component AlertDialogTrigger({ variant = "outline", tone = "default", size = "default", children, ...rest }: Parameters<typeof BaseAlertDialogTrigger>[0] & ButtonStyle) {
-  <BaseAlertDialogTrigger {...rest} data-glaze="alert-dialog-trigger" data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseAlertDialogTrigger>
+  <BaseAlertDialogTrigger {...rest} class={[buttonStyles["glaze-button"], "glaze-alert-dialog-trigger", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseAlertDialogTrigger>
 }
 
 export component AlertDialogPopup(props: Parameters<typeof BaseAlertDialogPopup>[0]) {
-  <BaseAlertDialogPopup {...props} data-glaze="alert-dialog-popup">{props.children}</BaseAlertDialogPopup>
+  <BaseAlertDialogPopup {...props} class={["glaze-floating", popupStyles["glaze-popup"], modalStyles["glaze-modal"], modalStyles["glaze-modal-backdrop"], styles["glaze-alert-dialog-popup"], props.class]}>{props.children}</BaseAlertDialogPopup>
 }
 
 export component AlertDialogTitle(props: Parameters<typeof BaseAlertDialogTitle>[0]) {
-  <BaseAlertDialogTitle {...props} data-glaze="alert-dialog-title">{props.children}</BaseAlertDialogTitle>
+  <BaseAlertDialogTitle {...props} class={[popupStyles["glaze-title"], "glaze-alert-dialog-title", props.class]}>{props.children}</BaseAlertDialogTitle>
 }
 
 export component AlertDialogDescription(props: Parameters<typeof BaseAlertDialogDescription>[0]) {
-  <BaseAlertDialogDescription {...props} data-glaze="alert-dialog-description">{props.children}</BaseAlertDialogDescription>
+  <BaseAlertDialogDescription {...props} class={[popupStyles["glaze-description"], "glaze-alert-dialog-description", props.class]}>{props.children}</BaseAlertDialogDescription>
 }
 
 export component AlertDialogClose({ variant = "outline", tone = "default", size = "default", children, ...rest }: Parameters<typeof BaseAlertDialogClose>[0] & ButtonStyle) {
-  <BaseAlertDialogClose {...rest} data-glaze="alert-dialog-close" data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseAlertDialogClose>
+  <BaseAlertDialogClose {...rest} class={[buttonStyles["glaze-button"], "glaze-alert-dialog-close", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseAlertDialogClose>
 }
 
 // A Glaze addition with no Bisque part: the row of actions that ends the popup. Put the primary action last.
 export component AlertDialogFooter({ children, ...rest }: DivProps) {
-  <div {...rest} data-glaze="alert-dialog-footer">{children}</div>
+  <div {...rest} class={[popupStyles["glaze-footer"], "glaze-alert-dialog-footer", rest.class]}>{children}</div>
 }

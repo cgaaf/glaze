@@ -13,6 +13,7 @@ const exportsOf = (file) =>
 // Layout parts Glaze adds to a Bisque family. Every other part keeps its Bisque name.
 /** @type {Record<string, string[]>} */
 const additions = {
+  avatar: ["AvatarGroup"],
   dialog: ["DialogFooter"],
   "alert-dialog": ["AlertDialogFooter"],
   drawer: ["DrawerFooter"],

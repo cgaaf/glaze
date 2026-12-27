@@ -2,6 +2,16 @@ import {
   CheckboxGroup as BaseCheckboxGroup,
 } from "../bisque/checkbox-group/checkbox-group.rx"
 
+styles = <style>
+  @layer glaze {
+    .glaze-checkbox-group {
+      display: grid;
+      gap: var(--field-gap);
+      min-width: 0;
+    }
+  }
+</style>
+
 export component CheckboxGroup(props: Parameters<typeof BaseCheckboxGroup>[0]) {
-  <BaseCheckboxGroup {...props} data-glaze="checkbox-group">{props.children}</BaseCheckboxGroup>
+  <BaseCheckboxGroup {...props} class={[styles["glaze-checkbox-group"], props.class]}>{props.children}</BaseCheckboxGroup>
 }

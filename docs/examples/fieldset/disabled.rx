@@ -6,8 +6,20 @@ import { CheckboxRoot, CheckboxIndicator } from "../../../src/glaze/checkbox.rx"
 
 export default component FieldsetDisabled() {
   source sameAsBilling: boolean := true
-  <div class="grid min-w-0 gap-4">
-    <label class="flex flex-wrap items-center gap-2 text-sm">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .option {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+  </style>
+  <div class="stack">
+    <label class="option">
       <CheckboxRoot checked={sameAsBilling} onCheckedChange={(next) => { sameAsBilling := next }}>
         <CheckboxIndicator>
           <Icon name="check" />

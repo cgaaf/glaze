@@ -4,7 +4,14 @@ import { FieldsetRoot, FieldsetLegend } from "../../src/glaze/fieldset.rx"
 import { CheckboxRoot, CheckboxIndicator } from "../../src/glaze/checkbox.rx"
 
 component Option(props: { label: string; checked?: boolean }) {
-  <label class="flex items-center gap-2 text-sm">
+  <style>
+    .option {
+      display: flex;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+  </style>
+  <label class="option">
     <CheckboxRoot defaultChecked={props.checked}>
       <CheckboxIndicator>
         <Icon name="check" />
@@ -15,17 +22,31 @@ component Option(props: { label: string; checked?: boolean }) {
 }
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .panel {
+      width: calc(var(--spacing) * 10);
+      height: var(--spacing);
+      margin-inline: auto;
+      margin-bottom: calc(var(--spacing) * 4);
+      border-radius: var(--radius-full);
+      background-color: var(--muted);
+    }
+  </style>
+  <div class="stack">
     <DrawerRoot>
       <DrawerTrigger>Open filters</DrawerTrigger>
       <DrawerPopup>
-        <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-muted" />
+        <div class="panel" />
         <DrawerContent>
           <DrawerTitle>Filters</DrawerTitle>
           <DrawerDescription>Swipe down, press outside or press Done to close.</DrawerDescription>
           <FieldsetRoot>
             <FieldsetLegend>Availability</FieldsetLegend>
-            <div class="grid gap-2">
+            <div class="stack">
               <Option label="In stock" checked />
               <Option label="Ships this week" />
               <Option label="Pick up in store" />

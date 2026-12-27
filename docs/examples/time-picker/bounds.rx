@@ -14,8 +14,25 @@ component Segments() {
 // Opening hours: options before 08:30 or after 18:00 are disabled. A time typed outside them is kept and marks the
 // field invalid.
 export default component TimePickerBounds() {
-  <div class="grid min-w-0 gap-2">
-    <span class="text-sm font-medium" id="time-picker-bounds-label">Pickup</span>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <span class="label" id="time-picker-bounds-label">Pickup</span>
     <TimePickerRoot locale="en-US" minuteStep={15} min={parseTime("08:30")} max={parseTime("18:00")} defaultValue={parseTime("12:00")}>
       <TimePickerField aria-labelledby="time-picker-bounds-label">
         <TimeFieldInput><Segments /></TimeFieldInput>
@@ -24,7 +41,7 @@ export default component TimePickerBounds() {
         </TimePickerTrigger>
       </TimePickerField>
       <TimePickerPopup sideOffset={6}>
-        <div class="flex items-start gap-1">
+        <div class="row">
           <TimePickerHours />
           <TimePickerMinutes />
           <TimePickerSeconds />
@@ -32,6 +49,6 @@ export default component TimePickerBounds() {
         </div>
       </TimePickerPopup>
     </TimePickerRoot>
-    <span class="text-sm text-muted-foreground">Open 8:30 AM to 6:00 PM.</span>
+    <span class="note">Open 8:30 AM to 6:00 PM.</span>
   </div>
 }

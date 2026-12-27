@@ -25,6 +25,7 @@
   .glaze-separator {
     flex-shrink: 0;
     height: var(--border-width);
+    border: 0;
     margin-block: var(--spacing);
     background-color: var(--border);
     &[aria-orientation="vertical"],

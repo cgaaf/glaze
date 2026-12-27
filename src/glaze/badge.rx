@@ -2,7 +2,7 @@ import { SpanProps } from "../bisque/internal/types.rx"
 import { Tone, toneStyles } from "./internal/tone.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-badge {
       display: inline-flex;
       flex: none;

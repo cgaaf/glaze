@@ -3,7 +3,7 @@ import { Icon, IconName } from "./icon.rx"
 import { Tone, toneStyles } from "./internal/tone.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-alert-root {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);

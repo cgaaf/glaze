@@ -3,15 +3,86 @@ import {
   AvatarImage as BaseAvatarImage,
   AvatarFallback as BaseAvatarFallback,
 } from "../bisque/avatar/avatar.rx"
+import { SpanProps } from "../bisque/internal/types.rx"
 
-export component AvatarRoot(props: Parameters<typeof BaseAvatarRoot>[0]) {
-  <BaseAvatarRoot {...props} data-glaze="avatar-root">{props.children}</BaseAvatarRoot>
+styles = <style>
+  @layer glaze {
+    .glaze-avatar-root {
+      position: relative;
+      display: inline-grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: var(--avatar-size, calc(var(--spacing) * 10));
+      height: var(--avatar-size, calc(var(--spacing) * 10));
+      overflow: hidden;
+      border-radius: var(--avatar-radius, var(--radius-full));
+      background-color: var(--muted);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      &[data-size="sm"] {
+        width: var(--avatar-size, calc(var(--spacing) * 7));
+        height: var(--avatar-size, calc(var(--spacing) * 7));
+        font-size: var(--text-xs);
+        line-height: var(--leading-xs);
+      }
+      &[data-size="lg"] {
+        width: var(--avatar-size, calc(var(--spacing) * 14));
+        height: var(--avatar-size, calc(var(--spacing) * 14));
+        font-size: var(--text-base);
+        line-height: var(--leading-base);
+      }
+    }
+    /* Each one over the last, with a ring of what is behind between them. */
+    .glaze-avatar-group {
+      display: inline-flex;
+      > :global(*) {
+        box-shadow: 0 0 0 var(--ring-width) var(--avatar-ring-color, var(--background));
+      }
+      > :global(* + *) {
+        margin-inline-start: calc(var(--spacing) * -2);
+      }
+    }
+    .glaze-avatar-image {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity var(--duration-base);
+      &[data-starting-style],
+      &[data-ending-style] {
+        opacity: 0;
+      }
+    }
+    .glaze-avatar-fallback {
+      display: grid;
+      grid-area: 1 / 1;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      color: var(--primary);
+      font-weight: var(--weight-medium);
+    }
+  }
+</style>
+
+export type AvatarRootProps = {
+  // `sm` stands in a row of text or a table, `lg` heads a page. `--avatar-size` sets any other.
+  size?: "default" | "sm" | "lg"
+} & Parameters<typeof BaseAvatarRoot>[0]
+
+export component AvatarRoot({ size = "default", children, ...rest }: AvatarRootProps) {
+  <BaseAvatarRoot {...rest} data-size={size} class={[styles["glaze-avatar-root"], rest.class]}>{children}</BaseAvatarRoot>
 }
 
 export component AvatarImage(props: Parameters<typeof BaseAvatarImage>[0]) {
-  <BaseAvatarImage {...props} data-glaze="avatar-image" />
+  <BaseAvatarImage {...props} class={[styles["glaze-avatar-image"], props.class]} />
 }
 
 export component AvatarFallback(props: Parameters<typeof BaseAvatarFallback>[0]) {
-  <BaseAvatarFallback {...props} data-glaze="avatar-fallback">{props.children}</BaseAvatarFallback>
+  <BaseAvatarFallback {...props} class={[styles["glaze-avatar-fallback"], props.class]}>{props.children}</BaseAvatarFallback>
+}
+
+// Several avatars, overlapping. A last AvatarRoot can say how many more there are.
+export component AvatarGroup({ children, ...rest }: SpanProps) {
+  <span {...rest} class={[styles["glaze-avatar-group"], rest.class]}>{children}</span>
 }

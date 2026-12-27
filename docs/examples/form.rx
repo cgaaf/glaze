@@ -9,9 +9,27 @@ import { createAccount } from "../lib/form-server.js"
 
 component CreateAccountButton() {
   state = use form
+  <style>
+    .spinner {
+      width: calc(var(--spacing) * 4);
+      height: calc(var(--spacing) * 4);
+      border: 2px solid currentColor;
+      border-inline-end-color: transparent;
+      border-radius: var(--radius-full);
+      animation: spin 1s linear infinite;
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+    @keyframes spin {
+      to {
+        rotate: 1turn;
+      }
+    }
+  </style>
   <Button type="submit" disabled={state?.submitting}>
     {if state?.submitting {
-      <span aria-hidden="true" class="size-4 rounded-full border-2 border-current border-e-transparent motion-safe:animate-spin" />
+      <span aria-hidden="true" class="spinner" />
       <span>Creating account…</span>
     } else {
       <span>Create account</span>
@@ -22,7 +40,24 @@ component CreateAccountButton() {
 export default component Example() {
   source created := ""
   source failure := ""
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .problem {
+      color: var(--destructive);
+    }
+    .room {
+      color: var(--primary);
+    }
+  </style>
+  <div class="stack">
     <Form class="group" onFormSubmit={(values) => {
       // Shown at once: a write before the `await` would otherwise wait for the action to end.
       onFlush(() => { failure := ""; created := "" })
@@ -47,7 +82,7 @@ export default component Example() {
         <FieldError />
       </FieldRoot>
       <FieldRoot name="terms">
-        <div class="flex items-center gap-2">
+        <div class="row">
           <CheckboxRoot required>
             <CheckboxIndicator>
               <Icon name="check" />
@@ -59,7 +94,7 @@ export default component Example() {
       </FieldRoot>
       <CreateAccountButton />
     </Form>
-    <p class="text-sm text-destructive" role="alert" hidden={failure == ""}>{failure}</p>
-    <p class="text-sm text-primary" role="status" hidden={created == ""}>Account created for {created}.</p>
+    <p class="problem" role="alert" hidden={failure == ""}>{failure}</p>
+    <p class="room" role="status" hidden={created == ""}>Account created for {created}.</p>
   </div>
 }

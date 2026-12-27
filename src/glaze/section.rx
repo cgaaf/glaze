@@ -2,7 +2,7 @@ import { createId } from "../bisque/internal/props.js"
 import { DivProps, HeadingProps, SpanProps } from "../bisque/internal/types.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-section-root {
       display: grid;
       gap: calc(var(--spacing) * 3);

@@ -1,13 +1,13 @@
 import { SpanProps } from "../bisque/internal/types.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-skeleton {
       display: block;
       min-height: 1em;
       border-radius: var(--radius-control);
       background-color: var(--muted);
-      animation: breathe var(--skeleton-duration, calc(1.6s * var(--motion))) ease-in-out infinite alternate;
+      animation: breathe var(--skeleton-speed, 1.6s) ease-in-out infinite alternate;
       @media (prefers-reduced-motion: reduce) {
         animation: none;
       }

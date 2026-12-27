@@ -2,7 +2,25 @@ import { Icon } from "../../src/glaze/icon.rx"
 import { NavigationMenuRoot, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuIcon, NavigationMenuContent, NavigationMenuLink, NavigationMenuArrow } from "../../src/glaze/navigation-menu.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .list {
+      display: grid;
+      gap: var(--spacing);
+      @media (width >= 40rem) {
+        width: 32rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .items {
+      display: grid;
+      gap: var(--spacing);
+    }
+  </style>
+  <div class="stack">
     <NavigationMenuRoot aria-label="Main">
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
@@ -14,7 +32,7 @@ export default component Example() {
           </NavigationMenuTrigger>
           <NavigationMenuContent sideOffset={10}>
             <NavigationMenuArrow />
-            <ul class="grid gap-1 sm:w-lg sm:grid-cols-2">
+            <ul class="list">
               <li>
                 <NavigationMenuLink href="#getting-started">
                   <span>Getting started</span>
@@ -51,7 +69,7 @@ export default component Example() {
           </NavigationMenuTrigger>
           <NavigationMenuContent sideOffset={10}>
             <NavigationMenuArrow />
-            <ul class="grid gap-1">
+            <ul class="items">
               <li><NavigationMenuLink href="#spring">Spring sowing</NavigationMenuLink></li>
               <li><NavigationMenuLink href="#summer">Summer care</NavigationMenuLink></li>
               <li><NavigationMenuLink href="#autumn">Autumn harvest</NavigationMenuLink></li>

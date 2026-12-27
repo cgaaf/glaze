@@ -2,7 +2,13 @@ import { Icon } from "../../src/glaze/icon.rx"
 import { ContextMenuButton, ContextMenuRoot, ContextMenuTrigger, ContextMenuPopup, ContextMenuItem, ContextMenuSeparator, ContextMenuSubmenuRoot, ContextMenuSubmenuTrigger } from "../../src/glaze/context-menu.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     <ContextMenuRoot>
       <ContextMenuTrigger>
         <span>Right-click or press Shift+F10</span>

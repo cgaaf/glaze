@@ -1,7 +1,13 @@
 import { ComboboxRoot, ComboboxInput, ComboboxPopup, ComboboxEmpty, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxGroupLabel, ComboboxSeparator } from "../../../src/glaze/combobox.rx"
 
 export default component ComboboxGrouped() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <ComboboxRoot>
       <ComboboxInput aria-label="Produce" placeholder="Search produce" />
       <ComboboxPopup sideOffset={6}>

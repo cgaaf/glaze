@@ -2,18 +2,37 @@ import { PreviewCardRoot, PreviewCardTrigger, PreviewCardPopup, PreviewCardArrow
 
 // The root renders nothing, so it wraps the paragraph: the card is a block and can't sit inside a <p>.
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+    .panel {
+      height: calc(var(--spacing) * 12);
+      margin-bottom: calc(var(--spacing) * 3);
+      border-radius: var(--radius-control);
+      background-color: var(--muted);
+    }
+    .title {
+      margin-bottom: var(--spacing);
+      font-weight: var(--weight-semibold);
+    }
+  </style>
+  <div class="stack">
     <PreviewCardRoot>
-      <p class="text-sm text-muted-foreground">
+      <p class="note">
         The beds along the south wall use{" "}
         <PreviewCardTrigger href="#companion-planting">companion planting</PreviewCardTrigger>
         {" "}to keep pests down without sprays.
       </p>
       <PreviewCardPopup sideOffset={10}>
         <PreviewCardArrow />
-        <div class="mb-3 h-12 rounded-control bg-muted" />
-        <p class="mb-1 text-sm font-semibold">Companion planting</p>
-        <p class="text-sm text-muted-foreground">
+        <div class="panel" />
+        <p class="title">Companion planting</p>
+        <p class="note">
           Growing plants side by side so that each helps the other: marigolds among tomatoes, beans climbing maize,
           chives under roses.
         </p>

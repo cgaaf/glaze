@@ -1,5 +1,6 @@
 // Check the components' CSS for what fails without a word (CLAUDE.md, "Styling"):
 //   - a selector the ReactiveScript compiler took for unused and commented out;
+//   - a class of the map that no element uses;
 //   - a variable that nothing declares: not the theme, not the component, not Bisque;
 //   - a color or a duration written out, which no theme could change.
 import { globSync, readFileSync } from "node:fs";
@@ -20,6 +21,7 @@ for (const file of [
   for (const [name] of readFileSync(file, "utf8").matchAll(/--[a-z][\w-]*/g)) declared.add(name);
 
 const files = globSync("src/glaze/**/*.rx", { exclude: ["**/*.d.rx"] });
+const all = files.map((file) => readFileSync(file, "utf8")).join();
 for (const file of files) {
   const text = readFileSync(file, "utf8");
   // Comments keep their length, so an index into the CSS is an index into the file.
@@ -41,7 +43,7 @@ for (const file of files) {
         `${match[0]} should come from a theme variable`,
       );
     for (const match of style[0].matchAll(
-      /(?:transition|animation)[\w-]*:[^;]*?[\s:](\d*\.?\d+m?s)\b[^;]*;/g,
+      /(?:transition|animation)[\w-]*:[^;]*?(?<!, )(?<![\d.])(\d*\.?\d+m?s)\b[^;]*;/g,
     ))
       if (parseFloat(match[1]) > 0)
         report(
@@ -56,8 +58,12 @@ for (const file of files) {
     for (const d of diagnostics) problems.push(`${d.file}:${d.line} ${d.code} ${d.message}`);
     continue;
   }
-  const css =
-    Object.entries(modules).find(([path]) => resolve(path) === resolve(file))[1].css ?? "";
+  const { code, css = "" } = Object.entries(modules).find(
+    ([path]) => resolve(path) === resolve(file),
+  )[1];
+  for (const [, name] of code.matchAll(/"([\w-]+)": "tsrx-/g))
+    if (!all.includes(`["${name}"]`) && !source.includes(`:global(.${name}`))
+      problems.push(`${file} .${name} is styled here, but no element takes it from the class map`);
   for (const [, selector] of css.matchAll(/\/\* \(unused\) ([\s\S]*?)\*\//g))
     problems.push(`${file} the compiler dropped: ${selector.replace(/\s+/g, " ").slice(0, 100)}`);
 }

@@ -2,7 +2,13 @@ import { Icon } from "../../src/glaze/icon.rx"
 import { PopoverRoot, PopoverTrigger, PopoverPopup, PopoverArrow, PopoverTitle, PopoverDescription } from "../../src/glaze/popover.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     <PopoverRoot>
       <PopoverTrigger aria-label="Notifications">
         <Icon name="bell" />

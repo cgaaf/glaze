@@ -18,7 +18,16 @@ component Segments() {
 
 // The calendar's header and grid, inside the picker's calendar.
 component Month() {
-  <div class="mb-2 flex items-center justify-between gap-2">
+  <style>
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+  </style>
+  <div class="bar">
     <CalendarPreviousMonth />
     <CalendarMonthLabel />
     <CalendarNextMonth />
@@ -32,7 +41,19 @@ component Month() {
 export default component DatePickerForm() {
   source sent := ""
   start = today(undefined, undefined)
-  <div class="grid min-w-0 gap-4">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .room {
+      margin-top: var(--spacing);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <Form onFormSubmit={(values) => { sent := `${values.renewal}` }}>
       <FieldRoot name="renewal">
         <FieldLabel>Renewal date</FieldLabel>
@@ -48,10 +69,10 @@ export default component DatePickerForm() {
         <FieldDescription>Within the next year.</FieldDescription>
         <FieldError />
       </FieldRoot>
-      <div class="mt-1">
+      <div class="room">
         <Button type="submit">Save</Button>
       </div>
     </Form>
-    <output class="text-sm text-muted-foreground">{sent == "" ? "" : `Submitted ${sent}`}</output>
+    <output class="note">{sent == "" ? "" : `Submitted ${sent}`}</output>
   </div>
 }

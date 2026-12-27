@@ -1,8 +1,17 @@
 import { Input } from "../../../src/glaze/input.rx"
 
 export default component DateFieldNative() {
-  <div class="grid min-w-0 gap-2">
-    <label class="text-sm font-medium" for="date-field-native">Event date</label>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+  </style>
+  <div class="stack">
+    <label class="label" for="date-field-native">Event date</label>
     <Input id="date-field-native" type="date" value="2026-11-17" />
   </div>
 }

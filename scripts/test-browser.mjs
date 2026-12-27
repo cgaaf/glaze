@@ -131,7 +131,7 @@ try {
   for (const [id, meta] of Object.entries(families)) {
     await visit("?component=" + id);
     assert.equal(await page.locator("h1").textContent(), meta.name, id);
-    assert.ok(await page.locator("#demo [data-glaze]").count(), id);
+    assert.ok(await page.locator("#demo [class*=glaze-]").count(), id);
     assert.ok(await page.locator(".api details").count(), id);
     const outline = page.getByRole("navigation", { name: "Component sections" });
     const sections = ["preview", ...examples[id].map(({ id }) => id), "api-reference"];
@@ -141,7 +141,7 @@ try {
       id,
     );
     for (const demo of await page.locator(".doc-example").all()) {
-      assert.ok(await demo.locator(".demo [data-glaze]").count(), id);
+      assert.ok(await demo.locator(".demo [class*=glaze-]").count(), id);
       const source = await demo.locator(".source code").first().textContent();
       assert.ok(source.startsWith("import ") && source.includes("./ui/glaze/"), id);
     }
@@ -151,7 +151,7 @@ try {
   for (const orb of ["#demo", "#demo-tones [data-tone=spectrum]"]) {
     await page.waitForFunction((selector) => {
       const canvas = document.querySelector(
-        selector + '[data-glaze="thinking-orb"], ' + selector + " canvas",
+        selector + '.glaze-thinking-orb, ' + selector + " canvas",
       );
       if (!canvas?.width) return false;
       const { data } = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
@@ -162,7 +162,7 @@ try {
   await page.waitForFunction(
     () =>
       +document
-        .querySelector("#demo [data-glaze=voice-ring]")
+        .querySelector("#demo .glaze-voice-ring")
         .style.getPropertyValue("--voice-level") > 0,
   );
   // Chromium can stand in a fake microphone (see the launch flags), so the helper is run for real there.
@@ -173,7 +173,7 @@ try {
     await page.waitForFunction(
       () =>
         +document
-          .querySelector("#demo-microphone [data-glaze=voice-ring]")
+          .querySelector("#demo-microphone .glaze-voice-ring")
           .style.getPropertyValue("--voice-level") > 0,
     );
     await microphone.getByRole("button", { name: "Stop listening" }).click();
@@ -237,8 +237,8 @@ try {
   );
   await visit("?component=context-menu");
   const demo = page.locator("#demo");
-  const area = demo.locator('[data-glaze="context-menu-trigger"]');
-  const rootMenu = page.locator('[data-glaze="context-menu-popup"]').first();
+  const area = demo.locator('.glaze-context-menu-trigger');
+  const rootMenu = page.locator('.glaze-context-menu-popup').first();
   await area.focus();
   await page.keyboard.press("Shift+F10");
   await demo.getByRole("menuitem", { name: "Add comment" }).waitFor();
@@ -253,7 +253,7 @@ try {
     .click({ button: "right" });
   const submenu = demo.getByRole("menuitem", { name: "Arrange" });
   await page.waitForFunction(() =>
-    document.querySelector('[data-glaze="context-menu-popup"]')?.matches(":popover-open"),
+    document.querySelector('.glaze-context-menu-popup')?.matches(":popover-open"),
   );
   await submenu.focus();
   await page.keyboard.press("ArrowRight");
@@ -266,7 +266,7 @@ try {
   await page.keyboard.press("Escape");
   await demo.getByRole("dialog").waitFor({ state: "hidden" });
   await page.waitForFunction(
-    () => document.activeElement?.getAttribute("data-glaze") === "dialog-trigger",
+    () => document.activeElement?.classList.contains("glaze-dialog-trigger"),
     undefined,
     { timeout: 3000 },
   );
@@ -275,12 +275,12 @@ try {
   const look = await page.evaluate(() => {
     const style = (selector) => getComputedStyle(document.querySelector(selector));
     const [cancel, save] = document.querySelectorAll(
-      '[data-glaze="dialog-footer"] [data-glaze="dialog-close"]',
+      '.glaze-dialog-footer .glaze-dialog-close',
     );
     return {
       cancel: getComputedStyle(cancel).backgroundColor,
       save: getComputedStyle(save).backgroundColor,
-      popup: style('[data-glaze="dialog-popup"]').scrollbarWidth,
+      popup: style('.glaze-dialog-popup').scrollbarWidth,
     };
   });
   assert.notEqual(look.save, look.cancel);
@@ -296,7 +296,7 @@ try {
   assert.equal(
     await page.evaluate(
       () =>
-        getComputedStyle(document.querySelector('[data-glaze="scroll-area-viewport"]'))
+        getComputedStyle(document.querySelector('.glaze-scroll-area-viewport'))
           .scrollbarWidth,
     ),
     "none",
@@ -338,11 +338,11 @@ try {
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await page.waitForFunction(() =>
-    document.querySelector('[data-glaze="sortable-item"]')?.textContent?.includes("Book the venue"),
+    document.querySelector('.glaze-sortable-item')?.textContent?.includes("Book the venue"),
   );
   await demo.getByRole("button", { name: "Move Water the plants up", exact: true }).click();
   assert.match(
-    await page.locator('[data-glaze="sortable-item"]').first().innerText(),
+    await page.locator('.glaze-sortable-item').first().innerText(),
     /Water the plants/,
   );
   await visit("?component=tree");
@@ -358,7 +358,7 @@ try {
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press("ArrowLeft");
   await treeItem("Minestrone.md").waitFor({ state: "detached" });
-  await treeItem("Photos").locator('[data-glaze="tree-item-toggle"]').click();
+  await treeItem("Photos").locator('.glaze-tree-item-toggle').click();
   await treeItem("Kitchen.jpg").waitFor();
   assert.equal(await treeItem("Photos").getAttribute("aria-selected"), "false");
   const indents = [];
@@ -411,7 +411,7 @@ try {
   );
   await visit("?component=combobox");
   const fruit = demo.getByRole("combobox", { name: "Fruit" });
-  const fruitMenu = page.locator('#demo [data-glaze="combobox-popup"]');
+  const fruitMenu = page.locator('#demo .glaze-combobox-popup');
   const trigger = demo.getByRole("button", { name: "Show fruits" });
   await trigger.scrollIntoViewIfNeeded();
   const inputBox = await fruit.boundingBox();
@@ -443,7 +443,7 @@ try {
   assert.ok(Math.abs(inputBox.x - menuBox.x) < 1 && Math.abs(inputBox.width - menuBox.width) < 1);
   assert.equal(await fruitMenu.getByRole("status").evaluate((el) => el.offsetHeight), 0);
   await fruit.fill("apri");
-  assert.equal(await page.locator('#demo [data-glaze="combobox-clear"]').count(), 0);
+  assert.equal(await page.locator('#demo .glaze-combobox-clear').count(), 0);
   assert.deepEqual(await fruit.boundingBox(), inputBox);
   assert.deepEqual(await trigger.boundingBox(), triggerBox);
   await fruit.press("ArrowDown");
@@ -467,9 +467,9 @@ try {
   await fruit.press("Escape");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await visit("?component=select");
-  await page.locator('#demo [data-glaze="select-trigger"]').click();
+  await page.locator('#demo .glaze-select-trigger').click();
   await demo.getByRole("option", { name: "Dark", exact: true }).click();
-  assert.match(await page.locator('#demo [data-glaze="select-trigger"]').innerText(), /Dark/);
+  assert.match(await page.locator('#demo .glaze-select-trigger').innerText(), /Dark/);
   await visit("?component=form");
   await demo.getByRole("textbox", { name: "Email" }).fill("test@example.org");
   await demo.getByRole("textbox", { name: "Username" }).fill("test-studio");

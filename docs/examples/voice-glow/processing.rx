@@ -14,9 +14,19 @@ export default component VoiceTurn() {
   source stage: "idle" | "listening" | "processing" | "speaking" := "processing"
   level = createDemoVoice(stage == "listening" || stage == "speaking")
   current = stages.find((entry) => entry.value == stage) ?? stages[0]
-  <div class="grid gap-4">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .room {
+      min-height: calc(var(--spacing) * 24);
+      padding: calc(var(--spacing) * 4);
+    }
+  </style>
+  <div class="stack">
     <VoiceGlow state={stage} level={level}>
-      <p class="min-h-24 p-4 text-sm" role="status">{current.text}</p>
+      <p class="room" role="status">{current.text}</p>
     </VoiceGlow>
     <SegmentedControlRoot aria-label="Stage" value={stage} onValueChange={(next) => {
       let found = stages.find((entry) => entry.value == next)

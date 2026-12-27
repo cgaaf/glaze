@@ -25,6 +25,13 @@
           "description": "The height and padding of the button. Give icon-only buttons an accessible name."
         },
         {
+          "name": "pending",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Waiting for what the button started. A spinner stands in place of the content, at the same size. The button keeps its name and the focus, ignores presses and has `aria-busy`. `pending={pending? value}` lasts exactly as long as the request."
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "default": "false",

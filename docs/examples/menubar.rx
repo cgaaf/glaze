@@ -2,18 +2,36 @@ import { Icon } from "../../src/glaze/icon.rx"
 import { MenubarRoot } from "../../src/glaze/menubar.rx"
 import { MenuRoot, MenuTrigger, MenuPopup, MenuItem, MenuCheckboxItem, MenuSeparator, MenuSubmenuRoot, MenuSubmenuTrigger } from "../../src/glaze/menu.rx"
 
+styles = <style>
+  .icon {
+    margin-inline-start: auto;
+  }
+</style>
+
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .meta {
+      margin-inline-start: auto;
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
+  </style>
+  <div class="stack">
     <MenubarRoot aria-label="Editor">
       <MenuRoot>
         <MenuTrigger>File</MenuTrigger>
         <MenuPopup sideOffset={6}>
-          <MenuItem>New file<span class="ms-auto text-xs text-muted-foreground">Ctrl N</span></MenuItem>
-          <MenuItem>Open…<span class="ms-auto text-xs text-muted-foreground">Ctrl O</span></MenuItem>
+          <MenuItem>New file<span class="meta">Ctrl N</span></MenuItem>
+          <MenuItem>Open…<span class="meta">Ctrl O</span></MenuItem>
           <MenuSubmenuRoot>
             <MenuSubmenuTrigger>
               Open recent
-              <Icon name="chevron-right" class="ms-auto" />
+              <Icon name="chevron-right" class={styles["icon"]} />
             </MenuSubmenuTrigger>
             <MenuPopup alignOffset={-5}>
               <MenuItem>field-notes.md</MenuItem>
@@ -22,19 +40,19 @@ export default component Example() {
             </MenuPopup>
           </MenuSubmenuRoot>
           <MenuSeparator />
-          <MenuItem>Save<span class="ms-auto text-xs text-muted-foreground">Ctrl S</span></MenuItem>
+          <MenuItem>Save<span class="meta">Ctrl S</span></MenuItem>
           <MenuItem>Save as…</MenuItem>
         </MenuPopup>
       </MenuRoot>
       <MenuRoot>
         <MenuTrigger>Edit</MenuTrigger>
         <MenuPopup sideOffset={6}>
-          <MenuItem>Undo<span class="ms-auto text-xs text-muted-foreground">Ctrl Z</span></MenuItem>
-          <MenuItem disabled>Redo<span class="ms-auto text-xs text-muted-foreground">Ctrl Y</span></MenuItem>
+          <MenuItem>Undo<span class="meta">Ctrl Z</span></MenuItem>
+          <MenuItem disabled>Redo<span class="meta">Ctrl Y</span></MenuItem>
           <MenuSeparator />
-          <MenuItem>Cut<span class="ms-auto text-xs text-muted-foreground">Ctrl X</span></MenuItem>
-          <MenuItem>Copy<span class="ms-auto text-xs text-muted-foreground">Ctrl C</span></MenuItem>
-          <MenuItem>Paste<span class="ms-auto text-xs text-muted-foreground">Ctrl V</span></MenuItem>
+          <MenuItem>Cut<span class="meta">Ctrl X</span></MenuItem>
+          <MenuItem>Copy<span class="meta">Ctrl C</span></MenuItem>
+          <MenuItem>Paste<span class="meta">Ctrl V</span></MenuItem>
         </MenuPopup>
       </MenuRoot>
       <MenuRoot>

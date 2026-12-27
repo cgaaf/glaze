@@ -3,12 +3,21 @@ import { SegmentedControlRoot, SegmentedControlItem } from "../../../src/glaze/s
 export default component SegmentedControlControlled() {
   source size := "m"
   sizes = [{ value: "s", label: "Small" }, { value: "m", label: "Medium" }, { value: "l", label: "Large" }]
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <SegmentedControlRoot aria-label="Text size" value={size} onValueChange={(next) => { size := next }}>
       {for entry in sizes {
         <SegmentedControlItem value={entry.value}>{entry.label}</SegmentedControlItem>
       }}
     </SegmentedControlRoot>
-    <output class="text-sm text-muted-foreground">{size}</output>
+    <output class="note">{size}</output>
   </div>
 }

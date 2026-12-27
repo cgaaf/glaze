@@ -1,6 +1,45 @@
 import { DivProps } from "../bisque/internal/types.rx"
 
+styles = <style>
+  @layer glaze {
+    /* The input owns the border, focus ring and popup anchor. Both trailing actions share its grid cell, so adding the
+       clear button never changes the anchor. */
+    .glaze-input-group {
+      --action-size: calc(var(--spacing) * 7);
+      --action-inset: var(--spacing);
+      display: grid;
+      grid-template: "control" auto / minmax(0, 1fr);
+      align-items: center;
+      inline-size: var(--input-group-width, 17rem);
+      max-inline-size: 100%;
+      > :global(input) {
+        grid-area: control;
+        width: 100%;
+      }
+      &:global(:has(> button:not([hidden]))) > :global(input) {
+        padding-inline-end: calc(var(--action-inset) + var(--action-size) + var(--spacing));
+      }
+      &:global(:has(> button:not([hidden]) ~ button:not([hidden]))) > :global(input) {
+        padding-inline-end: calc(var(--action-inset) + 2 * var(--action-size) + var(--spacing));
+      }
+      > :global(button) {
+        grid-area: control;
+        position: relative;
+        justify-self: end;
+        inline-size: var(--action-size);
+        block-size: var(--action-size);
+        margin-inline-end: var(--action-inset);
+        font-size: var(--text-sm);
+        line-height: var(--leading-sm);
+      }
+      > :global(button:has(~ button:not([hidden]))) {
+        margin-inline-end: calc(var(--action-inset) + var(--action-size));
+      }
+    }
+  }
+</style>
+
 // Keep the input full width: Bisque anchors the popup to its border box.
 export component InputGroup({ children, ...rest }: DivProps) {
-  <div {...rest} data-glaze="input-group">{children}</div>
+  <div {...rest} class={[styles["glaze-input-group"], rest.class]}>{children}</div>
 }

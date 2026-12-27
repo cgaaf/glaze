@@ -12,7 +12,7 @@ Vanilla CSS only: no Tailwind, no other CSS tool. `src/glaze/button.rx` is the c
 
   ```rx
   styles = <style>
-    @layer glaze.parts {
+    @layer glaze {
       .glaze-badge {
         padding-inline: var(--item-padding);
         border-radius: var(--radius-full);
@@ -31,7 +31,7 @@ Vanilla CSS only: no Tailwind, no other CSS tool. `src/glaze/button.rx` is the c
   component selects it by. A part with no styles of its own still gets it, as a plain string. There is no
   `data-glaze` attribute.
 - **Pass the caller's class on**, as above. Styles outside a layer beat every layer, so an app's class always wins.
-- **Layers**: `glaze.base` for a recipe several parts share, `glaze.parts` for one part's own rules. A part that
+- **Layers**: `glaze.base` for a recipe several parts share, `glaze` for one part's own rules. A part that
   uses a recipe lists both classes: `[buttonStyles["glaze-button"], styles["glaze-select-trigger"], rest.class]`.
   Shared recipes are exported by the module that owns them (`buttonStyles` in `button.rx`) or live in
   `src/glaze/internal/*.rx`. Never repeat a recipe's declarations.

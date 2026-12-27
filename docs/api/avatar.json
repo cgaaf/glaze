@@ -5,7 +5,15 @@
       "name": "AvatarRoot",
       "element": "span",
       "description": "Holds the picture's loading status and shares it with the image and fallback inside it. Size and shape the avatar on this element. Avatars in a list that comes from a server can be removed by a new answer at any time.",
-      "props": [],
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\"",
+          "default": "\"default\"",
+          "required": false,
+          "description": "`sm` stands in a row of text or a table, `lg` heads a page. `--avatar-size` sets any other size."
+        }
+      ],
       "dataAttributes": [],
       "cssVariables": []
     },
@@ -75,6 +83,14 @@
           "description": "How long to wait before showing the fallback, in ms, so a picture that loads quickly doesn't flash it first."
         }
       ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "AvatarGroup",
+      "element": "span",
+      "description": "Several avatars, overlapping. A last AvatarRoot can say how many more there are.",
+      "props": [],
       "dataAttributes": [],
       "cssVariables": []
     }

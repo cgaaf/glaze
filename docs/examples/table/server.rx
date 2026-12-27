@@ -4,6 +4,18 @@ import { PaginationPrevious, PaginationNext } from "../../../src/glaze/paginatio
 import { Icon } from "../../../src/glaze/icon.rx"
 import { loadOrders } from "../../lib/orders-server.js"
 
+styles = <style>
+  .end {
+    text-align: end;
+  }
+  .results {
+    transition: opacity var(--duration-base);
+    &[aria-busy="true"] {
+      opacity: 0.6;
+    }
+  }
+</style>
+
 type Sort = { id: string; desc: boolean }
 type Paging = { pageIndex: number; pageSize: number }
 
@@ -39,12 +51,34 @@ export default component TableServer() {
   waiting = pending? page
   current = table.store.state.pagination.pageIndex + 1
 
-  <div class="grid w-full max-w-lg gap-3">
-    <TableRoot aria-label="Orders from the server" aria-busy={waiting ? "true" : "false"} class={waiting ? "opacity-60 transition-opacity" : "transition-opacity"}>
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 32rem;
+    }
+    .empty {
+      height: calc(var(--spacing) * 24);
+      color: var(--muted-foreground);
+      text-align: center;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      margin-inline-end: auto;
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <TableRoot aria-label="Orders from the server" aria-busy={waiting ? "true" : "false"} class={styles["results"]}>
       <thead>
         <tr>
           {for header in table.getFlatHeaders() {
-            <TableColumnHeader header={header} class={header.column.id == "total" ? "text-end" : ""}>
+            <TableColumnHeader header={header} class={header.column.id == "total" ? styles["end"] : ""}>
               <TableSortTrigger column={header.column}>{header.column.columnDef.header}</TableSortTrigger>
             </TableColumnHeader>
           }}
@@ -55,19 +89,19 @@ export default component TableServer() {
           row = table.getRow(id)
           <TableRow row={row}>
             {for cell in row.getVisibleCells() {
-              <TableCell cell={cell} class={cell.column.id == "total" ? "text-end" : ""}>
+              <TableCell cell={cell} class={cell.column.id == "total" ? styles["end"] : ""}>
                 {cell.column.id == "total" ? `$${cell.getValue().toFixed(2)}` : cell.getValue()}
               </TableCell>
             }}
           </TableRow>
         }}
         {if ids.length == 0 {
-          <tr><td class="h-24 text-center text-muted-foreground" colspan="3">Loading orders…</td></tr>
+          <tr><td class="empty" colspan="3">Loading orders…</td></tr>
         }}
       </tbody>
     </TableRoot>
-    <div class="flex items-center gap-3 text-sm">
-      <output class="me-auto text-muted-foreground">{`Page ${current} of ${table.getPageCount()}`}</output>
+    <div class="row">
+      <output class="note">{`Page ${current} of ${table.getPageCount()}`}</output>
       <TablePagination table={table} aria-label="Pages of server orders">
         <PaginationPrevious aria-label="Previous page"><Icon name="chevron-left" /></PaginationPrevious>
         <PaginationNext aria-label="Next page"><Icon name="chevron-right" /></PaginationNext>

@@ -4,8 +4,30 @@ import { CheckboxRoot, CheckboxIndicator } from "../../../src/glaze/checkbox.rx"
 
 export default component CheckboxControlled() {
   source subscribed := false
-  <div class="grid min-w-0 gap-4">
-    <label class="flex flex-wrap items-center gap-2 text-sm">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .option {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <label class="option">
       <CheckboxRoot checked={subscribed} onCheckedChange={(next) => { subscribed := next }}>
         <CheckboxIndicator>
           <Icon name="check" />
@@ -13,9 +35,9 @@ export default component CheckboxControlled() {
       </CheckboxRoot>
       Weekly digest
     </label>
-    <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="bar">
       <Button variant="outline" size="sm" type="button" onClick={() => { subscribed := !subscribed }}>Toggle from here</Button>
-      <output class="text-sm text-muted-foreground">{subscribed ? "subscribed" : "not subscribed"}</output>
+      <output class="note">{subscribed ? "subscribed" : "not subscribed"}</output>
     </div>
   </div>
 }

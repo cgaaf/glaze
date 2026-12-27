@@ -5,23 +5,44 @@ import {
   PaginationPrevious as BasePaginationPrevious,
   PaginationNext as BasePaginationNext,
 } from "../bisque/pagination/pagination.rx"
+import { barStyles } from "./internal/bar.rx"
+import { buttonStyles } from "./button.rx"
+
+export paginationStyles = <style>
+  @layer glaze {
+    .glaze-pagination-item {
+      &[aria-current] {
+        border-color: transparent;
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        &:global(:hover:not(:disabled, [data-disabled])) {
+          background-color: var(--primary-hover);
+        }
+      }
+    }
+    .glaze-pagination-ellipsis {
+      padding-inline: calc(var(--spacing) * 2);
+      color: var(--muted-foreground);
+    }
+  }
+</style>
 
 export component PaginationRoot(props: Parameters<typeof BasePaginationRoot>[0]) {
-  <BasePaginationRoot {...props} data-glaze="pagination-root">{props.children}</BasePaginationRoot>
+  <BasePaginationRoot {...props} class={[barStyles["glaze-bar"], "glaze-pagination-root", props.class]}>{props.children}</BasePaginationRoot>
 }
 
 export component PaginationItem(props: Parameters<typeof BasePaginationItem>[0]) {
-  <BasePaginationItem {...props} data-glaze="pagination-item">{props.children}</BasePaginationItem>
+  <BasePaginationItem {...props} class={[buttonStyles["glaze-button"], paginationStyles["glaze-pagination-item"], props.class]}>{props.children}</BasePaginationItem>
 }
 
 export component PaginationEllipsis(props: Parameters<typeof BasePaginationEllipsis>[0]) {
-  <BasePaginationEllipsis {...props} data-glaze="pagination-ellipsis">{props.children}</BasePaginationEllipsis>
+  <BasePaginationEllipsis {...props} class={[paginationStyles["glaze-pagination-ellipsis"], props.class]}>{props.children}</BasePaginationEllipsis>
 }
 
 export component PaginationPrevious(props: Parameters<typeof BasePaginationPrevious>[0]) {
-  <BasePaginationPrevious {...props} data-glaze="pagination-previous">{props.children}</BasePaginationPrevious>
+  <BasePaginationPrevious {...props} class={[buttonStyles["glaze-button"], "glaze-pagination-previous", props.class]}>{props.children}</BasePaginationPrevious>
 }
 
 export component PaginationNext(props: Parameters<typeof BasePaginationNext>[0]) {
-  <BasePaginationNext {...props} data-glaze="pagination-next">{props.children}</BasePaginationNext>
+  <BasePaginationNext {...props} class={[buttonStyles["glaze-button"], "glaze-pagination-next", props.class]}>{props.children}</BasePaginationNext>
 }

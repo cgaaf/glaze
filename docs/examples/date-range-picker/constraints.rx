@@ -16,7 +16,16 @@ component Segments() {
 
 // The calendar's header and grid, inside the picker's calendar.
 component Month() {
-  <div class="mb-2 flex items-center justify-between gap-2">
+  <style>
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+  </style>
+  <div class="bar">
     <CalendarPreviousMonth />
     <CalendarMonthLabel />
     <CalendarNextMonth />
@@ -33,8 +42,17 @@ fn booked(date: PlainDate): boolean => date.day == 10 || date.day == 20
 export default component DateRangePickerConstraints() {
   // From today, for the next six months.
   start = today(undefined, undefined)
-  <div class="grid min-w-0 gap-2">
-    <span class="text-sm font-medium" id="date-range-picker-constraints-label">Booking</span>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+  </style>
+  <div class="stack">
+    <span class="label" id="date-range-picker-constraints-label">Booking</span>
     <DateRangePickerRoot min={start} max={start.add({ months: 6 })} isDateUnavailable={booked}>
       <DateRangePickerGroup aria-labelledby="date-range-picker-constraints-label">
         <DateRangePickerStart><DateFieldInput><Segments /></DateFieldInput></DateRangePickerStart>

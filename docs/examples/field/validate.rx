@@ -2,7 +2,13 @@ import { FieldRoot, FieldLabel, FieldDescription, FieldError } from "../../../sr
 import { Input } from "../../../src/glaze/input.rx"
 
 export default component FieldValidate() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <FieldRoot name="username" validationMode="onChange" validate={(value) => value == "admin" || value == "root" ? "That name is taken" : null}>
       <FieldLabel>Username</FieldLabel>
       <Input required minlength={3} />

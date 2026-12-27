@@ -5,16 +5,36 @@ export default component AlertDialogControlled() {
   source files: string[] := ["quarterly-report.pdf", "site-photos.zip", "notes.txt"]
   source pending := ""
   source open := false
-  <div class="grid min-w-0 gap-4">
-    <ul class="grid gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .list {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .entry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(var(--spacing) * 4);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <ul class="list">
       {for file in files {
-        <li class="flex flex-wrap items-center justify-between gap-4">
-          <span class="text-sm">{file}</span>
+        <li class="entry">
+          <span>{file}</span>
           <Button variant="outline" size="sm" type="button" onClick={() => { pending := file; open := true }}>Delete</Button>
         </li>
       }}
     </ul>
-    {if files.length == 0 { <p class="text-sm text-muted-foreground">No files left.</p> }}
+    {if files.length == 0 { <p class="note">No files left.</p> }}
     <AlertDialogRoot open={open} onOpenChange={(next) => { open := next }}>
       <AlertDialogPopup>
         <AlertDialogTitle>Delete {pending}?</AlertDialogTitle>

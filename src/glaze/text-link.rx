@@ -1,7 +1,7 @@
 import { AnchorProps } from "../bisque/internal/types.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-text-link {
       border-radius: var(--radius-mark);
       color: var(--primary);

@@ -3,7 +3,7 @@ import { inputStyles } from "./input.rx"
 import { Icon } from "./icon.rx"
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     .glaze-native-select {
       position: relative;
       /* As wide as this on its own. As the control of a field, it fills the field like an Input. */
