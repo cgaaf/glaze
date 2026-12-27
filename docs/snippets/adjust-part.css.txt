@@ -1,0 +1,12 @@
+/* Every dialog in the app. */
+:root {
+  --dialog-width: 32rem;
+}
+.glaze-dialog-popup {
+  border: 0;
+}
+
+/* The buttons of one toolbar. */
+.compact {
+  --control-height: 2rem;
+}

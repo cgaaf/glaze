@@ -1,0 +1,7 @@
+:root {
+  --radius: 0; /* corners */
+  --spacing: 0.22rem; /* density */
+  --motion: 0.7; /* speed */
+  --translucency: 0.3; /* glass */
+  --font: "Inter", sans-serif;
+}

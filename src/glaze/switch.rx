@@ -9,7 +9,7 @@ styles = <style>
   @layer glaze {
     .glaze-switch-root {
       width: var(--switch-width, 2.25rem);
-      height: var(--switch-height, 1.25rem);
+      --check-size: var(--switch-height, 1.25rem);
       border-color: transparent;
       border-radius: var(--radius-full);
       transition: background-color var(--duration-base);

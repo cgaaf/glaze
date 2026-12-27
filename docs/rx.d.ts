@@ -12,3 +12,9 @@ declare module "*?highlighted" {
   /** The docs/lib modules the file imports: `wait` for `./wait.js`. */
   export const helpers: string[];
 }
+
+declare module "*?measures" {
+  /** The variables a component reads with a fallback, and the fallback of each (vite.config.ts). */
+  const measures: [name: string, fallback: string][];
+  export default measures;
+}

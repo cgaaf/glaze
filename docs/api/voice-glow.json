@@ -32,7 +32,7 @@
           "type": "string",
           "default": null,
           "required": false,
-          "description": "Classes for the element. A Tailwind size such as `size-24` or a text color such as `text-primary` overrides the defaults."
+          "description": "Classes for the element. What it sets, such as a size or a `color`, overrides the defaults."
         }
       ],
       "dataAttributes": [

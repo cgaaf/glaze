@@ -70,8 +70,9 @@ export type AvatarRootProps = {
   size?: "default" | "sm" | "lg"
 } & Parameters<typeof BaseAvatarRoot>[0]
 
-export component AvatarRoot({ size = "default", children, ...rest }: AvatarRootProps) {
-  <BaseAvatarRoot {...rest} data-size={size} class={[styles["glaze-avatar-root"], rest.class]}>{children}</BaseAvatarRoot>
+export component AvatarRoot(props: AvatarRootProps) {
+  { size = "default", ...rest } = props
+  <BaseAvatarRoot {...rest} data-size={size} class={[styles["glaze-avatar-root"], rest.class]}>{props.children}</BaseAvatarRoot>
 }
 
 export component AvatarImage(props: Parameters<typeof BaseAvatarImage>[0]) {

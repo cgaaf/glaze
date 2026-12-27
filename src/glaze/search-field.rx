@@ -7,8 +7,8 @@ styles = <style>
       position: relative;
       /* As wide as this on its own. As the control of a field, it fills the field like an Input. */
       display: inline-block;
-      width: var(--search-field-width, auto);
       min-width: min(var(--search-field-width, 17rem), 100%);
+      width: var(--search-field-width, auto);
       max-width: 100%;
       > :global(input) {
         width: 100%;
