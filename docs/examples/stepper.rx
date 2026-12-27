@@ -1,0 +1,19 @@
+import { StepperRoot, StepperList, StepperItem, StepperTrigger, StepperTitle, StepperPanel, StepperPrevious, StepperNext } from "../../src/glaze/stepper.rx"
+
+export default component Example() {
+  <style>.actions { display: flex; justify-content: end; gap: var(--control-gap); }</style>
+  <StepperRoot aria-label="Checkout" defaultValue="shipping" style="inline-size: 36rem; max-inline-size: 100%">
+    <StepperList>
+      <StepperItem value="address"><StepperTrigger><StepperTitle>Address</StepperTitle></StepperTrigger></StepperItem>
+      <StepperItem value="shipping"><StepperTrigger><StepperTitle>Shipping</StepperTitle></StepperTrigger></StepperItem>
+      <StepperItem value="payment"><StepperTrigger><StepperTitle>Payment</StepperTitle></StepperTrigger></StepperItem>
+    </StepperList>
+    <StepperPanel value="address">Where should it go?</StepperPanel>
+    <StepperPanel value="shipping">Standard takes three days, express one.</StepperPanel>
+    <StepperPanel value="payment">How would you like to pay?</StepperPanel>
+    <div class="actions">
+      <StepperPrevious>Back</StepperPrevious>
+      <StepperNext>Next</StepperNext>
+    </div>
+  </StepperRoot>
+}

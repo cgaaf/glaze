@@ -1,0 +1,25 @@
+import { NativeSelect } from "../../../src/glaze/native-select.rx"
+import { ItemGroup, ItemRoot, ItemContent, ItemTitle, ItemDescription, ItemActions } from "../../../src/glaze/item.rx"
+
+component Member(props: { name: string; startsAs: string }) {
+  source role := peek(props.startsAs)
+  <ItemRoot>
+    <ItemContent>
+      <ItemTitle>{props.name}</ItemTitle>
+      <ItemDescription>{role == "keeper" ? "Can open the studio" : "Can book the kiln"}</ItemDescription>
+    </ItemContent>
+    <ItemActions>
+      <NativeSelect size="sm" aria-label={"Role of " + props.name} value={role} onValueChange={(next) => { role := next }}>
+        <option value="member">Member</option>
+        <option value="keeper">Key holder</option>
+      </NativeSelect>
+    </ItemActions>
+  </ItemRoot>
+}
+
+export default component NativeSelectRows() {
+  <ItemGroup>
+    <Member name="Sam Rivera" startsAs="member" />
+    <Member name="Lee Park" startsAs="keeper" />
+  </ItemGroup>
+}

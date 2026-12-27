@@ -1,0 +1,52 @@
+{
+  "family": "alert",
+  "parts": [
+    {
+      "name": "AlertRoot",
+      "element": "div",
+      "description": "A notice in the page, where what it is about stands: a failure and its retry, a limit, a result. For something that must be answered before going on, use AlertDialog; for a passing confirmation, Toast. A warning or a failure is announced when it appears (`role=\"alert\"`). The other tones are not: pass `role=\"status\"` when one appears in answer to what the person did.",
+      "props": [
+        {
+          "name": "tone",
+          "type": "Tone",
+          "default": "\"default\"",
+          "required": false,
+          "description": "What it means. `warning` and `destructive` also set `role=\"alert\"`, so the notice is announced when it appears."
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "default": null,
+          "required": false,
+          "description": "The symbol before the words, by name. Each tone has its own when this is left out."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "AlertTitle",
+      "element": "div",
+      "description": "What happened, in a few words. It is not a heading: a notice is not a section of the page.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "AlertDescription",
+      "element": "div",
+      "description": "What more there is to know.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "AlertActions",
+      "element": "div",
+      "description": "What can be done about it, under the words, where it never covers them on a phone.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

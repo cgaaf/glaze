@@ -1,0 +1,44 @@
+import { SpanProps } from "../bisque/internal/types.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-skeleton {
+      display: block;
+      min-height: 1em;
+      border-radius: var(--radius-control);
+      background-color: var(--muted);
+      animation: breathe var(--skeleton-speed, 1.6s) ease-in-out infinite alternate;
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+      &[data-shape="text"] {
+        min-height: 0;
+        height: 1lh;
+        background: linear-gradient(var(--muted)) center / 100% 0.7em no-repeat;
+      }
+      &[data-shape="circle"] {
+        flex: none;
+        width: var(--avatar-size, calc(var(--spacing) * 10));
+        aspect-ratio: 1;
+        border-radius: var(--radius-full);
+      }
+    }
+    @keyframes breathe {
+      to {
+        opacity: 0.5;
+      }
+    }
+  }
+</style>
+
+export type SkeletonProps = {
+  // `block` fills the size you give it, `text` is as tall as a line of the text around it, `circle` stands for a portrait.
+  shape?: "block" | "text" | "circle"
+  // Says what is loading to assistive technology. Give it to one skeleton of a group and leave the others silent.
+  label?: string
+} & SpanProps
+
+// Holds the place of content that is loading, so nothing moves when it arrives. Size it with `class` or `style`.
+export component Skeleton({ shape = "block", label, ...rest }: SkeletonProps) {
+  <span {...rest} class={[styles["glaze-skeleton"], rest.class]} data-shape={shape} role={label == undefined ? undefined : "status"} aria-hidden={label == undefined ? "true" : undefined}>{if label != undefined { <span class="glaze-sr-only">{label}</span> }}</span>
+}

@@ -1,0 +1,217 @@
+import {
+  StepperRoot as BaseStepperRoot,
+  StepperList as BaseStepperList,
+  StepperItem as BaseStepperItem,
+  StepperTrigger as BaseStepperTrigger,
+  StepperTitle as BaseStepperTitle,
+  StepperDescription as BaseStepperDescription,
+  StepperPanel as BaseStepperPanel,
+  StepperPrevious as BaseStepperPrevious,
+  StepperNext as BaseStepperNext,
+} from "../bisque/stepper/stepper.rx"
+import { ButtonStyle, buttonStyles } from "./button.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-stepper-root {
+      --stepper-mark: calc(var(--spacing) * 7);
+      display: grid;
+      gap: var(--footer-gap);
+      min-width: 0;
+      container-type: inline-size;
+      /* What it asks for in a box that fits its content: a container can't measure its own. */
+      contain-intrinsic-inline-size: var(--stepper-width, 32rem);
+      /* The steps beside the panel, with what follows it, such as Back and Next, under the panel. */
+      &[data-orientation="vertical"] {
+        grid-template: auto 1fr / minmax(0, auto) minmax(0, 1fr);
+        align-items: start;
+        > :global(*) {
+          grid-column: 2;
+        }
+      }
+    }
+    .glaze-stepper-list {
+      display: flex;
+      gap: calc(var(--spacing) * 2);
+      counter-reset: glaze-step;
+      &[data-orientation="vertical"] {
+        flex-direction: column;
+        :global([data-orientation="vertical"]) > & {
+          grid-area: 1 / 1 / span 2;
+        }
+      }
+    }
+    .glaze-stepper-item {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      gap: calc(var(--spacing) * 2);
+      min-width: 0;
+      counter-increment: glaze-step;
+      &:last-child {
+        flex: none;
+      }
+      /* The line to the next step. */
+      &:global(:not(:last-child))::after {
+        content: "";
+        flex: 1;
+        min-width: calc(var(--spacing) * 4);
+        height: var(--ring-width);
+        border-radius: var(--radius-full);
+        background-color: var(--border);
+        transition: background-color var(--duration-base);
+      }
+      &[data-complete]:global(:not(:last-child))::after {
+        background-color: var(--primary);
+      }
+      @media (forced-colors: active) {
+        &[class]:global(:not(:last-child))::after {
+          background-color: CanvasText;
+        }
+      }
+      &[data-orientation="vertical"] {
+        flex: none;
+        flex-direction: column;
+        align-items: start;
+        &:global(:not(:last-child))::after {
+          flex: none;
+          width: var(--ring-width);
+          min-width: 0;
+          height: var(--stepper-line-height, calc(var(--spacing) * 6));
+          margin-inline-start: calc((var(--stepper-mark) - var(--ring-width)) / 2);
+        }
+      }
+    }
+    .glaze-stepper-trigger {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--stepper-mark) auto;
+      align-items: center;
+      min-width: 0;
+      border-radius: var(--radius-control);
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      text-align: start;
+      cursor: pointer;
+      &[aria-disabled="true"] {
+        cursor: not-allowed;
+      }
+      &[aria-current="step"] {
+        color: var(--foreground);
+      }
+      /* The number. A step that is done shows a check over it. */
+      &::before {
+        content: counter(glaze-step);
+        display: grid;
+        grid-row: 1 / span 2;
+        place-items: center;
+        width: var(--stepper-mark);
+        height: var(--stepper-mark);
+        border: var(--border-width) solid var(--input);
+        border-radius: var(--radius-full);
+        background-color: var(--surface);
+        font-size: var(--text-xs);
+        font-weight: var(--weight-semibold);
+        font-variant-numeric: tabular-nums;
+        transition: background-color var(--duration-base);
+      }
+      :global([data-current]) > &::before,
+      :global([data-complete]) > &::before {
+        border-color: var(--primary);
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          border-color: Highlight;
+          background-color: Highlight;
+          color: HighlightText;
+        }
+      }
+      :global([data-complete]) > &::before {
+        content: "" / "";
+      }
+      :global([data-complete]) > &::after {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        width: var(--stepper-mark);
+        height: var(--stepper-mark);
+        background-color: var(--primary-foreground);
+        mask: var(--icon-check) center / var(--icon-size) no-repeat;
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: HighlightText;
+        }
+      }
+    }
+    .glaze-stepper-title {
+      grid-column: 2;
+      margin-inline-start: calc(var(--spacing) * 2);
+      /* Without a description it is centered on the number. */
+      &:last-child {
+        grid-row: 1 / span 2;
+      }
+      font-weight: var(--weight-medium);
+      /* On a narrow screen only the current step keeps its words. The others keep their names for a screen reader. */
+      @container (width < 32rem) {
+        :global(li[data-orientation="horizontal"]:not([data-current])) & {
+          position: absolute;
+          width: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+      }
+    }
+    .glaze-stepper-description {
+      grid-column: 2;
+      margin-inline-start: calc(var(--spacing) * 2);
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      @container (width < 32rem) {
+        :global(li[data-orientation="horizontal"]) & {
+          display: none;
+        }
+      }
+    }
+  }
+</style>
+
+export component StepperRoot(props: Parameters<typeof BaseStepperRoot>[0]) {
+  <BaseStepperRoot {...props} class={[styles["glaze-stepper-root"], props.class]}>{props.children}</BaseStepperRoot>
+}
+
+export component StepperList(props: Parameters<typeof BaseStepperList>[0]) {
+  <BaseStepperList {...props} class={[styles["glaze-stepper-list"], props.class]}>{props.children}</BaseStepperList>
+}
+
+export component StepperItem(props: Parameters<typeof BaseStepperItem>[0]) {
+  <BaseStepperItem {...props} class={[styles["glaze-stepper-item"], props.class]}>{props.children}</BaseStepperItem>
+}
+
+// The step's number, which it draws itself, and its StepperTitle.
+export component StepperTrigger(props: Parameters<typeof BaseStepperTrigger>[0]) {
+  <BaseStepperTrigger {...props} class={[styles["glaze-stepper-trigger"], props.class]}>{props.children}</BaseStepperTrigger>
+}
+
+export component StepperTitle(props: Parameters<typeof BaseStepperTitle>[0]) {
+  <BaseStepperTitle {...props} class={[styles["glaze-stepper-title"], props.class]}>{props.children}</BaseStepperTitle>
+}
+
+export component StepperDescription(props: Parameters<typeof BaseStepperDescription>[0]) {
+  <BaseStepperDescription {...props} class={[styles["glaze-stepper-description"], props.class]}>{props.children}</BaseStepperDescription>
+}
+
+export component StepperPanel(props: Parameters<typeof BaseStepperPanel>[0]) {
+  <BaseStepperPanel {...props} class={["glaze-stepper-panel", props.class]}>{props.children}</BaseStepperPanel>
+}
+
+export component StepperPrevious({ variant = "ghost", tone = "default", size = "default", ...rest }: Parameters<typeof BaseStepperPrevious>[0] & ButtonStyle) {
+  <BaseStepperPrevious {...rest} class={[buttonStyles["glaze-button"], "glaze-stepper-previous", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{rest.children}</BaseStepperPrevious>
+}
+
+export component StepperNext({ variant = "default", tone = "default", size = "default", ...rest }: Parameters<typeof BaseStepperNext>[0] & ButtonStyle) {
+  <BaseStepperNext {...rest} class={[buttonStyles["glaze-button"], "glaze-stepper-next", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{rest.children}</BaseStepperNext>
+}

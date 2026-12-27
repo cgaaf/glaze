@@ -14,31 +14,12 @@ export default component ButtonLoading() {
       justify-items: center;
       gap: var(--field-gap);
     }
-    .spinner {
-      width: calc(var(--spacing) * 4);
-      height: calc(var(--spacing) * 4);
-      border: 2px solid currentColor;
-      border-inline-end-color: transparent;
-      border-radius: var(--radius-full);
-      animation: spin 1s linear infinite;
-      @media (prefers-reduced-motion: reduce) {
-        animation: none;
-      }
-    }
     .note {
       color: var(--muted-foreground);
     }
-    @keyframes spin {
-      to {
-        rotate: 1turn;
-      }
-    }
   </style>
   <div class="stack">
-    <Button disabled={saving} focusableWhenDisabled onClick={() => { saving := true; after(1500, finish) }}>
-      {if saving { <span class="spinner" aria-hidden="true" /> }}
-      {saving ? "Saving" : "Save draft"}
-    </Button>
+    <Button pending={saving} onClick={() => { saving := true; after(1500, finish) }}>Save draft</Button>
     <span role="status" class="note">{saved == 0 ? "Not saved yet" : "Saved " + saved + (saved == 1 ? " time" : " times")}</span>
   </div>
 }

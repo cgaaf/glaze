@@ -1,0 +1,82 @@
+import { DivProps } from "../bisque/internal/types.rx"
+import { Icon, IconName } from "./icon.rx"
+import { Tone, toneStyles } from "./internal/tone.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-alert-root {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: calc(var(--spacing) * 2.5);
+      padding: calc(var(--spacing) * 3) var(--panel-padding);
+      border: var(--border-width) solid var(--tone-border);
+      border-radius: var(--radius-panel);
+      background-color: var(--tone-soft);
+      color: var(--foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
+    .glaze-alert-icon {
+      display: grid;
+      align-items: center;
+      height: 1lh;
+      color: var(--tone-text);
+      > :global(*) {
+        width: var(--icon-size);
+        height: var(--icon-size);
+      }
+    }
+    .glaze-alert-body {
+      display: grid;
+      gap: calc(var(--spacing) * 0.5);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .glaze-alert-title {
+      font-weight: var(--weight-medium);
+    }
+    .glaze-alert-description {
+      color: color-mix(in oklab, var(--foreground) 80%, transparent);
+      text-wrap: pretty;
+    }
+    .glaze-alert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--control-gap);
+      margin-top: calc(var(--spacing) * 2);
+    }
+  }
+</style>
+
+export type AlertRootProps = {
+  tone?: Tone
+  // The symbol before the words. Each tone has its own.
+  icon?: IconName
+} & DivProps
+
+fn iconFor(tone: Tone): IconName => tone == "success" ? "circle-check" : tone == "warning" ? "triangle-alert" : tone == "destructive" ? "circle-alert" : "info"
+
+// A notice in the page, where what it is about stands: a failure and its retry, a limit, a result. For something
+// that must be answered before going on, use AlertDialog; for a passing confirmation, Toast.
+// A warning or a failure is announced when it appears (`role="alert"`). The other tones are not: pass
+// `role="status"` when one appears in answer to what the person did.
+export component AlertRoot({ tone = "default", icon, children, ...rest }: AlertRootProps) {
+  <div role={tone == "warning" || tone == "destructive" ? "alert" : undefined} {...rest} class={[toneStyles["glaze-tone"], styles["glaze-alert-root"], rest.class]} data-tone={tone}>
+    <span class={styles["glaze-alert-icon"]}><Icon name={icon ?? iconFor(tone)} /></span>
+    <div class={styles["glaze-alert-body"]}>{children}</div>
+  </div>
+}
+
+// What happened, in a few words. It is not a heading: a notice is not a section of the page.
+export component AlertTitle({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-alert-title"], rest.class]}>{children}</div>
+}
+
+export component AlertDescription({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-alert-description"], rest.class]}>{children}</div>
+}
+
+// What can be done about it, under the words, where it never covers them on a phone.
+export component AlertActions({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-alert-actions"], rest.class]}>{children}</div>
+}

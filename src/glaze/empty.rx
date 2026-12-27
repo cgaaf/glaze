@@ -1,0 +1,70 @@
+import { DivProps, ParagraphProps } from "../bisque/internal/types.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-empty-root {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: calc(var(--spacing) * 2);
+      min-width: 0;
+      padding: var(--empty-padding, calc(var(--spacing) * 12) calc(var(--spacing) * 6));
+      text-align: center;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+    .glaze-empty-media {
+      display: grid;
+      place-items: center;
+      min-width: calc(var(--spacing) * 11);
+      min-height: calc(var(--spacing) * 11);
+      margin-bottom: calc(var(--spacing) * 2);
+      border-radius: var(--radius-panel);
+      background-color: var(--muted);
+      color: var(--muted-foreground);
+      font-size: calc(var(--icon-size) * 1.25);
+    }
+    .glaze-empty-title {
+      max-width: 100%;
+      font-size: var(--text-base);
+      line-height: var(--leading-base);
+      font-weight: var(--weight-semibold);
+    }
+    .glaze-empty-description {
+      max-width: min(26rem, 100%);
+      margin: 0;
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
+    .glaze-empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--control-gap);
+      margin-top: calc(var(--spacing) * 2);
+    }
+  }
+</style>
+
+// Says that there is nothing to show, and how to change that. Tell an empty list from a search with no matches.
+export component EmptyRoot({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-empty-root"], rest.class]}>{children}</div>
+}
+
+// A symbol on a quiet tile, or a picture of your own.
+export component EmptyMedia({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-empty-media"], rest.class]}>{children}</div>
+}
+
+export component EmptyTitle({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-empty-title"], rest.class]}>{children}</div>
+}
+
+export component EmptyDescription({ children, ...rest }: ParagraphProps) {
+  <p {...rest} class={[styles["glaze-empty-description"], rest.class]}>{children}</p>
+}
+
+export component EmptyActions({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-empty-actions"], rest.class]}>{children}</div>
+}

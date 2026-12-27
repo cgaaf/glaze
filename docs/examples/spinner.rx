@@ -1,0 +1,9 @@
+import { Spinner } from "../../src/glaze/spinner.rx"
+
+export default component Example() {
+  <style>.row { display: flex; align-items: center; gap: 1.5rem; } .large { font-size: 2rem; }</style>
+  <div class="row">
+    <Spinner label="Loading orders" />
+    <span class="large"><Spinner /></span>
+  </div>
+}

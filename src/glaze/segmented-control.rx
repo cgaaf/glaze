@@ -1,13 +1,14 @@
 import {
-  RadioGroup as BaseRadioGroup,
-  RadioRoot as BaseRadioRoot,
-} from "../bisque/radio/radio.rx"
-import { createSafeProps, guardProps } from "../bisque/internal/props.js"
+  SegmentedControlRoot as BaseSegmentedControlRoot,
+  SegmentedControlItem as BaseSegmentedControlItem,
+  SegmentedControlIndicator as BaseSegmentedControlIndicator,
+} from "../bisque/segmented-control/segmented-control.rx"
 
 styles = <style>
   @layer glaze {
     /* Equal segments on a muted track, the chosen one raised like the active tab. */
     .glaze-segmented-control-root {
+      position: relative;
       display: inline-grid;
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
@@ -16,9 +17,14 @@ styles = <style>
       padding: var(--spacing);
       border-radius: var(--radius-panel);
       background-color: var(--muted);
+      &[data-orientation="vertical"] {
+        grid-auto-flow: row;
+      }
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+      }
     }
     .glaze-segmented-control-item {
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -33,54 +39,52 @@ styles = <style>
       white-space: nowrap;
       cursor: pointer;
       transition: color var(--duration-fast);
-      &:global(:hover:not(:has(:disabled))) {
+      &:hover,
+      &[data-checked] {
         color: var(--foreground);
-      }
-      &:global(:has(:checked)) {
-        background-color: var(--card);
-        box-shadow: var(--shadow-raised);
-        color: var(--foreground);
-        @media (forced-colors: active) {
-          forced-color-adjust: none;
-          background: Highlight;
-          color: HighlightText;
-        }
       }
       &:global(:has(:focus-visible)) {
         outline: var(--ring-width) solid var(--ring);
         outline-offset: var(--ring-offset);
       }
-      &:global(:has(:disabled)) {
-        opacity: var(--disabled-opacity);
+      &[data-disabled] {
+        color: var(--muted-foreground);
         cursor: not-allowed;
+        /* A control disabled as a whole dims once. */
+        :global([role="radiogroup"]:not([data-disabled])) & {
+          opacity: var(--disabled-opacity);
+        }
+      }
+      @media (forced-colors: active) {
+        &[data-checked] {
+          forced-color-adjust: none;
+          background-color: Highlight;
+          color: HighlightText;
+        }
       }
     }
-    /* The radio covers its segment, transparent: a press lands on the radio itself. */
-    .glaze-segmented-control-input {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+    /* Slides under the chosen segment. Firefox moves it at once. */
+    .glaze-segmented-control-indicator {
       border-radius: var(--radius-control);
-      appearance: none;
-      opacity: 0;
-      cursor: inherit;
+      background-color: var(--card);
+      box-shadow: var(--shadow-raised);
+      transition: inset var(--duration-base) var(--ease-enter);
+      @media (forced-colors: active) {
+        display: none;
+      }
     }
   }
 </style>
 
-// A row of segments of which one is always chosen: a radio group drawn as a segmented track. It picks a value; to
-// switch between panels of content, use Tabs. The arrow keys move and select, and it submits its value with a form.
-export component SegmentedControlRoot(props: Parameters<typeof BaseRadioGroup>[0]) {
-  // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
-  safe: Parameters<typeof BaseRadioGroup>[0] = createSafeProps()
-  _safe = guardProps(safe, props, [], [])
-  <BaseRadioGroup {...safe} class={[styles["glaze-segmented-control-root"], props.class]}>{props.children}</BaseRadioGroup>
+// A row of segments of which one is chosen. It picks a value; to switch between panels of content, use Tabs. The arrow
+// keys move and select, and it submits its value with a form. It draws its own SegmentedControlIndicator.
+export component SegmentedControlRoot(props: Parameters<typeof BaseSegmentedControlRoot>[0]) {
+  <BaseSegmentedControlRoot {...props} class={[styles["glaze-segmented-control-root"], props.class]}>
+    <BaseSegmentedControlIndicator class={styles["glaze-segmented-control-indicator"]} />
+    {props.children}
+  </BaseSegmentedControlRoot>
 }
 
-// One segment. Its children are the visible label and name the radio, which is hidden inside it.
-export component SegmentedControlItem(props: Parameters<typeof BaseRadioRoot>[0]) {
-  <label class={styles["glaze-segmented-control-item"]}>
-    <BaseRadioRoot {...props} class={[styles["glaze-segmented-control-input"], props.class]}>{props.children}</BaseRadioRoot>
-  </label>
+export component SegmentedControlItem(props: Parameters<typeof BaseSegmentedControlItem>[0]) {
+  <BaseSegmentedControlItem {...props} class={[styles["glaze-segmented-control-item"], props.class]}>{props.children}</BaseSegmentedControlItem>
 }

@@ -1,0 +1,21 @@
+{
+  "family": "spinner",
+  "parts": [
+    {
+      "name": "Spinner",
+      "element": "span",
+      "description": "A ring that turns while something is awaited. It is the size of the text around it and takes its color.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "Says what is awaited to assistive technology. Without it the spinner is hidden from it, for use beside text. To have it announced as the wait begins, put the spinner in a `role=\"status\"` element that is always on the page."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

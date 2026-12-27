@@ -1,0 +1,137 @@
+import { NativeSelect as BaseNativeSelect } from "../bisque/native-select/native-select.rx"
+import { inputStyles } from "./internal/input.rx"
+import { Icon } from "./icon.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-native-select {
+      position: relative;
+      /* As wide as this on its own. As the control of a field, it fills the field like an Input. */
+      display: inline-block;
+      min-width: min(var(--native-select-width, 17rem), 100%);
+      width: var(--native-select-width, auto);
+      max-width: 100%;
+      font-size: var(--text-sm);
+
+      &[data-size="sm"] {
+        --control-height: var(--control-height-sm);
+        --control-padding: var(--control-padding-sm);
+        min-width: 0;
+      }
+    }
+    .glaze-native-select-control {
+      width: 100%;
+      overflow: hidden;
+      appearance: none;
+      padding-inline-end: calc(var(--control-padding) + var(--icon-size) + var(--control-gap));
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+      :global([data-size="sm"]) > & {
+        padding-block: 0;
+        font-size: var(--text-xs);
+        line-height: var(--leading-xs);
+      }
+
+      /* Chrome and Safari let CSS draw the list as well. Firefox shows the system's. */
+      @supports (appearance: base-select) {
+        appearance: base-select;
+        align-items: center;
+        /* Chrome has no ellipsis here: this ends a long option before the chevron. */
+        @supports (overflow-clip-margin: content-box) {
+          overflow: clip;
+          overflow-clip-margin: content-box;
+        }
+
+        &::picker-icon {
+          display: none;
+        }
+        &::picker(select) {
+          appearance: base-select;
+          max-block-size: min(var(--native-select-popup-height, 24rem), 55dvh);
+          margin-block: var(--spacing);
+          padding: var(--list-padding);
+          border: var(--border-width) solid var(--glass-border);
+          border-radius: var(--radius-panel);
+          background-color: var(--glass);
+          backdrop-filter: var(--glass-filter);
+          box-shadow: var(--glass-edge), var(--shadow);
+          color: var(--foreground);
+          font-size: var(--text-sm);
+          white-space: normal;
+          overscroll-behavior: contain;
+          opacity: 0;
+          transition:
+            opacity var(--duration-exit) var(--ease-exit),
+            display var(--duration-exit) allow-discrete,
+            overlay var(--duration-exit) allow-discrete;
+        }
+        &:open::picker(select) {
+          opacity: 1;
+          transition-duration: var(--duration-fast);
+        }
+        @starting-style {
+          &:open::picker(select) {
+            opacity: 0;
+          }
+        }
+        :global(option) {
+          min-height: var(--item-height);
+          padding-inline: var(--item-padding);
+          border-radius: var(--radius-control);
+        }
+        :global(option:is(:hover, :focus-visible):not(:disabled)) {
+          background-color: var(--muted);
+          outline: none;
+        }
+        :global(option:disabled) {
+          color: var(--muted-foreground);
+          opacity: var(--disabled-opacity);
+        }
+        :global(option::checkmark) {
+          order: 1;
+          margin-inline-start: auto;
+          color: var(--primary);
+        }
+        :global(optgroup) {
+          color: var(--muted-foreground);
+          font-size: var(--text-xs);
+          font-weight: var(--weight-semibold);
+          /* The browser insets the label by half an em. This lines it up with the options. */
+          text-indent: calc(var(--item-padding) - 0.5em);
+        }
+        :global(optgroup option) {
+          text-indent: 0;
+          color: var(--foreground);
+          font-size: var(--text-sm);
+          font-weight: normal;
+        }
+      }
+    }
+    .glaze-native-select-icon {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: var(--control-padding);
+      display: grid;
+      align-content: center;
+      color: var(--muted-foreground);
+      font-size: var(--icon-size);
+      pointer-events: none;
+    }
+  }
+</style>
+
+export type NativeSelectProps = {
+  // `sm` fits a table row or a toolbar, and is no wider than its words.
+  size?: "default" | "sm"
+} & Omit<Parameters<typeof BaseNativeSelect>[0], "size">
+
+// The browser's own select, for the app's `<option>`s: a FieldRoot's control, with the platform's list, keyboard and
+// typeahead. `class` and `style` go on the box; everything else goes on the `<select>`.
+export component NativeSelect(props: NativeSelectProps) {
+  { size = "default", class: className, style, children, ...rest } = props
+  <span class={[styles["glaze-native-select"], className]} style={style} data-size={size}>
+    <BaseNativeSelect {...rest} class={[inputStyles["glaze-input"], styles["glaze-native-select-control"]]}>{children}</BaseNativeSelect>
+    <span class={styles["glaze-native-select-icon"]}><Icon name="chevron-down" /></span>
+  </span>
+}

@@ -16,10 +16,13 @@ const declared = new Set();
 for (const file of [...globSync("styles/*.css"), ...globSync("src/bisque/**/*.{rx,js,ts}")])
   for (const [name] of readFileSync(file, "utf8").matchAll(/--[a-z][\w-]*/g)) declared.add(name);
 
+// Declarations only: a recipe that reads a variable doesn't declare it.
+const declarations = (text) =>
+  Array.from(text.matchAll(/["\s;{](--[\w-]+)"?\s*:/g), (match) => match[1]);
 const files = globSync("src/glaze/**/*.rx", { exclude: ["**/*.d.rx"] });
+for (const file of files)
+  for (const name of declarations(readFileSync(file, "utf8"))) declared.add(name);
 const all = files.map((file) => readFileSync(file, "utf8")).join();
-// A part can read what another one sets around it.
-for (const [, name] of all.matchAll(/["\s;{](--[\w-]+)"?\s*:/g)) declared.add(name);
 for (const file of files) {
   const text = readFileSync(file, "utf8");
   // Comments keep their length, so an index into the CSS is an index into the file.

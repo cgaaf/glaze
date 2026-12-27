@@ -35,7 +35,7 @@
     "typecheck": "pnpm prepare:source && node scripts/check-catalog.mjs && node scripts/check-skill.mjs && rx-tsc --noEmit -p tsconfig.rx.json && tsrs --noEmit",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "lint": "oxlint --type-aware --deny-warnings && node scripts/lint-design.mjs",
+    "lint": "pnpm prepare:source && oxlint --type-aware --deny-warnings && node scripts/lint-design.mjs",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build:docs",
     "test:browser": "pnpm build:docs && node scripts/test-browser.mjs",
     "prepack": "pnpm prepare:source",

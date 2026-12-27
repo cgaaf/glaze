@@ -1,0 +1,19 @@
+import { SectionRoot, SectionHeader, SectionTitle, SectionCount, SectionActions } from "../../src/glaze/section.rx"
+import { InfoTip } from "../../src/glaze/info-tip.rx"
+import { TextLink } from "../../src/glaze/text-link.rx"
+import { ItemGroup, ItemRoot, ItemContent, ItemTitle, ItemDescription } from "../../src/glaze/item.rx"
+
+export default component Example() {
+  <SectionRoot>
+    <SectionHeader>
+      <SectionTitle>Members</SectionTitle>
+      <SectionCount>24</SectionCount>
+      <InfoTip about="Members">Everybody with a key to the studio, guests left out.</InfoTip>
+      <SectionActions><TextLink href="#section">See all</TextLink></SectionActions>
+    </SectionHeader>
+    <ItemGroup>
+      <ItemRoot><ItemContent><ItemTitle>Sam Rivera</ItemTitle><ItemDescription>Joined in May</ItemDescription></ItemContent></ItemRoot>
+      <ItemRoot><ItemContent><ItemTitle>Jo Marsh</ItemTitle><ItemDescription>Joined in June</ItemDescription></ItemContent></ItemRoot>
+    </ItemGroup>
+  </SectionRoot>
+}

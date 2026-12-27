@@ -1,0 +1,14 @@
+import { CardRoot, CardHeader, CardTitle } from "../../../src/glaze/card.rx"
+import { ItemGroup, ItemRoot, ItemContent, ItemTitle, ItemDescription } from "../../../src/glaze/item.rx"
+
+export default component CardList() {
+  firings = [{ name: "Bisque", when: "Monday, 9 AM" }, { name: "Glaze", when: "Thursday, 7 AM" }]
+  <CardRoot size="sm" style="max-inline-size: 26rem">
+    <CardHeader><CardTitle>This week's firings</CardTitle></CardHeader>
+    <ItemGroup variant="plain">
+      {for firing in firings {
+        <ItemRoot><ItemContent><ItemTitle>{firing.name}</ItemTitle><ItemDescription>{firing.when}</ItemDescription></ItemContent></ItemRoot>
+      }}
+    </ItemGroup>
+  </CardRoot>
+}

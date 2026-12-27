@@ -1,0 +1,11 @@
+// A panel in the page: what a card, a list of rows and a description list are drawn on.
+export panelStyles = <style>
+  @layer glaze.base {
+    .glaze-panel {
+      overflow: clip;
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-panel);
+      background-color: var(--surface);
+    }
+  }
+</style>

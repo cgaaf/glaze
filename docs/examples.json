@@ -71,7 +71,7 @@
     {
       "id": "loading",
       "title": "Keeping focus while saving",
-      "description": "Activate Save draft with the keyboard. The button keeps focus and ignores additional presses until the save finishes."
+      "description": "Activate Save draft with the keyboard. With `pending`, the button keeps its size and the focus, and ignores presses until the save finishes."
     },
     {
       "id": "request",
@@ -331,11 +331,6 @@
       "id": "controlled",
       "title": "Counting characters",
       "description": "Edit the short bio. Its character count and Clear button read and write the same value."
-    },
-    {
-      "id": "textarea",
-      "title": "Writing several lines",
-      "description": "Type a few lines. The field starts three lines tall and grows with the text, then scrolls."
     }
   ],
   "listbox": [
@@ -489,6 +484,11 @@
       "id": "icons",
       "title": "Segments with icons",
       "description": "Put an icon beside each label. A disabled segment is skipped by the arrow keys."
+    },
+    {
+      "id": "vertical",
+      "title": "Following the pointer",
+      "description": "With `followHover` the raised segment goes to the one under the pointer, and back when the pointer leaves. `orientation=\"vertical\"` stacks the segments."
     }
   ],
   "select": [
@@ -788,6 +788,110 @@
       "id": "tones",
       "title": "Choosing a tone and a size",
       "description": "The ring takes the palette's glow hues, or the text color with `mono`. Each size keeps the same proportions."
+    }
+  ],
+  "alert": [
+    {
+      "id": "retry",
+      "title": "Offering a retry",
+      "description": "Put what can be done about a failure in `AlertActions`, under the words. A warning or a failure is announced when it appears; the success that replaces it says so with `role=\"status\"`."
+    },
+    {
+      "id": "tones",
+      "title": "Choosing a tone",
+      "description": "Each tone has its own symbol. Pass `icon` for another."
+    }
+  ],
+  "badge": [
+    {
+      "id": "variants",
+      "title": "Changing the emphasis",
+      "description": "Fill a badge that must be seen first, tint the everyday ones, and outline the quiet ones."
+    }
+  ],
+  "breadcrumb": [
+    {
+      "id": "heading",
+      "title": "Using the trail as the title",
+      "description": "A page opened from a list needs one heading. Put the page’s title in the last step at `size=\"heading\"`, and the list’s name before it is the way back."
+    }
+  ],
+  "card": [
+    {
+      "id": "list",
+      "title": "Holding a list edge to edge",
+      "description": "A list, a table or a picture sits directly in the card and reaches its edges."
+    }
+  ],
+  "description-list": [],
+  "empty": [
+    {
+      "id": "no-matches",
+      "title": "Recovering from a search",
+      "description": "A search with no matches names what was searched for and offers to clear it."
+    }
+  ],
+  "info-tip": [],
+  "item": [
+    {
+      "id": "people",
+      "title": "Adding actions to a row",
+      "description": "The whole row opens the person’s page. Controls in `ItemActions` stay their own."
+    }
+  ],
+  "page-header": [],
+  "search-field": [],
+  "section": [],
+  "skeleton": [
+    {
+      "id": "swap",
+      "title": "Keeping rows still",
+      "description": "Put a `text` skeleton in the part that will hold each line, so it takes that part’s line height. The rows keep their height when the words arrive."
+    }
+  ],
+  "spinner": [],
+  "text-link": [],
+  "native-select": [
+    {
+      "id": "rows",
+      "title": "Choosing in a row",
+      "description": "At `size=\"sm\"` the select fits a row or a toolbar, and is no wider than its words."
+    }
+  ],
+  "textarea": [
+    {
+      "id": "submit",
+      "title": "Sending with Enter",
+      "description": "Type a message and press Enter. Shift and Enter starts a new line, and the field shrinks back once the message is sent."
+    }
+  ],
+  "command": [
+    {
+      "id": "palette",
+      "title": "Opening a palette from the keyboard",
+      "description": "Put the menu straight in a `DialogPopup` and it fills it to the edges. Command or Control and K opens it here. \"Change theme\" opens a page of its own, and Backspace in the empty field goes back."
+    }
+  ],
+  "password-input": [],
+  "rating": [
+    {
+      "id": "halves",
+      "title": "Rating by halves",
+      "description": "With `step={0.5}` each half of a star can be picked, and with `deselectable` a press on the score clears it. A `readOnly` rating shows any average, and `--rating-icon` changes the shape."
+    }
+  ],
+  "stepper": [
+    {
+      "id": "vertical",
+      "title": "Checking each step",
+      "description": "Each step is a form, and its Next button submits it, so the browser checks the fields before the step changes. `orientation=\"vertical\"` puts the steps beside the panel."
+    }
+  ],
+  "timeline": [
+    {
+      "id": "activity",
+      "title": "Listing what happened",
+      "description": "Leave `status` out for events that are not steps of a process. They get an open marker."
     }
   ]
 }

@@ -1,0 +1,18 @@
+import { TimelineRoot, TimelineItem, TimelineTitle, TimelineTime, TimelineDescription } from "../../../src/glaze/timeline.rx"
+
+export default component TimelineActivity() {
+  events = [
+    { title: "Lee Park fired the kiln", at: "2026-11-10T14:32", time: "2:32 PM", more: "Cone 6, eight hours." },
+    { title: "Sam Rivera glazed 12 bowls", at: "2026-11-10T11:05", time: "11:05 AM", more: undefined },
+    { title: "Batch 14 was created", at: "2026-11-10T09:10", time: "9:10 AM", more: undefined },
+  ]
+  <TimelineRoot aria-label="Activity" style="inline-size: 22rem; max-inline-size: 100%">
+    {for event in events {
+      <TimelineItem>
+        <TimelineTitle>{event.title}</TimelineTitle>
+        <TimelineTime datetime={event.at}>{event.time}</TimelineTime>
+        {if event.more != undefined { <TimelineDescription>{event.more}</TimelineDescription> }}
+      </TimelineItem>
+    }}
+  </TimelineRoot>
+}

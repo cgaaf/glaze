@@ -1,0 +1,85 @@
+{
+  "family": "item",
+  "parts": [
+    {
+      "name": "ItemGroup",
+      "element": "ul",
+      "description": "Rows of things: people, tasks, files. It is a `<ul>`, with a hairline between rows.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"card\" | \"plain\"",
+          "default": "\"card\"",
+          "required": false,
+          "description": "`card` draws the rows as one panel. `plain` leaves them on what is behind."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ItemRoot",
+      "element": "li",
+      "description": "One row: ItemMedia, ItemContent, then ItemActions or an ItemChevron.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ItemMedia",
+      "element": "span",
+      "description": "A portrait or a symbol at the start of the row.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ItemContent",
+      "element": "div",
+      "description": "The row’s words. It takes the room the other parts leave.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ItemTitle",
+      "element": "span",
+      "description": "What names the row.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ItemDescription",
+      "element": "span",
+      "description": "One quiet line under the title: when, where, a level.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ItemLink",
+      "element": "a",
+      "description": "Makes the whole row open a page. Put it in the ItemTitle, around the words that name the row: they are what a screen reader says, and ItemActions stay their own controls above it.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ItemActions",
+      "element": "div",
+      "description": "Controls of the row's own. In a row with an ItemLink they are above it, so pressing one doesn't open the page.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ItemChevron",
+      "element": "span",
+      "description": "The mark at the end of a row that opens a page.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

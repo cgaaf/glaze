@@ -1,0 +1,12 @@
+import { EmptyRoot, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions } from "../../src/glaze/empty.rx"
+import { Button } from "../../src/glaze/button.rx"
+import { Icon } from "../../src/glaze/icon.rx"
+
+export default component Example() {
+  <EmptyRoot>
+    <EmptyMedia><Icon name="inbox" /></EmptyMedia>
+    <EmptyTitle>No requests yet</EmptyTitle>
+    <EmptyDescription>Requests to join the studio appear here. Share the code to get the first one.</EmptyDescription>
+    <EmptyActions><Button><Icon name="copy" /> Copy the code</Button></EmptyActions>
+  </EmptyRoot>
+}

@@ -1,0 +1,11 @@
+import { FieldRoot, FieldLabel, FieldDescription, FieldError } from "../../src/glaze/field.rx"
+import { Textarea } from "../../src/glaze/textarea.rx"
+
+export default component Example() {
+  <FieldRoot name="notes">
+    <FieldLabel>Release notes</FieldLabel>
+    <Textarea required placeholder="What changed in this version?" />
+    <FieldDescription>Everybody in the studio can read this.</FieldDescription>
+    <FieldError />
+  </FieldRoot>
+}

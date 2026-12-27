@@ -1,0 +1,31 @@
+import { Skeleton } from "../../../src/glaze/skeleton.rx"
+import { Button } from "../../../src/glaze/button.rx"
+import { ItemGroup, ItemRoot, ItemContent, ItemTitle, ItemDescription } from "../../../src/glaze/item.rx"
+
+styles = <style>
+  .stack { display: grid; justify-items: start; gap: 0.75rem; }
+  .list { inline-size: 100%; }
+</style>
+
+export default component SkeletonSwap() {
+  source waiting: boolean := true
+  people = [{ name: "Sam Rivera", place: "Studio one" }, { name: "Lee Park", place: "Kiln room" }]
+  <div class={styles.stack}>
+    <ItemGroup class={styles.list} aria-busy={waiting ? "true" : undefined}>
+      {for person in people {
+        <ItemRoot>
+          <ItemContent>
+            {if waiting {
+              <ItemTitle><Skeleton shape="text" style="inline-size: 8rem" /></ItemTitle>
+              <ItemDescription><Skeleton shape="text" style="inline-size: 5rem" /></ItemDescription>
+            } else {
+              <ItemTitle>{person.name}</ItemTitle>
+              <ItemDescription>{person.place}</ItemDescription>
+            }}
+          </ItemContent>
+        </ItemRoot>
+      }}
+    </ItemGroup>
+    <Button variant="outline" size="sm" onClick={() => { waiting := !waiting }}>{waiting ? "Show the people" : "Load again"}</Button>
+  </div>
+}

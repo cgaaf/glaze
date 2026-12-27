@@ -1,0 +1,21 @@
+import { TimelineRoot, TimelineItem, TimelineTitle, TimelineTime, TimelineDescription } from "../../src/glaze/timeline.rx"
+
+export default component Example() {
+  <TimelineRoot aria-label="Your order" style="inline-size: 22rem; max-inline-size: 100%">
+    <TimelineItem status="complete">
+      <TimelineTitle>Order placed</TimelineTitle>
+      <TimelineTime datetime="2026-11-01">Nov 1</TimelineTime>
+      <TimelineDescription>We received your order.</TimelineDescription>
+    </TimelineItem>
+    <TimelineItem status="current">
+      <TimelineTitle>On its way</TimelineTitle>
+      <TimelineTime datetime="2026-11-03">Nov 3</TimelineTime>
+      <TimelineDescription>The carrier has it.</TimelineDescription>
+    </TimelineItem>
+    <TimelineItem status="upcoming">
+      <TimelineTitle>Delivered</TimelineTitle>
+      <TimelineTime datetime="2026-11-05">Nov 5</TimelineTime>
+      <TimelineDescription>Expected by Thursday.</TimelineDescription>
+    </TimelineItem>
+  </TimelineRoot>
+}

@@ -1,0 +1,45 @@
+{
+  "family": "empty",
+  "parts": [
+    {
+      "name": "EmptyRoot",
+      "element": "div",
+      "description": "Says that there is nothing to show, and how to change that. Tell an empty list from a search with no matches.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "EmptyMedia",
+      "element": "div",
+      "description": "A symbol on a quiet tile, or a picture of your own.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "EmptyTitle",
+      "element": "div",
+      "description": "What there is none of.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "EmptyDescription",
+      "element": "p",
+      "description": "How things come to be here.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "EmptyActions",
+      "element": "div",
+      "description": "What changes it, such as adding the first one or clearing a search.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

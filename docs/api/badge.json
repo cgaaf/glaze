@@ -1,0 +1,28 @@
+{
+  "family": "badge",
+  "parts": [
+    {
+      "name": "Badge",
+      "element": "span",
+      "description": "A short label for a state or a category. Say the state in words: the color is never the only sign of it.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"secondary\" | \"outline\"",
+          "default": "\"secondary\"",
+          "required": false,
+          "description": "How loud it is: `default` is filled, `secondary` tinted, `outline` outlined."
+        },
+        {
+          "name": "tone",
+          "type": "Tone",
+          "default": "\"default\"",
+          "required": false,
+          "description": "What it means: `default`, `success`, `warning`, `info` or `destructive`. The color comes from the theme token of the same name."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

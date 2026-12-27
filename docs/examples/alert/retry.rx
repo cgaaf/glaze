@@ -1,0 +1,23 @@
+import { AlertRoot, AlertTitle, AlertDescription, AlertActions } from "../../../src/glaze/alert.rx"
+import { Button } from "../../../src/glaze/button.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+
+export default component AlertRetry() {
+  source loaded := false
+  action show(next: boolean) { loaded := next }
+  <style>.stage { display: grid; justify-items: start; gap: 0.75rem; }</style>
+  <div class="stage">
+    {if loaded {
+      <AlertRoot tone="success" role="status"><AlertTitle>The orders are up to date</AlertTitle></AlertRoot>
+      <Button variant="ghost" size="sm" onClick={() => { show(false) }}>Show the failure again</Button>
+    } else {
+      <AlertRoot tone="destructive">
+        <AlertTitle>Couldn't load the orders</AlertTitle>
+        <AlertDescription>The server didn't answer. What you typed is kept.</AlertDescription>
+        <AlertActions>
+          <Button variant="outline" size="sm" onClick={() => { show(true) }}><Icon name="rotate-cw" /> Try again</Button>
+        </AlertActions>
+      </AlertRoot>
+    }}
+  </div>
+}

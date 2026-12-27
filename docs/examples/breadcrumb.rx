@@ -1,0 +1,9 @@
+import { BreadcrumbRoot, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage } from "../../src/glaze/breadcrumb.rx"
+
+export default component Example() {
+  <BreadcrumbRoot>
+    <BreadcrumbItem><BreadcrumbLink href="#breadcrumb">Members</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbItem><BreadcrumbLink href="#breadcrumb">Sam Rivera</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbItem><BreadcrumbPage>Firings</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbRoot>
+}

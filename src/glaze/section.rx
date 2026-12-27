@@ -1,0 +1,81 @@
+import { createId } from "../bisque/internal/props.js"
+import { DivProps, HeadingProps, SpanProps } from "../bisque/internal/types.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-section-root {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      min-width: 0;
+    }
+    .glaze-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing) calc(var(--spacing) * 2);
+    }
+    .glaze-section-title {
+      margin: 0;
+      font-size: var(--section-title-size, 1.125rem);
+      line-height: var(--leading-base);
+      font-weight: var(--weight-semibold);
+      overflow-wrap: anywhere;
+    }
+    .glaze-section-count {
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    .glaze-section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--control-gap);
+      margin-inline-start: auto;
+    }
+  }
+</style>
+
+// No alias for <section> in Bisque's types.rx.
+export type SectionProps = import("../bisque/internal/impl/types.ts").ElementProps<"section">
+
+export context section: { titleId: string; setTitleId: (id: string | undefined) => void }
+
+// A part of a page under its own heading, which names it for assistive technology.
+export component SectionRoot(props: SectionProps) {
+  generated = createId("section-title")
+  source own: string | undefined := undefined
+  titleId = own ?? generated
+  action setTitleId(id: string | undefined) { own := id }
+  provide section = { titleId: titleId, setTitleId: setTitleId }
+  { children, ...rest } = props
+  <section aria-labelledby={titleId} {...rest} class={[styles["glaze-section-root"], rest.class]}>{children}</section>
+}
+
+// The heading, with its count and help beside it and SectionActions at the end of the row.
+export component SectionHeader({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-section-header"], rest.class]}>{children}</div>
+}
+
+export type SectionTitleProps = {
+  // Its place in the page's outline.
+  level?: 2 | 3 | 4 | 5 | 6
+} & HeadingProps
+
+export component SectionTitle({ level = 2, children, ...rest }: SectionTitleProps) {
+  s = use section
+  own = rest.id || undefined
+  // A title with an id of its own, for a link to the section, still names the section.
+  effect (own) { s.setTitleId($0) }
+  <h2 id={s.titleId} {...rest} class={[styles["glaze-section-title"], rest.class]} aria-level={level == 2 ? undefined : level}>{children}</h2>
+}
+
+// How many there are, beside the heading they are under.
+export component SectionCount({ children, ...rest }: SpanProps) {
+  <span {...rest} class={[styles["glaze-section-count"], rest.class]}>{children}</span>
+}
+
+export component SectionActions({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-section-actions"], rest.class]}>{children}</div>
+}

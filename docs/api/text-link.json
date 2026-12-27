@@ -1,0 +1,13 @@
+{
+  "family": "text-link",
+  "parts": [
+    {
+      "name": "TextLink",
+      "element": "a",
+      "description": "A link on its own or in a sentence, in the theme's primary color.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

@@ -13,16 +13,19 @@ const exportsOf = (file) =>
 // Layout parts Glaze adds to a Bisque family. Every other part keeps its Bisque name.
 /** @type {Record<string, string[]>} */
 const additions = {
+  avatar: ["AvatarGroup"],
   dialog: ["DialogFooter"],
   "alert-dialog": ["AlertDialogFooter"],
   drawer: ["DrawerFooter"],
   popover: ["PopoverFooter"],
-  input: ["Textarea"],
   table: ["DataTable", "TableColumnMenu", "TableHead", "TablePagination", "TableToolbar"],
 };
 // Bisque's Table is Glaze's data table, in two files: `table` is the simple one.
 /** @type {Record<string, string[]>} */
 const files = { table: ["data-table", "data-table-tools"] };
+// Bisque parts that a Glaze part draws by itself.
+/** @type {Record<string, string[]>} */
+const drawn = { "segmented-control": ["SegmentedControlIndicator"] };
 let count = 0;
 for (const file of families) {
   const family = basename(file, ".rx");
@@ -30,7 +33,9 @@ for (const file of families) {
   const names = files[family] ?? [family];
   assert.deepEqual(
     names.flatMap((name) => exportsOf(`src/glaze/${name}.rx`)).sort(),
-    [...upstream, ...(additions[family] ?? [])].sort(),
+    [...upstream, ...(additions[family] ?? [])]
+      .filter((part) => !drawn[family]?.includes(part))
+      .sort(),
     `Glaze parts for ${family}`,
   );
   assert.ok(catalog[names[0]], names[0]);
@@ -38,8 +43,49 @@ for (const file of families) {
 }
 // Families with no Bisque family of their own: composed from Bisque parts, or drawn by Glaze itself.
 const composed = {
-  "segmented-control": ["SegmentedControlItem", "SegmentedControlRoot"],
+  alert: ["AlertActions", "AlertDescription", "AlertRoot", "AlertTitle"],
+  badge: ["Badge"],
+  breadcrumb: ["BreadcrumbItem", "BreadcrumbLink", "BreadcrumbPage", "BreadcrumbRoot"],
+  card: [
+    "CardAction",
+    "CardContent",
+    "CardDescription",
+    "CardFooter",
+    "CardHeader",
+    "CardRoot",
+    "CardTitle",
+  ],
+  "description-list": [
+    "DescriptionListDetails",
+    "DescriptionListItem",
+    "DescriptionListRoot",
+    "DescriptionListTerm",
+  ],
+  empty: ["EmptyActions", "EmptyDescription", "EmptyMedia", "EmptyRoot", "EmptyTitle"],
+  "info-tip": ["InfoTip"],
+  item: [
+    "ItemActions",
+    "ItemChevron",
+    "ItemContent",
+    "ItemDescription",
+    "ItemGroup",
+    "ItemLink",
+    "ItemMedia",
+    "ItemRoot",
+    "ItemTitle",
+  ],
+  "page-header": [
+    "PageHeaderActions",
+    "PageHeaderDescription",
+    "PageHeaderRoot",
+    "PageHeaderTitle",
+  ],
+  "search-field": ["SearchField"],
+  section: ["SectionActions", "SectionCount", "SectionHeader", "SectionRoot", "SectionTitle"],
+  skeleton: ["Skeleton"],
+  spinner: ["Spinner"],
   table: ["Table"],
+  "text-link": ["TextLink"],
   "thinking-orb": ["ThinkingOrb", "ThinkingStatus"],
   "voice-glow": ["VoiceGlow"],
   "voice-ring": ["VoiceRing"],

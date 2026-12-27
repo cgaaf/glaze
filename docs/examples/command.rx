@@ -1,0 +1,28 @@
+import { CommandRoot, CommandInput, CommandEmpty, CommandList, CommandGroup, CommandGroupLabel, CommandItem, CommandShortcut, CommandSeparator } from "../../src/glaze/command.rx"
+import { Icon } from "../../src/glaze/icon.rx"
+
+export default component Example() {
+  source ran := ""
+  <style>
+    .stack { display: grid; gap: 0.75rem; inline-size: 22rem; max-inline-size: 100%; }
+    .ran { min-block-size: 1lh; color: var(--muted-foreground); font-size: var(--text-sm); }
+  </style>
+  <div class="stack">
+    <CommandRoot onAction={(value) => { ran := value }}>
+      <CommandInput aria-label="Search actions" placeholder="Search actions" />
+      <CommandEmpty>No actions found.</CommandEmpty>
+      <CommandList>
+        <CommandGroup>
+          <CommandGroupLabel>Files</CommandGroupLabel>
+          <CommandItem value="New file" shortcut="alt+n"><Icon name="file" />New file<CommandShortcut /></CommandItem>
+          <CommandItem value="Upload"><Icon name="upload" />Upload</CommandItem>
+          <CommandItem value="Copy link" keywords={["share"]}><Icon name="copy" />Copy link</CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandItem value="Settings"><Icon name="settings" />Settings</CommandItem>
+        <CommandItem value="Delete" variant="destructive"><Icon name="trash-2" />Delete</CommandItem>
+      </CommandList>
+    </CommandRoot>
+    <p class="ran" role="status">{ran == "" ? "" : `Ran “${ran}”`}</p>
+  </div>
+}
