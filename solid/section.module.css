@@ -1,0 +1,52 @@
+/* Generated from src/glaze/section.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-section-root {
+  composes: glaze-section-root from global;
+}
+.glaze-section-header {
+  composes: glaze-section-header from global;
+}
+.glaze-section-title {
+  composes: glaze-section-title from global;
+}
+.glaze-section-count {
+  composes: glaze-section-count from global;
+}
+.glaze-section-actions {
+  composes: glaze-section-actions from global;
+}
+
+@layer glaze {
+  .glaze-section-root {
+    display: grid;
+    gap: calc(var(--spacing) * 3);
+    min-width: 0;
+  }
+  .glaze-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing) calc(var(--spacing) * 2);
+  }
+  .glaze-section-title {
+    margin: 0;
+    font-size: var(--section-title-size, 1.125rem);
+    line-height: var(--leading-base);
+    font-weight: var(--weight-semibold);
+    overflow-wrap: anywhere;
+  }
+  .glaze-section-count {
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .glaze-section-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--control-gap);
+    margin-inline-start: auto;
+  }
+}

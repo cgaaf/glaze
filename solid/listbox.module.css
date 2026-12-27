@@ -1,0 +1,37 @@
+/* Generated from src/glaze/listbox.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-listbox-root {
+  composes: glaze-listbox-root from global;
+}
+.glaze-listbox-item {
+  composes: glaze-listbox-item from global;
+}
+
+@layer glaze {
+  /* A listbox sits in the page, so it is a surface and not glass. */
+  .glaze-listbox-root {
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface);
+    /* A horizontal one is a row of segments. It has no trailing check, so its items drop the reserved end padding
+       and center their labels. */
+    &[data-orientation="horizontal"] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing);
+      width: fit-content;
+      min-width: 0;
+      max-width: 100%;
+      > .glaze-listbox-item {
+        justify-content: center;
+        min-width: calc(var(--spacing) * 10);
+        padding-inline: calc(var(--spacing) * 3);
+      }
+      /* Without a check, the selected segment needs a fill that hover and focus don't override. */
+      > .glaze-listbox-item[aria-selected="true"] {
+        background-color: var(--primary-soft);
+      }
+    }
+  }
+}

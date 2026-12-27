@@ -1,0 +1,24 @@
+/* Generated from src/glaze/tags-input.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-tags-input-tag-text {
+  composes: glaze-tags-input-tag-text from global;
+}
+.glaze-tags-input-input {
+  composes: glaze-tags-input-input from global;
+}
+
+@layer glaze {
+  .glaze-tags-input-tag-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .glaze-tags-input-input {
+    flex: 1;
+    min-width: calc(var(--spacing) * 20);
+    padding-inline: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+}

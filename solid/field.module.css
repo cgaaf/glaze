@@ -1,0 +1,49 @@
+/* Generated from src/glaze/field.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-field-root {
+  composes: glaze-field-root from global;
+}
+.glaze-field-label {
+  composes: glaze-field-label from global;
+}
+.glaze-field-description {
+  composes: glaze-field-description from global;
+}
+.glaze-field-error {
+  composes: glaze-field-error from global;
+}
+
+@layer glaze {
+  .glaze-field-root {
+    display: grid;
+    gap: var(--field-gap);
+    min-width: 0;
+  }
+  .glaze-field-label {
+    color: var(--foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-medium);
+  }
+  .glaze-field-description,
+  .glaze-field-error {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .glaze-field-description {
+    color: var(--muted-foreground);
+  }
+  .glaze-field-error {
+    color: var(--destructive);
+  }
+  /* A disabled field dims its control; the text about it follows. */
+  .glaze-field-label,
+  .glaze-field-description,
+  .glaze-field-error {
+    &[data-disabled] {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+}

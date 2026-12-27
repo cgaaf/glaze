@@ -1,0 +1,65 @@
+/* Generated from src/glaze/alert.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-alert-root {
+  composes: glaze-alert-root from global;
+}
+.glaze-alert-icon {
+  composes: glaze-alert-icon from global;
+}
+.glaze-alert-body {
+  composes: glaze-alert-body from global;
+}
+.glaze-alert-title {
+  composes: glaze-alert-title from global;
+}
+.glaze-alert-description {
+  composes: glaze-alert-description from global;
+}
+.glaze-alert-actions {
+  composes: glaze-alert-actions from global;
+}
+
+@layer glaze {
+  .glaze-alert-root {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: calc(var(--spacing) * 2.5);
+    padding: calc(var(--spacing) * 3) var(--panel-padding);
+    border: var(--border-width) solid var(--tone-border);
+    border-radius: var(--radius-panel);
+    background-color: var(--tone-soft);
+    color: var(--foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .glaze-alert-icon {
+    display: grid;
+    align-items: center;
+    height: 1lh;
+    color: var(--tone-text);
+    > :global(*) {
+      width: var(--icon-size);
+      height: var(--icon-size);
+    }
+  }
+  .glaze-alert-body {
+    display: grid;
+    gap: calc(var(--spacing) * 0.5);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .glaze-alert-title {
+    font-weight: var(--weight-medium);
+  }
+  .glaze-alert-description {
+    color: color-mix(in oklab, var(--foreground) 80%, transparent);
+    text-wrap: pretty;
+  }
+  .glaze-alert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--control-gap);
+    margin-top: calc(var(--spacing) * 2);
+  }
+}

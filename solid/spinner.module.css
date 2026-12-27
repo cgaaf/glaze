@@ -1,0 +1,55 @@
+/* Generated from src/glaze/spinner.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-ring {
+  composes: glaze-ring from global;
+}
+
+@layer glaze.base {
+  .glaze-ring {
+    &:global(.glaze-spinner),
+    &[data-pending]::after {
+      content: "";
+      display: inline-block;
+      flex: none;
+      width: 1em;
+      height: 1em;
+      border: 0.125em solid color-mix(in oklab, currentColor 25%, transparent);
+      border-top-color: currentColor;
+      border-radius: var(--radius-full);
+      animation: turn var(--spinner-speed, 0.8s) linear infinite;
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+    &[data-pending] {
+      position: relative;
+      -webkit-text-fill-color: transparent;
+      /* Waiting is not being disabled: it keeps its color. */
+      --disabled-opacity: 1;
+      > :global(*) {
+        opacity: 0;
+      }
+      /* Forced colors would paint the text again, over the ring. */
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        border-color: ButtonBorder !important;
+        background: ButtonFace !important;
+        color: ButtonText !important;
+        outline-color: Highlight !important;
+        box-shadow: none !important;
+      }
+    }
+    &[data-pending]::after {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      font-size: var(--icon-size);
+    }
+  }
+  @keyframes turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+}

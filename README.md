@@ -1,6 +1,6 @@
 # Glaze
 
-Glaze is a styled component library for ReactiveScript. It adds plain, scoped CSS, a theme made of CSS variables, Geist and Lucide icons to all 53 Bisque component families. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning. Glaze also draws three families of its own for AI and voice interfaces: a thinking orb, a voice ring and a voice glow.
+Glaze is a styled component library for ReactiveScript, with a [SolidJS version](#use-it-from-solidjs) made from the same source. It adds plain, scoped CSS, a theme made of CSS variables, Geist and Lucide icons to all 53 Bisque component families. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning. Glaze also draws three families of its own for AI and voice interfaces: a thinking orb, a voice ring and a voice glow.
 
 ## Documentation
 
@@ -13,7 +13,7 @@ Every component page includes live examples with copyable ReactiveScript source 
 
 ## Use Glaze in an app
 
-Glaze currently installs from a local package. Run `pnpm pack` in this repository, then run these commands in a ReactiveScript app, substituting the path to the resulting tarball.
+Glaze currently installs from a local package. Run `pnpm tarball` in this repository, then run these commands in a ReactiveScript app, substituting the path to the resulting tarball.
 
 ```sh
 pnpm add /path/to/glaze-ui-0.1.0.tgz @reactivescript/runtime solid-js@2.0.4 @solidjs/web@2.0.4 @solidjs/signals@2.0.4
@@ -51,6 +51,25 @@ There are two tables with one look. `Table` from `./ui/glaze/table.rx` is for ro
 For a month, a week or a timetable, where each cell holds any number of items, take `Schedule` from `./ui/glaze/schedule.rx`. It renders only what is in view, whatever the items' heights, and moves them into place when they become compact. With hundreds of buttons on a page, give them one popover or tooltip through `PopoverTriggerGroup` or `TooltipTriggerGroup`.
 
 For Combobox and Autocomplete, place the input and its optional trigger or clear button directly inside `InputGroup` from `./ui/glaze/input-group.rx`. It reserves space for the actions inside the field and keeps the popup aligned with the field. The docs include a complete example for each.
+
+## Use it from SolidJS
+
+Until ReactiveScript has the tools an app needs, the same components are there as plain SolidJS, in `solid/`: TSX and CSS modules that need no ReactiveScript, with nothing to copy. Install Glaze with the Bisque it was made with, whose commit is in [package.json](package.json), and Solid 2.0.5 or later.
+
+```sh
+pnpm add github:cgaaf/glaze github:cgaaf/bisque#<commit> solid-js @solidjs/web
+```
+
+```tsx
+import "glaze-ui/styles.css";
+import { Button } from "glaze-ui/solid/button";
+import { Icon } from "glaze-ui/solid/icon";
+import { createTable } from "bisque-ui/solid/functions";
+```
+
+The parts, props, variables and `glaze-<part>` classes are the same, so an app that moves to `.rx` later keeps its CSS and changes its import paths. [Bisque's guide](https://github.com/cgaaf/bisque/blob/main/skills/bisque-ui/guides/solidjs.md) shows how to read an `.rx` example as SolidJS.
+
+`solid/` is generated from `src/glaze` by `pnpm gen:solid`, and never edited. `pnpm check` fails when it is out of date.
 
 ## Agent skill
 
@@ -150,7 +169,7 @@ Three families have no Bisque counterpart. They take their colors from the theme
 ```rx
 import { ThinkingStatus } from "./ui/glaze/thinking-orb.rx"
 import { VoiceRing } from "./ui/glaze/voice-ring.rx"
-import { createMicrophoneLevel } from "./ui/glaze/internal/voice.js"
+import { createMicrophoneLevel } from "./ui/glaze/functions.js"
 
 export default component Assistant() {
   source listening := false
@@ -174,7 +193,7 @@ pnpm exec playwright install
 pnpm test:browser
 ```
 
-The first command runs Oxfmt, type-aware Oxlint, the design check, both type checkers and a production docs build. The design check compiles every component and rejects a color or a duration written out, a variable nothing declares, and a rule that styles no element. `rx-tsc` checks ReactiveScript and `tsrs` checks TypeScript.
+The first command runs Oxfmt, type-aware Oxlint, the design check, both type checkers, whether `solid/` is current, and a production docs build. The design check compiles every component and rejects a color or a duration written out, a variable nothing declares, and a rule that styles no element. `rx-tsc` checks ReactiveScript and `tsrs` checks TypeScript.
 
 Browser checks load every documented family from the production build, then exercise keyboard interaction, forms, theme persistence and mobile navigation. Chromium is the default. Set `BROWSER=firefox` or `BROWSER=webkit` to run the same suite in another engine.
 

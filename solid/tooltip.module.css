@@ -1,0 +1,25 @@
+/* Generated from src/glaze/tooltip.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-tooltip-popup {
+  composes: glaze-tooltip-popup from global;
+}
+.glaze-tooltip-arrow {
+  composes: glaze-tooltip-arrow from global;
+}
+
+@layer glaze {
+  .glaze-tooltip-popup {
+    max-width: var(--tooltip-width, 16rem);
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);
+    overflow: visible;
+    border-radius: var(--radius-control);
+    background-color: var(--tooltip, var(--primary));
+    color: var(--tooltip-foreground, var(--primary-foreground));
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+  .glaze-tooltip-arrow {
+    background: inherit;
+  }
+}

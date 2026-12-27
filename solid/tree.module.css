@@ -1,0 +1,50 @@
+/* Generated from src/glaze/tree.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-tree-root {
+  composes: glaze-tree-root from global;
+}
+.glaze-tree-item {
+  composes: glaze-tree-item from global;
+}
+.glaze-tree-item-toggle {
+  composes: glaze-tree-item-toggle from global;
+}
+
+@layer glaze {
+  .glaze-tree-root {
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface);
+  }
+  /* The rows of a tree are one flat list: the indent comes from the level each one carries. */
+  .glaze-tree-item {
+    gap: var(--spacing);
+    padding-inline-start: calc(
+      (var(--tree-item-level) - 1) * var(--tree-indent, calc(var(--spacing) * 5)) + var(--spacing)
+    );
+    /* Without a check, a selected item needs a fill that hover and focus don't override. */
+    &[aria-selected="true"] {
+      background-color: var(--primary-soft);
+    }
+  }
+  /* An item with nothing to open keeps the space, so labels line up. */
+  .glaze-tree-item-toggle {
+    --icon: var(--icon-chevron-right);
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 5);
+    color: var(--muted-foreground);
+    visibility: hidden;
+    transition: rotate var(--duration-base);
+    &[data-branch] {
+      visibility: visible;
+    }
+    &[data-expanded] {
+      rotate: 90deg;
+    }
+  }
+}

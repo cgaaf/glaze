@@ -1,0 +1,37 @@
+/* Generated from src/glaze/badge.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-badge {
+  composes: glaze-badge from global;
+}
+
+@layer glaze {
+  .glaze-badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--spacing);
+    /* On one line, unless the box around it is narrower than that. */
+    width: max-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: calc(var(--spacing) * 0.5) var(--item-padding);
+    border: var(--border-width) solid transparent;
+    border-radius: var(--badge-radius, var(--radius-full));
+    background-color: var(--tone);
+    color: var(--on-tone);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-medium);
+    white-space: normal;
+    &[data-variant="secondary"] {
+      background-color: var(--tone-soft);
+      color: var(--tone-text);
+    }
+    &[data-variant="outline"] {
+      border-color: var(--tone-border);
+      background-color: transparent;
+      color: var(--tone-text);
+    }
+  }
+}

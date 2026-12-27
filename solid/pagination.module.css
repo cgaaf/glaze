@@ -1,0 +1,26 @@
+/* Generated from src/glaze/pagination.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-pagination-item {
+  composes: glaze-pagination-item from global;
+}
+.glaze-pagination-ellipsis {
+  composes: glaze-pagination-ellipsis from global;
+}
+
+@layer glaze {
+  .glaze-pagination-item {
+    &[aria-current] {
+      border-color: transparent;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      &:global(:hover:not(:disabled, [data-disabled])) {
+        background-color: var(--primary-hover);
+      }
+    }
+  }
+  .glaze-pagination-ellipsis {
+    padding-inline: calc(var(--spacing) * 2);
+    color: var(--muted-foreground);
+  }
+}

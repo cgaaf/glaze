@@ -1,13 +1,14 @@
 {
   "name": "glaze-ui",
   "version": "0.1.0",
-  "description": "Themeable ReactiveScript components built on Bisque, styled with CSS variables.",
+  "description": "Themeable components for ReactiveScript and SolidJS, built on Bisque, styled with CSS variables.",
   "keywords": [
     "accessible",
     "agent-skills",
     "components",
     "reactivescript",
     "solid",
+    "solidjs",
     "theme"
   ],
   "license": "MIT",
@@ -18,6 +19,7 @@
     "bin",
     "src/glaze",
     "src/bisque",
+    "solid",
     "styles",
     "skills",
     "docs/examples",
@@ -25,20 +27,31 @@
   ],
   "type": "module",
   "exports": {
+    "./solid/functions": {
+      "types": "./solid/types/solid/functions.d.ts",
+      "solid": "./solid/functions.ts",
+      "default": "./solid/functions.ts"
+    },
+    "./solid/*": {
+      "types": "./solid/types/solid/*.d.ts",
+      "solid": "./solid/*.tsx",
+      "default": "./solid/*.tsx"
+    },
     "./styles.css": "./styles/index.css",
     "./tailwind.css": "./styles/tailwind.css"
   },
   "scripts": {
     "prepare:source": "node scripts/prepare-source.mjs",
+    "gen:solid": "pnpm prepare:source && bisque solid src/glaze solid --package src/bisque=bisque-ui/solid --solid scripts/solid",
     "docs": "pnpm prepare:source && vite",
     "build:docs": "pnpm prepare:source && vite build",
     "typecheck": "pnpm prepare:source && node scripts/check-catalog.mjs && node scripts/check-skill.mjs && rx-tsc --noEmit -p tsconfig.rx.json && tsrs --noEmit",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "pnpm prepare:source && oxlint --type-aware --deny-warnings && node scripts/lint-design.mjs",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build:docs",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm gen:solid --check && pnpm build:docs",
     "test:browser": "pnpm build:docs && node scripts/test-browser.mjs",
-    "prepack": "pnpm prepare:source",
+    "tarball": "pnpm prepare:source && pnpm pack",
     "bench": "pnpm prepare:source && node bench/run.mjs",
     "cf": "pnpm dlx cf@1.4.0",
     "deploy:docs": "pnpm build:docs && pnpm cf deploy dist/docs",
@@ -55,7 +68,7 @@
     "@solidjs/vite-plugin": "3.0.1",
     "@solidjs/web": "2.0.4",
     "@types/node": "26.6.12",
-    "bisque-ui": "github:cgaaf/bisque#8fd89ba4d01644ae043901b4d4a7c7fcc4bdba2e",
+    "bisque-ui": "github:cgaaf/bisque#e958da7bea13d34fd00d50f88796e8640b5bbcc5",
     "lucide-static": "1.95.0",
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
@@ -63,13 +76,26 @@
     "shiki": "4.8.2",
     "solid-js": "2.0.4",
     "tsrs": "7.1.0",
+    "typescript": "6.0.3",
     "vite": "8.4.5"
   },
   "peerDependencies": {
     "@reactivescript/runtime": "^0.4.0",
-    "@solidjs/signals": ">=2.0.0-rc.23 <2.0.5",
-    "@solidjs/web": ">=2.0.0-rc.23 <2.0.5",
-    "solid-js": ">=2.0.0-rc.23 <2.0.5"
+    "@solidjs/signals": "^2.0.4",
+    "@solidjs/web": "^2.0.4",
+    "bisque-ui": "*",
+    "solid-js": "^2.0.4"
+  },
+  "peerDependenciesMeta": {
+    "@reactivescript/runtime": {
+      "optional": true
+    },
+    "@solidjs/signals": {
+      "optional": true
+    },
+    "bisque-ui": {
+      "optional": true
+    }
   },
   "packageManager": "pnpm@12.18.0"
 }

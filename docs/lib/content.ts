@@ -115,7 +115,7 @@ export function installation() {
       "Installation",
       "Add the component source to a ReactiveScript app and load the Glaze stylesheet once.",
     ) +
-    `<article class="guide"><h2>Install the package</h2><p>From the Glaze checkout, create a package tarball with <code translate="no">pnpm pack</code>. In your application, install that file along with the runtime and build tools.</p>` +
+    `<article class="guide"><h2>Install the package</h2><p>From the Glaze checkout, create a package tarball with <code translate="no">pnpm tarball</code>. In your application, install that file along with the runtime and build tools.</p>` +
     codeBlock(installCommands, "Terminal") +
     `<h2>Configure Vite</h2>` +
     codeBlock(viteConfig, "vite.config.ts") +

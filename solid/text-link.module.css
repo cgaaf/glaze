@@ -1,0 +1,22 @@
+/* Generated from src/glaze/text-link.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-text-link {
+  composes: glaze-text-link from global;
+}
+
+@layer glaze {
+  .glaze-text-link {
+    border-radius: var(--radius-mark);
+    color: var(--primary);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+    &:hover {
+      text-decoration: underline;
+    }
+    :global(p) & {
+      text-decoration: underline;
+    }
+  }
+}

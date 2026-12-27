@@ -1,15 +1,19 @@
 // A microphone's loudness as a number a voice ring, voice glow or thinking orb can follow. `.rx` can't reach
-// `navigator` or the Web Audio API, so it lives here and ./voice.d.rx declares how `.rx` may call it.
-import { createEffect, createSignal } from "solid-js";
+// `navigator` or the Web Audio API, so it lives here and ../../functions.d.rx declares how `.rx` may call it.
+import { createEffect, createSignal, type Accessor } from "solid-js";
+
+export type MicrophoneStatus = "off" | "asking" | "live" | "blocked";
 
 /**
  * The microphone's level, from 0 to 1, while `active` is true. The browser asks for permission the first time.
  * `status` says where that stands: "off", "asking", "live", or "blocked" when the microphone was refused or
  * there is none. Turning `active` off releases the microphone.
  */
-export function createMicrophoneLevel(active) {
+export function createMicrophoneLevel(
+  active: Accessor<boolean>,
+): [level: Accessor<number>, status: Accessor<MicrophoneStatus>] {
   const [level, setLevel] = createSignal(0);
-  const [status, setStatus] = createSignal("off");
+  const [status, setStatus] = createSignal<MicrophoneStatus>("off");
   createEffect(active, (on) => {
     if (!on) return;
     // An insecure origin has no `mediaDevices`, and a browser may have no microphone API at all.
@@ -19,8 +23,8 @@ export function createMicrophoneLevel(active) {
     }
     let stopped = false;
     let frame = 0;
-    let stream;
-    let audio;
+    let stream: MediaStream | undefined;
+    let audio: AudioContext | undefined;
     setStatus("asking");
     navigator.mediaDevices
       .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })

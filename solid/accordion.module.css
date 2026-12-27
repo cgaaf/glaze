@@ -1,0 +1,58 @@
+/* Generated from src/glaze/accordion.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-accordion-root {
+  composes: glaze-accordion-root from global;
+}
+.glaze-accordion-item {
+  composes: glaze-accordion-item from global;
+}
+.glaze-accordion-trigger {
+  composes: glaze-accordion-trigger from global;
+}
+.glaze-accordion-panel {
+  composes: glaze-accordion-panel from global;
+}
+
+@layer glaze {
+  .glaze-accordion-root {
+    width: 100%;
+  }
+  .glaze-accordion-item {
+    &:global(:not(:last-child)) {
+      border-bottom: var(--border-width) solid var(--border);
+    }
+  }
+  .glaze-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    &:hover {
+      text-decoration-line: underline;
+      text-underline-offset: 4px;
+    }
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: var(--icon-size);
+      height: var(--icon-size);
+      background-color: var(--muted-foreground);
+      mask: var(--icon-chevron-down) center / contain no-repeat;
+      transition: rotate var(--duration-base);
+    }
+    .glaze-accordion-item[open] > &::after {
+      rotate: 180deg;
+    }
+  }
+  /* Room below the content that folds away with the panel, which padding would not. */
+  .glaze-accordion-panel {
+    --panel-height: var(--accordion-panel-height);
+    &::after {
+      content: "";
+      display: block;
+      height: calc(var(--spacing) * 3);
+    }
+  }
+}
