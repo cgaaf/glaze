@@ -2,7 +2,7 @@ import { AlertRoot, AlertTitle, AlertDescription } from "../../src/glaze/alert.r
 
 export default component Example() {
   <AlertRoot tone="warning">
-    <AlertTitle>Two shifts have nobody on them</AlertTitle>
-    <AlertDescription>Saturday evening and Sunday overnight still need a person before the schedule is published.</AlertDescription>
+    <AlertTitle>Two rooms are booked twice</AlertTitle>
+    <AlertDescription>The Boathouse and the Library each have two events at 7 PM on Saturday. Move one of each before you publish the program.</AlertDescription>
   </AlertRoot>
 }

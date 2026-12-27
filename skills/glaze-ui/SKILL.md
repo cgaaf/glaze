@@ -312,8 +312,8 @@ export component Orders(props: { orders: Order[] }) {
 
 ## Schedules, and hundreds of cells
 
-A month, week or roster whose cells hold any number of items is a `Schedule`. Only what is in view is in the page, so it
-stays quick however many people are on it:
+A month, a week or a timetable whose cells hold any number of items is a `Schedule`. Only what is in view is in the page, so it
+stays quick however many there are:
 
 ```rx
 import { createSchedule } from "./ui/bisque/functions.js"
@@ -322,8 +322,9 @@ import { popoverGroupTrigger } from "./ui/bisque/popover/popover.rx"
 import { ScheduleRoot, ScheduleHeader, ScheduleBody } from "./ui/glaze/schedule.rx"
 ```
 
-- Copy `node_modules/glaze-ui/docs/examples/schedule.rx` (a month with a compact switch and one popover), or
-  `node_modules/glaze-ui/docs/examples/schedule/people.rx` (people by dates, with one tooltip).
+- Copy `node_modules/glaze-ui/docs/examples/schedule.rx` (a month with a compact switch and one popover),
+  `node_modules/glaze-ui/docs/examples/schedule/calendar.rx` (a calendar with filters and days that open), or
+  `node_modules/glaze-ui/docs/examples/schedule/rooms.rx` (rooms by dates, with one tooltip).
 - Rows, cells and items are plain elements with those functions' attributes, which is also what Glaze styles them by.
   Don't make a component for each.
 - One popup for all: `PopoverTriggerGroup` or `TooltipTriggerGroup` around the schedule and

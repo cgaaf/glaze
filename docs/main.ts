@@ -76,7 +76,7 @@ function navigation() {
   nav.innerHTML =
     (term
       ? ""
-      : `<h3>Getting started</h3>${link("?", "Overview", !component && page === "overview", "panels-top-left")}${link("?page=installation", "Installation", !component && page === "installation", "download")}${link("?page=theming", "Theming", !component && page === "theming", "palette")}`) +
+      : `<h3>Getting started</h3>${link("?", "Overview", !component && page === "overview", "panels-top-left")}${link("?page=installation", "Installation", !component && page === "installation", "download")}${link("?page=theming", "Theming", !component && page === "theming", "palette")}<h3>Examples</h3>${link("?page=calendar", "Event calendar", !component && page === "calendar", "calendar")}`) +
     (lists || '<p role="status">No matching components.</p>');
 }
 function toggleMenu(open: boolean) {
@@ -170,7 +170,7 @@ async function loadExample(family: string, example?: Example) {
   const stageTitle = example
     ? ""
     : `<h2 class="stage-title" id="preview" data-page-section>${icon("eye")} Live preview</h2>`;
-  const introduction = example
+  const introduction = example?.title
     ? `<h2 id="${id}" data-page-section>${escape(title)}</h2><p class="example-description">${inline(example.description)}</p>`
     : "";
   // One example that fails to compile or load shouldn't take the rest of the page with it.
@@ -229,7 +229,7 @@ if (component && Object.hasOwn(families, component)) {
   const roots = main.querySelectorAll(".demo");
   await Promise.all(loaded.map((program, index) => mount(program, roots[index])));
   await mount(contentsProgram, main.querySelector("#contents")!);
-} else if (component || !["overview", "installation", "theming"].includes(page)) {
+} else if (component || !["overview", "installation", "theming", "calendar"].includes(page)) {
   main.innerHTML =
     heading("Documentation", "Page not found", "Choose a component from the catalog.") +
     directory();
@@ -240,6 +240,13 @@ if (component && Object.hasOwn(families, component)) {
     mount(demo, document.querySelector("#demo")!),
     mount(tokens, document.querySelector("#studio-tokens")!),
   ]);
+} else if (page === "calendar") {
+  const { id, description } = examples.schedule[0];
+  const demo = await loadExample("schedule", { id, title: "", description: "" });
+  main.innerHTML =
+    heading("Examples", "Event calendar", description) +
+    `<div class="wide-example">${demo.html}</div>`;
+  if (demo.program) await mount(demo.program, main.querySelector(".demo")!);
 } else {
   main.innerHTML = page === "installation" ? installation() : theming();
 }
