@@ -1,0 +1,179 @@
+{
+  "family": "scale",
+  "parts": [
+    {
+      "name": "Scale",
+      "element": "div",
+      "description": "An answer on a scale, as a row of boxes: a Radio Group with all its props. Inside a FieldRoot it is the field’s control.",
+      "props": [
+        {
+          "name": "steps",
+          "type": "ScaleStep[]",
+          "default": "1 to 5",
+          "required": false,
+          "description": "The steps in their order, `{ value, label?, apart? }` each. One that is `apart` stands beside the scale, such as “Not seen”."
+        },
+        {
+          "name": "low",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "What the first step means. A screen reader hears it with that step."
+        },
+        {
+          "name": "high",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "What the last step means."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The value of the checked radio. Pass it with `onValueChange` to control the group. It may be read from an answer that is loading or guessed over (`value={setting}`); one that fails is left to the app's `errored` region."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The value checked at first, when the group isn't controlled. Without one, no radio is checked. The radio holding it carries the `checked` attribute, so a form reset checks it again."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "default": null,
+          "required": false,
+          "description": "Called with the radio's value when the user checks another radio, and once when a form reset returns an uncontrolled group to its default (not when the reset clears a group that has none). It is called in a change of its own, so it may be an action that saves: the radios are never held by it. A controlled group keeps its radio checked until the owner writes the new value, or guesses it."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Disables every radio in the group natively. A radio disabled while it has focus (`disabled={pending? setting}`) takes focus back when it is enabled again, if focus hasn't moved elsewhere."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "The radios stay focusable and the arrow keys move between them, but none can be checked. Sets `aria-readonly` and `data-readonly`. `readOnly={pending? setting}` locks the group while a save is out without losing focus."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Sets the native `required` attribute on each radio: one must be checked for the form, or the Field, to be valid. Also sets `aria-required` on the group."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The radios' shared name: they submit the checked value under it. Without one, the FieldRoot's name is used, else a generated one."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ScaleGridRoot",
+      "element": "div",
+      "description": "Several things rated on one scale, a ScaleGridRow each. Where it is narrow, each row stands under its name. Name it with `aria-label` or `aria-labelledby`.",
+      "props": [
+        {
+          "name": "steps",
+          "type": "ScaleStep[]",
+          "default": "1 to 5",
+          "required": false,
+          "description": "The steps in their order, `{ value, label?, apart? }` each. One that is `apart` stands beside the scale, such as “Not seen”."
+        },
+        {
+          "name": "low",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "What the first step means. A screen reader hears it with that step."
+        },
+        {
+          "name": "high",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "What the last step means."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ScaleGridRow",
+      "element": "div",
+      "description": "One thing and its scale: a Radio Group with all its props, named by `label`.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": null,
+          "required": true,
+          "description": "What is rated."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The value of the checked radio. Pass it with `onValueChange` to control the group. It may be read from an answer that is loading or guessed over (`value={setting}`); one that fails is left to the app's `errored` region."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The value checked at first, when the group isn't controlled. Without one, no radio is checked. The radio holding it carries the `checked` attribute, so a form reset checks it again."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "default": null,
+          "required": false,
+          "description": "Called with the radio's value when the user checks another radio, and once when a form reset returns an uncontrolled group to its default (not when the reset clears a group that has none). It is called in a change of its own, so it may be an action that saves: the radios are never held by it. A controlled group keeps its radio checked until the owner writes the new value, or guesses it."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Disables every radio in the group natively. A radio disabled while it has focus (`disabled={pending? setting}`) takes focus back when it is enabled again, if focus hasn't moved elsewhere."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "The radios stay focusable and the arrow keys move between them, but none can be checked. Sets `aria-readonly` and `data-readonly`. `readOnly={pending? setting}` locks the group while a save is out without losing focus."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Sets the native `required` attribute on each radio: one must be checked for the form, or the Field, to be valid. Also sets `aria-required` on the group."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The radios' shared name: they submit the checked value under it. Without one, the FieldRoot's name is used, else a generated one."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

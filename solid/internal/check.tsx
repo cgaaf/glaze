@@ -7,3 +7,6 @@ export { checkStyles };
 
 // A checkbox's mark. Here, so that a table's checkboxes don't bring the form behaviour of CheckboxRoot along.
 export const checkboxStyles = checkStyles;
+
+// A radio's dot, for RadioRoot and the choices of a question.
+export const radioStyles = checkStyles;

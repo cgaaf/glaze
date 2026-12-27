@@ -1,0 +1,50 @@
+{
+  "family": "bar-list",
+  "parts": [
+    {
+      "name": "BarListRoot",
+      "element": "ul",
+      "description": "Bars that lie flat, a BarListItem each.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "BarListItem",
+      "element": "li",
+      "description": "One bar with its name and its number. Its children are the name.",
+      "props": [
+        {
+          "name": "share",
+          "type": "number",
+          "default": null,
+          "required": true,
+          "description": "How much of the bar is filled, from 0 to 1."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "the share in percent",
+          "required": false,
+          "description": "The number in words."
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "More about it, in a quiet color, such as how many people that is."
+        },
+        {
+          "name": "mark",
+          "type": "number",
+          "default": null,
+          "required": false,
+          "description": "Marks a place on the bar to compare with, from 0 to 1, such as an average. Say what it is in `detail` or beside the list."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

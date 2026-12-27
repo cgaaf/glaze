@@ -1,0 +1,82 @@
+import { DdProps, DivProps, DlProps, DtProps } from "../bisque/types.rx"
+import { panelStyles } from "./internal/panel.rx"
+import { Tone, toneStyles } from "./internal/tone.rx"
+
+styles = <style>
+  @layer glaze {
+    /* As many beside each other as fit. Each draws a line at its start and its top, and the panel cuts off those at its
+       edges. */
+    .glaze-stat-root {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--stat-width, 10rem)), 1fr));
+      min-width: 0;
+      margin: 0;
+    }
+    .glaze-stat-item {
+      display: grid;
+      align-content: start;
+      gap: calc(var(--spacing) * 0.5);
+      min-width: 0;
+      margin-block-start: calc(-1 * var(--border-width));
+      margin-inline-start: calc(-1 * var(--border-width));
+      padding: calc(var(--spacing) * 3.5) var(--panel-padding);
+      border-block-start: var(--border-width) solid var(--border);
+      border-inline-start: var(--border-width) solid var(--border);
+    }
+    .glaze-stat-label {
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
+    .glaze-stat-value {
+      margin: 0;
+      font-size: var(--stat-size, 1.75rem);
+      line-height: 1.2;
+      font-weight: var(--weight-semibold);
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+    .glaze-stat-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing);
+      margin: 0;
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      &:global(:not([data-tone="default"])) {
+        color: var(--tone-text);
+        font-weight: var(--weight-medium);
+      }
+    }
+  }
+</style>
+
+// The few numbers a report starts with, a StatItem each, in one panel: a `<dl>`.
+export component StatRoot({ children, ...rest }: DlProps) {
+  <dl {...rest} class={[panelStyles["glaze-panel"], styles["glaze-stat-root"], rest.class]}>{children}</dl>
+}
+
+// One number: its StatLabel, its StatValue and what else there is to say.
+export component StatItem({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-stat-item"], rest.class]}>{children}</div>
+}
+
+export component StatLabel({ children, ...rest }: DtProps) {
+  <dt {...rest} class={[styles["glaze-stat-label"], rest.class]}>{children}</dt>
+}
+
+export component StatValue({ children, ...rest }: DdProps) {
+  <dd {...rest} class={[styles["glaze-stat-value"], rest.class]}>{children}</dd>
+}
+
+export type StatNoteProps = {
+  // Whether what it says is good or bad. Say it in words too, or with an arrow: `↑ 0.3 since last year`.
+  tone?: Tone
+} & DdProps
+
+// What the number is compared with, or how many answers it is of.
+export component StatNote({ tone = "default", children, ...rest }: StatNoteProps) {
+  <dd {...rest} class={[toneStyles["glaze-tone"], styles["glaze-stat-note"], rest.class]} data-tone={tone}>{children}</dd>
+}

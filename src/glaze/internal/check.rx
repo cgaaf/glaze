@@ -19,8 +19,9 @@ export checkStyles = <style>
       background-color: var(--card);
       appearance: none;
       cursor: pointer;
+      /* A radio is :indeterminate too, while nothing in its group is chosen. */
       &:checked,
-      &:indeterminate {
+      &:global(:where([type="checkbox"])):indeterminate {
         border-color: var(--primary);
         background-color: var(--primary);
       }
@@ -107,6 +108,27 @@ export checkboxStyles = <style>
       > :global(svg) {
         width: 0.75rem;
         height: 0.75rem;
+      }
+    }
+  }
+</style>
+
+// A radio's dot, for RadioRoot and the choices of a question.
+export radioStyles = <style>
+  @layer glaze {
+    .glaze-radio-root {
+      border-radius: var(--radius-full);
+      &::before {
+        content: "";
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: var(--radius-full);
+        background-color: var(--primary-foreground);
+        scale: 0;
+        transition: scale var(--duration-fast);
+      }
+      &:checked::before {
+        scale: 1;
       }
     }
   }

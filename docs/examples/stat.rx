@@ -1,0 +1,21 @@
+import { StatRoot, StatItem, StatLabel, StatValue, StatNote } from "../../src/glaze/stat.rx"
+
+export default component Example() {
+  <StatRoot style="inline-size: 100%">
+    <StatItem>
+      <StatLabel>Answers</StatLabel>
+      <StatValue>412</StatValue>
+      <StatNote>of 980 who were asked</StatNote>
+    </StatItem>
+    <StatItem>
+      <StatLabel>Average rating</StatLabel>
+      <StatValue>4.3</StatValue>
+      <StatNote tone="success">↑ 0.2 since last year</StatNote>
+    </StatItem>
+    <StatItem>
+      <StatLabel>Would come again</StatLabel>
+      <StatValue>91%</StatValue>
+      <StatNote tone="destructive">↓ 2 points since last year</StatNote>
+    </StatItem>
+  </StatRoot>
+}

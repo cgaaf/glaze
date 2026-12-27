@@ -1,0 +1,121 @@
+import { Button } from "../../../src/glaze/button.rx"
+import { CardRoot, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../../../src/glaze/card.rx"
+import { EmptyRoot, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions } from "../../../src/glaze/empty.rx"
+import { FieldRoot, FieldLabel, FieldDescription, FieldError } from "../../../src/glaze/field.rx"
+import { Form } from "../../../src/glaze/form.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+import { Input } from "../../../src/glaze/input.rx"
+import { QuestionRoot, QuestionChoice, QuestionControl, QuestionLabel } from "../../../src/glaze/question.rx"
+import { Scale, ScaleGridRoot, ScaleGridRow } from "../../../src/glaze/scale.rx"
+import { Textarea } from "../../../src/glaze/textarea.rx"
+
+component Choices(props: { options: string[] }) {
+  {for text in props.options {
+    <QuestionChoice value={text}><QuestionControl /><QuestionLabel>{text}</QuestionLabel></QuestionChoice>
+  }}
+}
+
+// Every question is a field of one form, which finds the first that is missing on sending. A question that depends on
+// another is only rendered when it applies: it is then neither required nor sent.
+export default component Survey() {
+  source came: string[] | undefined := undefined
+  source heard: string[] | undefined := undefined
+  source other := ""
+  source overall := ""
+  source rated: Record<string, string> := {}
+  source sent: boolean := false
+  visited = came?.[0] == "Yes"
+  isOther = heard?.includes("Something else") ?? false
+  needed = [came?.[0] != undefined, heard?.[0] != undefined, ...(visited ? [overall != ""] : []), ...(isOther ? [other.trim() != ""] : [])]
+  answered = needed.filter((each) => each).length
+  action send() { sent := true }
+  action restart() { sent := false; came := undefined; heard := undefined; other := ""; overall := ""; rated := {} }
+  <style>
+    .questions {
+      display: grid;
+      gap: calc(var(--spacing) * 7);
+    }
+    .title {
+      margin: 0 0 calc(var(--spacing) * 2);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-weight: var(--weight-medium);
+    }
+    .left {
+      margin-inline-end: auto;
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+    }
+    .quiet {
+      color: var(--muted-foreground);
+      font-weight: 400;
+    }
+  </style>
+  <CardRoot style="inline-size: min(100%, 40rem)">
+    {if sent {
+      <EmptyRoot role="status">
+        <EmptyMedia><Icon name="circle-check" /></EmptyMedia>
+        <EmptyTitle>Thank you</EmptyTitle>
+        <EmptyDescription>Your answers help plan next year's festival.</EmptyDescription>
+        <EmptyActions><Button variant="outline" onClick={restart}>Start again</Button></EmptyActions>
+      </EmptyRoot>
+    } else {
+      <Form onFormSubmit={send}>
+        <CardHeader>
+          <CardTitle>Harbor festival</CardTitle>
+          <CardDescription>Two minutes, and nobody sees your name.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div class="questions">
+            <FieldRoot name="came">
+              <FieldLabel>Did you come this year?</FieldLabel>
+              <QuestionRoot orientation="horizontal" required value={came ?? []} onValueChange={(next) => { came := next }}><Choices options={["Yes", "No"]} /></QuestionRoot>
+              <FieldError>Choose yes or no.</FieldError>
+            </FieldRoot>
+
+            {if visited {
+              <FieldRoot name="overall">
+                <FieldLabel>How was it, all in all?</FieldLabel>
+                <Scale low="Poor" high="Excellent" required value={overall} onValueChange={(next) => { overall := next }} />
+                <FieldError>Choose a number from 1 to 5.</FieldError>
+              </FieldRoot>
+              <div>
+                <p class="title" id="festival-parts">How were these?</p>
+                <ScaleGridRoot aria-labelledby="festival-parts" low="Poor" high="Excellent" steps={[{ value: "1" }, { value: "2" }, { value: "3" }, { value: "4" }, { value: "5" }, { value: "none", label: "Not seen", apart: true }]}>
+                  {for name in ["Boat parade", "Night market", "Open-air concert", "Children's tent"] {
+                    <ScaleGridRow label={name} name={name} value={rated[name] ?? ""} onValueChange={(next) => { rated[name] := next }} />
+                  }}
+                </ScaleGridRoot>
+              </div>
+            }}
+
+            <FieldRoot name="heard">
+              <FieldLabel>How did you hear about it?</FieldLabel>
+              <FieldDescription>Choose all that apply.</FieldDescription>
+              <QuestionRoot multiple required exclusive={["I don't remember"]} value={heard ?? []} onValueChange={(next) => { heard := next }}>
+                <Choices options={["A poster", "A friend", "The town's newsletter", "Something else", "I don't remember"]} />
+              </QuestionRoot>
+              <FieldError>Choose at least one.</FieldError>
+            </FieldRoot>
+            {if isOther {
+              <FieldRoot name="heard-else">
+                <FieldLabel>What else?</FieldLabel>
+                <Input required value={other} onValueChange={(next) => { other := next }} />
+                <FieldError>Say where you heard about it.</FieldError>
+              </FieldRoot>
+            }}
+
+            <FieldRoot name="more">
+              <FieldLabel>What should be different next year? <span class="quiet">Optional</span></FieldLabel>
+              <Textarea rows={3} />
+            </FieldRoot>
+          </div>
+        </CardContent>
+        <CardFooter>
+          <span class="left">{answered} of {needed.length} needed</span>
+          <Button type="submit">Send answers</Button>
+        </CardFooter>
+      </Form>
+    }}
+  </CardRoot>
+}

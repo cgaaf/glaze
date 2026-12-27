@@ -1,0 +1,295 @@
+import { RadioGroup as BaseRadioGroup, RadioRoot as BaseRadioRoot } from "../bisque/radio/radio.rx"
+import { createId, createSafeProps, guardProps } from "../bisque/functions.js"
+import { DivProps } from "../bisque/types.rx"
+import { checkStyles, radioStyles } from "./internal/check.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-scale {
+      display: grid;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      max-width: var(--scale-width, 28rem);
+      min-width: 0;
+      row-gap: calc(var(--spacing) * 1.5);
+    }
+    /* The steps are one box in parts, and the chosen one is filled. */
+    .glaze-scale-step {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: var(--control-height);
+      padding-inline: var(--spacing);
+      border: var(--border-width) solid var(--input);
+      background-color: var(--surface);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-weight: var(--weight-medium);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color var(--duration-fast);
+      &:first-child {
+        border-start-start-radius: var(--radius-control);
+        border-end-start-radius: var(--radius-control);
+      }
+      &[data-last] {
+        border-start-end-radius: var(--radius-control);
+        border-end-end-radius: var(--radius-control);
+      }
+      &:global(:not(:first-child, [data-apart])) {
+        margin-inline-start: calc(-1 * var(--border-width));
+      }
+      /* An answer that is not on the scale stands beside it. */
+      &[data-apart] {
+        margin-inline-start: calc(var(--spacing) * 2);
+        border-radius: var(--radius-control);
+        color: var(--muted-foreground);
+        font-weight: inherit;
+      }
+      &:hover {
+        background-color: var(--muted);
+      }
+      &:global(:has(:checked)) {
+        z-index: 1;
+        border-color: var(--primary);
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          border-color: Highlight;
+          background-color: Highlight;
+          color: HighlightText;
+        }
+      }
+      &:global(:has(:focus-visible)) {
+        z-index: 2;
+        outline: var(--ring-width) solid var(--ring);
+        outline-offset: var(--ring-offset);
+      }
+      &:global(:has(:disabled)) {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+      :global([data-readonly]) > & {
+        cursor: default;
+      }
+    }
+    .glaze-scale-input {
+      position: absolute;
+      inset: 0;
+      appearance: none;
+      cursor: inherit;
+      &:focus-visible {
+        outline: none;
+      }
+    }
+    .glaze-scale-ends {
+      display: flex;
+      grid-row: 2;
+      justify-content: space-between;
+      gap: calc(var(--spacing) * 4);
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
+
+    /* A table of scales. Each row lays its own cells out, as wide as those of the head. */
+    .glaze-scale-grid {
+      container-type: inline-size;
+      width: 100%;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
+    .glaze-scale-grid-head,
+    .glaze-scale-grid-row {
+      display: flex;
+      align-items: center;
+      > :global([data-step]) {
+        flex: 0 1 var(--scale-step-width, 2.75rem);
+        min-width: calc(var(--spacing) * 6);
+      }
+      > :global([data-step="apart"]) {
+        flex-basis: var(--scale-apart-width, 5.5rem);
+      }
+      > :global(:first-child) {
+        flex: 1 0 var(--scale-label-width, 8rem);
+        min-width: 0;
+      }
+    }
+    .glaze-scale-grid-head {
+      padding-bottom: calc(var(--spacing) * 2);
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      text-align: center;
+      > :global(:first-child) {
+        text-align: start;
+      }
+    }
+    .glaze-scale-grid-row {
+      border-top: var(--border-width) solid var(--border);
+      &[data-invalid] .glaze-scale-grid-label {
+        color: var(--destructive);
+      }
+    }
+    .glaze-scale-grid-label {
+      padding-block: calc(var(--spacing) * 2);
+      padding-inline-end: calc(var(--spacing) * 3);
+      overflow-wrap: anywhere;
+    }
+    /* The label of a radio fills its cell, so a press anywhere in it counts. */
+    .glaze-scale-grid-cell {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      align-self: stretch;
+      gap: var(--spacing);
+      min-height: var(--row-height);
+      border-radius: var(--radius-control);
+      cursor: pointer;
+      &:hover {
+        background-color: var(--muted);
+      }
+    }
+    .glaze-scale-grid-step {
+      display: none;
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
+    /* Without room for the columns each row has its scale below its label, and the steps are named under the radios. */
+    @container (width < 32rem) {
+      .glaze-scale-grid-head {
+        display: block;
+        text-align: start;
+        > :global([data-step]) {
+          display: none;
+        }
+      }
+      .glaze-scale-grid-row {
+        flex-wrap: wrap;
+        padding-block: calc(var(--spacing) * 2);
+        /* More than nothing, so that they don't fit beside the label. */
+        > :global([data-step]) {
+          flex: 1 1 1px;
+          min-width: 0;
+        }
+        > :global([data-step="apart"]) {
+          flex-grow: 1.5;
+        }
+        > :global(:first-child) {
+          flex-basis: 100%;
+        }
+      }
+      .glaze-scale-grid-label {
+        padding-block: var(--spacing);
+      }
+      .glaze-scale-grid-cell {
+        align-content: start;
+      }
+      .glaze-scale-grid-step {
+        display: block;
+      }
+    }
+  }
+</style>
+
+export type ScaleStep = {
+  value: string
+  // What is written on it. Default: the value.
+  label?: string
+  // An answer beside the scale, such as "Not seen".
+  apart?: boolean
+}
+
+type ScaleLook = {
+  // Default: 1 to 5.
+  steps?: ScaleStep[]
+  // What the first step means, and the last one. A screen reader hears them with those steps.
+  low?: string
+  high?: string
+}
+
+fn oneToFive(): ScaleStep[] => [{ value: "1" }, { value: "2" }, { value: "3" }, { value: "4" }, { value: "5" }]
+
+fn onScale(steps: ScaleStep[]): ScaleStep[] => steps.filter((step) => !step.apart)
+fn labelOf(step: ScaleStep): string => step.label ?? step.value
+// What the step means, if it is an end of the scale.
+fn endOf(step: ScaleStep, scale: ScaleStep[], low: string | undefined, high: string | undefined): string | undefined => step.value == scale[0]?.value ? low : step.value == scale[scale.length - 1]?.value ? high : undefined
+// What a screen reader hears for it.
+fn nameOf(step: ScaleStep, end: string | undefined): string => end == undefined ? labelOf(step) : `${labelOf(step)}, ${end}`
+
+export type ScaleProps = ScaleLook & Omit<Parameters<typeof BaseRadioGroup>[0], "children">
+
+// An answer on a scale, such as 1 to 5, as a row of boxes: a Radio Group with its props. Name it with `aria-label`,
+// `aria-labelledby` or a FieldLabel.
+export component Scale(props: ScaleProps) {
+  // As in RadioGroup: the part guards the props that can fail.
+  safe: Parameters<typeof BaseRadioGroup>[0] = createSafeProps()
+  { steps: _steps, low, high, ...group } = props
+  _safe = guardProps(safe, group, [], [])
+  steps = props.steps ?? oneToFive()
+  scale = onScale(steps)
+  <BaseRadioGroup {...safe} class={[styles["glaze-scale"], props.class]}>
+    {for step in steps {
+      <label class={styles["glaze-scale-step"]} data-apart={step.apart ? "" : undefined} data-last={step.value == scale[scale.length - 1]?.value ? "" : undefined}>
+        <BaseRadioRoot class={styles["glaze-scale-input"]} value={step.value} aria-label={nameOf(step, endOf(step, scale, low, high))} />
+        <span aria-hidden="true">{labelOf(step)}</span>
+      </label>
+    }}
+    {if low != undefined || high != undefined {
+      <span class={styles["glaze-scale-ends"]} aria-hidden="true" style={{ "grid-column": `1 / span ${scale.length}` }}><span>{low}</span><span>{high}</span></span>
+    }}
+  </BaseRadioGroup>
+}
+
+type ScaleGridContext = { steps: ScaleStep[]; scale: ScaleStep[]; low: string | undefined; high: string | undefined }
+
+context scaleGrid: ScaleGridContext
+
+export type ScaleGridRootProps = ScaleLook & DivProps
+
+// Several things rated on one scale, a ScaleGridRow each. Name it with `aria-label` or `aria-labelledby`.
+export component ScaleGridRoot(props: ScaleGridRootProps) {
+  steps = props.steps ?? oneToFive()
+  // Such as "1, Poor – 5, Excellent".
+  scale = onScale(steps)
+  note = scale.filter((step) => endOf(step, scale, props.low, props.high) != undefined).map((step) => nameOf(step, endOf(step, scale, props.low, props.high))).join(" – ")
+  {if true {
+    provide scaleGrid = { steps: steps, scale: scale, low: props.low, high: props.high }
+    { children, steps: _steps, low, high, ...rest } = props
+    <div role="group" {...rest} class={[styles["glaze-scale-grid"], rest.class]}>
+      <div class={styles["glaze-scale-grid-head"]} aria-hidden="true">
+        <span class="glaze-scale-grid-note">{note}</span>
+        {for step in steps { <span data-step={step.apart ? "apart" : ""}>{labelOf(step)}</span> }}
+      </div>
+      {children}
+    </div>
+  }}
+}
+
+export type ScaleGridRowProps = {
+  // What is rated.
+  label: string
+} & Omit<Parameters<typeof BaseRadioGroup>[0], "children">
+
+// One thing and its scale: a Radio Group with its props, named by `label`.
+export component ScaleGridRow(props: ScaleGridRowProps) {
+  c = use scaleGrid
+  safe: Parameters<typeof BaseRadioGroup>[0] = createSafeProps()
+  { label, ...group } = props
+  _safe = guardProps(safe, group, [], [])
+  id = createId("glaze-scale-row")
+  <BaseRadioGroup aria-labelledby={id} {...safe} class={[styles["glaze-scale-grid-row"], props.class]}>
+    <span class={styles["glaze-scale-grid-label"]} id={id}>{label}</span>
+    {for step in c.steps {
+      <label class={styles["glaze-scale-grid-cell"]} data-step={step.apart ? "apart" : ""}>
+        <span class={[checkStyles["glaze-check-shell"], "glaze-radio-shell"]}>
+          <BaseRadioRoot class={[checkStyles["glaze-check"], radioStyles["glaze-radio-root"]]} value={step.value} aria-label={nameOf(step, endOf(step, c.scale, c.low, c.high))} />
+        </span>
+        <span class={styles["glaze-scale-grid-step"]} aria-hidden="true">{labelOf(step)}</span>
+      </label>
+    }}
+  </BaseRadioGroup>
+}

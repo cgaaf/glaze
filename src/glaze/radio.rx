@@ -4,7 +4,7 @@ import {
   RadioIndicator as BaseRadioIndicator,
 } from "../bisque/radio/radio.rx"
 import { createSafeProps, guardProps } from "../bisque/functions.js"
-import { checkStyles } from "./internal/check.rx"
+import { checkStyles, radioStyles } from "./internal/check.rx"
 
 styles = <style>
   @layer glaze {
@@ -12,21 +12,6 @@ styles = <style>
       display: grid;
       gap: var(--field-gap);
       min-width: 0;
-    }
-    .glaze-radio-root {
-      border-radius: var(--radius-full);
-      &::before {
-        content: "";
-        width: 0.375rem;
-        height: 0.375rem;
-        border-radius: var(--radius-full);
-        background-color: var(--primary-foreground);
-        scale: 0;
-        transition: scale var(--duration-fast);
-      }
-      &:checked::before {
-        scale: 1;
-      }
     }
   }
 </style>
@@ -40,7 +25,7 @@ export component RadioGroup(props: Parameters<typeof BaseRadioGroup>[0]) {
 
 export component RadioRoot(props: Parameters<typeof BaseRadioRoot>[0]) {
   <span class={[checkStyles["glaze-check-shell"], "glaze-radio-shell"]}>
-    <BaseRadioRoot {...props} class={[checkStyles["glaze-check"], styles["glaze-radio-root"], props.class]}>{props.children}</BaseRadioRoot>
+    <BaseRadioRoot {...props} class={[checkStyles["glaze-check"], radioStyles["glaze-radio-root"], props.class]}>{props.children}</BaseRadioRoot>
   </span>
 }
 

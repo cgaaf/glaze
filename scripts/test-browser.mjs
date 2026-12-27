@@ -555,6 +555,76 @@ try {
     await calendar.getByRole("button", { name: "Next month" }).click();
     assert.notEqual(await calendar.getByRole("heading").textContent(), month);
   }
+  // The survey: what is missing is said, a question that depends on another comes and goes, and it can be sent.
+  await visit("?page=survey");
+  const survey = page.locator(".demo");
+  const finish = survey.getByRole("button", { name: "Send answers" });
+  // A radio is not filled while none in its group is chosen.
+  assert.notEqual(
+    await style(".glaze-question-control", "backgroundColor"),
+    await style(".demo .glaze-button", "backgroundColor"),
+  );
+  await finish.click();
+  await survey.getByText("Choose yes or no.").waitFor();
+  await survey.getByText("Yes", { exact: true }).click();
+  const overall = survey.getByRole("radiogroup", { name: "How was it, all in all?" });
+  await overall.getByRole("radio", { name: "5, Excellent" }).check();
+  const parade = survey.getByRole("radiogroup", { name: "Boat parade" });
+  await parade.getByRole("radio", { name: "Not seen" }).check();
+  await survey.getByText("Something else", { exact: true }).click();
+  await survey.getByText("3 of 4 needed").waitFor();
+  await survey.getByText("A poster", { exact: true }).click();
+  await survey.getByText("I don't remember", { exact: true }).click();
+  assert.equal(await survey.getByRole("checkbox", { name: "A poster" }).isChecked(), false);
+  // In a narrow place each row's scale is below its label.
+  const tops = () =>
+    parade.evaluate((row) =>
+      [...row.children].slice(0, 2).map((each) => each.getBoundingClientRect().top),
+    );
+  await page.setViewportSize({ width: 390, height: 900 });
+  const [label, step] = await tops();
+  assert.ok(step > label + 10);
+  await page.setViewportSize({ width: 1360, height: 960 });
+  await finish.click();
+  await survey.getByText("Thank you").waitFor();
+  // The builder: the caret stays while a question is written, and the preview follows.
+  await visit("?page=survey-builder");
+  const first = page.getByRole("textbox", { name: "Question 1" });
+  await first.focus();
+  await page.keyboard.press("End");
+  await page.keyboard.type(" Or none?");
+  await page.getByRole("radiogroup", { name: /Or none\?$/ }).waitFor();
+  await page.getByRole("button", { name: "Move question 1 down" }).click();
+  assert.match(await page.getByRole("textbox", { name: "Question 2" }).inputValue(), /Or none\?$/);
+  // The quiz: an answer that is ruled out and chosen anyway, then checked.
+  await visit("?page=quiz");
+  const quiz = page.locator(".demo");
+  await quiz.getByRole("button", { name: "Rule out" }).nth(1).click();
+  assert.match(
+    await style(
+      ".glaze-question-choice[data-ruled-out] .glaze-question-label",
+      "textDecorationLine",
+    ),
+    /line-through/,
+  );
+  await quiz.getByText("Mercury", { exact: true }).click();
+  assert.equal(await quiz.locator("[data-ruled-out]").count(), 0);
+  // The button that checks is the one that goes on, so the keyboard keeps its place.
+  await quiz.getByRole("button", { name: "Check answer" }).press("Enter");
+  await quiz.getByText("Your answer, correct").waitFor();
+  await page.keyboard.press("Enter");
+  await quiz.getByText("Question 2 of 5").waitFor();
+  // The report: the chart is read with the arrow keys, and a small group shows no figures.
+  await visit("?page=report");
+  const report = page.locator(".demo");
+  await report.getByRole("slider").focus();
+  await page.keyboard.press("Home");
+  assert.match(await report.getByRole("slider").getAttribute("aria-valuetext"), /Mar/);
+  assert.equal(await report.locator(".glaze-chart-tooltip").isVisible(), true);
+  assert.equal(await report.getByRole("table").getByRole("row").count(), 9);
+  await report.getByText("Rowing clubs", { exact: true }).click();
+  await report.getByText("Too few answers to show").waitFor();
+  assert.equal(await report.locator(".glaze-stat-root").count(), 0);
   await visit("?component=data-table");
   const orderCells = () =>
     demo.locator("tbody tr th").evaluateAll((cells) => cells.map((c) => c.textContent));

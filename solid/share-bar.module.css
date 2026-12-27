@@ -1,0 +1,79 @@
+/* Generated from src/glaze/share-bar.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-share-bar {
+  composes: glaze-share-bar from global;
+}
+.glaze-share-bar-part {
+  composes: glaze-share-bar-part from global;
+}
+.glaze-share-bar-key {
+  composes: glaze-share-bar-key from global;
+}
+.glaze-share-bar-legend {
+  composes: glaze-share-bar-legend from global;
+}
+
+@layer glaze {
+  /* Parted by gaps, not lines, so that what is behind shows between two parts. */
+  .glaze-share-bar {
+    display: flex;
+    gap: 2px;
+    height: var(--share-bar-size, calc(var(--spacing) * 4));
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: clip;
+    border-radius: var(--radius-mark);
+    list-style: none;
+    clip-path: inset(0);
+    transition: clip-path calc(var(--duration-slow) * 2) var(--ease-enter);
+    @starting-style {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  .glaze-share-bar-part,
+  .glaze-share-bar-key {
+    /* From the card toward the hue in the first half of the scale, and from the hue toward the text in the second:
+       light to dark, or on a dark card dark to light. */
+    background-color: var(
+      --chart-color,
+      color-mix(
+        in oklab,
+        color-mix(
+          in oklab,
+          var(--chart-ramp) calc(60% + min(1, var(--step) * 2) * 40%),
+          var(--card)
+        ),
+        var(--foreground) calc(max(0, var(--step) * 2 - 1) * 50%)
+      )
+    );
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+    }
+  }
+  .glaze-share-bar-part {
+    flex-basis: 0;
+    min-width: 0;
+  }
+  .glaze-share-bar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing) calc(var(--spacing) * 4);
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    list-style: none;
+    > :global(li) {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 1.5);
+    }
+  }
+  .glaze-share-bar-key {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 0.1875rem;
+  }
+}

@@ -1,0 +1,15 @@
+import { BarListRoot, BarListItem } from "../../../src/glaze/bar-list.rx"
+
+export default component BarListCompare() {
+  // Averages on a scale from 1 to 5, whose lowest is an empty bar.
+  places = [
+    { name: "Boat parade", now: 4.6, before: 4.1 },
+    { name: "Night market", now: 3.7, before: 3.9 },
+    { name: "Open-air concert", now: 4.2, before: 3.4 },
+  ]
+  <BarListRoot aria-label="Average rating, from 1 to 5" style="inline-size: min(100%, 28rem)">
+    {for each in places {
+      <BarListItem share={(each.now - 1) / 4} mark={(each.before - 1) / 4} value={each.now.toFixed(1)} detail={`last year ${each.before.toFixed(1)}`}>{each.name}</BarListItem>
+    }}
+  </BarListRoot>
+}

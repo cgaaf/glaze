@@ -1,0 +1,9 @@
+import { FieldRoot, FieldLabel } from "../../src/glaze/field.rx"
+import { Scale } from "../../src/glaze/scale.rx"
+
+export default component Example() {
+  <FieldRoot name="concert" style="inline-size: min(100%, 28rem)">
+    <FieldLabel>How was the concert?</FieldLabel>
+    <Scale low="Poor" high="Excellent" defaultValue="4" />
+  </FieldRoot>
+}

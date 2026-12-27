@@ -1,0 +1,17 @@
+import { FieldRoot, FieldLabel, FieldDescription } from "../../../src/glaze/field.rx"
+import { QuestionRoot, QuestionChoice, QuestionControl, QuestionLabel } from "../../../src/glaze/question.rx"
+
+export default component QuestionSeveral() {
+  <FieldRoot name="market" style="inline-size: min(100%, 26rem)">
+    <FieldLabel>What should the Saturday market have more of?</FieldLabel>
+    <FieldDescription>Choose up to two.</FieldDescription>
+    <QuestionRoot multiple max={2} exclusive={["Nothing, it's fine"]}>
+      {for text in ["Fruit and vegetables", "Bread", "Plants", "Live music", "Nothing, it's fine"] {
+        <QuestionChoice value={text}>
+          <QuestionControl />
+          <QuestionLabel>{text}</QuestionLabel>
+        </QuestionChoice>
+      }}
+    </QuestionRoot>
+  </FieldRoot>
+}

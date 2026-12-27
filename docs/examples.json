@@ -962,5 +962,55 @@
       "title": "Cropping a profile picture",
       "description": "With `mode=\"frame\"` the image moves under a still frame. Drag it, and pinch or turn the wheel to zoom. `cropImage` makes the new picture."
     }
-  ]
+  ],
+  "question": [
+    {
+      "id": "several",
+      "title": "Several answers",
+      "description": "Choose two, and the others can no longer be chosen. “Nothing, it’s fine” is exclusive: it clears the rest."
+    },
+    {
+      "id": "survey",
+      "title": "A survey to answer",
+      "description": "Say that you came and more questions appear. Send it half filled in to see what is missing."
+    },
+    {
+      "id": "builder",
+      "title": "A survey builder",
+      "description": "Write questions, choose how each is answered and drag them into order. The survey beside them follows, and works."
+    },
+    {
+      "id": "quiz",
+      "title": "A quiz to take",
+      "description": "Rule answers out, check your choice and read why. The last page counts the score by topic."
+    }
+  ],
+  "scale": [
+    {
+      "id": "grid",
+      "title": "Several things on one scale",
+      "description": "Each row is a radio group of its own. “Not seen” stands apart from the scale."
+    }
+  ],
+  "chart": [
+    {
+      "id": "columns",
+      "title": "Columns",
+      "description": "Stacked, side by side, or as the table that the chart also has."
+    },
+    {
+      "id": "report",
+      "title": "A report to read",
+      "description": "Pick a group of people and every figure follows. The rowing clubs gave too few answers to show."
+    }
+  ],
+  "bar-list": [
+    {
+      "id": "compare",
+      "title": "Compared with last year",
+      "description": "The mark on each bar is last year’s average."
+    }
+  ],
+  "share-bar": [],
+  "stat": []
 }

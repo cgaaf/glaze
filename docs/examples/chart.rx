@@ -1,0 +1,29 @@
+import { ChartRoot, ChartPlot, ChartGrid, ChartYAxis, ChartXAxis, ChartLine, ChartArea, ChartDot, ChartCursor, ChartTooltip, ChartSlider, ChartTable, ChartLegend } from "../../src/glaze/chart.rx"
+
+export default component Example() {
+  <ChartRoot
+    aria-label="The library this year"
+    labels={["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"]}
+    series={[
+      { key: "visits", label: "Visits", values: [820, 940, 1180, 1460, 1720, 1810, 1390, 1120] },
+      { key: "loans", label: "Loans", values: [410, 430, 520, 610, 890, 960, 640, 580] },
+    ]}
+    style="inline-size: min(100%, 38rem)"
+  >
+    <ChartLegend />
+    <ChartPlot>
+      <ChartGrid />
+      <ChartYAxis />
+      <ChartCursor variant="line" />
+      <ChartArea series="visits" />
+      <ChartLine series="visits" />
+      <ChartLine series="loans" />
+      <ChartDot series="visits" />
+      <ChartDot series="loans" />
+      <ChartTooltip />
+      <ChartSlider />
+    </ChartPlot>
+    <ChartXAxis />
+    <div class="glaze-sr-only"><ChartTable /></div>
+  </ChartRoot>
+}

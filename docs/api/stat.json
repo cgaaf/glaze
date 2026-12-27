@@ -1,0 +1,53 @@
+{
+  "family": "stat",
+  "parts": [
+    {
+      "name": "StatRoot",
+      "element": "dl",
+      "description": "The few numbers a report starts with, a StatItem each, in one panel.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "StatItem",
+      "element": "div",
+      "description": "One number: its StatLabel, its StatValue and a StatNote.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "StatLabel",
+      "element": "dt",
+      "description": "What the number is of.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "StatValue",
+      "element": "dd",
+      "description": "The number.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "StatNote",
+      "element": "dd",
+      "description": "What the number is compared with, or how many answers it is of.",
+      "props": [
+        {
+          "name": "tone",
+          "type": "Tone",
+          "default": "default",
+          "required": false,
+          "description": "Whether what it says is good or bad. Say it in words too, or with an arrow."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

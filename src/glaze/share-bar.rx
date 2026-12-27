@@ -1,0 +1,106 @@
+import { ListProps } from "../bisque/types.rx"
+
+styles = <style>
+  @layer glaze {
+    /* Parted by gaps, not lines, so that what is behind shows between two parts. */
+    .glaze-share-bar {
+      display: flex;
+      gap: 2px;
+      height: var(--share-bar-size, calc(var(--spacing) * 4));
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      overflow: clip;
+      border-radius: var(--radius-mark);
+      list-style: none;
+      clip-path: inset(0);
+      transition: clip-path calc(var(--duration-slow) * 2) var(--ease-enter);
+      @starting-style {
+        clip-path: inset(0 100% 0 0);
+      }
+    }
+    .glaze-share-bar-part,
+    .glaze-share-bar-key {
+      /* From the card toward the hue in the first half of the scale, and from the hue toward the text in the second:
+         light to dark, or on a dark card dark to light. */
+      background-color: var(
+        --chart-color,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--chart-ramp) calc(60% + min(1, var(--step) * 2) * 40%), var(--card)),
+          var(--foreground) calc(max(0, var(--step) * 2 - 1) * 50%)
+        )
+      );
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+      }
+    }
+    .glaze-share-bar-part {
+      flex-basis: 0;
+      min-width: 0;
+    }
+    .glaze-share-bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing) calc(var(--spacing) * 4);
+      margin: 0;
+      padding: 0;
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      list-style: none;
+      > :global(li) {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 1.5);
+      }
+    }
+    .glaze-share-bar-key {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 0.1875rem;
+    }
+  }
+</style>
+
+export type SharePart = {
+  key: string
+  label: string
+  value: number
+  // Default: a step of one hue, by its place. Give parts that have no order the colors of a chart, `var(--chart-1)` and on.
+  color?: string
+}
+
+type Drawn = { part: SharePart; percent: number; share: string; look: Record<string, string | undefined> }
+
+fn sumOf(parts: SharePart[]): number => parts.reduce((sum, part) => sum + part.value, 0)
+// With their place on the scale, from 0 to 1, and in percent of the whole.
+fn drawn(parts: SharePart[], total: number): Drawn[] => parts.map((part, index) => ({
+  part: part,
+  percent: total == 0 ? 0 : part.value / total * 100,
+  share: (total == 0 ? 0 : part.value / total).toLocaleString(undefined, { style: "percent" }),
+  look: { "--step": `${parts.length < 2 ? 0.5 : index / (parts.length - 1)}`, "--chart-color": part.color },
+}))
+
+export type ShareBarProps = {
+  // The parts in their order, `{ key, label, value, color }` each. Their values are added up.
+  parts: SharePart[]
+} & Omit<ListProps, "children">
+
+// A whole in its parts, such as how answers are spread over a scale. It is a list with the numbers for a screen reader. Name
+// it with `aria-label`, and show a ShareBarLegend for one bar or for several with the same parts.
+export component ShareBar({ parts, ...rest }: ShareBarProps) {
+  <ul {...rest} class={[styles["glaze-share-bar"], rest.class]}>
+    {for each in drawn(parts, sumOf(parts)) {
+      <li class={styles["glaze-share-bar-part"]} style={{ ...each.look, "flex-grow": each.percent }} hidden={each.part.value == 0} title={`${each.part.label}: ${each.part.value} (${each.share})`}>
+        <span class="glaze-sr-only">{each.part.label}: {each.part.value} ({each.share})</span>
+      </li>
+    }}
+  </ul>
+}
+
+// What the colors of a ShareBar mean.
+export component ShareBarLegend({ parts, ...rest }: ShareBarProps) {
+  <ul {...rest} class={[styles["glaze-share-bar-legend"], rest.class]}>
+    {for each in drawn(parts, sumOf(parts)) { <li><span class={styles["glaze-share-bar-key"]} style={each.look}></span>{each.part.label}</li> }}
+  </ul>
+}

@@ -342,5 +342,29 @@
   "image-cropper": {
     "name": "Image Cropper",
     "description": "Chooses the part of an image to keep."
+  },
+  "question": {
+    "name": "Question",
+    "description": "A question with answers to choose from, for surveys and quizzes. Answers can be ruled out, and marked right or wrong."
+  },
+  "scale": {
+    "name": "Scale",
+    "description": "An answer on a scale such as 1 to 5, for one thing or for several in a grid."
+  },
+  "chart": {
+    "name": "Chart",
+    "description": "Lines, areas and columns over labels such as months, with a tooltip, keyboard reading and a table."
+  },
+  "bar-list": {
+    "name": "Bar List",
+    "description": "Flat bars with names and numbers, such as how many people gave each answer."
+  },
+  "share-bar": {
+    "name": "Share Bar",
+    "description": "One bar that shows how a whole is split, such as answers over a scale."
+  },
+  "stat": {
+    "name": "Stat",
+    "description": "The few numbers a report starts with."
   }
 }

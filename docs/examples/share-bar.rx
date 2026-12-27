@@ -1,0 +1,22 @@
+import { ShareBar, ShareBarLegend } from "../../src/glaze/share-bar.rx"
+
+export default component Example() {
+  parts = [
+    { key: "1", label: "Poor", value: 3 },
+    { key: "2", label: "Fair", value: 9 },
+    { key: "3", label: "Good", value: 24 },
+    { key: "4", label: "Very good", value: 47 },
+    { key: "5", label: "Excellent", value: 41 },
+  ]
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: min(100%, 32rem);
+    }
+  </style>
+  <div class="stack">
+    <ShareBar parts={parts} aria-label="How 124 people rated the concert" />
+    <ShareBarLegend parts={parts} />
+  </div>
+}

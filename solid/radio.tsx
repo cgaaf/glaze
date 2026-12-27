@@ -7,7 +7,7 @@ import {
   RadioIndicator as BaseRadioIndicator,
 } from "bisque-ui/solid/radio/radio";
 import { createSafeProps, guardProps } from "bisque-ui/solid/functions";
-import { checkStyles } from "./internal/check.tsx";
+import { checkStyles, radioStyles } from "./internal/check.tsx";
 
 export function RadioGroup(props: Parameters<typeof BaseRadioGroup>[0]) {
   // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
@@ -30,7 +30,7 @@ export function RadioRoot(props: Parameters<typeof BaseRadioRoot>[0]) {
     <span class={[checkStyles["glaze-check-shell"], "glaze-radio-shell"]}>
       <BaseRadioRoot
         {...props}
-        class={[checkStyles["glaze-check"], styles["glaze-radio-root"], props.class]}
+        class={[checkStyles["glaze-check"], radioStyles["glaze-radio-root"], props.class]}
       >
         {props.children}
       </BaseRadioRoot>

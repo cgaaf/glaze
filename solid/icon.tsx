@@ -15,6 +15,7 @@ export type IconName =
   | "grip-vertical"
   | "bold"
   | "italic"
+  | "strikethrough"
   | "underline"
   | "align-left"
   | "align-center"
