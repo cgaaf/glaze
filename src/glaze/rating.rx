@@ -8,6 +8,8 @@ styles = <style>
     /* No gap: a pointer between two stars would drop the preview. */
     .glaze-rating-root {
       display: inline-flex;
+      /* No wider than its stars in a field: the preview ends where they do. */
+      justify-self: start;
       max-width: 100%;
       font-size: var(--rating-size, calc(var(--spacing) * 6));
       &[data-disabled] {
@@ -42,7 +44,7 @@ styles = <style>
       &:dir(rtl) {
         --rating-direction: to left;
       }
-      &:active::before {
+:global([role="radiogroup"]:not([data-readonly], [data-disabled])) > &:active::before {
         scale: 0.85;
       }
       &:global(:has(:focus-visible)) {

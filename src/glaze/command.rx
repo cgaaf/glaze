@@ -56,7 +56,7 @@ styles = <style>
       /* Safari marks no letters where the text can't be selected. A press selects none: it keeps the focus in the field. */
       user-select: auto;
       /* Selected here means highlighted, not chosen. */
-      &[aria-selected="true"] {
+      &[aria-selected="true"]:global(:not([data-variant="destructive"])) {
         color: inherit;
       }
       &[data-pending] {

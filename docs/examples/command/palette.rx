@@ -13,18 +13,23 @@ export default component CommandPalette() {
   source query := ""
   source pages: string[] := []
   source ran := ""
+  source menu: HTMLElement | undefined := undefined
   // It starts over each time it opens.
   action show(next: boolean) {
     open := next
     query := ""
     pages := []
   }
-  action toggle() { show(!open) }
+  action setMenu(element: HTMLElement) { menu := element }
+  action start() { show(true) }
+  action stop() { show(false) }
   action run(value: string) {
     ran := value
     show(false)
   }
-  keys = createShortcut("mod+k", toggle, {})
+  keys = createShortcut("mod+k", start, {})
+  // An open dialog rests the page's shortcuts. One that belongs to the menu runs in it.
+  _close = createShortcut(menu == undefined ? undefined : "mod+k", stop, { owner: menu })
   <style>
     .stack { display: grid; justify-items: center; gap: 0.75rem; }
     .ran { min-block-size: 1lh; color: var(--muted-foreground); font-size: var(--text-sm); }
@@ -33,7 +38,7 @@ export default component CommandPalette() {
     <DialogRoot open={open} onOpenChange={show}>
       <DialogTrigger aria-keyshortcuts={keys.aria}><Icon name="search" />Find a command <kbd class={styles.keys}>{keys.text}</kbd></DialogTrigger>
       <DialogPopup class={styles.popup} aria-label="Commands">
-        <CommandRoot query={query} onQueryChange={(next) => { query := next }} pages={pages} onPagesChange={(next) => { pages := next }} onAction={run}>
+        <CommandRoot ref={setMenu} query={query} onQueryChange={(next) => { query := next }} pages={pages} onPagesChange={(next) => { pages := next }} onAction={run}>
           <CommandInput aria-label="Search commands" placeholder={pages.length == 0 ? "What do you need?" : "Choose a theme"} />
           <CommandEmpty>Nothing found.</CommandEmpty>
           <CommandList>

@@ -54,10 +54,17 @@ styles = <style>
       &[data-complete]::before {
         border-color: var(--primary);
         background-color: var(--primary);
-        forced-color-adjust: none;
+        @media (forced-colors: active) {
+          background-color: CanvasText;
+        }
       }
       &[data-complete]:global(:not(:last-child))::after {
         background-color: var(--primary);
+      }
+      @media (forced-colors: active) {
+        &[class]:global(:not(:last-child))::after {
+          background-color: CanvasText;
+        }
       }
     }
     .glaze-timeline-title {

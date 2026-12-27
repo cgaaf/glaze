@@ -64,6 +64,11 @@ styles = <style>
       &[data-complete]:global(:not(:last-child))::after {
         background-color: var(--primary);
       }
+      @media (forced-colors: active) {
+        &[class]:global(:not(:last-child))::after {
+          background-color: CanvasText;
+        }
+      }
       &[data-orientation="vertical"] {
         flex: none;
         flex-direction: column;
@@ -116,6 +121,12 @@ styles = <style>
         border-color: var(--primary);
         background-color: var(--primary);
         color: var(--primary-foreground);
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          border-color: Highlight;
+          background-color: Highlight;
+          color: HighlightText;
+        }
       }
       :global([data-complete]) > &::before {
         content: "" / "";
@@ -128,6 +139,10 @@ styles = <style>
         height: var(--stepper-mark);
         background-color: var(--primary-foreground);
         mask: var(--icon-check) center / var(--icon-size) no-repeat;
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: HighlightText;
+        }
       }
     }
     .glaze-stepper-title {
@@ -156,7 +171,7 @@ styles = <style>
       font-size: var(--text-xs);
       line-height: var(--leading-xs);
       @container (width < 32rem) {
-        :global([data-orientation="horizontal"]) & {
+        :global(li[data-orientation="horizontal"]) & {
           display: none;
         }
       }

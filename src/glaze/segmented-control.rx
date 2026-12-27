@@ -58,6 +58,7 @@ styles = <style>
       @media (forced-colors: active) {
         &[data-checked] {
           forced-color-adjust: none;
+          background-color: Highlight;
           color: HighlightText;
         }
       }
@@ -69,7 +70,7 @@ styles = <style>
       box-shadow: var(--shadow-raised);
       transition: inset var(--duration-base) var(--ease-enter);
       @media (forced-colors: active) {
-        background-color: Highlight;
+        display: none;
       }
     }
   }

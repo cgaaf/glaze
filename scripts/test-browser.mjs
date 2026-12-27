@@ -677,6 +677,10 @@ try {
   await page.keyboard.press("Enter");
   await palette.waitFor({ state: "hidden" });
   await page.getByText("Ran “Inbox”").waitFor();
+  await page.keyboard.press("Control+k");
+  await palette.waitFor();
+  await page.keyboard.press("Control+k");
+  await palette.waitFor({ state: "hidden" });
   // A step's fields are checked before the next step.
   await visit("?component=stepper");
   const steps = page.locator("#demo-vertical");
