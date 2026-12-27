@@ -1,0 +1,2 @@
+export pure fn people(n: number): { id: string, name: string, role: string }[]
+export pure fn options(n: number): { value: string, label: string }[]
