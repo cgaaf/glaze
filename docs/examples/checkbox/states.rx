@@ -3,24 +3,39 @@ import { CheckboxRoot, CheckboxIndicator } from "../../../src/glaze/checkbox.rx"
 
 export default component CheckboxStates() {
   source mixed := true
-  <div class="grid min-w-0 gap-2">
-    <label class="flex flex-wrap items-center gap-2 text-sm">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .option {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .room {
+      margin-top: calc(var(--spacing) * 2);
+    }
+  </style>
+  <div class="stack">
+    <label class="option">
       <CheckboxRoot indeterminate={mixed} onCheckedChange={() => { mixed := false }}><CheckboxIndicator /></CheckboxRoot>
       Indeterminate until pressed
     </label>
-    <label class="flex flex-wrap items-center gap-2 text-sm">
+    <label class="option">
       <CheckboxRoot disabled><CheckboxIndicator /></CheckboxRoot>
       Disabled
     </label>
-    <label class="flex flex-wrap items-center gap-2 text-sm">
+    <label class="option">
       <CheckboxRoot disabled defaultChecked><CheckboxIndicator /></CheckboxRoot>
       Disabled and checked
     </label>
-    <label class="flex flex-wrap items-center gap-2 text-sm">
+    <label class="option">
       <CheckboxRoot readOnly defaultChecked><CheckboxIndicator /></CheckboxRoot>
       Read-only
     </label>
-    <div class="mt-2">
+    <div class="room">
       <Button variant="outline" size="sm" type="button" disabled={mixed} onClick={() => { mixed := true }}>Make it indeterminate again</Button>
     </div>
   </div>

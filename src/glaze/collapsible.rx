@@ -3,15 +3,17 @@ import {
   CollapsibleTrigger as BaseCollapsibleTrigger,
   CollapsiblePanel as BaseCollapsiblePanel,
 } from "../bisque/collapsible/collapsible.rx"
+import { buttonStyles } from "./button.rx"
+import { disclosureStyles } from "./internal/disclosure.rx"
 
 export component CollapsibleRoot(props: Parameters<typeof BaseCollapsibleRoot>[0]) {
-  <BaseCollapsibleRoot {...props} data-glaze="collapsible-root">{props.children}</BaseCollapsibleRoot>
+  <BaseCollapsibleRoot {...props} class={["glaze-collapsible-root", props.class]}>{props.children}</BaseCollapsibleRoot>
 }
 
 export component CollapsibleTrigger(props: Parameters<typeof BaseCollapsibleTrigger>[0]) {
-  <BaseCollapsibleTrigger {...props} data-glaze="collapsible-trigger">{props.children}</BaseCollapsibleTrigger>
+  <BaseCollapsibleTrigger {...props} class={[buttonStyles["glaze-button"], disclosureStyles["glaze-disclosure-trigger"], "glaze-collapsible-trigger", props.class]}>{props.children}</BaseCollapsibleTrigger>
 }
 
 export component CollapsiblePanel(props: Parameters<typeof BaseCollapsiblePanel>[0]) {
-  <BaseCollapsiblePanel {...props} data-glaze="collapsible-panel">{props.children}</BaseCollapsiblePanel>
+  <BaseCollapsiblePanel {...props} class={[disclosureStyles["glaze-disclosure-panel"], "glaze-collapsible-panel", props.class]}>{props.children}</BaseCollapsiblePanel>
 }

@@ -1,8 +1,27 @@
 import { SliderRoot, SliderValue, SliderControl, SliderTrack, SliderIndicator, SliderThumb } from "../../../src/glaze/slider.rx"
 
+styles = <style>
+  .slider {
+    display: grid;
+    justify-items: center;
+    gap: var(--field-gap);
+    min-width: 0;
+  }
+</style>
+
 export default component SliderVertical() {
-  <div class="flex items-end gap-3">
-    <SliderRoot class="grid min-w-0 justify-items-center gap-2" orientation="vertical" defaultValue={4} min={-12} max={12}>
+  <style>
+    .row {
+      display: flex;
+      align-items: flex-end;
+      gap: calc(var(--spacing) * 3);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+  </style>
+  <div class="row">
+    <SliderRoot class={styles["slider"]} orientation="vertical" defaultValue={4} min={-12} max={12}>
       <SliderValue />
       <SliderControl>
         <SliderTrack>
@@ -10,9 +29,9 @@ export default component SliderVertical() {
           <SliderThumb aria-label="Bass" />
         </SliderTrack>
       </SliderControl>
-      <span class="text-sm font-medium" aria-hidden="true">Bass</span>
+      <span class="label" aria-hidden="true">Bass</span>
     </SliderRoot>
-    <SliderRoot class="grid min-w-0 justify-items-center gap-2" orientation="vertical" defaultValue={-2} min={-12} max={12}>
+    <SliderRoot class={styles["slider"]} orientation="vertical" defaultValue={-2} min={-12} max={12}>
       <SliderValue />
       <SliderControl>
         <SliderTrack>
@@ -20,9 +39,9 @@ export default component SliderVertical() {
           <SliderThumb aria-label="Mid" />
         </SliderTrack>
       </SliderControl>
-      <span class="text-sm font-medium" aria-hidden="true">Mid</span>
+      <span class="label" aria-hidden="true">Mid</span>
     </SliderRoot>
-    <SliderRoot class="grid min-w-0 justify-items-center gap-2" orientation="vertical" defaultValue={6} min={-12} max={12}>
+    <SliderRoot class={styles["slider"]} orientation="vertical" defaultValue={6} min={-12} max={12}>
       <SliderValue />
       <SliderControl>
         <SliderTrack>
@@ -30,7 +49,7 @@ export default component SliderVertical() {
           <SliderThumb aria-label="Treble" />
         </SliderTrack>
       </SliderControl>
-      <span class="text-sm font-medium" aria-hidden="true">Treble</span>
+      <span class="label" aria-hidden="true">Treble</span>
     </SliderRoot>
   </div>
 }

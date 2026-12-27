@@ -23,7 +23,32 @@ export default component TableFilters() {
   ids = table.getRowModel().rows.map(row => row.id)
   filtered = table.store.state.columnFilters.length
 
-  <div class="grid w-full max-w-2xl gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 42rem;
+    }
+    .empty {
+      background-color: color-mix(in oklab, var(--muted) 30%, transparent);
+    }
+    .cell {
+      height: calc(var(--spacing) * 24);
+      color: var(--muted-foreground);
+      text-align: center;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      margin-inline-end: auto;
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <TableRoot aria-label="Glaze recipes">
       <thead>
         <tr>
@@ -35,7 +60,7 @@ export default component TableFilters() {
         </tr>
         <tr>
           {for column in table.getVisibleLeafColumns() {
-            <td class="bg-muted/30"><TableColumnFilter column={column} placeholder="Filter…" aria-label={`Filter by ${column.columnDef.header}`} /></td>
+            <td class="empty"><TableColumnFilter column={column} placeholder="Filter…" aria-label={`Filter by ${column.columnDef.header}`} /></td>
           }}
         </tr>
       </thead>
@@ -49,12 +74,12 @@ export default component TableFilters() {
           </TableRow>
         }}
         {if ids.length == 0 {
-          <tr><td class="h-24 text-center text-muted-foreground" colspan="4">No glaze matches these filters.</td></tr>
+          <tr><td class="cell" colspan="4">No glaze matches these filters.</td></tr>
         }}
       </tbody>
     </TableRoot>
-    <div class="flex items-center gap-3 text-sm">
-      <output class="me-auto text-muted-foreground">{`${ids.length} of ${glazes.length} glazes`}</output>
+    <div class="row">
+      <output class="note">{`${ids.length} of ${glazes.length} glazes`}</output>
       <Button variant="ghost" size="sm" disabled={filtered == 0} onClick={() => { table.resetColumnFilters() }}>Clear filters</Button>
     </div>
   </div>

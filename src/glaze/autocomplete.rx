@@ -14,6 +14,25 @@ import {
   AutocompleteSeparator as BaseAutocompleteSeparator,
   AutocompleteArrow as BaseAutocompleteArrow,
 } from "../bisque/autocomplete/autocomplete.rx"
+import { iconButtonStyles } from "./internal/icon-button.rx"
+import { inputStyles } from "./input.rx"
+import { itemStyles } from "./internal/item.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    /* The same width with or without an InputGroup around it. */
+    .glaze-autocomplete-input {
+      inline-size: var(--input-group-width, 17rem);
+      max-inline-size: 100%;
+    }
+    .glaze-autocomplete-value {
+      &[data-placeholder] {
+        color: var(--muted-foreground);
+      }
+    }
+  }
+</style>
 
 export component AutocompleteRoot(props: Parameters<typeof BaseAutocompleteRoot>[0]) {
   <BaseAutocompleteRoot
@@ -36,53 +55,53 @@ export component AutocompleteRoot(props: Parameters<typeof BaseAutocompleteRoot>
 }
 
 export component AutocompleteInput(props: Parameters<typeof BaseAutocompleteInput>[0]) {
-  <BaseAutocompleteInput {...props} data-glaze="autocomplete-input">{props.children}</BaseAutocompleteInput>
+  <BaseAutocompleteInput {...props} class={[inputStyles["glaze-input"], styles["glaze-autocomplete-input"], props.class]}>{props.children}</BaseAutocompleteInput>
 }
 
 export component AutocompleteTrigger(props: Parameters<typeof BaseAutocompleteTrigger>[0]) {
-  <BaseAutocompleteTrigger {...props} data-glaze="autocomplete-trigger">{props.children}</BaseAutocompleteTrigger>
+  <BaseAutocompleteTrigger {...props} class={["glaze-glyph", iconButtonStyles["glaze-icon-button"], iconButtonStyles["glaze-icon-button-chevron"], "glaze-autocomplete-trigger", props.class]}>{props.children}</BaseAutocompleteTrigger>
 }
 
 export component AutocompleteClear(props: Parameters<typeof BaseAutocompleteClear>[0]) {
-  <BaseAutocompleteClear {...props} data-glaze="autocomplete-clear">{props.children}</BaseAutocompleteClear>
+  <BaseAutocompleteClear {...props} class={["glaze-glyph", iconButtonStyles["glaze-icon-button"], "glaze-autocomplete-clear", props.class]}>{props.children}</BaseAutocompleteClear>
 }
 
 export component AutocompleteValue(props: Parameters<typeof BaseAutocompleteValue>[0]) {
-  <BaseAutocompleteValue {...props} data-glaze="autocomplete-value">{props.children}</BaseAutocompleteValue>
+  <BaseAutocompleteValue {...props} class={[styles["glaze-autocomplete-value"], props.class]}>{props.children}</BaseAutocompleteValue>
 }
 
 export component AutocompletePopup(props: Parameters<typeof BaseAutocompletePopup>[0]) {
-  <BaseAutocompletePopup {...props} sideOffset={props.sideOffset ?? 6} data-glaze="autocomplete-popup">{props.children}</BaseAutocompletePopup>
+  <BaseAutocompletePopup {...props} sideOffset={props.sideOffset ?? 6} class={["glaze-floating", itemStyles["glaze-list"], popupStyles["glaze-anchored"], "glaze-autocomplete-popup", props.class]}>{props.children}</BaseAutocompletePopup>
 }
 
 export component AutocompleteList(props: Parameters<typeof BaseAutocompleteList>[0]) {
-  <BaseAutocompleteList {...props} data-glaze="autocomplete-list">{props.children}</BaseAutocompleteList>
+  <BaseAutocompleteList {...props} class={["glaze-autocomplete-list", props.class]}>{props.children}</BaseAutocompleteList>
 }
 
 export component AutocompleteItem(props: Parameters<typeof BaseAutocompleteItem>[0]) {
-  <BaseAutocompleteItem {...props} data-glaze="autocomplete-item">{props.children}</BaseAutocompleteItem>
+  <BaseAutocompleteItem {...props} class={[itemStyles["glaze-item"], itemStyles["glaze-item-result"], "glaze-autocomplete-item", props.class]}>{props.children}</BaseAutocompleteItem>
 }
 
 export component AutocompleteGroup(props: Parameters<typeof BaseAutocompleteGroup>[0]) {
-  <BaseAutocompleteGroup {...props} data-glaze="autocomplete-group">{props.children}</BaseAutocompleteGroup>
+  <BaseAutocompleteGroup {...props} class={["glaze-autocomplete-group", props.class]}>{props.children}</BaseAutocompleteGroup>
 }
 
 export component AutocompleteGroupLabel(props: Parameters<typeof BaseAutocompleteGroupLabel>[0]) {
-  <BaseAutocompleteGroupLabel {...props} data-glaze="autocomplete-group-label">{props.children}</BaseAutocompleteGroupLabel>
+  <BaseAutocompleteGroupLabel {...props} class={[itemStyles["glaze-group-label"], "glaze-autocomplete-group-label", props.class]}>{props.children}</BaseAutocompleteGroupLabel>
 }
 
 export component AutocompleteEmpty(props: Parameters<typeof BaseAutocompleteEmpty>[0]) {
-  <BaseAutocompleteEmpty {...props} data-glaze="autocomplete-empty">{props.children}</BaseAutocompleteEmpty>
+  <BaseAutocompleteEmpty {...props} class={[itemStyles["glaze-list-empty"], "glaze-autocomplete-empty", props.class]}>{props.children}</BaseAutocompleteEmpty>
 }
 
 export component AutocompleteStatus(props: Parameters<typeof BaseAutocompleteStatus>[0]) {
-  <BaseAutocompleteStatus {...props} data-glaze="autocomplete-status">{props.children}</BaseAutocompleteStatus>
+  <BaseAutocompleteStatus {...props} class={["glaze-sr-only", "glaze-autocomplete-status", props.class]}>{props.children}</BaseAutocompleteStatus>
 }
 
 export component AutocompleteSeparator(props: Parameters<typeof BaseAutocompleteSeparator>[0]) {
-  <BaseAutocompleteSeparator {...props} data-glaze="autocomplete-separator">{props.children}</BaseAutocompleteSeparator>
+  <BaseAutocompleteSeparator {...props} class={["glaze-separator", "glaze-autocomplete-separator", props.class]}>{props.children}</BaseAutocompleteSeparator>
 }
 
 export component AutocompleteArrow(props: Parameters<typeof BaseAutocompleteArrow>[0]) {
-  <BaseAutocompleteArrow {...props} data-glaze="autocomplete-arrow">{props.children}</BaseAutocompleteArrow>
+  <BaseAutocompleteArrow {...props} class={[popupStyles["glaze-arrow"], "glaze-autocomplete-arrow", props.class]}>{props.children}</BaseAutocompleteArrow>
 }

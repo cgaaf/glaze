@@ -1,6 +1,12 @@
 import { SortableRoot, SortableItem } from "../../../src/glaze/sortable.rx"
 import { sortable } from "../../../src/bisque/sortable/sortable.rx"
 
+styles = <style>
+  .sortable {
+    flex-wrap: wrap;
+  }
+</style>
+
 // An uncontrolled list renders its items from its own order, read from the context.
 component Tags() {
   c = use sortable
@@ -10,8 +16,14 @@ component Tags() {
 }
 
 export default component SortableTags() {
-  <div class="grid min-w-0 gap-3">
-    <SortableRoot class="flex-wrap" aria-label="Tags" orientation="horizontal" defaultValue={["design", "research", "writing", "review"]}>
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
+    <SortableRoot class={styles["sortable"]} aria-label="Tags" orientation="horizontal" defaultValue={["design", "research", "writing", "review"]}>
       <Tags />
     </SortableRoot>
   </div>

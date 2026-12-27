@@ -60,7 +60,7 @@ export inputStyles = <style>
 </style>
 
 styles = <style>
-  @layer glaze.parts {
+  @layer glaze {
     /* Three lines tall when empty, growing with its content up to twelve, then scrolling. The width stays put so a
        long placeholder never resizes it. */
     .glaze-textarea {

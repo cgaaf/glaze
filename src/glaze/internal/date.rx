@@ -48,6 +48,7 @@ export dateStyles = <style>
       }
     }
     .glaze-date-button {
+      --icon: var(--icon-calendar);
       display: inline-grid;
       place-items: center;
       min-width: var(--item-height);
@@ -71,8 +72,8 @@ export dateStyles = <style>
       color: var(--muted-foreground);
     }
   }
-  /* In the parts' layer, to win over the popup recipe. */
-  @layer glaze.parts {
+  /* Among the parts' own rules, to win over the popup recipe. */
+  @layer glaze {
     .glaze-date-popup {
       max-width: calc(100vw - 1rem);
       padding: calc(var(--spacing) * 3);

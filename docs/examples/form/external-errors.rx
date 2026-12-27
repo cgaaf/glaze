@@ -5,6 +5,16 @@ import { Input } from "../../../src/glaze/input.rx"
 
 export default component ProfileForm() {
   source saved := ""
+  <style>
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--control-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
   <Form errors={{ handle: "This handle is already in use." }} onReset={() => { saved := "" }} onFormSubmit={(values) => {
     if (values.handle == "studio") { return { handle: "This handle is already in use." } }
     saved := `${values.handle}`
@@ -14,10 +24,10 @@ export default component ProfileForm() {
       <Input defaultValue="studio" required />
       <FieldError />
     </FieldRoot>
-    <div class="flex flex-wrap gap-2">
+    <div class="row">
       <Button type="reset" variant="ghost">Reset</Button>
       <Button type="submit">Save profile</Button>
     </div>
-    <output class="text-sm text-muted-foreground">{saved == "" ? "" : "Saved @" + saved}</output>
+    <output class="note">{saved == "" ? "" : "Saved @" + saved}</output>
   </Form>
 }

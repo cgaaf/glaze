@@ -4,7 +4,16 @@ import { Toggle } from "../../../src/glaze/toggle.rx"
 
 export default component ToggleGroupMultiple() {
   source styles: string[] := ["bold"]
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <ToggleGroup aria-label="Text style" multiple value={styles} onValueChange={(next) => { styles := next }}>
       <Toggle value="bold" aria-label="Bold">
         <Icon name="bold" />
@@ -16,6 +25,6 @@ export default component ToggleGroupMultiple() {
         <Icon name="underline" />
       </Toggle>
     </ToggleGroup>
-    <output class="text-sm text-muted-foreground">{styles.length == 0 ? "none" : styles.join(", ")}</output>
+    <output class="note">{styles.length == 0 ? "none" : styles.join(", ")}</output>
   </div>
 }

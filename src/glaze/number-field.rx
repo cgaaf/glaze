@@ -8,34 +8,80 @@ import {
   NumberFieldScrubAreaCursor as BaseNumberFieldScrubAreaCursor,
 } from "../bisque/number-field/number-field.rx"
 import { createSafeProps, guardProps } from "../bisque/internal/props.js"
+import { iconButtonStyles } from "./internal/icon-button.rx"
+import { inputStyles } from "./input.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-number-field-root {
+      display: grid;
+      gap: var(--field-gap);
+      min-width: 0;
+    }
+    .glaze-number-field-group {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      overflow: clip;
+      > :global(button:focus-visible) {
+        outline-offset: calc(-1 * var(--ring-width));
+      }
+    }
+    /* Grows with a formatted value such as a price. */
+    .glaze-number-field-input {
+      min-inline-size: 4rem;
+      max-inline-size: 100%;
+      border: 0;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      field-sizing: content;
+    }
+    .glaze-number-field-increment {
+      --icon: var(--icon-plus);
+    }
+    .glaze-number-field-decrement {
+      --icon: var(--icon-minus);
+    }
+    .glaze-number-field-scrub-area {
+      color: var(--foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-weight: var(--weight-medium);
+      cursor: ew-resize;
+    }
+    .glaze-number-field-scrub-area-cursor {
+      pointer-events: none;
+    }
+  }
+</style>
 
 export component NumberFieldRoot(props: Parameters<typeof BaseNumberFieldRoot>[0]) {
   // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
   safe: Parameters<typeof BaseNumberFieldRoot>[0] = createSafeProps()
   _safe = guardProps(safe, props, [], [])
-  <BaseNumberFieldRoot {...safe} data-glaze="number-field-root">{props.children}</BaseNumberFieldRoot>
+  <BaseNumberFieldRoot {...safe} class={[styles["glaze-number-field-root"], props.class]}>{props.children}</BaseNumberFieldRoot>
 }
 
 export component NumberFieldGroup(props: Parameters<typeof BaseNumberFieldGroup>[0]) {
-  <BaseNumberFieldGroup {...props} data-glaze="number-field-group">{props.children}</BaseNumberFieldGroup>
+  <BaseNumberFieldGroup {...props} class={[inputStyles["glaze-input-frame"], styles["glaze-number-field-group"], props.class]}>{props.children}</BaseNumberFieldGroup>
 }
 
 export component NumberFieldInput(props: Parameters<typeof BaseNumberFieldInput>[0]) {
-  <BaseNumberFieldInput {...props} data-glaze="number-field-input" />
+  <BaseNumberFieldInput {...props} class={[inputStyles["glaze-input"], styles["glaze-number-field-input"], props.class]} />
 }
 
 export component NumberFieldIncrement(props: Parameters<typeof BaseNumberFieldIncrement>[0]) {
-  <BaseNumberFieldIncrement {...props} data-glaze="number-field-increment">{props.children}</BaseNumberFieldIncrement>
+  <BaseNumberFieldIncrement {...props} class={["glaze-glyph", iconButtonStyles["glaze-icon-button"], styles["glaze-number-field-increment"], props.class]}>{props.children}</BaseNumberFieldIncrement>
 }
 
 export component NumberFieldDecrement(props: Parameters<typeof BaseNumberFieldDecrement>[0]) {
-  <BaseNumberFieldDecrement {...props} data-glaze="number-field-decrement">{props.children}</BaseNumberFieldDecrement>
+  <BaseNumberFieldDecrement {...props} class={["glaze-glyph", iconButtonStyles["glaze-icon-button"], styles["glaze-number-field-decrement"], props.class]}>{props.children}</BaseNumberFieldDecrement>
 }
 
 export component NumberFieldScrubArea(props: Parameters<typeof BaseNumberFieldScrubArea>[0]) {
-  <BaseNumberFieldScrubArea {...props} data-glaze="number-field-scrub-area">{props.children}</BaseNumberFieldScrubArea>
+  <BaseNumberFieldScrubArea {...props} class={[styles["glaze-number-field-scrub-area"], props.class]}>{props.children}</BaseNumberFieldScrubArea>
 }
 
 export component NumberFieldScrubAreaCursor(props: Parameters<typeof BaseNumberFieldScrubAreaCursor>[0]) {
-  <BaseNumberFieldScrubAreaCursor {...props} data-glaze="number-field-scrub-area-cursor">{props.children}</BaseNumberFieldScrubAreaCursor>
+  <BaseNumberFieldScrubAreaCursor {...props} class={[styles["glaze-number-field-scrub-area-cursor"], props.class]}>{props.children}</BaseNumberFieldScrubAreaCursor>
 }

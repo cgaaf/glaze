@@ -3,5 +3,5 @@ import {
 } from "../bisque/separator/separator.rx"
 
 export component Separator(props: Parameters<typeof BaseSeparator>[0]) {
-  <BaseSeparator {...props} data-glaze="separator" />
+  <BaseSeparator {...props} class={["glaze-separator", props.class]} />
 }

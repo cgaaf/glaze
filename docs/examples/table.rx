@@ -5,6 +5,16 @@ import { PaginationItem, PaginationEllipsis, PaginationPrevious, PaginationNext 
 import { SegmentedControlRoot, SegmentedControlItem } from "../../src/glaze/segmented-control.rx"
 import { Icon } from "../../src/glaze/icon.rx"
 
+styles = <style>
+  .end {
+    text-align: end;
+  }
+  .select {
+    width: calc(var(--spacing) * 10);
+    padding-inline-end: 0;
+  }
+</style>
+
 // The page numbers, from the pagination context TablePagination provides.
 component Pages() {
   c = use pagination
@@ -67,13 +77,86 @@ export default component Example() {
     if (size != undefined) { table.setPageSize(size) }
   }
 
-  <div class="grid w-full max-w-3xl gap-3">
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 48rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: calc(var(--spacing) * 5);
+      row-gap: calc(var(--spacing) * 3);
+    }
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: calc(var(--spacing) * 4);
+      row-gap: calc(var(--spacing) * 2);
+    }
+    .legend {
+      margin-inline-end: calc(var(--spacing) * 4);
+      color: var(--muted-foreground);
+      float: left;
+    }
+    .option {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .empty {
+      height: calc(var(--spacing) * 24);
+      color: var(--muted-foreground);
+      text-align: center;
+    }
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: calc(var(--spacing) * 4);
+      row-gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      margin-inline-end: auto;
+      color: var(--muted-foreground);
+    }
+    .status {
+      display: inline-flex;
+      padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2);
+      border-radius: var(--radius-full);
+      background-color: var(--muted);
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-weight: var(--weight-medium);
+      &[data-status="Shipped"] {
+        background-color: color-mix(in oklab, var(--accent) 15%, transparent);
+        color: var(--accent);
+      }
+      &[data-status="Delivered"] {
+        background-color: var(--primary-soft);
+        color: var(--primary);
+      }
+      &[data-status="Cancelled"] {
+        background-color: var(--destructive-soft);
+        color: var(--destructive);
+      }
+    }
+  </style>
+  <div class="stack">
+    <div class="row">
       <TableGlobalFilter table={table} placeholder="Search orders…" aria-label="Search orders" />
-      <fieldset class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <legend class="float-left me-4 text-muted-foreground">Columns</legend>
+      <fieldset class="choices">
+        <legend class="legend">Columns</legend>
         {for column in table.getAllLeafColumns().filter(column => column.getCanHide()) {
-          <label class="inline-flex items-center gap-2"><TableColumnToggle column={column} />{column.columnDef.header}</label>
+          <label class="option"><TableColumnToggle column={column} />{column.columnDef.header}</label>
         }}
       </fieldset>
     </div>
@@ -83,7 +166,7 @@ export default component Example() {
         {for group in table.getHeaderGroups() {
           <tr>
             {for header in group.headers {
-              <TableColumnHeader header={header} class={header.column.id == "total" ? "text-end" : (header.column.id == "select" ? "w-10 pe-0" : "")}>
+              <TableColumnHeader header={header} class={header.column.id == "total" ? styles["end"] : (header.column.id == "select" ? styles["select"] : "")}>
                 {if header.column.id == "select" {
                   <TableSelectAll table={table} scope="page" aria-label="Select all orders on this page" />
                 } else {
@@ -99,15 +182,15 @@ export default component Example() {
           row = table.getRow(id)
           <TableRow row={row}>
             {for cell in row.getVisibleCells() {
-              <TableCell cell={cell} class={cell.column.id == "total" ? "text-end" : (cell.column.id == "select" ? "w-10 pe-0" : "")}>
+              <TableCell cell={cell} class={cell.column.id == "total" ? styles["end"] : (cell.column.id == "select" ? styles["select"] : "")}>
                 {if cell.column.id == "select" {
                   <TableSelectRow row={row} aria-label={`Select order ${row.original.id}`} />
                 } else if cell.column.id == "status" {
-                  <span class={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${cell.getValue() == "Delivered" ? "bg-primary/10 text-primary" : (cell.getValue() == "Shipped" ? "bg-accent/15 text-accent" : (cell.getValue() == "Cancelled" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground"))}`}>{cell.getValue()}</span>
+                  <span class="status" data-status={cell.getValue()}>{cell.getValue()}</span>
                 } else if cell.column.id == "total" {
                   {`$${cell.getValue().toFixed(2)}`}
                 } else if cell.column.id == "id" {
-                  <span class="font-medium">{cell.getValue()}</span>
+                  <span class="label">{cell.getValue()}</span>
                 } else {
                   {cell.getValue()}
                 }}
@@ -116,13 +199,13 @@ export default component Example() {
           </TableRow>
         }}
         {if ids.length == 0 {
-          <tr><td class="h-24 text-center text-muted-foreground" colspan={table.getVisibleLeafColumns().length}>No orders match the search.</td></tr>
+          <tr><td class="empty" colspan={table.getVisibleLeafColumns().length}>No orders match the search.</td></tr>
         }}
       </tbody>
     </TableRoot>
 
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
-      <output class="me-auto text-muted-foreground">{selected > 0 ? `${selected} selected · ${matching} orders` : `${matching} orders`}</output>
+    <div class="line">
+      <output class="note">{selected > 0 ? `${selected} selected · ${matching} orders` : `${matching} orders`}</output>
       <SegmentedControlRoot aria-label="Rows per page" value={`${pageSize}`} onValueChange={setPageSize}>
         {for size in sizes {
           <SegmentedControlItem value={`${size}`}>{size}</SegmentedControlItem>

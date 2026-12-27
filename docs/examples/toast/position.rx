@@ -2,11 +2,25 @@ import { Button } from "../../../src/glaze/button.rx"
 import { ToastProvider, ToastViewport, ToastRoot, ToastContent, ToastTitle } from "../../../src/glaze/toast.rx"
 import { toast } from "../../../src/bisque/toast/toast.rx"
 
+styles = <style>
+  .toast {
+    inset-inline: 0;
+    top: 0;
+    bottom: auto;
+  }
+  .viewport {
+    inset-inline: 0;
+    top: calc(var(--spacing) * 4);
+    bottom: auto;
+    margin-inline: auto;
+  }
+</style>
+
 component Toasts() {
   c = use toast
   for t in c.toasts {
     // At the top of the screen, a toast is swiped away upwards.
-    <ToastRoot class="inset-x-0 top-0 bottom-auto" toast={t} swipeDirection="up">
+    <ToastRoot class={styles["toast"]} toast={t} swipeDirection="up">
       <ToastContent><ToastTitle /></ToastContent>
     </ToastRoot>
   }
@@ -18,10 +32,16 @@ component ConnectButton() {
 }
 
 export default component ToastPosition() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <ToastProvider timeout={3000}>
       <ConnectButton />
-      <ToastViewport class="inset-x-0 top-4 bottom-auto mx-auto" aria-label="Position example notifications">
+      <ToastViewport class={styles["viewport"]} aria-label="Position example notifications">
         <Toasts />
       </ToastViewport>
     </ToastProvider>

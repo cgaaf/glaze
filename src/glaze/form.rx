@@ -2,6 +2,20 @@ import {
   Form as BaseForm,
 } from "../bisque/form/form.rx"
 
+styles = <style>
+  @layer glaze {
+    .glaze-form {
+      display: grid;
+      gap: var(--form-gap);
+      min-width: 0;
+      /* A submit button keeps its own width instead of stretching across the form. */
+      > :global(.glaze-button) {
+        justify-self: start;
+      }
+    }
+  }
+</style>
+
 export component Form(props: Parameters<typeof BaseForm>[0]) {
-  <BaseForm {...props} data-glaze="form">{props.children}</BaseForm>
+  <BaseForm {...props} class={[styles["glaze-form"], props.class]}>{props.children}</BaseForm>
 }

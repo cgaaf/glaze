@@ -17,7 +17,19 @@ export default component DateFieldForm() {
   start = today(undefined, undefined)
   source sent := ""
   source failure := ""
-  <div class="grid min-w-0 gap-4">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--form-gap);
+    }
+    .room {
+      margin-top: var(--spacing);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <Form onFormSubmit={(values) => {
       affects sent
       onFlush(() => { failure := "" })
@@ -36,11 +48,11 @@ export default component DateFieldForm() {
         <FieldDescription>Within the next year.</FieldDescription>
         <FieldError />
       </FieldRoot>
-      <div class="mt-1">
+      <div class="room">
         <Button type="submit" disabled={pending? sent} focusableWhenDisabled>{pending? sent ? "Booking…" : "Book"}</Button>
       </div>
     </Form>
-    <output class="text-sm text-muted-foreground">{failure != "" ? failure : sent == "" ? "" : `Booked ${sent}`}</output>
+    <output class="note">{failure != "" ? failure : sent == "" ? "" : `Booked ${sent}`}</output>
     <div>
       <Button variant="outline" size="sm" onClick={() => { dropNetwork() }}>Drop the network for 3 seconds</Button>
     </div>

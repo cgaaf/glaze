@@ -8,37 +8,93 @@ import {
   DrawerClose as BaseDrawerClose,
 } from "../bisque/drawer/drawer.rx"
 import { DivProps } from "../bisque/internal/types.rx"
-import { ButtonStyle } from "./button.rx"
+import { buttonStyles, ButtonStyle } from "./button.rx"
+import { modalStyles } from "./internal/modal.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    /* A drawer slides in from its edge, follows the finger while it is swiped, and leaves the way it came. */
+    .glaze-drawer-popup {
+      --drawer-away: 0 100%;
+      width: min(100%, var(--drawer-width, 34rem));
+      max-width: 100%;
+      margin: auto auto 0;
+      padding: max(var(--popup-padding), env(safe-area-inset-top))
+        max(var(--popup-padding), env(safe-area-inset-right))
+        max(var(--popup-padding), env(safe-area-inset-bottom))
+        max(var(--popup-padding), env(safe-area-inset-left));
+      border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+      translate: var(--drawer-swipe-movement-x) var(--drawer-swipe-movement-y);
+      transition: translate var(--duration-slow) var(--ease-move);
+      &[data-swipe-direction="left"],
+      &[data-swipe-direction="right"] {
+        height: 100dvh;
+        max-height: 100dvh;
+        width: min(var(--drawer-side-width, 24rem), 90vw);
+        border-radius: 0;
+      }
+      &[data-swipe-direction="left"] {
+        --drawer-away: -100% 0;
+        margin: 0 auto 0 0;
+      }
+      &[data-swipe-direction="right"] {
+        --drawer-away: 100% 0;
+        margin: 0 0 0 auto;
+      }
+      &[data-swipe-direction="up"] {
+        --drawer-away: 0 -100%;
+        margin: 0 auto auto;
+        border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+      }
+      &[open] {
+        @starting-style {
+          translate: var(--drawer-away);
+        }
+      }
+      &[data-ending-style] {
+        translate: var(--drawer-away);
+      }
+      &::backdrop {
+        opacity: calc(1 - var(--drawer-swipe-progress, 0));
+      }
+      &[data-swiping],
+      &[data-swiping]::backdrop {
+        transition: none;
+      }
+    }
+  }
+</style>
 
 export component DrawerRoot(props: Parameters<typeof BaseDrawerRoot>[0]) {
   <BaseDrawerRoot {...props}>{props.children}</BaseDrawerRoot>
 }
 
 export component DrawerTrigger({ variant = "outline", tone = "default", size = "default", children, ...rest }: Parameters<typeof BaseDrawerTrigger>[0] & ButtonStyle) {
-  <BaseDrawerTrigger {...rest} data-glaze="drawer-trigger" data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseDrawerTrigger>
+  <BaseDrawerTrigger {...rest} class={[buttonStyles["glaze-button"], "glaze-drawer-trigger", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseDrawerTrigger>
 }
 
 export component DrawerPopup(props: Parameters<typeof BaseDrawerPopup>[0]) {
-  <BaseDrawerPopup {...props} data-glaze="drawer-popup">{props.children}</BaseDrawerPopup>
+  <BaseDrawerPopup {...props} class={["glaze-floating", popupStyles["glaze-popup"], modalStyles["glaze-modal-backdrop"], styles["glaze-drawer-popup"], props.class]}>{props.children}</BaseDrawerPopup>
 }
 
 export component DrawerContent(props: Parameters<typeof BaseDrawerContent>[0]) {
-  <BaseDrawerContent {...props} data-glaze="drawer-content">{props.children}</BaseDrawerContent>
+  <BaseDrawerContent {...props} class={["glaze-drawer-content", props.class]}>{props.children}</BaseDrawerContent>
 }
 
 export component DrawerTitle(props: Parameters<typeof BaseDrawerTitle>[0]) {
-  <BaseDrawerTitle {...props} data-glaze="drawer-title">{props.children}</BaseDrawerTitle>
+  <BaseDrawerTitle {...props} class={[popupStyles["glaze-title"], "glaze-drawer-title", props.class]}>{props.children}</BaseDrawerTitle>
 }
 
 export component DrawerDescription(props: Parameters<typeof BaseDrawerDescription>[0]) {
-  <BaseDrawerDescription {...props} data-glaze="drawer-description">{props.children}</BaseDrawerDescription>
+  <BaseDrawerDescription {...props} class={[popupStyles["glaze-description"], "glaze-drawer-description", props.class]}>{props.children}</BaseDrawerDescription>
 }
 
 export component DrawerClose({ variant = "outline", tone = "default", size = "default", children, ...rest }: Parameters<typeof BaseDrawerClose>[0] & ButtonStyle) {
-  <BaseDrawerClose {...rest} data-glaze="drawer-close" data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseDrawerClose>
+  <BaseDrawerClose {...rest} class={[buttonStyles["glaze-button"], "glaze-drawer-close", rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseDrawerClose>
 }
 
 // A Glaze addition with no Bisque part: the row of actions that ends the popup. Put the primary action last.
 export component DrawerFooter({ children, ...rest }: DivProps) {
-  <div {...rest} data-glaze="drawer-footer">{children}</div>
+  <div {...rest} class={[popupStyles["glaze-footer"], "glaze-drawer-footer", rest.class]}>{children}</div>
 }

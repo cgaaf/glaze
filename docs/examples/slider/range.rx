@@ -1,10 +1,26 @@
 import { SliderRoot, SliderValue, SliderControl, SliderTrack, SliderIndicator, SliderThumb } from "../../../src/glaze/slider.rx"
 
 export default component SliderRange() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+  </style>
+  <div class="stack">
     <SliderRoot aria-labelledby="price-range-label" defaultValue={[40, 160]} min={0} max={250} step={5} largeStep={25} minStepsBetweenValues={4} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} locale="en-US">
-      <div class="mb-2 flex items-center justify-between gap-2">
-        <span class="text-sm font-medium" id="price-range-label">Price</span>
+      <div class="bar">
+        <span class="label" id="price-range-label">Price</span>
         <SliderValue />
       </div>
       <SliderControl>

@@ -17,7 +17,16 @@ component Segments() {
 
 // The calendar's header and grid, inside the picker's calendar.
 component Month() {
-  <div class="mb-2 flex items-center justify-between gap-2">
+  <style>
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+  </style>
+  <div class="bar">
     <CalendarPreviousMonth />
     <CalendarMonthLabel />
     <CalendarNextMonth />
@@ -32,8 +41,27 @@ export default component DatePickerControlled() {
   // Boxed: a source seeded with a Temporal value breaks its methods.
   source chosen: { date: PlainDate | null } := { date: null }
   source open := false
-  <div class="grid min-w-0 gap-2">
-    <span class="text-sm font-medium" id="date-picker-controlled-label">Reminder</span>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--control-gap);
+      margin-top: calc(var(--spacing) * 2);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <span class="label" id="date-picker-controlled-label">Reminder</span>
     <DatePickerRoot value={chosen.date} onValueChange={(date) => { chosen := { date: date ?? null } }} open={open} onOpenChange={(next) => { open := next }}>
       <DatePickerGroup aria-labelledby="date-picker-controlled-label">
         <DateFieldInput><Segments /></DateFieldInput>
@@ -43,11 +71,11 @@ export default component DatePickerControlled() {
         <DatePickerCalendar><Month /></DatePickerCalendar>
       </DatePickerPopup>
     </DatePickerRoot>
-    <div class="mt-2 flex flex-wrap items-center gap-2">
+    <div class="row">
       <Button variant="outline" size="sm" onClick={() => { chosen := { date: today(undefined, undefined).add({ days: 7 }) } }}>In a week</Button>
       <Button variant="outline" size="sm" onClick={() => { chosen := { date: null } }}>Clear</Button>
       <Button variant="outline" size="sm" onClick={() => { open := true }}>Open the calendar</Button>
     </div>
-    <output class="text-sm text-muted-foreground">{chosen.date == null ? "No date" : chosen.date.toString()}{open ? " (open)" : ""}</output>
+    <output class="note">{chosen.date == null ? "No date" : chosen.date.toString()}{open ? " (open)" : ""}</output>
   </div>
 }

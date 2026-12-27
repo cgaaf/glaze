@@ -3,15 +3,41 @@ import {
   OTPFieldInput as BaseOTPFieldInput,
   OTPFieldSeparator as BaseOTPFieldSeparator,
 } from "../bisque/otp-field/otp-field.rx"
+import { inputStyles } from "./input.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-otp-field-root {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing);
+    }
+    .glaze-otp-field-input {
+      width: var(--control-height);
+      height: var(--control-height);
+      padding: 0;
+      background-color: var(--card);
+      font-weight: var(--weight-medium);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .glaze-otp-field-separator {
+      width: calc(var(--spacing) * 2);
+      height: 1px;
+      margin-inline: var(--spacing);
+      background-color: var(--input);
+    }
+  }
+</style>
 
 export component OTPFieldRoot(props: Parameters<typeof BaseOTPFieldRoot>[0]) {
-  <BaseOTPFieldRoot {...props} data-glaze="otp-field-root">{props.children}</BaseOTPFieldRoot>
+  <BaseOTPFieldRoot {...props} class={[styles["glaze-otp-field-root"], props.class]}>{props.children}</BaseOTPFieldRoot>
 }
 
 export component OTPFieldInput(props: Parameters<typeof BaseOTPFieldInput>[0]) {
-  <BaseOTPFieldInput {...props} data-glaze="otp-field-input" />
+  <BaseOTPFieldInput {...props} class={[inputStyles["glaze-input"], styles["glaze-otp-field-input"], props.class]} />
 }
 
 export component OTPFieldSeparator(props: Parameters<typeof BaseOTPFieldSeparator>[0]) {
-  <BaseOTPFieldSeparator {...props} data-glaze="otp-field-separator" />
+  <BaseOTPFieldSeparator {...props} class={[styles["glaze-otp-field-separator"], props.class]} />
 }

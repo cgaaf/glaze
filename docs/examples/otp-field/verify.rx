@@ -5,8 +5,20 @@ export default component OTPFieldVerify() {
   source code := ""
   source checked := ""
   source message := ""
-  <div class="grid min-w-0 gap-2">
-    <label class="text-sm font-medium" for="otp-field-verify">Sign-in code</label>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <label class="label" for="otp-field-verify">Sign-in code</label>
     <OTPFieldRoot id="otp-field-verify" length={4} value={code} readOnly={pending? checked} onValueChange={(next) => { code := next }} onValueComplete={(next) => {
       // Checked by the server once all four digits are in; read-only while the check is out.
       onFlush(() => { message := "" })
@@ -30,6 +42,6 @@ export default component OTPFieldVerify() {
       <OTPFieldInput aria-label="Digit 3 of 4" />
       <OTPFieldInput aria-label="Digit 4 of 4" />
     </OTPFieldRoot>
-    <p class="text-sm text-muted-foreground" aria-live="polite">{pending? checked ? "Checking…" : message == "" ? "The code is 2468." : message}</p>
+    <p class="note" aria-live="polite">{pending? checked ? "Checking…" : message == "" ? "The code is 2468." : message}</p>
   </div>
 }

@@ -3,6 +3,15 @@ import { TableRoot, TableColumnHeader, TableSortTrigger, TableRow, TableCell, Ta
 import { SegmentedControlRoot, SegmentedControlItem } from "../../../src/glaze/segmented-control.rx"
 import { Button } from "../../../src/glaze/button.rx"
 
+styles = <style>
+  .end {
+    text-align: end;
+  }
+  .button {
+    margin-inline-start: auto;
+  }
+</style>
+
 export default component TableGrouped() {
   tasks = [
     { id: "t1", title: "Mix celadon batch", area: "Glaze room", priority: "High", hours: 6 },
@@ -37,16 +46,37 @@ export default component TableGrouped() {
     table.setGrouping(value == null || value == "none" ? [] : value.split(","))
   }
 
-  <div class="grid w-full max-w-2xl gap-3">
-    <div class="flex flex-wrap items-center gap-3 text-sm">
-      <span class="text-muted-foreground" id="table-group-by">Group by</span>
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: 100%;
+      max-width: 42rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+    .hint {
+      color: var(--muted-foreground);
+      font-weight: 400;
+    }
+  </style>
+  <div class="stack">
+    <div class="row">
+      <span class="note" id="table-group-by">Group by</span>
       <SegmentedControlRoot aria-labelledby="table-group-by" value={grouping == "" ? "none" : grouping} onValueChange={groupBy}>
         <SegmentedControlItem value="area">Area</SegmentedControlItem>
         <SegmentedControlItem value="priority">Priority</SegmentedControlItem>
         <SegmentedControlItem value="area,priority">Both</SegmentedControlItem>
         <SegmentedControlItem value="none">Nothing</SegmentedControlItem>
       </SegmentedControlRoot>
-      <Button class="ms-auto" variant="ghost" size="sm" disabled={grouping == ""} onClick={() => { table.toggleAllRowsExpanded() }}>
+      <Button class={styles["button"]} variant="ghost" size="sm" disabled={grouping == ""} onClick={() => { table.toggleAllRowsExpanded() }}>
         {table.getIsAllRowsExpanded() ? "Collapse all" : "Expand all"}
       </Button>
     </div>
@@ -54,7 +84,7 @@ export default component TableGrouped() {
       <thead>
         <tr>
           {for header in table.getFlatHeaders() {
-            <TableColumnHeader header={header} class={header.column.id == "hours" ? "text-end" : ""}>
+            <TableColumnHeader header={header} class={header.column.id == "hours" ? styles["end"] : ""}>
               <TableSortTrigger column={header.column}>{header.column.columnDef.header}</TableSortTrigger>
             </TableColumnHeader>
           }}
@@ -65,12 +95,12 @@ export default component TableGrouped() {
           row = table.getRow(id)
           <TableRow row={row}>
             {for cell in row.getVisibleCells() {
-              <TableCell cell={cell} class={cell.column.id == "hours" ? "text-end" : ""}>
+              <TableCell cell={cell} class={cell.column.id == "hours" ? styles["end"] : ""}>
                 {if cell.getIsGrouped() {
                   <TableExpandTrigger row={row}>{cell.getValue()}</TableExpandTrigger>
                 } else if cell.getIsAggregated() {
                   {if cell.column.id == "title" {
-                    <span class="font-normal text-muted-foreground">{`${cell.getValue()} tasks`}</span>
+                    <span class="hint">{`${cell.getValue()} tasks`}</span>
                   } else if cell.column.id == "hours" {
                     {cell.getValue()}
                   }}

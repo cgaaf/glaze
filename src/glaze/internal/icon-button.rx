@@ -2,6 +2,7 @@
 export iconButtonStyles = <style>
   @layer glaze.base {
     .glaze-icon-button {
+      --icon: var(--icon-x);
       display: inline-grid;
       flex-shrink: 0;
       place-items: center;

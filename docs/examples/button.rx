@@ -2,10 +2,21 @@ import { Button } from "../../src/glaze/button.rx"
 
 export default component Example() {
   source count := 0
-  <div class="flex flex-wrap items-center gap-2">
+  <style>
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="row">
     <Button onClick={() => { count := count + 1 }}>Like</Button>
     <Button variant="outline" onClick={() => { count := 0 }}>Reset</Button>
     <Button variant="secondary" disabled>Archived</Button>
-    <output class="text-sm text-muted-foreground">{count} {count == 1 ? "like" : "likes"}</output>
+    <output class="note">{count} {count == 1 ? "like" : "likes"}</output>
   </div>
 }

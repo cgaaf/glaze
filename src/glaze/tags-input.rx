@@ -7,31 +7,51 @@ import {
   TagsInputInput as BaseTagsInputInput,
   TagsInputClear as BaseTagsInputClear,
 } from "../bisque/tags-input/tags-input.rx"
+import { iconButtonStyles } from "./internal/icon-button.rx"
+import { inputStyles } from "./input.rx"
+import { tagStyles } from "./internal/tag.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-tags-input-tag-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .glaze-tags-input-input {
+      flex: 1;
+      min-width: calc(var(--spacing) * 20);
+      padding-inline: calc(var(--spacing) * 2);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
+  }
+</style>
 
 export component TagsInputRoot(props: Parameters<typeof BaseTagsInputRoot>[0]) {
-  <BaseTagsInputRoot {...props} data-glaze="tags-input-root">{props.children}</BaseTagsInputRoot>
+  <BaseTagsInputRoot {...props} class={["glaze-tags-input-root", props.class]}>{props.children}</BaseTagsInputRoot>
 }
 
 export component TagsInputControl(props: Parameters<typeof BaseTagsInputControl>[0]) {
-  <BaseTagsInputControl {...props} data-glaze="tags-input-control">{props.children}</BaseTagsInputControl>
+  <BaseTagsInputControl {...props} class={[inputStyles["glaze-input-frame"], tagStyles["glaze-tag-frame"], "glaze-tags-input-control", props.class]}>{props.children}</BaseTagsInputControl>
 }
 
 export component TagsInputTag(props: Parameters<typeof BaseTagsInputTag>[0]) {
-  <BaseTagsInputTag {...props} data-glaze="tags-input-tag">{props.children}</BaseTagsInputTag>
+  <BaseTagsInputTag {...props} class={[tagStyles["glaze-tag"], "glaze-tags-input-tag", props.class]}>{props.children}</BaseTagsInputTag>
 }
 
 export component TagsInputTagText(props: Parameters<typeof BaseTagsInputTagText>[0]) {
-  <BaseTagsInputTagText {...props} data-glaze="tags-input-tag-text">{props.children}</BaseTagsInputTagText>
+  <BaseTagsInputTagText {...props} class={[styles["glaze-tags-input-tag-text"], props.class]}>{props.children}</BaseTagsInputTagText>
 }
 
 export component TagsInputTagRemove(props: Parameters<typeof BaseTagsInputTagRemove>[0]) {
-  <BaseTagsInputTagRemove {...props} data-glaze="tags-input-tag-remove">{props.children}</BaseTagsInputTagRemove>
+  <BaseTagsInputTagRemove {...props} class={["glaze-glyph", iconButtonStyles["glaze-icon-button"], "glaze-tags-input-tag-remove", props.class]}>{props.children}</BaseTagsInputTagRemove>
 }
 
 export component TagsInputInput(props: Parameters<typeof BaseTagsInputInput>[0]) {
-  <BaseTagsInputInput {...props} data-glaze="tags-input-input" />
+  <BaseTagsInputInput {...props} class={[styles["glaze-tags-input-input"], props.class]} />
 }
 
 export component TagsInputClear(props: Parameters<typeof BaseTagsInputClear>[0]) {
-  <BaseTagsInputClear {...props} data-glaze="tags-input-clear">{props.children}</BaseTagsInputClear>
+  <BaseTagsInputClear {...props} class={["glaze-glyph", iconButtonStyles["glaze-icon-button"], "glaze-tags-input-clear", props.class]}>{props.children}</BaseTagsInputClear>
 }

@@ -2,23 +2,53 @@ import { Icon } from "../../../src/glaze/icon.rx"
 import { DrawerRoot, DrawerTrigger, DrawerPopup, DrawerContent, DrawerTitle, DrawerClose } from "../../../src/glaze/drawer.rx"
 
 export default component DrawerSide() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 4);
+    }
+    .list {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .entry {
+      display: flex;
+      justify-content: space-between;
+      gap: calc(var(--spacing) * 3);
+    }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: calc(var(--spacing) * 4);
+      padding-top: calc(var(--spacing) * 3);
+      border-top: var(--border-width) solid var(--border);
+      font-weight: var(--weight-semibold);
+    }
+  </style>
+  <div class="stack">
     <DrawerRoot swipeDirection="right" swipeThreshold={80}>
       <DrawerTrigger>Open cart</DrawerTrigger>
       <DrawerPopup>
-        <div class="mb-4 flex items-center justify-between gap-2">
+        <div class="bar">
           <DrawerTitle>Cart</DrawerTitle>
           <DrawerClose variant="ghost" size="icon" aria-label="Close">
             <Icon name="x" />
           </DrawerClose>
         </div>
         <DrawerContent>
-          <ul class="grid gap-2 text-sm">
-            <li class="flex justify-between gap-3"><span>Ceramic mug</span><span>$14.00</span></li>
-            <li class="flex justify-between gap-3"><span>Linen tea towel</span><span>$9.50</span></li>
-            <li class="flex justify-between gap-3"><span>Walnut coaster set</span><span>$22.00</span></li>
+          <ul class="list">
+            <li class="entry"><span>Ceramic mug</span><span>$14.00</span></li>
+            <li class="entry"><span>Linen tea towel</span><span>$9.50</span></li>
+            <li class="entry"><span>Walnut coaster set</span><span>$22.00</span></li>
           </ul>
-          <p class="mt-4 flex justify-between border-t border-border pt-3 text-sm font-semibold"><span>Total</span><span>$45.50</span></p>
+          <p class="total"><span>Total</span><span>$45.50</span></p>
         </DrawerContent>
       </DrawerPopup>
     </DrawerRoot>

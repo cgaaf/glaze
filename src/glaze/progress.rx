@@ -5,23 +5,59 @@ import {
   ProgressValue as BaseProgressValue,
   ProgressLabel as BaseProgressLabel,
 } from "../bisque/progress/progress.rx"
+import { gaugeStyles } from "./internal/gauge.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-progress-track {
+      grid-column: span 2;
+    }
+    .glaze-progress-indicator {
+      transition: width var(--duration-slow);
+      .glaze-progress-root[data-indeterminate] & {
+        width: 35%;
+        height: 100%;
+        animation: slide var(--progress-speed, 1.4s) ease-in-out infinite alternate;
+        /* Slower instead of still, so it never reads as 35% done. */
+        @media (prefers-reduced-motion: reduce) {
+          animation-duration: calc(2 * var(--progress-speed, 1.4s));
+        }
+      }
+      /* Closing waits for every animation inside the closing element, and an endless one never ends. */
+      :global([data-ending-style]) & {
+        animation: none;
+      }
+    }
+    .glaze-progress-label {
+      color: var(--foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-weight: var(--weight-medium);
+    }
+    @keyframes slide {
+      to {
+        translate: 180% 0;
+      }
+    }
+  }
+</style>
 
 export component ProgressRoot(props: Parameters<typeof BaseProgressRoot>[0]) {
-  <BaseProgressRoot {...props} data-glaze="progress-root">{props.children}</BaseProgressRoot>
+  <BaseProgressRoot {...props} class={[gaugeStyles["glaze-gauge"], "glaze-progress-root", props.class]}>{props.children}</BaseProgressRoot>
 }
 
 export component ProgressTrack(props: Parameters<typeof BaseProgressTrack>[0]) {
-  <BaseProgressTrack {...props} data-glaze="progress-track">{props.children}</BaseProgressTrack>
+  <BaseProgressTrack {...props} class={[gaugeStyles["glaze-gauge-track"], styles["glaze-progress-track"], props.class]}>{props.children}</BaseProgressTrack>
 }
 
 export component ProgressIndicator(props: Parameters<typeof BaseProgressIndicator>[0]) {
-  <BaseProgressIndicator {...props} data-glaze="progress-indicator">{props.children}</BaseProgressIndicator>
+  <BaseProgressIndicator {...props} class={[gaugeStyles["glaze-gauge-fill"], styles["glaze-progress-indicator"], props.class]}>{props.children}</BaseProgressIndicator>
 }
 
 export component ProgressValue(props: Parameters<typeof BaseProgressValue>[0]) {
-  <BaseProgressValue {...props} data-glaze="progress-value" />
+  <BaseProgressValue {...props} class={[gaugeStyles["glaze-gauge-value"], "glaze-progress-value", props.class]} />
 }
 
 export component ProgressLabel(props: Parameters<typeof BaseProgressLabel>[0]) {
-  <BaseProgressLabel {...props} data-glaze="progress-label">{props.children}</BaseProgressLabel>
+  <BaseProgressLabel {...props} class={[styles["glaze-progress-label"], props.class]}>{props.children}</BaseProgressLabel>
 }

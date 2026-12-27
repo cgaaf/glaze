@@ -14,54 +14,82 @@ import {
   ContextMenuSubmenuRoot as BaseContextMenuSubmenuRoot,
   ContextMenuSubmenuTrigger as BaseContextMenuSubmenuTrigger,
 } from "../bisque/context-menu/context-menu.rx"
+import { buttonStyles } from "./button.rx"
+import { itemStyles } from "./internal/item.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-context-menu-trigger {
+      display: grid;
+      place-items: center;
+      min-height: calc(var(--spacing) * 28);
+      padding-inline: calc(var(--spacing) * 5);
+      border: var(--border-width) dashed var(--input);
+      border-radius: var(--radius-panel);
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      &[data-popup-open] {
+        background-color: var(--muted);
+      }
+    }
+    /* An arrow sits across the popup's edge, so a popup that has one can't clip it. */
+    .glaze-context-menu-popup {
+      &:global(:has(> .glaze-arrow)) {
+        overflow: visible;
+      }
+    }
+  }
+</style>
 
 export component ContextMenuRoot(props: Parameters<typeof BaseContextMenuRoot>[0]) {
   <BaseContextMenuRoot {...props}>{props.children}</BaseContextMenuRoot>
 }
 
 export component ContextMenuTrigger(props: Parameters<typeof BaseContextMenuTrigger>[0]) {
-  <BaseContextMenuTrigger {...props} data-glaze="context-menu-trigger">{props.children}</BaseContextMenuTrigger>
+  <BaseContextMenuTrigger {...props} class={[styles["glaze-context-menu-trigger"], props.class]}>{props.children}</BaseContextMenuTrigger>
 }
 
 export component ContextMenuButton(props: Parameters<typeof BaseContextMenuButton>[0]) {
-  <BaseContextMenuButton {...props} data-glaze="context-menu-button">{props.children}</BaseContextMenuButton>
+  <BaseContextMenuButton {...props} class={[buttonStyles["glaze-button"], "glaze-context-menu-button", props.class]}>{props.children}</BaseContextMenuButton>
 }
 
 export component ContextMenuPopup(props: Parameters<typeof BaseContextMenuPopup>[0]) {
-  <BaseContextMenuPopup {...props} data-glaze="context-menu-popup">{props.children}</BaseContextMenuPopup>
+  <BaseContextMenuPopup {...props} class={["glaze-floating", itemStyles["glaze-list"], popupStyles["glaze-anchored"], styles["glaze-context-menu-popup"], props.class]}>{props.children}</BaseContextMenuPopup>
 }
 
 // `variant="destructive"` marks an item that deletes or discards something.
 export component ContextMenuItem({ variant, children, ...rest }: Parameters<typeof BaseContextMenuItem>[0] & { variant?: "default" | "destructive" }) {
-  <BaseContextMenuItem {...rest} data-glaze="context-menu-item" data-variant={variant}>{children}</BaseContextMenuItem>
+  <BaseContextMenuItem {...rest} class={[itemStyles["glaze-item"], "glaze-context-menu-item", rest.class]} data-variant={variant}>{children}</BaseContextMenuItem>
 }
 
 export component ContextMenuLinkItem(props: Parameters<typeof BaseContextMenuLinkItem>[0]) {
-  <BaseContextMenuLinkItem {...props} data-glaze="context-menu-link-item">{props.children}</BaseContextMenuLinkItem>
+  <BaseContextMenuLinkItem {...props} class={[itemStyles["glaze-item"], "glaze-context-menu-link-item", props.class]}>{props.children}</BaseContextMenuLinkItem>
 }
 
 export component ContextMenuCheckboxItem(props: Parameters<typeof BaseContextMenuCheckboxItem>[0]) {
-  <BaseContextMenuCheckboxItem {...props} data-glaze="context-menu-checkbox-item">{props.children}</BaseContextMenuCheckboxItem>
+  <BaseContextMenuCheckboxItem {...props} class={[itemStyles["glaze-item"], itemStyles["glaze-item-check"], "glaze-context-menu-checkbox-item", props.class]}>{props.children}</BaseContextMenuCheckboxItem>
 }
 
 export component ContextMenuRadioGroup(props: Parameters<typeof BaseContextMenuRadioGroup>[0]) {
-  <BaseContextMenuRadioGroup {...props} data-glaze="context-menu-radio-group">{props.children}</BaseContextMenuRadioGroup>
+  <BaseContextMenuRadioGroup {...props} class={["glaze-context-menu-radio-group", props.class]}>{props.children}</BaseContextMenuRadioGroup>
 }
 
 export component ContextMenuRadioItem(props: Parameters<typeof BaseContextMenuRadioItem>[0]) {
-  <BaseContextMenuRadioItem {...props} data-glaze="context-menu-radio-item">{props.children}</BaseContextMenuRadioItem>
+  <BaseContextMenuRadioItem {...props} class={[itemStyles["glaze-item"], itemStyles["glaze-item-check"], "glaze-context-menu-radio-item", props.class]}>{props.children}</BaseContextMenuRadioItem>
 }
 
 export component ContextMenuGroup(props: Parameters<typeof BaseContextMenuGroup>[0]) {
-  <BaseContextMenuGroup {...props} data-glaze="context-menu-group">{props.children}</BaseContextMenuGroup>
+  <BaseContextMenuGroup {...props} class={["glaze-context-menu-group", props.class]}>{props.children}</BaseContextMenuGroup>
 }
 
 export component ContextMenuGroupLabel(props: Parameters<typeof BaseContextMenuGroupLabel>[0]) {
-  <BaseContextMenuGroupLabel {...props} data-glaze="context-menu-group-label">{props.children}</BaseContextMenuGroupLabel>
+  <BaseContextMenuGroupLabel {...props} class={[itemStyles["glaze-group-label"], "glaze-context-menu-group-label", props.class]}>{props.children}</BaseContextMenuGroupLabel>
 }
 
 export component ContextMenuSeparator(props: Parameters<typeof BaseContextMenuSeparator>[0]) {
-  <BaseContextMenuSeparator {...props} data-glaze="context-menu-separator">{props.children}</BaseContextMenuSeparator>
+  <BaseContextMenuSeparator {...props} class={["glaze-separator", "glaze-context-menu-separator", props.class]}>{props.children}</BaseContextMenuSeparator>
 }
 
 export component ContextMenuSubmenuRoot(props: Parameters<typeof BaseContextMenuSubmenuRoot>[0]) {
@@ -69,5 +97,5 @@ export component ContextMenuSubmenuRoot(props: Parameters<typeof BaseContextMenu
 }
 
 export component ContextMenuSubmenuTrigger(props: Parameters<typeof BaseContextMenuSubmenuTrigger>[0]) {
-  <BaseContextMenuSubmenuTrigger {...props} data-glaze="context-menu-submenu-trigger">{props.children}</BaseContextMenuSubmenuTrigger>
+  <BaseContextMenuSubmenuTrigger {...props} class={[itemStyles["glaze-item"], "glaze-glyph", itemStyles["glaze-item-submenu"], "glaze-context-menu-submenu-trigger", props.class]}>{props.children}</BaseContextMenuSubmenuTrigger>
 }

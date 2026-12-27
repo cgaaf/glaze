@@ -2,9 +2,21 @@ import { TreeRoot, TreeItem, TreeItemToggle } from "../../../src/glaze/tree.rx"
 import { createTree } from "../../../src/bisque/tree/tree.rx"
 import { createVirtualRows, virtualRow, VirtualRows, VirtualRow } from "../../../src/bisque/primitives/virtual-rows.rx"
 
+styles = <style>
+  .item {
+    min-height: 0;
+    padding-block: 0;
+  }
+  .tree {
+    width: calc(var(--spacing) * 64);
+    max-width: 100%;
+    height: calc(var(--spacing) * 72);
+  }
+</style>
+
 component Row(props: { virtual: VirtualRows, row: VirtualRow }) {
   place = virtualRow(props.virtual, props.row)
-  <TreeItem class="min-h-0 py-0" row={props.row.item} style={place.style}><TreeItemToggle />{props.row.item.label}</TreeItem>
+  <TreeItem class={styles["item"]} row={props.row.item} style={place.style}><TreeItemToggle />{props.row.item.label}</TreeItem>
 }
 
 export default component TreeLong() {
@@ -17,12 +29,21 @@ export default component TreeLong() {
   tree = createTree(shelves, { defaultExpanded: shelves.map((shelf) => shelf.key) })
   virtual = createVirtualRows(tree.rows, { rowHeight: 32, keep: tree.focus.index })
   rows key key = virtual.rows
-  <div class="grid min-w-0 gap-3">
-    <TreeRoot class="h-72 w-64 max-w-full" tree={tree} aria-label="Library" {...virtual.scroller}>
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <TreeRoot class={styles["tree"]} tree={tree} aria-label="Library" {...virtual.scroller}>
       <div role="presentation" {...virtual.content}>
         {for row in rows { <Row virtual={virtual} row={row} /> }}
       </div>
     </TreeRoot>
-    <p class="text-sm text-muted-foreground">{tree.rows.length} rows, {rows.length} rendered</p>
+    <p class="note">{tree.rows.length} rows, {rows.length} rendered</p>
   </div>
 }

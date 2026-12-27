@@ -5,6 +5,26 @@ import {
   TooltipPopup as BaseTooltipPopup,
   TooltipArrow as BaseTooltipArrow,
 } from "../bisque/tooltip/tooltip.rx"
+import { buttonStyles } from "./button.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-tooltip-popup {
+      max-width: var(--tooltip-width, 16rem);
+      padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);
+      overflow: visible;
+      border-radius: var(--radius-control);
+      background-color: var(--tooltip, var(--primary));
+      color: var(--tooltip-foreground, var(--primary-foreground));
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
+    .glaze-tooltip-arrow {
+      background: inherit;
+    }
+  }
+</style>
 
 export component TooltipProvider(props: Parameters<typeof BaseTooltipProvider>[0]) {
   <BaseTooltipProvider {...props}>{props.children}</BaseTooltipProvider>
@@ -15,13 +35,13 @@ export component TooltipRoot(props: Parameters<typeof BaseTooltipRoot>[0]) {
 }
 
 export component TooltipTrigger(props: Parameters<typeof BaseTooltipTrigger>[0]) {
-  <BaseTooltipTrigger {...props} data-glaze="tooltip-trigger">{props.children}</BaseTooltipTrigger>
+  <BaseTooltipTrigger {...props} class={[buttonStyles["glaze-button"], "glaze-tooltip-trigger", props.class]}>{props.children}</BaseTooltipTrigger>
 }
 
 export component TooltipPopup(props: Parameters<typeof BaseTooltipPopup>[0]) {
-  <BaseTooltipPopup {...props} data-glaze="tooltip-popup">{props.children}</BaseTooltipPopup>
+  <BaseTooltipPopup {...props} class={[popupStyles["glaze-anchored"], styles["glaze-tooltip-popup"], props.class]}>{props.children}</BaseTooltipPopup>
 }
 
 export component TooltipArrow(props: Parameters<typeof BaseTooltipArrow>[0]) {
-  <BaseTooltipArrow {...props} data-glaze="tooltip-arrow">{props.children}</BaseTooltipArrow>
+  <BaseTooltipArrow {...props} class={[popupStyles["glaze-arrow"], styles["glaze-tooltip-arrow"], props.class]}>{props.children}</BaseTooltipArrow>
 }

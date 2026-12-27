@@ -10,12 +10,30 @@ fn stateText(upload: Upload | undefined): string => upload == undefined ? "" : u
 
 component Rows(props: { uploads: Upload[] }) {
   c = use fileUpload
+  <style>
+    .clip {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .note {
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress {
+      width: calc(var(--spacing) * 20);
+      margin-inline-start: auto;
+    }
+  </style>
   {for file in c.files {
     upload = props.uploads.find((u) => u.file == file)
     <FileUploadItem file={file} data-state={upload?.state}>
-      <span class="min-w-0 truncate">{file.name}</span>
-      <span class="text-xs text-muted-foreground tabular-nums">{stateText(upload)}</span>
-      <progress class="ms-auto w-20" max="100" value={upload?.percent ?? 0} aria-label={`${file.name} uploaded`} />
+      <span class="clip">{file.name}</span>
+      <span class="note">{stateText(upload)}</span>
+      <progress class="progress" max="100" value={upload?.percent ?? 0} aria-label={`${file.name} uploaded`} />
       <FileUploadItemRemove>
         <Icon name="x" />
       </FileUploadItemRemove>
@@ -42,7 +60,23 @@ export default component FileUploadProgress() {
       finish(file, "failed")
     }
   }
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .list {
+      display: grid;
+      gap: var(--field-gap);
+      &:empty {
+        display: none;
+      }
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <FileUploadRoot multiple onFilesChange={(next) => {
       let started = uploads.map((u) => u.file)
       // Each new file's upload starts in a change of its own, so each one finishes on its own.
@@ -51,10 +85,10 @@ export default component FileUploadProgress() {
       <FileUploadDropZone>
         <span>Drop files to upload, or</span>
         <FileUploadTrigger>Choose files</FileUploadTrigger>
-        <FileUploadInput class="sr-only" aria-label="Files to upload" tabindex="-1" />
+        <FileUploadInput class="glaze-sr-only" aria-label="Files to upload" tabindex="-1" />
       </FileUploadDropZone>
-      <ul class="grid gap-2 empty:hidden" aria-busy={pending? uploads ? "true" : undefined}><Rows uploads={uploads} /></ul>
+      <ul class="list" aria-busy={pending? uploads ? "true" : undefined}><Rows uploads={uploads} /></ul>
     </FileUploadRoot>
-    <p class="text-sm text-muted-foreground" role="status">{uploading > 0 ? `Uploading ${uploading} of ${uploads.length}` : ""}</p>
+    <p class="note" role="status">{uploading > 0 ? `Uploading ${uploading} of ${uploads.length}` : ""}</p>
   </div>
 }

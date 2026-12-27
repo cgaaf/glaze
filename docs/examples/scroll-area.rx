@@ -1,10 +1,23 @@
 import { ScrollAreaRoot, ScrollAreaViewport, ScrollAreaContent, ScrollAreaScrollbar, ScrollAreaThumb } from "../../src/glaze/scroll-area.rx"
 
+styles = <style>
+  .content {
+    display: grid;
+    gap: calc(var(--spacing) * 3);
+  }
+</style>
+
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     <ScrollAreaRoot>
       <ScrollAreaViewport>
-        <ScrollAreaContent class="grid gap-3">
+        <ScrollAreaContent class={styles["content"]}>
           <p>Warm the pot first. A cold pot takes the heat out of the water before the leaves have had a chance to open.</p>
           <p>Green teas want water well below boiling, around 75 to 80 degrees. Hotter water draws out bitterness quickly.</p>
           <p>Black teas take water just off the boil and three to five minutes. Taste at three, then decide.</p>

@@ -34,7 +34,7 @@ export function escape(text: string) {
     .replaceAll('"', "&quot;");
 }
 export function icon(name: string) {
-  return `<span data-glaze="icon" data-icon="${name}" aria-hidden="true"></span>`;
+  return `<span class="glaze-icon" style="--icon:var(--icon-${name})" aria-hidden="true"></span>`;
 }
 export function heading(section: string, title: string, description: string) {
   return `<div class="breadcrumb"><a href="?">Docs</a>${icon("chevron-right")}${escape(section)}</div><h1>${escape(title)}</h1><p class="lede">${escape(description)}</p>`;
@@ -60,7 +60,7 @@ export function codeFiles(files: CodeFile[], className = "") {
         `<pre id="${id}-panel-${index}" data-label="${escape(file.label)}"${files.length > 1 ? ` role="tabpanel" aria-labelledby="${id}-tab-${index}"` : ""}${index ? " hidden" : ""}><code translate="no">${file.html}</code></pre>`,
     )
     .join("");
-  return `<div class="code-block ${className}"><div class="code-head">${name}<button class="code-copy" data-copy aria-label="Copy ${escape(files[0].label)}" title="Copy">${icon("copy")}${icon("check")}</button><span class="visually-hidden" role="status"></span></div><div class="code-body">${panels}</div><button class="code-expand" aria-expanded="false" hidden><span></span>${icon("chevron-down")}</button></div>`;
+  return `<div class="code-block ${className}"><div class="code-head">${name}<button class="code-copy" data-copy aria-label="Copy ${escape(files[0].label)}" title="Copy">${icon("copy")}${icon("check")}</button><span class="glaze-sr-only" role="status"></span></div><div class="code-body">${panels}</div><button class="code-expand" aria-expanded="false" hidden><span></span>${icon("chevron-down")}</button></div>`;
 }
 export function codeBlock(html: string, label: string, className = "") {
   return codeFiles([{ label, html }], className);
@@ -83,7 +83,7 @@ export function overview() {
       "Component library",
       "Styled, accessible components for ReactiveScript. Built on Bisque, with Tailwind CSS and a theme you can make your own.",
     ) +
-    `<div class="intro-actions"><a data-glaze="button" data-variant="default" href="?page=installation">Get started ${icon("arrow-right")}</a><a href="#components" class="browse-link">Browse components</a></div></header>
+    `<div class="intro-actions"><a class="start-link" href="?page=installation">Get started ${icon("arrow-right")}</a><a href="#components" class="browse-link">Browse components</a></div></header>
     <section class="studio" id="studio"><div class="studio-heading"><h2>Theme studio</h2><span>${icon("swatch-book")} 8 palettes, 3 finishes</span></div>
     <div class="studio-body"><div class="samples"><div class="sample-fan" role="group" aria-label="Select a theme palette">${Object.entries(
       themes,

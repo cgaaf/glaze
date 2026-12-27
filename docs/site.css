@@ -1,10 +1,6 @@
-@import "tailwindcss" source(none);
 @import "../styles/index.css";
-@source "./examples";
-@source "./overview.rx";
 
 :root {
-  font-family: var(--glaze-font);
   background: var(--background);
   color: var(--foreground);
   --header-height: 4rem;
@@ -28,18 +24,7 @@ html {
     scroll-behavior: smooth;
   }
 }
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-/* The page's ambient color. It is as strong as the finish's --wash, so matte shows none. */
 body {
-  @apply wash;
-  margin: 0;
   min-height: 100dvh;
   font-size: 0.91rem;
   -webkit-font-smoothing: antialiased;
@@ -47,14 +32,8 @@ body {
 ::selection {
   background: color-mix(in oklab, var(--primary) 22%, var(--card));
 }
-@layer base {
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 3px;
-  }
-}
-/* In the base layer, so the components' own cursors (disabled, unavailable, dragging) win. */
-@layer base {
+/* In the lowest layer, so the components' own cursors (disabled, unavailable, dragging) win. */
+@layer glaze.base.reset {
   button,
   select {
     cursor: pointer;
@@ -79,9 +58,7 @@ body {
   align-items: center;
   gap: 1.25rem;
   padding-inline: clamp(1.1rem, 3vw, 3.2rem);
-  /* The page scrolls beneath the header, so it is glass: solid in matte, see-through in satin and gloss. */
-  @apply glass;
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom-width: 1px;
 }
 .brand {
   display: inline-flex;
@@ -204,11 +181,11 @@ body {
   font-variant-numeric: tabular-nums;
   color: var(--muted-foreground);
 }
-.theme-menu [data-glaze="segmented-control-root"] {
+.theme-menu .glaze-segmented-control-root {
   display: grid;
   width: 100%;
 }
-.theme-menu [data-glaze="segmented-control-item"] {
+.theme-menu .glaze-segmented-control-item {
   padding-inline: 0.4rem;
   font-size: 0.78rem;
 }
@@ -223,7 +200,7 @@ body {
   border-radius: 0;
   background: none;
 }
-.theme-menu .theme-palettes [data-glaze="toggle"] {
+.theme-menu .theme-palettes .glaze-toggle {
   display: block;
   min-height: 0;
   height: auto;
@@ -232,7 +209,7 @@ body {
   border-radius: var(--radius);
   background: none;
 }
-.theme-menu .theme-palettes [data-glaze="toggle"]:hover {
+.theme-menu .theme-palettes .glaze-toggle:hover {
   background: none;
 }
 .theme-swatch {
@@ -246,13 +223,13 @@ body {
     outline-color 0.15s,
     scale 0.15s;
 }
-.theme-palettes [data-glaze="toggle"]:hover .theme-swatch {
+.theme-palettes .glaze-toggle:hover .theme-swatch {
   scale: 1.04;
 }
 .theme-palettes [aria-pressed="true"] .theme-swatch {
   outline-color: var(--foreground);
 }
-.theme-palettes [data-glaze="toggle"]:focus-visible {
+.theme-palettes .glaze-toggle:focus-visible {
   outline-offset: 5px;
 }
 .theme-menu-foot {
@@ -318,7 +295,7 @@ body {
   font-size: 0.815rem;
   color: var(--muted-foreground);
 }
-#navigation a [data-glaze="icon"] {
+#navigation a .glaze-icon {
   font-size: 0.94rem;
 }
 #navigation a + a {
@@ -349,7 +326,7 @@ body {
 .breadcrumb a {
   color: var(--foreground);
 }
-.breadcrumb [data-glaze] {
+.breadcrumb .glaze-icon {
   width: 0.7rem;
 }
 h1 {
@@ -381,6 +358,22 @@ h1 {
 .intro-actions {
   margin-top: 1.25rem;
   gap: 1rem;
+}
+.start-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  padding-inline: var(--control-padding);
+  border-radius: var(--radius-control);
+  background: var(--primary-gradient) var(--primary);
+  box-shadow: var(--primary-shadow);
+  color: var(--primary-foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.start-link:hover {
+  background-color: var(--primary-hover);
 }
 .browse-link {
   font-size: 0.84rem;
@@ -575,7 +568,7 @@ h1 {
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) + 0.3rem);
   background: var(--card);
-  box-shadow: var(--glaze-shadow);
+  box-shadow: var(--shadow);
 }
 .settings-symbol {
   display: grid;
@@ -592,10 +585,10 @@ h1 {
   font-weight: 600;
   letter-spacing: -0.025em;
 }
-.settings-example [data-glaze="field-root"] {
+.settings-example .glaze-field-root {
   gap: 0.3rem;
 }
-.settings-example [data-glaze="button"] {
+.settings-example .glaze-button {
   justify-self: start;
 }
 .switch-line {
@@ -625,19 +618,19 @@ h1 {
   font-variant-numeric: tabular-nums;
   color: var(--muted-foreground);
 }
-.token-control [data-glaze="slider-root"],
-.token-control [data-glaze="segmented-control-root"] {
+.token-control .glaze-slider-root,
+.token-control .glaze-segmented-control-root {
   grid-column: 1 / -1;
 }
-.token-control [data-glaze="slider-root"] {
+.token-control .glaze-slider-root {
   padding-block: 0.45rem;
 }
 /* The studio and the theme menu use the segmented control at a compact size. */
-.token-control [data-glaze="segmented-control-root"] {
+.token-control .glaze-segmented-control-root {
   display: grid;
   width: 100%;
 }
-.token-control [data-glaze="segmented-control-item"] {
+.token-control .glaze-segmented-control-item {
   padding-inline: 0.3rem;
   font-size: 0.74rem;
 }
@@ -658,19 +651,19 @@ h1 {
   text-underline-offset: 4px;
 }
 :root[data-glaze-font="system"] {
-  --glaze-font: ui-sans-serif, system-ui, sans-serif;
+  --font: ui-sans-serif, system-ui, sans-serif;
 }
 :root[data-glaze-font="serif"] {
-  --glaze-font: ui-serif, "Iowan Old Style", Georgia, serif;
+  --font: ui-serif, "Iowan Old Style", Georgia, serif;
 }
 :root[data-glaze-font="mono"] {
-  --glaze-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 :root[data-glaze-shadow="flat"] {
-  --glaze-shadow: none;
+  --shadow: none;
 }
 :root[data-glaze-shadow="raised"] {
-  --glaze-shadow:
+  --shadow:
     0 2px 6px -2px light-dark(#292e2926, #0008), 0 18px 44px -12px light-dark(#292e2950, #000c);
 }
 :root[data-glaze-density="compact"] {
@@ -806,14 +799,14 @@ h1 {
   color: var(--foreground);
 }
 /* Both icons share the cell; the check replaces the copy icon for a moment after a copy. */
-.code-copy [data-glaze="icon"] {
+.code-copy .glaze-icon {
   grid-area: 1 / 1;
   transition:
     opacity 140ms,
     scale 140ms;
 }
-.code-copy:not([data-copied]) [data-icon="check"],
-.code-copy[data-copied] [data-icon="copy"] {
+.code-copy:not([data-copied]) > :last-child,
+.code-copy[data-copied] > :first-child {
   opacity: 0;
   scale: 0.6;
 }
@@ -900,10 +893,10 @@ pre {
 .code-expand:focus-visible {
   outline-offset: -3px;
 }
-.code-expand [data-glaze="icon"] {
+.code-expand .glaze-icon {
   transition: rotate 200ms;
 }
-.code-expand[aria-expanded="true"] [data-glaze="icon"] {
+.code-expand[aria-expanded="true"] .glaze-icon {
   rotate: 180deg;
 }
 .demo-error {
@@ -928,6 +921,8 @@ pre {
   min-height: 16rem;
   place-items: center;
   padding: clamp(1rem, 4vw, 3.5rem);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
 }
 .example-stage .demo > * {
   min-width: 0;
@@ -936,26 +931,26 @@ pre {
 }
 .example-stage
   .demo:has(
-    [data-glaze="accordion-root"],
-    [data-glaze="tabs-root"],
-    [data-glaze="splitter-root"],
-    [data-glaze="table-of-contents-root"],
-    [data-glaze="scroll-area-root"]
+    .glaze-accordion-root,
+    .glaze-tabs-root,
+    .glaze-splitter-root,
+    .glaze-table-of-contents-root,
+    .glaze-scroll-area-root
   )
   > * {
   width: min(100%, 30rem);
 }
 .example-stage
   .demo:has(
-    [data-glaze="progress-root"],
-    [data-glaze="slider-root"],
-    [data-glaze="meter-root"],
-    [data-glaze="collapsible-root"]
+    .glaze-progress-root,
+    .glaze-slider-root,
+    .glaze-meter-root,
+    .glaze-collapsible-root
   )
   > * {
   width: min(100%, 18rem);
 }
-.example-stage .demo:has([data-glaze="voice-glow"], [data-glaze="thinking-status"]) > * {
+.example-stage .demo:has(.glaze-voice-glow, .glaze-thinking-status) > * {
   width: min(100%, 24rem);
 }
 /* The preview and its source read as one card. */
@@ -1080,7 +1075,7 @@ pre {
     left: 0;
     width: min(22rem, 100vw);
     background: var(--background);
-    box-shadow: var(--glaze-shadow);
+    box-shadow: var(--shadow);
     padding: 1rem;
   }
   .nav-open #sidebar {
@@ -1137,8 +1132,8 @@ pre {
 }
 @media (prefers-reduced-motion: reduce) {
   .sample,
-  .code-copy [data-glaze="icon"],
-  .code-expand [data-glaze="icon"],
+  .code-copy .glaze-icon,
+  .code-expand .glaze-icon,
   .api summary > :last-child {
     transition: none;
   }
@@ -1163,7 +1158,7 @@ pre {
 .page-contents ul {
   border-inline-start: 1px solid var(--border);
 }
-.page-contents [data-glaze="table-of-contents-link"] {
+.page-contents .glaze-table-of-contents-link {
   padding-block: 0.35rem;
   line-height: 1.4;
 }

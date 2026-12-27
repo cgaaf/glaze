@@ -8,35 +8,118 @@ import {
   NavigationMenuLink as BaseNavigationMenuLink,
   NavigationMenuArrow as BaseNavigationMenuArrow,
 } from "../bisque/navigation-menu/navigation-menu.rx"
+import { barStyles } from "./internal/bar.rx"
+import { popupStyles } from "./internal/popup.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-navigation-menu-trigger,
+    .glaze-navigation-menu-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--control-gap);
+      min-height: var(--control-height);
+      padding-inline: var(--control-padding);
+      border-radius: var(--radius-control);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-weight: var(--weight-medium);
+      &:hover {
+        background-color: var(--muted);
+      }
+      &[aria-current],
+      &[data-popup-open] {
+        background-color: var(--muted);
+        color: var(--primary);
+      }
+      &:disabled,
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    /* The chevron turns while the trigger's content is open. */
+    .glaze-navigation-menu-icon {
+      --icon: var(--icon-chevron-down);
+      display: inline-flex;
+      align-items: center;
+      width: var(--icon-size);
+      height: var(--icon-size);
+      color: var(--muted-foreground);
+      transition: rotate var(--duration-base);
+      &[data-popup-open] {
+        rotate: 180deg;
+      }
+    }
+    .glaze-navigation-menu-content {
+      max-inline-size: var(--navigation-menu-width, min(36rem, calc(100vw - 2rem)));
+      padding: var(--panel-padding);
+      overflow: visible;
+      /* Inside a panel a link fills its row, and one with a title and a description stacks them. */
+      .glaze-navigation-menu-link {
+        display: flex;
+        &:global(:has(> :nth-child(2))) {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: var(--spacing);
+          padding-block: calc(var(--spacing) * 2);
+        }
+        > :global(:nth-child(n + 2)) {
+          color: var(--muted-foreground);
+          font-size: var(--text-xs);
+          line-height: var(--leading-xs);
+          font-weight: 400;
+        }
+      }
+      /* Moving between items, the new content comes in from the side the last one was on. */
+      &[data-activation-direction="left"] {
+        --enter-x: calc(-1 * var(--enter-slide));
+        --enter-y: 0px;
+      }
+      &[data-activation-direction="right"] {
+        --enter-x: var(--enter-slide);
+        --enter-y: 0px;
+      }
+      &[data-activation-direction="up"] {
+        --enter-x: 0px;
+        --enter-y: calc(-1 * var(--enter-slide));
+      }
+      &[data-activation-direction="down"] {
+        --enter-x: 0px;
+        --enter-y: var(--enter-slide);
+      }
+    }
+  }
+</style>
 
 export component NavigationMenuRoot(props: Parameters<typeof BaseNavigationMenuRoot>[0]) {
-  <BaseNavigationMenuRoot {...props} data-glaze="navigation-menu-root">{props.children}</BaseNavigationMenuRoot>
+  <BaseNavigationMenuRoot {...props} class={["glaze-navigation-menu-root", props.class]}>{props.children}</BaseNavigationMenuRoot>
 }
 
 export component NavigationMenuList(props: Parameters<typeof BaseNavigationMenuList>[0]) {
-  <BaseNavigationMenuList {...props} data-glaze="navigation-menu-list">{props.children}</BaseNavigationMenuList>
+  <BaseNavigationMenuList {...props} class={[barStyles["glaze-bar"], "glaze-navigation-menu-list", props.class]}>{props.children}</BaseNavigationMenuList>
 }
 
 export component NavigationMenuItem(props: Parameters<typeof BaseNavigationMenuItem>[0]) {
-  <BaseNavigationMenuItem {...props} data-glaze="navigation-menu-item">{props.children}</BaseNavigationMenuItem>
+  <BaseNavigationMenuItem {...props} class={["glaze-navigation-menu-item", props.class]}>{props.children}</BaseNavigationMenuItem>
 }
 
 export component NavigationMenuTrigger(props: Parameters<typeof BaseNavigationMenuTrigger>[0]) {
-  <BaseNavigationMenuTrigger {...props} data-glaze="navigation-menu-trigger">{props.children}</BaseNavigationMenuTrigger>
+  <BaseNavigationMenuTrigger {...props} class={[styles["glaze-navigation-menu-trigger"], props.class]}>{props.children}</BaseNavigationMenuTrigger>
 }
 
 export component NavigationMenuIcon(props: Parameters<typeof BaseNavigationMenuIcon>[0]) {
-  <BaseNavigationMenuIcon {...props} data-glaze="navigation-menu-icon">{props.children}</BaseNavigationMenuIcon>
+  <BaseNavigationMenuIcon {...props} class={["glaze-glyph", styles["glaze-navigation-menu-icon"], props.class]}>{props.children}</BaseNavigationMenuIcon>
 }
 
 export component NavigationMenuContent(props: Parameters<typeof BaseNavigationMenuContent>[0]) {
-  <BaseNavigationMenuContent {...props} data-glaze="navigation-menu-content">{props.children}</BaseNavigationMenuContent>
+  <BaseNavigationMenuContent {...props} class={["glaze-floating", popupStyles["glaze-anchored"], styles["glaze-navigation-menu-content"], props.class]}>{props.children}</BaseNavigationMenuContent>
 }
 
 export component NavigationMenuLink(props: Parameters<typeof BaseNavigationMenuLink>[0]) {
-  <BaseNavigationMenuLink {...props} data-glaze="navigation-menu-link">{props.children}</BaseNavigationMenuLink>
+  <BaseNavigationMenuLink {...props} class={[styles["glaze-navigation-menu-link"], props.class]}>{props.children}</BaseNavigationMenuLink>
 }
 
 export component NavigationMenuArrow(props: Parameters<typeof BaseNavigationMenuArrow>[0]) {
-  <BaseNavigationMenuArrow {...props} data-glaze="navigation-menu-arrow">{props.children}</BaseNavigationMenuArrow>
+  <BaseNavigationMenuArrow {...props} class={[popupStyles["glaze-arrow"], "glaze-navigation-menu-arrow", props.class]}>{props.children}</BaseNavigationMenuArrow>
 }

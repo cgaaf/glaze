@@ -14,59 +14,183 @@ import {
   CalendarDayCell as BaseCalendarDayCell,
   CalendarDay as BaseCalendarDay,
 } from "../bisque/calendar/calendar.rx"
+import { dateStyles } from "./internal/date.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-calendar-root {
+      width: fit-content;
+      max-width: 100%;
+      padding: calc(var(--spacing) * 3);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-panel);
+      background-color: var(--surface);
+      color: var(--foreground);
+      /* Inside a popup the calendar is the popup's content, not a second card. */
+      :global([popover]) & {
+        padding: 0;
+        border: 0;
+        background-color: transparent;
+      }
+    }
+    .glaze-calendar-month-label {
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-weight: var(--weight-semibold);
+    }
+    .glaze-calendar-previous-month {
+      --icon: var(--icon-chevron-left);
+    }
+    .glaze-calendar-next-month {
+      --icon: var(--icon-chevron-right);
+    }
+    .glaze-calendar-month-select,
+    .glaze-calendar-year-select {
+      padding-inline: calc(var(--spacing) * 2);
+      border: var(--border-width) solid var(--input);
+      background-color: var(--card);
+      font-weight: var(--weight-medium);
+    }
+    /* Bisque renders the days, so they are styled from the grid. */
+    .glaze-calendar-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      :global(th) {
+        height: var(--day-size, calc(var(--spacing) * 8));
+        color: var(--muted-foreground);
+        font-size: var(--text-xs);
+        line-height: var(--leading-xs);
+        font-weight: var(--weight-medium);
+      }
+      :global(td) {
+        padding: 1px;
+      }
+      :global(button) {
+        width: var(--day-size, calc(var(--spacing) * 8));
+        height: var(--day-size, calc(var(--spacing) * 8));
+        border-radius: var(--radius-control);
+        cursor: pointer;
+        &:hover {
+          background-color: var(--muted);
+        }
+        &:focus-visible {
+          outline-offset: calc(-1 * var(--ring-width));
+        }
+        &[data-outside-month] {
+          color: var(--muted-foreground);
+        }
+        &[data-today] {
+          color: var(--accent);
+          font-weight: var(--weight-semibold);
+          text-decoration-line: underline;
+          text-underline-offset: 4px;
+        }
+        /* While a range is under way, its preview is lighter than a chosen range. */
+        &[data-range-preview] {
+          background-color: color-mix(in oklab, var(--muted) 55%, transparent);
+        }
+        /* Only the two ends of a range are filled. The days between them form a quieter band. */
+        &[data-selected] {
+          background-color: var(--primary);
+          color: var(--primary-foreground);
+        }
+        &[data-range-middle] {
+          background-color: var(--muted);
+          color: var(--foreground);
+        }
+        &[data-range-start],
+        &[data-range-end] {
+          background-color: var(--primary);
+          color: var(--primary-foreground);
+        }
+        &:disabled {
+          cursor: default;
+          &:global(:not([data-outside-month])) {
+            color: var(--muted-foreground);
+            opacity: 0.4;
+          }
+          &:hover {
+            background-color: transparent;
+          }
+        }
+        &[data-unavailable] {
+          color: var(--muted-foreground);
+          text-decoration-line: line-through;
+          cursor: not-allowed;
+        }
+      }
+      @media (max-width: 24rem) {
+        &:global(:has([data-week-number])) :global(button) {
+          width: 1.75rem;
+        }
+      }
+    }
+    .glaze-calendar-week-number {
+      height: var(--day-size, calc(var(--spacing) * 8));
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      font-weight: var(--weight-medium);
+    }
+  }
+</style>
 
 export component CalendarRoot(props: Parameters<typeof BaseCalendarRoot>[0]) {
-  <BaseCalendarRoot {...props} data-glaze="calendar-root">{props.children}</BaseCalendarRoot>
+  <BaseCalendarRoot {...props} class={[styles["glaze-calendar-root"], props.class]}>{props.children}</BaseCalendarRoot>
 }
 
 export component RangeCalendarRoot(props: Parameters<typeof BaseRangeCalendarRoot>[0]) {
-  <BaseRangeCalendarRoot {...props} data-glaze="range-calendar-root">{props.children}</BaseRangeCalendarRoot>
+  <BaseRangeCalendarRoot {...props} class={[styles["glaze-calendar-root"], "glaze-range-calendar-root", props.class]}>{props.children}</BaseRangeCalendarRoot>
 }
 
 export component CalendarMonthLabel(props: Parameters<typeof BaseCalendarMonthLabel>[0]) {
-  <BaseCalendarMonthLabel {...props} data-glaze="calendar-month-label">{props.children}</BaseCalendarMonthLabel>
+  <BaseCalendarMonthLabel {...props} class={[styles["glaze-calendar-month-label"], props.class]}>{props.children}</BaseCalendarMonthLabel>
 }
 
 export component CalendarPreviousMonth(props: Parameters<typeof BaseCalendarPreviousMonth>[0]) {
-  <BaseCalendarPreviousMonth {...props} data-glaze="calendar-previous-month">{props.children}</BaseCalendarPreviousMonth>
+  <BaseCalendarPreviousMonth {...props} class={["glaze-glyph", dateStyles["glaze-date-button"], styles["glaze-calendar-previous-month"], props.class]}>{props.children}</BaseCalendarPreviousMonth>
 }
 
 export component CalendarNextMonth(props: Parameters<typeof BaseCalendarNextMonth>[0]) {
-  <BaseCalendarNextMonth {...props} data-glaze="calendar-next-month">{props.children}</BaseCalendarNextMonth>
+  <BaseCalendarNextMonth {...props} class={["glaze-glyph", dateStyles["glaze-date-button"], styles["glaze-calendar-next-month"], props.class]}>{props.children}</BaseCalendarNextMonth>
 }
 
 export component CalendarMonthSelect(props: Parameters<typeof BaseCalendarMonthSelect>[0]) {
-  <BaseCalendarMonthSelect {...props} data-glaze="calendar-month-select">{props.children}</BaseCalendarMonthSelect>
+  <BaseCalendarMonthSelect {...props} class={[dateStyles["glaze-date-button"], styles["glaze-calendar-month-select"], props.class]}>{props.children}</BaseCalendarMonthSelect>
 }
 
 export component CalendarYearSelect(props: Parameters<typeof BaseCalendarYearSelect>[0]) {
-  <BaseCalendarYearSelect {...props} data-glaze="calendar-year-select">{props.children}</BaseCalendarYearSelect>
+  <BaseCalendarYearSelect {...props} class={[dateStyles["glaze-date-button"], styles["glaze-calendar-year-select"], props.class]}>{props.children}</BaseCalendarYearSelect>
 }
 
 export component CalendarGrid(props: Parameters<typeof BaseCalendarGrid>[0]) {
-  <BaseCalendarGrid {...props} data-glaze="calendar-grid">{props.children}</BaseCalendarGrid>
+  <BaseCalendarGrid {...props} class={[styles["glaze-calendar-grid"], props.class]}>{props.children}</BaseCalendarGrid>
 }
 
 export component CalendarGridHeader(props: Parameters<typeof BaseCalendarGridHeader>[0]) {
-  <BaseCalendarGridHeader {...props} data-glaze="calendar-grid-header">{props.children}</BaseCalendarGridHeader>
+  <BaseCalendarGridHeader {...props} class={["glaze-calendar-grid-header", props.class]}>{props.children}</BaseCalendarGridHeader>
 }
 
 export component CalendarGridHeaderCell(props: Parameters<typeof BaseCalendarGridHeaderCell>[0]) {
-  <BaseCalendarGridHeaderCell {...props} data-glaze="calendar-grid-header-cell">{props.children}</BaseCalendarGridHeaderCell>
+  <BaseCalendarGridHeaderCell {...props} class={["glaze-calendar-grid-header-cell", props.class]}>{props.children}</BaseCalendarGridHeaderCell>
 }
 
 export component CalendarGridBody(props: Parameters<typeof BaseCalendarGridBody>[0]) {
-  <BaseCalendarGridBody {...props} data-glaze="calendar-grid-body">{props.children}</BaseCalendarGridBody>
+  <BaseCalendarGridBody {...props} class={["glaze-calendar-grid-body", props.class]}>{props.children}</BaseCalendarGridBody>
 }
 
 export component CalendarWeekNumber(props: Parameters<typeof BaseCalendarWeekNumber>[0]) {
-  <BaseCalendarWeekNumber {...props} data-glaze="calendar-week-number">{props.children}</BaseCalendarWeekNumber>
+  <BaseCalendarWeekNumber {...props} class={[styles["glaze-calendar-week-number"], props.class]}>{props.children}</BaseCalendarWeekNumber>
 }
 
 export component CalendarDayCell(props: Parameters<typeof BaseCalendarDayCell>[0]) {
-  <BaseCalendarDayCell {...props} data-glaze="calendar-day-cell">{props.children}</BaseCalendarDayCell>
+  <BaseCalendarDayCell {...props} class={["glaze-calendar-day-cell", props.class]}>{props.children}</BaseCalendarDayCell>
 }
 
 export component CalendarDay(props: Parameters<typeof BaseCalendarDay>[0]) {
-  <BaseCalendarDay {...props} data-glaze="calendar-day">{props.children}</BaseCalendarDay>
+  <BaseCalendarDay {...props} class={["glaze-calendar-day", props.class]}>{props.children}</BaseCalendarDay>
 }

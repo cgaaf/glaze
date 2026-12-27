@@ -1,7 +1,19 @@
 import { TabsRoot, TabsList, TabsTab, TabsPanel, TabsIndicator } from "../../src/glaze/tabs.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .title {
+      font-weight: var(--weight-semibold);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <TabsRoot>
       <TabsList aria-label="Project">
         <TabsTab value="overview">Overview</TabsTab>
@@ -11,20 +23,20 @@ export default component Example() {
         <TabsIndicator />
       </TabsList>
       <TabsPanel value="overview">
-        <h3 class="font-semibold">Northwind roadmap</h3>
-        <p class="text-sm text-muted-foreground">Twelve open tasks across three milestones. The next one is due on Friday.</p>
+        <h3 class="title">Northwind roadmap</h3>
+        <p class="note">Twelve open tasks across three milestones. The next one is due on Friday.</p>
       </TabsPanel>
       <TabsPanel value="activity">
-        <h3 class="font-semibold">Recent activity</h3>
-        <p class="text-sm text-muted-foreground">Four tasks were closed this week, and two new ones were added to the backlog.</p>
+        <h3 class="title">Recent activity</h3>
+        <p class="note">Four tasks were closed this week, and two new ones were added to the backlog.</p>
       </TabsPanel>
       <TabsPanel value="settings">
-        <h3 class="font-semibold">Settings</h3>
-        <p class="text-sm text-muted-foreground">Rename the project, change who can see it, or archive it.</p>
+        <h3 class="title">Settings</h3>
+        <p class="note">Rename the project, change who can see it, or archive it.</p>
       </TabsPanel>
       <TabsPanel value="billing">
-        <h3 class="font-semibold">Billing</h3>
-        <p class="text-sm text-muted-foreground">Billing is managed by the workspace owner.</p>
+        <h3 class="title">Billing</h3>
+        <p class="note">Billing is managed by the workspace owner.</p>
       </TabsPanel>
     </TabsRoot>
   </div>

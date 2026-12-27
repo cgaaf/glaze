@@ -6,14 +6,24 @@ import { moveInOrder } from "../../src/bisque/internal/sortable.js"
 
 export default component Example() {
   source order: string[] := ["Water the plants", "Book the venue", "Reply to the survey", "Order paper", "Back up the laptop"]
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .fill {
+      flex: 1;
+      min-width: 0;
+    }
+  </style>
+  <div class="stack">
     <SortableRoot aria-label="Errands" value={order} onValueChange={(next) => { order := next }}>
       {for task in order {
         <SortableItem id={task}>
           <SortableHandle aria-label={`Move ${task}`}>
             <Icon name="grip-vertical" />
           </SortableHandle>
-          <span class="min-w-0 flex-1 text-sm">{task}</span>
+          <span class="fill">{task}</span>
           <Button variant="ghost" size="sm" disabled={task == order[0]} aria-label={`Move ${task} up`} onClick={() => { order := moveInOrder(order, task, order.indexOf(task) - 1) }}>Up</Button>
           <Button variant="ghost" size="sm" disabled={task == order[order.length - 1]} aria-label={`Move ${task} down`} onClick={() => { order := moveInOrder(order, task, order.indexOf(task) + 1) }}>Down</Button>
         </SortableItem>

@@ -4,14 +4,49 @@ import {
   TableOfContentsIndicator as BaseTableOfContentsIndicator,
 } from "../bisque/table-of-contents/table-of-contents.rx"
 
+styles = <style>
+  @layer glaze {
+    .glaze-table-of-contents-root {
+      position: relative;
+      align-self: start;
+    }
+    .glaze-table-of-contents-link {
+      display: block;
+      padding: var(--spacing) var(--control-padding);
+      border-radius: var(--radius-control);
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      &:hover {
+        color: var(--foreground);
+      }
+      /* Color only: a heavier weight would rewrap long links as the current section changes. */
+      &[aria-current] {
+        color: var(--primary);
+      }
+    }
+    .glaze-table-of-contents-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: var(--active-link-height);
+      background-color: var(--primary);
+      translate: 0 var(--active-link-top);
+      pointer-events: none;
+      transition: translate var(--duration-base);
+    }
+  }
+</style>
+
 export component TableOfContentsRoot(props: Parameters<typeof BaseTableOfContentsRoot>[0]) {
-  <BaseTableOfContentsRoot {...props} data-glaze="table-of-contents-root">{props.children}</BaseTableOfContentsRoot>
+  <BaseTableOfContentsRoot {...props} class={[styles["glaze-table-of-contents-root"], props.class]}>{props.children}</BaseTableOfContentsRoot>
 }
 
 export component TableOfContentsLink(props: Parameters<typeof BaseTableOfContentsLink>[0]) {
-  <BaseTableOfContentsLink {...props} data-glaze="table-of-contents-link">{props.children}</BaseTableOfContentsLink>
+  <BaseTableOfContentsLink {...props} class={[styles["glaze-table-of-contents-link"], props.class]}>{props.children}</BaseTableOfContentsLink>
 }
 
 export component TableOfContentsIndicator(props: Parameters<typeof BaseTableOfContentsIndicator>[0]) {
-  <BaseTableOfContentsIndicator {...props} data-glaze="table-of-contents-indicator" />
+  <BaseTableOfContentsIndicator {...props} class={[styles["glaze-table-of-contents-indicator"], props.class]} />
 }

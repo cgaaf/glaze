@@ -2,7 +2,13 @@ import { Icon } from "../../src/glaze/icon.rx"
 import { MenuRoot, MenuTrigger, MenuPopup, MenuArrow, MenuItem, MenuSeparator } from "../../src/glaze/menu.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+  </style>
+  <div class="stack">
     <MenuRoot>
       <MenuTrigger>
         Document

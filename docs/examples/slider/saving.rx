@@ -6,8 +6,31 @@ export default component SliderSaving() {
   // What the server holds. `-> 40` is shown until the first answer.
   volume = await loadSetting("volume", 40) -> 40
   source failure := ""
-  <div class="grid min-w-0 justify-items-start gap-3">
-    {errored fallback(e) { <p class="text-sm text-destructive">{messageOf(e)}</p> } {
+  <style>
+    .stack {
+      display: grid;
+      justify-items: start;
+      gap: calc(var(--spacing) * 3);
+    }
+    .problem {
+      color: var(--destructive);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--control-gap);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    {errored fallback(e) { <p class="problem">{messageOf(e)}</p> } {
       <SliderRoot value={volume} onValueCommitted={(next) => {
         // Only what is committed is saved: a release, or a key. The thumb follows the drag on its own.
         guess volume := next
@@ -21,8 +44,8 @@ export default component SliderSaving() {
           failure := messageOf(error)
         }
       }}>
-        <div class="mb-2 flex items-center justify-between gap-2">
-          <span class="text-sm font-medium">Volume</span>
+        <div class="bar">
+          <span class="label">Volume</span>
           <SliderValue />
         </div>
         <SliderControl>
@@ -32,7 +55,7 @@ export default component SliderSaving() {
           </SliderTrack>
         </SliderControl>
       </SliderRoot>
-      <p class="text-sm text-muted-foreground" aria-live="polite">{pending? volume ? "Saving…" : failure}</p>
+      <p class="note" aria-live="polite">{pending? volume ? "Saving…" : failure}</p>
     }}
     <Button variant="outline" type="button" onClick={() => { dropNetwork() }}>Drop the network for 3 seconds</Button>
   </div>

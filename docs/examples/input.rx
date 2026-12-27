@@ -1,8 +1,19 @@
 import { Input } from "../../src/glaze/input.rx"
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
-    <label class="grid gap-2 text-sm font-medium">
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .option {
+      display: grid;
+      gap: var(--field-gap);
+      font-weight: var(--weight-medium);
+    }
+  </style>
+  <div class="stack">
+    <label class="option">
       Name
       <Input name="name" placeholder="Sam Rivera…" autocomplete="name" />
     </label>

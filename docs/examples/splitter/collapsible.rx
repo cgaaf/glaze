@@ -3,18 +3,35 @@ import { SplitterRoot, SplitterPanel, SplitterHandle } from "../../../src/glaze/
 
 export default component SplitterCollapsible() {
   source collapsed := false
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: var(--control-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <SplitterRoot>
       <SplitterPanel id="library-sidebar" defaultSize={30} minSize={20} maxSize={45} collapsible collapsedSize={6} onCollapse={() => { collapsed := true }} onExpand={() => { collapsed := false }}>
-        <div class="flex items-center gap-2">
+        <div class="row">
           <Icon name="panel-left" />
-          {if !collapsed { <span class="text-sm font-medium">Library</span> }}
+          {if !collapsed { <span class="label">Library</span> }}
         </div>
       </SplitterPanel>
       <SplitterHandle aria-label="Resize library" />
       <SplitterPanel id="library-content">
-        <p class="text-sm">Drag the bar to the left past the library's minimum, or focus it and press Enter.</p>
-        <p class="text-sm text-muted-foreground">The library is {collapsed ? "collapsed" : "open"}.</p>
+        <p>Drag the bar to the left past the library's minimum, or focus it and press Enter.</p>
+        <p class="note">The library is {collapsed ? "collapsed" : "open"}.</p>
       </SplitterPanel>
     </SplitterRoot>
   </div>

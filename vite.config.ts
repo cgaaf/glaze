@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import solid from "@solidjs/vite-plugin";
-import tailwind from "@tailwindcss/vite";
 import { highlight, languageOf } from "./docs/lib/highlight.ts";
 
 export default defineConfig({
@@ -34,7 +33,6 @@ export default defineConfig({
         return `export default ${JSON.stringify(html)};\nexport const helpers = ${JSON.stringify(helpers)};`;
       },
     },
-    tailwind(),
     solid(),
   ],
   build: { outDir: "../dist/docs", emptyOutDir: true, target: "esnext" },

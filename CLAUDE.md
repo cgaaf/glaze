@@ -12,7 +12,7 @@ Vanilla CSS only: no Tailwind, no other CSS tool. `src/glaze/button.rx` is the c
 
   ```rx
   styles = <style>
-    @layer glaze.parts {
+    @layer glaze {
       .glaze-badge {
         padding-inline: var(--item-padding);
         border-radius: var(--radius-full);

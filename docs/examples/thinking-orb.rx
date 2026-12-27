@@ -16,7 +16,14 @@ export default component Example() {
   current = choices.find((choice) => choice.value == state) ?? choices[0]
   // A simulated voice for the listening state. An app passes the level of its microphone.
   level = createDemoVoice(state == "listening")
-  <div class="grid max-w-full justify-items-center gap-6">
+  <style>
+    .stack {
+      display: grid;
+      justify-items: center;
+      gap: calc(var(--spacing) * 6);
+    }
+  </style>
+  <div class="stack">
     <ThinkingOrb state={state} level={level} size="lg" />
     <ThinkingStatus state={state}>{current.label}</ThinkingStatus>
     <SegmentedControlRoot aria-label="State" value={state} onValueChange={(next) => {

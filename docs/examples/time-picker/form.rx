@@ -18,7 +18,26 @@ component Segments() {
 // as `13:45`.
 export default component TimePickerForm() {
   source sent := ""
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing);
+    }
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: var(--spacing);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <Form onFormSubmit={(values) => { sent := `${values.arrival}` }}>
       <FieldRoot name="arrival">
         <FieldLabel>Arrival</FieldLabel>
@@ -30,7 +49,7 @@ export default component TimePickerForm() {
             </TimePickerTrigger>
           </TimePickerField>
           <TimePickerPopup sideOffset={6}>
-            <div class="flex items-start gap-1">
+            <div class="row">
               <TimePickerHours />
               <TimePickerMinutes />
               <TimePickerSeconds />
@@ -41,10 +60,10 @@ export default component TimePickerForm() {
         <FieldDescription>From 7:00 AM.</FieldDescription>
         <FieldError />
       </FieldRoot>
-      <div class="mt-1 flex justify-end">
+      <div class="actions">
         <Button type="submit">Book</Button>
       </div>
     </Form>
-    <output class="text-sm text-muted-foreground">{sent == "" ? "" : `Submitted ${sent}`}</output>
+    <output class="note">{sent == "" ? "" : `Submitted ${sent}`}</output>
   </div>
 }

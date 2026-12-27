@@ -10,8 +10,17 @@ component Segments() {
 }
 
 export default component Example() {
-  <div class="grid max-w-full gap-2">
-    <span class="text-sm font-medium" id="time-field-hero-label">Start time</span>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+  </style>
+  <div class="stack">
+    <span class="label" id="time-field-hero-label">Start time</span>
     <TimeFieldRoot aria-labelledby="time-field-hero-label" defaultValue={parseTime("09:30")}>
       <TimeFieldInput><Segments /></TimeFieldInput>
     </TimeFieldRoot>

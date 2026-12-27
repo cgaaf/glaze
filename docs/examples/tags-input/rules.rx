@@ -21,14 +21,26 @@ fn explain(details: TagsInputInvalidDetails): string => details.reason == "dupli
 
 export default component TagsInputRules() {
   source message := ""
-  <div class="grid min-w-0 gap-2">
-    <label class="text-sm font-medium" for="recipients">Invite</label>
+  <style>
+    .stack {
+      display: grid;
+      gap: var(--field-gap);
+    }
+    .label {
+      font-weight: var(--weight-medium);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    <label class="label" for="recipients">Invite</label>
     <TagsInputRoot max={5} validate={looksLikeEmail} addOnPaste addOnBlur delimiter=" " onValueInvalid={(details) => { message := explain(details) }} onValueChange={() => { message := "" }}>
       <TagsInputControl>
         <Tags />
         <TagsInputInput id="recipients" placeholder="name@example.com" />
       </TagsInputControl>
     </TagsInputRoot>
-    <p class="text-sm text-muted-foreground" aria-live="polite">{message}</p>
+    <p class="note" aria-live="polite">{message}</p>
   </div>
 }

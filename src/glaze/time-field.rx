@@ -3,15 +3,16 @@ import {
   TimeFieldInput as BaseTimeFieldInput,
   TimeFieldSegment as BaseTimeFieldSegment,
 } from "../bisque/time-field/time-field.rx"
+import { dateStyles } from "./internal/date.rx"
 
 export component TimeFieldRoot(props: Parameters<typeof BaseTimeFieldRoot>[0]) {
-  <BaseTimeFieldRoot {...props} data-glaze="time-field-root">{props.children}</BaseTimeFieldRoot>
+  <BaseTimeFieldRoot {...props} class={["glaze-time-field-root", props.class]}>{props.children}</BaseTimeFieldRoot>
 }
 
 export component TimeFieldInput(props: Parameters<typeof BaseTimeFieldInput>[0]) {
-  <BaseTimeFieldInput {...props} data-glaze="time-field-input">{props.children}</BaseTimeFieldInput>
+  <BaseTimeFieldInput {...props} class={[dateStyles["glaze-date-frame"], "glaze-time-field-input", props.class]}>{props.children}</BaseTimeFieldInput>
 }
 
 export component TimeFieldSegment(props: Parameters<typeof BaseTimeFieldSegment>[0]) {
-  <BaseTimeFieldSegment {...props} data-glaze="time-field-segment" />
+  <BaseTimeFieldSegment {...props} class={[dateStyles["glaze-date-segment"], "glaze-time-field-segment", props.class]} />
 }

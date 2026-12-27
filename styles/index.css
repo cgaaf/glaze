@@ -1,6 +1,7 @@
-/* Import this before the app's components, so that this line sets the order of the layers. Styles outside a
-   layer, which an app's own usually are, win over all of them. */
-@layer glaze.reset, glaze.theme, glaze.base, glaze.parts;
+/* Everything Glaze needs besides its components: an app imports this once.
+   The layers nest, so the order the files load in never matters: rules straight in `glaze` (a part's own) win over
+   `glaze.base` (what parts share), and those over `glaze.base.reset`. An app's own styles outside a layer win over
+   them all. */
 @import "@fontsource-variable/geist";
 @import "./reset.css";
 @import "./theme.css";

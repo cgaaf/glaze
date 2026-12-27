@@ -1,11 +1,17 @@
 import { ScrollAreaRoot, ScrollAreaViewport, ScrollAreaContent, ScrollAreaScrollbar, ScrollAreaThumb } from "../../../src/glaze/scroll-area.rx"
 
 export default component ScrollAreaFade() {
-  <div class="grid min-w-0 gap-3">
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+  </style>
+  <div class="stack">
     <ScrollAreaRoot>
       <ScrollAreaViewport style={{ "mask-image": "linear-gradient(to bottom, transparent, black min(2rem, var(--scroll-area-overflow-y-start)), black calc(100% - min(2rem, var(--scroll-area-overflow-y-end))), transparent)" }}>
         <ScrollAreaContent>
-          <ul class="grid gap-3">
+          <ul class="stack">
             <li>Inbox</li>
             <li>Drafts</li>
             <li>Sent</li>

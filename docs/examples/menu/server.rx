@@ -18,13 +18,33 @@ export default component MenuServer() {
       failure := e.message
     }
   }
-  <div class="grid min-w-0 justify-items-start gap-3">
+  <style>
+    .stack {
+      display: grid;
+      justify-items: start;
+      gap: calc(var(--spacing) * 3);
+    }
+    .note {
+      padding-inline: calc(var(--spacing) * 2);
+      padding-block: calc(var(--spacing) * 1.5);
+      color: var(--muted-foreground);
+    }
+    .problem {
+      padding-inline: calc(var(--spacing) * 2);
+      padding-block: calc(var(--spacing) * 1.5);
+      color: var(--destructive);
+    }
+    .hint {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <MenuRoot onOpenChange={(next) => { if (next) { wanted := true } }}>
       <MenuTrigger>Open recent</MenuTrigger>
       <MenuPopup sideOffset={6}>
-        {loading on(wanted) fallback { <div class="px-2 py-1.5 text-sm text-muted-foreground">Loading…</div> } {
+        {loading on(wanted) fallback { <div class="note">Loading…</div> } {
           {errored fallback(e) {
-            <div class="px-2 py-1.5 text-sm text-destructive" role="alert">{e.message}</div>
+            <div class="problem" role="alert">{e.message}</div>
             <MenuItem closeOnClick={false} onClick={() => { refresh recent }}>Retry</MenuItem>
           } {
             {for name in recent {
@@ -34,7 +54,7 @@ export default component MenuServer() {
         }}
       </MenuPopup>
     </MenuRoot>
-    <p class="text-sm text-muted-foreground" role="status">{pending? opened ? "Opening…" : failure != "" ? failure : opened == "" ? "No file open" : "Opened " + opened}</p>
+    <p class="hint" role="status">{pending? opened ? "Opening…" : failure != "" ? failure : opened == "" ? "No file open" : "Opened " + opened}</p>
     <Button variant="secondary" size="sm" type="button" onClick={() => { dropNetwork() }}>Drop the network for 2 seconds</Button>
   </div>
 }

@@ -9,8 +9,20 @@ export default component SortableSaving() {
   // What the server holds. `-> […]` is shown until the first answer.
   order = await loadSetting("sortable-order", ids(["Inbox", "Projects", "Archive", "Trash"])) -> ["Inbox", "Projects", "Archive", "Trash"]
   source failure := ""
-  <div class="grid min-w-0 gap-3">
-    {errored fallback(e) { <p class="text-sm text-destructive">{messageOf(e)}</p> } {
+  <style>
+    .stack {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+    }
+    .problem {
+      color: var(--destructive);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
+    {errored fallback(e) { <p class="problem">{messageOf(e)}</p> } {
       <SortableRoot aria-label="Folders" value={order} onValueChange={(next) => {
         // Show the new order at once; it goes back by itself if the save fails.
         guess order := next
@@ -30,7 +42,7 @@ export default component SortableSaving() {
           </SortableItem>
         }}
       </SortableRoot>
-      <p class="text-sm text-muted-foreground" aria-live="polite">{pending? order ? "Saving…" : failure}</p>
+      <p class="note" aria-live="polite">{pending? order ? "Saving…" : failure}</p>
       <Button variant="outline" onClick={() => { dropNetwork() }}>Drop the network for 3 seconds</Button>
     }}
   </div>

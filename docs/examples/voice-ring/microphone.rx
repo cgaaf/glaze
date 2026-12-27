@@ -7,13 +7,23 @@ export default component VoiceMicrophone() {
   source listening := false
   // The browser asks for the microphone the first time `listening` is true, and releases it when it is false.
   [level, status] = createMicrophoneLevel(listening)
-  <div class="grid max-w-full justify-items-center gap-4">
+  <style>
+    .stack {
+      display: grid;
+      justify-items: center;
+      gap: var(--form-gap);
+    }
+    .note {
+      color: var(--muted-foreground);
+    }
+  </style>
+  <div class="stack">
     <VoiceRing state={status == "live" ? "listening" : status == "asking" ? "processing" : "idle"} level={level} size="lg" />
     <Button variant={listening ? "outline" : "default"} onClick={() => { listening := !listening }}>
       <Icon name={listening ? "square" : "mic"} />
       {listening ? "Stop listening" : "Start listening"}
     </Button>
-    <span role="status" class="text-sm text-muted-foreground">
+    <span role="status" class="note">
       {status == "live" ? "Listening" : status == "asking" ? "Waiting for the microphone" : status == "blocked" ? "The microphone is blocked. Allow it in the browser's site settings." : "The microphone is off"}
     </span>
   </div>
