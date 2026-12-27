@@ -29,6 +29,9 @@ styles = <style>
         width: calc(var(--spacing) * 7);
         height: var(--slider-length, calc(var(--spacing) * 36));
       }
+      .glaze-slider-root[data-disabled] & {
+        cursor: inherit;
+      }
     }
     .glaze-slider-track {
       flex: 1;

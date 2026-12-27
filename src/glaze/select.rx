@@ -21,6 +21,7 @@ styles = <style>
     .glaze-select-trigger {
       justify-content: space-between;
       gap: calc(var(--spacing) * 4);
+      min-width: 0;
       border-color: var(--input);
       &[aria-invalid="true"],
       &[data-invalid] {

@@ -40,7 +40,7 @@ styles = <style>
         border-radius: var(--radius-control);
         text-align: center;
         cursor: pointer;
-        &:hover {
+        &:global(:hover:where(:not([data-disabled]))) {
           background-color: var(--muted);
         }
         &:focus-visible {
@@ -52,7 +52,6 @@ styles = <style>
         }
         /* Outside min and max: disabled, not hidden. */
         &[data-disabled] {
-          background-color: transparent;
           opacity: var(--disabled-opacity);
           cursor: default;
         }

@@ -56,7 +56,8 @@ export checkStyles = <style>
       &:empty {
         display: none;
       }
-      :global(input:not(:checked, :indeterminate)) + & {
+      /* A radio is :indeterminate too, while nothing in its group is chosen. */
+      :global(input:not(:checked, [type="checkbox"]:indeterminate)) + & {
         visibility: hidden;
         opacity: 0;
         scale: 0.6;

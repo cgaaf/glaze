@@ -13,6 +13,10 @@ styles = <style>
       border-color: transparent;
       border-radius: var(--radius-full);
       transition: background-color var(--duration-base);
+      &[aria-invalid="true"],
+      &[data-invalid] {
+        border-color: var(--destructive);
+      }
       &:global(:not(:checked)) {
         background-color: var(--input);
       }

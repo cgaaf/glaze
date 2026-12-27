@@ -77,7 +77,7 @@ styles = <style>
         height: var(--day-size, calc(var(--spacing) * 8));
         border-radius: var(--radius-control);
         cursor: pointer;
-        &:hover {
+        &:global(:hover:where(:not(:disabled, [data-unavailable]))) {
           background-color: var(--muted);
         }
         &:focus-visible {
@@ -116,10 +116,6 @@ styles = <style>
             color: var(--muted-foreground);
             opacity: var(--disabled-opacity);
           }
-        }
-        &:disabled:hover,
-        &[data-unavailable]:hover {
-          background-color: transparent;
         }
         &[data-unavailable] {
           color: var(--muted-foreground);

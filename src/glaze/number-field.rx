@@ -48,6 +48,10 @@ styles = <style>
       line-height: var(--leading-sm);
       font-weight: var(--weight-medium);
       cursor: ew-resize;
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
     }
     .glaze-number-field-scrub-area-cursor {
       pointer-events: none;

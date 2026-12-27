@@ -6,6 +6,14 @@ import {
 import { buttonStyles } from "./button.rx"
 import { disclosureStyles } from "./internal/disclosure.rx"
 
+styles = <style>
+  @layer glaze {
+    .glaze-collapsible-panel {
+      --panel-height: var(--collapsible-panel-height);
+    }
+  }
+</style>
+
 export component CollapsibleRoot(props: Parameters<typeof BaseCollapsibleRoot>[0]) {
   <BaseCollapsibleRoot {...props} class={["glaze-collapsible-root", props.class]}>{props.children}</BaseCollapsibleRoot>
 }
@@ -15,5 +23,5 @@ export component CollapsibleTrigger(props: Parameters<typeof BaseCollapsibleTrig
 }
 
 export component CollapsiblePanel(props: Parameters<typeof BaseCollapsiblePanel>[0]) {
-  <BaseCollapsiblePanel {...props} class={[disclosureStyles["glaze-disclosure-panel"], "glaze-collapsible-panel", props.class]}>{props.children}</BaseCollapsiblePanel>
+  <BaseCollapsiblePanel {...props} class={[disclosureStyles["glaze-disclosure-panel"], styles["glaze-collapsible-panel"], props.class]}>{props.children}</BaseCollapsiblePanel>
 }
