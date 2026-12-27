@@ -62,6 +62,7 @@ styles = <style>
       }
       :global(.glaze-carousel-root[data-orientation="vertical"]) &::after {
         rotate: 90deg;
+        scale: none;
       }
     }
     .glaze-carousel-play-toggle {

@@ -118,9 +118,6 @@ styles = <style>
     .glaze-image-cropper-zoom {
       flex: 1;
       margin-inline-end: var(--spacing);
-      :global([data-disabled]) & {
-        opacity: 1;
-      }
     }
     .glaze-image-cropper-rotate {
       --icon: var(--icon-rotate-cw);
@@ -129,6 +126,14 @@ styles = <style>
       --icon: var(--icon-flip-horizontal);
       &[data-direction="vertical"]::after {
         rotate: 90deg;
+      }
+    }
+    /* The root is dimmed already. */
+    .glaze-image-cropper-zoom,
+    .glaze-image-cropper-rotate,
+    .glaze-image-cropper-flip {
+      :global(.glaze-image-cropper-root[data-disabled]) & {
+        opacity: 1;
       }
     }
   }
@@ -175,7 +180,7 @@ export component ImageCropperZoom(props: Parameters<typeof BaseImageCropperZoom>
   <BaseImageCropperZoom {...props} class={[rangeStyles["glaze-range"], styles["glaze-image-cropper-zoom"], props.class]} />
 }
 
-// An arrow that turns, named "Rotate". Pass `aria-label` for another language, or children for a button with text.
+// An arrow that turns, named "Rotate". Pass `aria-label` for another name, and children for another symbol.
 export component ImageCropperRotate({ variant = "outline", tone = "default", size = "icon", ...rest }: Parameters<typeof BaseImageCropperRotate>[0] & ButtonStyle) {
   <BaseImageCropperRotate aria-label="Rotate" {...rest} class={["glaze-glyph", buttonStyles["glaze-button"], styles["glaze-image-cropper-rotate"], rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{rest.children}</BaseImageCropperRotate>
 }

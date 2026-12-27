@@ -112,6 +112,10 @@ export itemStyles = <style>
        selected. A press selects nothing: it keeps the focus in the field. */
     .glaze-item-match {
       user-select: auto;
+      /* Selected here means highlighted, not chosen. */
+      &[aria-selected="true"]:global(:not([data-variant="destructive"])) {
+        color: inherit;
+      }
       &::highlight(bisque-match) {
         color: var(--primary);
         text-decoration: underline;

@@ -784,6 +784,15 @@ try {
       return Math.abs(line - bar) < 1;
     }),
   );
+  // A span outside of the time shown has no bar.
+  await segment(timeline, "Checks").click();
+  await timeline.locator("[data-outside]", { hasText: "Deploy" }).waitFor();
+  assert.equal(
+    await timeline
+      .locator("[data-outside] .glaze-waterfall-bar")
+      .evaluate((el) => getComputedStyle(el, "::before").display),
+    "none",
+  );
   // The handles are on the corners of the selection, and the crop becomes a picture.
   await visit("?component=image-cropper");
   const corner = page.getByRole("slider", { name: /bottom right/i });

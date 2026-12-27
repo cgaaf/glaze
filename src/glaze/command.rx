@@ -53,10 +53,6 @@ styles = <style>
       }
     }
     .glaze-command-item {
-      /* Selected here means highlighted, not chosen. */
-      &[aria-selected="true"]:global(:not([data-variant="destructive"])) {
-        color: inherit;
-      }
       &[data-pending] {
         opacity: var(--disabled-opacity);
       }

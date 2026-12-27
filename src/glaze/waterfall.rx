@@ -142,6 +142,9 @@ styles = <style>
           background-color: CanvasText;
         }
       }
+      :global([data-outside]) > &::before {
+        display: none;
+      }
     }
   }
 </style>

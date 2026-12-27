@@ -35,7 +35,7 @@ styles = <style>
       background: var(--color-area-background);
       cursor: crosshair;
       forced-color-adjust: none;
-      :global([data-disabled]) > & {
+      :global(.glaze-color-picker-root[data-disabled]) & {
         opacity: var(--disabled-opacity);
         cursor: not-allowed;
       }

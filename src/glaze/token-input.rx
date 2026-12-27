@@ -11,7 +11,7 @@ export tokenInputStyles = <style>
       cursor: text;
       &[data-empty]::before {
         content: attr(aria-placeholder);
-        float: left;
+        float: inline-start;
         height: 0;
         color: var(--muted-foreground);
         pointer-events: none;
