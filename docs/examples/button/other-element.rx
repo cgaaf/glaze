@@ -1,6 +1,6 @@
 import { Button, buttonStyles } from "../../../src/glaze/button.rx"
 import { button, gateButtonHandlers } from "../../../src/bisque/button/button.rx"
-import { mergeProps } from "../../../src/bisque/internal/props.js"
+import { mergeProps } from "../../../src/bisque/functions.js"
 
 component CardAction(props: { disabled: boolean; onClick: () => void }) {
   own = button({ native: false, disabled: latest props.disabled })

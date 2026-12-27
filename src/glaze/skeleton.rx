@@ -1,4 +1,4 @@
-import { SpanProps } from "../bisque/internal/types.rx"
+import { SpanProps } from "../bisque/types.rx"
 
 styles = <style>
   @layer glaze {

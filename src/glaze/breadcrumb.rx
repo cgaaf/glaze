@@ -1,4 +1,4 @@
-import { AnchorProps, ListItemProps, NavProps, SpanProps } from "../bisque/internal/types.rx"
+import { AnchorProps, ListItemProps, NavProps, SpanProps } from "../bisque/types.rx"
 
 styles = <style>
   @layer glaze {

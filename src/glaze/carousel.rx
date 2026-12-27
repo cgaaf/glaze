@@ -8,7 +8,7 @@ import {
   CarouselStatus as BaseCarouselStatus,
   CarouselPlayToggle as BaseCarouselPlayToggle,
 } from "../bisque/carousel/carousel.rx"
-import { DivProps } from "../bisque/internal/types.rx"
+import { DivProps } from "../bisque/types.rx"
 import { buttonStyles, ButtonStyle } from "./button.rx"
 
 styles = <style>

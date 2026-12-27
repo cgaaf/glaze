@@ -112,7 +112,7 @@
           "description": "Highlight the first matching option as the user types."
         },
         {
-          "name": "loop",
+          "name": "loopFocus",
           "type": "boolean",
           "default": "true",
           "required": false,

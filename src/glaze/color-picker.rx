@@ -11,7 +11,7 @@ import {
   ColorPickerSwatchItem as BaseColorPickerSwatchItem,
   ColorPickerEyeDropper as BaseColorPickerEyeDropper,
 } from "../bisque/color-picker/color-picker.rx"
-import { DivProps } from "../bisque/internal/types.rx"
+import { DivProps } from "../bisque/types.rx"
 import { buttonStyles, ButtonStyle } from "./button.rx"
 import { inputStyles } from "./internal/input.rx"
 import { rangeStyles } from "./internal/range.rx"

@@ -46,7 +46,7 @@ export default component App() {
 
 Exclude `**/*.d.rx` in the tsconfig read by `rx-tsc`. Use the Glaze family module for component parts. For headless contexts, types, and behavior functions, import from the adjacent Bisque tree. Date and time families use `Temporal`, which Safari has since 27.3; for older versions, load a polyfill such as `temporal-polyfill/full/global`.
 
-There are two tables with one look. `Table` from `./ui/glaze/table.rx` is for rows that are read: write plain `<thead>`, `<tbody>` and `<tr>` in it. `DataTable` from `./ui/glaze/data-table.rx` is for rows to sort, filter, select, group or scroll through by the thousand, with `createTable` from `./ui/bisque/internal/table.js` holding its state.
+There are two tables with one look. `Table` from `./ui/glaze/table.rx` is for rows that are read: write plain `<thead>`, `<tbody>` and `<tr>` in it. `DataTable` from `./ui/glaze/data-table.rx` is for rows to sort, filter, select, group or scroll through by the thousand, with `createTable` from `./ui/bisque/functions.js` holding its state.
 
 For Combobox and Autocomplete, place the input and its optional trigger or clear button directly inside `InputGroup` from `./ui/glaze/input-group.rx`. It reserves space for the actions inside the field and keeps the popup aligned with the field. The docs include a complete example for each.
 

@@ -2,7 +2,7 @@
 // without them doesn't bring the menu and the pagination along.
 import { TableInstance } from "../bisque/table/table.rx"
 import { pagination } from "../bisque/pagination/pagination.rx"
-import { DivProps } from "../bisque/internal/types.rx"
+import { DivProps } from "../bisque/types.rx"
 import { PaginationRoot, PaginationItem, PaginationEllipsis, PaginationPrevious, PaginationNext } from "./pagination.rx"
 import { MenuRoot, MenuTrigger, MenuPopup, MenuCheckboxItem } from "./menu.rx"
 import { Icon } from "./icon.rx"

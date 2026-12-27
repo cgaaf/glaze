@@ -1,6 +1,6 @@
 // The look of every table, simple or not. It styles the elements inside by their names, so an app writes plain
 // `<thead>`, `<tr>`, `<th>` and `<td>`, and a table of a thousand rows has no component around each cell.
-import { TableProps } from "../bisque/internal/types.rx"
+import { TableProps } from "../bisque/types.rx"
 
 export tableStyles = <style>
   @layer glaze.base {

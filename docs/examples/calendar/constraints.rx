@@ -1,6 +1,6 @@
 import { CalendarRoot, CalendarPreviousMonth, CalendarMonthLabel, CalendarNextMonth, CalendarGrid, CalendarGridHeader, CalendarGridBody } from "../../../src/glaze/calendar.rx"
-import { today } from "../../../src/bisque/internal/date.js"
-import { PlainDate } from "../../../src/bisque/internal/types.rx"
+import { today } from "../../../src/bisque/functions.js"
+import { PlainDate } from "../../../src/bisque/types.rx"
 
 // Closed at weekends, and on the 1st of each month for stocktaking.
 fn closed(date: PlainDate): boolean => date.dayOfWeek >= 6 || date.day == 1

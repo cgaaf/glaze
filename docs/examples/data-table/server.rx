@@ -1,4 +1,4 @@
-import { createTable } from "../../../src/bisque/internal/table.js"
+import { createTable } from "../../../src/bisque/functions.js"
 import { DataTable } from "../../../src/glaze/data-table.rx"
 import { TablePagination } from "../../../src/glaze/data-table-tools.rx"
 import { loadOrders } from "../../lib/orders-server.js"

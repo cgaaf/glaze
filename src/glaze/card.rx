@@ -1,4 +1,4 @@
-import { DivProps, HeadingProps, ParagraphProps } from "../bisque/internal/types.rx"
+import { DivProps, HeadingProps, ParagraphProps } from "../bisque/types.rx"
 import { panelStyles } from "./internal/panel.rx"
 
 styles = <style>

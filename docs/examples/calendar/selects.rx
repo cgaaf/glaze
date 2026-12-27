@@ -1,5 +1,5 @@
 import { CalendarRoot, CalendarMonthSelect, CalendarYearSelect, CalendarGrid, CalendarGridHeader, CalendarGridBody } from "../../../src/glaze/calendar.rx"
-import { parseDate } from "../../../src/bisque/internal/date.js"
+import { parseDate } from "../../../src/bisque/functions.js"
 
 export default component CalendarSelects() {
   <style>

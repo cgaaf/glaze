@@ -1,4 +1,4 @@
-import { SpanProps } from "../bisque/internal/types.rx"
+import { SpanProps } from "../bisque/types.rx"
 
 // A turning ring: a Spinner, or on a button with `data-pending`, in place of its content, which keeps its room and
 // its name.

@@ -1,4 +1,4 @@
-import { setInputValue } from "../../../src/bisque/internal/field.js"
+import { setInputValue } from "../../../src/bisque/functions.js"
 import { ToolbarRoot, ToolbarButton, ToolbarInput, ToolbarSeparator } from "../../../src/glaze/toolbar.rx"
 import { Icon } from "../../../src/glaze/icon.rx"
 

@@ -1,7 +1,7 @@
 import { Icon } from "../../src/glaze/icon.rx"
 import { FileUploadRoot, FileUploadInput, FileUploadTrigger, FileUploadDropZone, FileUploadItem, FileUploadItemPreview, FileUploadItemRemove } from "../../src/glaze/file-upload.rx"
 import { fileUpload, fileSize } from "../../src/bisque/file-upload/file-upload.rx"
-import { FileRejection } from "../../src/bisque/internal/types.rx"
+import { FileRejection } from "../../src/bisque/types.rx"
 
 fn reasonText(reason: string): string => reason == "too-large" ? "is over 5 MB" : reason == "wrong-type" ? "isn't an image" : reason == "too-many" ? "is one too many" : reason == "directory" ? "is a folder" : reason
 

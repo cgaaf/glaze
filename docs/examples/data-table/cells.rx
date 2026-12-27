@@ -1,4 +1,4 @@
-import { createTable, createTableCells } from "../../../src/bisque/internal/table.js"
+import { createTable, createTableCells } from "../../../src/bisque/functions.js"
 import { tableCell, tableGrid, tableGridCell, TableColumnDef } from "../../../src/bisque/table/table.rx"
 import { DataTable, TableRow } from "../../../src/glaze/data-table.rx"
 

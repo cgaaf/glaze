@@ -77,7 +77,7 @@
           "description": "Whether the best match is highlighted, so that `Enter` runs it."
         },
         {
-          "name": "loop",
+          "name": "loopFocus",
           "type": "boolean",
           "default": "true",
           "required": false,

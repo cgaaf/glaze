@@ -1,7 +1,7 @@
 import { Button } from "../../../src/glaze/button.rx"
 import { ToastProvider, ToastViewport, ToastRoot, ToastContent, ToastTitle, ToastDescription, ToastClose } from "../../../src/glaze/toast.rx"
 import { toast } from "../../../src/bisque/toast/toast.rx"
-import { createToastManager } from "../../../src/bisque/internal/toast.js"
+import { createToastManager } from "../../../src/bisque/functions.js"
 
 component Toasts() {
   c = use toast

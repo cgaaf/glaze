@@ -12,7 +12,7 @@ import {
   WaterfallBar as BaseWaterfallBar,
   waterfall,
 } from "../bisque/waterfall/waterfall.rx"
-import { DivProps } from "../bisque/internal/types.rx"
+import { DivProps } from "../bisque/types.rx"
 import { panelStyles } from "./internal/panel.rx"
 import { treeStyles } from "./tree.rx"
 

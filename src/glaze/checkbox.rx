@@ -2,7 +2,7 @@ import {
   CheckboxRoot as BaseCheckboxRoot,
   CheckboxIndicator as BaseCheckboxIndicator,
 } from "../bisque/checkbox/checkbox.rx"
-import { createSafeProps, guardProps } from "../bisque/internal/props.js"
+import { createSafeProps, guardProps } from "../bisque/functions.js"
 import { checkStyles, checkboxStyles } from "./internal/check.rx"
 
 export component CheckboxRoot(props: Parameters<typeof BaseCheckboxRoot>[0]) {

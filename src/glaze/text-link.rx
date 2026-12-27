@@ -1,4 +1,4 @@
-import { AnchorProps } from "../bisque/internal/types.rx"
+import { AnchorProps } from "../bisque/types.rx"
 
 styles = <style>
   @layer glaze {

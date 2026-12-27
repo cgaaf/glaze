@@ -1,4 +1,4 @@
-import { AnchorProps, DivProps, ListProps, ListItemProps, SpanProps } from "../bisque/internal/types.rx"
+import { AnchorProps, DivProps, ListProps, ListItemProps, SpanProps } from "../bisque/types.rx"
 import { panelStyles } from "./internal/panel.rx"
 import { Icon } from "./icon.rx"
 

@@ -1,4 +1,4 @@
-import { createTable } from "../../src/bisque/internal/table.js"
+import { createTable } from "../../src/bisque/functions.js"
 import { tableCell, TableColumnDef } from "../../src/bisque/table/table.rx"
 import { DataTable, TableRow, TableSelectRow, TableSearch } from "../../src/glaze/data-table.rx"
 import { TableToolbar, TableColumnMenu, TablePagination } from "../../src/glaze/data-table-tools.rx"

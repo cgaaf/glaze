@@ -3,7 +3,7 @@ import {
   AvatarImage as BaseAvatarImage,
   AvatarFallback as BaseAvatarFallback,
 } from "../bisque/avatar/avatar.rx"
-import { SpanProps } from "../bisque/internal/types.rx"
+import { SpanProps } from "../bisque/types.rx"
 
 styles = <style>
   @layer glaze {

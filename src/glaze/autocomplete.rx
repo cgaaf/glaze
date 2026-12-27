@@ -45,7 +45,7 @@ export component AutocompleteRoot(props: Parameters<typeof BaseAutocompleteRoot>
     onOpenChange={props.onOpenChange}
     filter={props.filter}
     autoHighlight={props.autoHighlight}
-    loop={props.loop}
+    loopFocus={props.loopFocus}
     openOnInputClick={props.openOnInputClick}
     disabled={props.disabled}
     readOnly={props.readOnly}

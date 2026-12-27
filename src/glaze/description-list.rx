@@ -1,4 +1,4 @@
-import { DivProps } from "../bisque/internal/types.rx"
+import { DivProps, DlProps, DtProps, DdProps } from "../bisque/types.rx"
 import { panelStyles } from "./internal/panel.rx"
 
 styles = <style>
@@ -39,9 +39,9 @@ styles = <style>
 export type DescriptionListProps = {
   // `card` draws the list as one panel. `plain` leaves it on what is behind.
   variant?: "card" | "plain"
-} & import("../bisque/internal/impl/types.ts").ElementProps<"dl">
-export type DescriptionTermProps = import("../bisque/internal/impl/types.ts").ElementProps<"dt">
-export type DescriptionDetailsProps = import("../bisque/internal/impl/types.ts").ElementProps<"dd">
+} & DlProps
+export type DescriptionTermProps = DtProps
+export type DescriptionDetailsProps = DdProps
 
 // What a record says, a line for each: a `<dl>` with each label beside its value, or above it where the list is narrow.
 export component DescriptionListRoot({ variant = "card", children, ...rest }: DescriptionListProps) {

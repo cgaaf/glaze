@@ -63,7 +63,7 @@
           "description": "Which arrow keys move focus: Up and Down, or Left and Right."
         },
         {
-          "name": "loop",
+          "name": "loopFocus",
           "type": "boolean",
           "default": "false",
           "required": false,

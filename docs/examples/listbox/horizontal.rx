@@ -12,7 +12,7 @@ export default component ListboxHorizontal() {
     }
   </style>
   <div class="stack">
-    <ListboxRoot aria-label="Size" orientation="horizontal" loop selectionFollowsFocus value={size} onValueChange={(next) => { size := next }}>
+    <ListboxRoot aria-label="Size" orientation="horizontal" loopFocus selectionFollowsFocus value={size} onValueChange={(next) => { size := next }}>
       <ListboxItem value="xs">XS</ListboxItem>
       <ListboxItem value="s">S</ListboxItem>
       <ListboxItem value="m">M</ListboxItem>
