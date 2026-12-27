@@ -1,0 +1,135 @@
+import {
+  CommandRoot as BaseCommandRoot,
+  CommandInput as BaseCommandInput,
+  CommandList as BaseCommandList,
+  CommandPage as BaseCommandPage,
+  CommandItem as BaseCommandItem,
+  CommandShortcut as BaseCommandShortcut,
+  CommandGroup as BaseCommandGroup,
+  CommandGroupLabel as BaseCommandGroupLabel,
+  CommandSeparator as BaseCommandSeparator,
+  CommandEmpty as BaseCommandEmpty,
+  CommandStatus as BaseCommandStatus,
+} from "../bisque/command/command.rx"
+import { Icon } from "./icon.rx"
+import { itemStyles } from "./internal/item.rx"
+import { panelStyles } from "./internal/panel.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-command-root {
+      width: var(--command-width, 100%);
+      max-width: 100%;
+      /* A dialog or a popover is the panel already: it fills that to the edges. */
+      :global(.glaze-popup) > & {
+        width: auto;
+        max-width: none;
+        margin: calc(var(--popup-padding) * -1);
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
+      }
+    }
+    .glaze-command-field {
+      display: flex;
+      align-items: center;
+      gap: var(--control-gap);
+      padding-inline: calc(var(--list-padding) + var(--item-padding));
+      border-bottom: var(--border-width) solid var(--border);
+      color: var(--muted-foreground);
+      font-size: var(--icon-size);
+    }
+    /* Focus never leaves the field, and the highlighted command shows where the keys are: no ring. */
+    .glaze-command-input {
+      flex: 1;
+      min-width: 0;
+      height: var(--command-input-height, calc(var(--control-height) + var(--spacing) * 2));
+      background: none;
+      color: var(--foreground);
+      font-size: var(--text-sm);
+      outline: none;
+      &::placeholder {
+        color: var(--muted-foreground);
+      }
+    }
+    .glaze-command-item {
+      /* Safari marks no letters where the text can't be selected. A press selects none: it keeps the focus in the field. */
+      user-select: auto;
+      /* Selected here means highlighted, not chosen. */
+      &[aria-selected="true"] {
+        color: inherit;
+      }
+      &[data-pending] {
+        opacity: var(--disabled-opacity);
+      }
+      &::highlight(bisque-match) {
+        color: var(--primary);
+        text-decoration: underline;
+      }
+    }
+    .glaze-command-shortcut {
+      margin-inline-start: auto;
+      color: var(--muted-foreground);
+      font-family: inherit;
+      font-size: var(--text-xs);
+    }
+    .glaze-command-separator {
+      margin: var(--list-padding) calc(var(--list-padding) * -1);
+    }
+  }
+</style>
+
+// A search over a list of actions: a panel in the page, or a command palette when it is put straight in a DialogPopup
+// or a PopoverPopup.
+export component CommandRoot(props: Parameters<typeof BaseCommandRoot>[0]) {
+  <BaseCommandRoot {...props} class={[panelStyles["glaze-panel"], styles["glaze-command-root"], props.class]}>{props.children}</BaseCommandRoot>
+}
+
+// The search field, with a magnifier before it. `class` goes on the `<input>`, like everything else.
+export component CommandInput(props: Parameters<typeof BaseCommandInput>[0]) {
+  <div class={styles["glaze-command-field"]}>
+    <Icon name="search" />
+    <BaseCommandInput {...props} class={[styles["glaze-command-input"], props.class]} />
+  </div>
+}
+
+export component CommandList(props: Parameters<typeof BaseCommandList>[0]) {
+  <BaseCommandList {...props} class={[itemStyles["glaze-list"], "glaze-command-list", props.class]}>{props.children}</BaseCommandList>
+}
+
+export component CommandPage(props: Parameters<typeof BaseCommandPage>[0]) {
+  <BaseCommandPage {...props} class={["glaze-command-page", props.class]}>{props.children}</BaseCommandPage>
+}
+
+export type CommandItemProps = {
+  // `destructive` is for a command that deletes or discards something.
+  variant?: "default" | "destructive"
+} & Parameters<typeof BaseCommandItem>[0]
+
+export component CommandItem({ variant = "default", ...rest }: CommandItemProps) {
+  <BaseCommandItem {...rest} class={[itemStyles["glaze-item"], styles["glaze-command-item"], rest.class]} data-variant={variant}>{rest.children}</BaseCommandItem>
+}
+
+export component CommandShortcut(props: Parameters<typeof BaseCommandShortcut>[0]) {
+  <BaseCommandShortcut {...props} class={[styles["glaze-command-shortcut"], props.class]} />
+}
+
+export component CommandGroup(props: Parameters<typeof BaseCommandGroup>[0]) {
+  <BaseCommandGroup {...props} class={["glaze-command-group", props.class]}>{props.children}</BaseCommandGroup>
+}
+
+export component CommandGroupLabel(props: Parameters<typeof BaseCommandGroupLabel>[0]) {
+  <BaseCommandGroupLabel {...props} class={[itemStyles["glaze-group-label"], "glaze-command-group-label", props.class]}>{props.children}</BaseCommandGroupLabel>
+}
+
+export component CommandSeparator(props: Parameters<typeof BaseCommandSeparator>[0]) {
+  <BaseCommandSeparator {...props} class={["glaze-separator", styles["glaze-command-separator"], props.class]} />
+}
+
+export component CommandEmpty(props: Parameters<typeof BaseCommandEmpty>[0]) {
+  <BaseCommandEmpty {...props} class={[itemStyles["glaze-list-empty"], "glaze-command-empty", props.class]}>{props.children}</BaseCommandEmpty>
+}
+
+export component CommandStatus(props: Parameters<typeof BaseCommandStatus>[0]) {
+  <BaseCommandStatus {...props} class={[itemStyles["glaze-list-empty"], "glaze-command-status", props.class]}>{props.children}</BaseCommandStatus>
+}

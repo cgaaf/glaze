@@ -35,11 +35,14 @@ try {
   const swatch = page.getByRole("button", { name: "Apply Cobalt theme" });
   await swatch.click();
   assert.equal(await swatch.getAttribute("aria-pressed"), "true");
+  // A segment is the label around a radio of no size: the label takes the press.
+  const segment = (/** @type {any} */ scope, /** @type {string} */ name) =>
+    scope.getByRole("radio", { name }).locator("..");
   // Tokens besides the palette: applied at once, written into the theme's CSS, and restored on the next load.
   await page.getByRole("slider", { name: "Radius" }).fill("1");
-  await page.getByRole("radio", { name: "Serif" }).click();
-  await page.getByRole("radio", { name: "Raised" }).click();
-  await page.getByRole("radio", { name: "Compact" }).click();
+  await segment(page, "Serif").click();
+  await segment(page, "Raised").click();
+  await segment(page, "Compact").click();
   // The finish is a choice beside the palette: matte keeps floating layers solid, satin makes them glass.
   const header = page.locator(".topbar");
   const alpha = (el) => {
@@ -49,7 +52,7 @@ try {
     return probe.getImageData(0, 0, 1, 1).data[3];
   };
   assert.equal(await header.evaluate(alpha), 255);
-  await page.getByRole("radio", { name: "Satin" }).click();
+  await segment(page, "Satin").click();
   assert.equal(await page.locator("html").getAttribute("data-glaze-finish"), "satin");
   assert.ok((await header.evaluate(alpha)) < 255);
   assert.match(
@@ -103,18 +106,18 @@ try {
   assert.equal(await page.evaluate(() => localStorage.getItem("glazeRadius")), null);
   await page.getByRole("button", { name: "Theme", exact: true }).click();
   const menu = page.locator(".theme-menu");
-  await menu.getByRole("radio", { name: "Dark" }).click();
+  await segment(menu, "Dark").click();
   assert.equal(
     await page.locator("html").evaluate((el) => getComputedStyle(el).colorScheme),
     "dark",
   );
-  await menu.getByRole("radio", { name: "Light" }).click();
+  await segment(menu, "Light").click();
   // The menu offers the studio's tokens too, and shows what the studio set.
   assert.equal(
     await menu.getByRole("button", { name: "Cobalt" }).getAttribute("aria-pressed"),
     "true",
   );
-  await menu.getByRole("radio", { name: "Mono" }).click();
+  await segment(menu, "Mono").click();
   assert.equal(await page.evaluate(() => localStorage.getItem("glazeFont")), "mono");
   await menu.getByRole("button", { name: "Reset tokens" }).click();
   assert.equal(await page.evaluate(() => localStorage.getItem("glazeFont")), null);
@@ -657,6 +660,49 @@ try {
   await failure.getByRole("alert").getByRole("button", { name: "Try again" }).click();
   await failure.getByRole("status").waitFor();
   assert.equal(await failure.getByRole("alert").count(), 0);
+  // A command palette opens by its keys, finds by letters, opens a page and goes back to the search before it.
+  await visit("?component=command");
+  await page.locator("#demo-palette").waitFor();
+  await page.keyboard.press("Control+k");
+  const palette = page.getByRole("dialog", { name: "Commands" });
+  await palette.waitFor();
+  await page.keyboard.type("thm");
+  await palette.getByRole("option", { name: "Change theme" }).waitFor();
+  assert.equal(await palette.getByRole("option").count(), 1);
+  await page.keyboard.press("Enter");
+  await palette.getByRole("option", { name: "Dark" }).waitFor();
+  await page.keyboard.press("Backspace");
+  assert.equal(await palette.getByRole("combobox").inputValue(), "thm");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Enter");
+  await palette.waitFor({ state: "hidden" });
+  await page.getByText("Ran “Inbox”").waitFor();
+  // A step's fields are checked before the next step.
+  await visit("?component=stepper");
+  const steps = page.locator("#demo-vertical");
+  await steps.getByRole("button", { name: "Next" }).click();
+  await steps.getByRole("textbox").fill("Bowls");
+  await steps.getByRole("button", { name: "Next" }).click();
+  await steps.getByText("Everyone you invite").waitFor();
+  // The eye shows the password and leaves the focus in the field.
+  await visit("?component=password-input");
+  const password = page.getByLabel("New password");
+  await password.fill("abc");
+  const eye = page.getByRole("button", { name: "Show password" });
+  await eye.click();
+  assert.equal(await password.getAttribute("type"), "text");
+  assert.equal(await eye.getAttribute("aria-pressed"), "true");
+  assert.ok(await password.evaluate((el) => el === document.activeElement));
+  // The raised segment is on the chosen one.
+  await visit("?component=segmented-control");
+  const periods = page.locator("#demo-vertical");
+  await segment(periods, "Month").click();
+  await page.waitForFunction(() => {
+    const [indicator, chosen] = [".glaze-segmented-control-indicator", "[data-checked]"].map(
+      (part) => document.querySelector("#demo-vertical " + part).getBoundingClientRect(),
+    );
+    return Math.abs(indicator.top - chosen.top) < 1 && indicator.height > 0;
+  });
   await page.setViewportSize({ width: 320, height: 740 });
   await visit("");
   if (process.env.SCREENSHOTS)

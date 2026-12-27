@@ -1,0 +1,11 @@
+import { FieldRoot, FieldLabel } from "../../src/glaze/field.rx"
+import { RatingRoot, RatingItem } from "../../src/glaze/rating.rx"
+
+export default component Example() {
+  <FieldRoot name="stay">
+    <FieldLabel>How was your stay?</FieldLabel>
+    <RatingRoot defaultValue={3}>
+      {for score in [1, 2, 3, 4, 5] { <RatingItem value={score} /> }}
+    </RatingRoot>
+  </FieldRoot>
+}

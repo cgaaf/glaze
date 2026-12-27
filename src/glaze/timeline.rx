@@ -1,0 +1,103 @@
+import {
+  TimelineRoot as BaseTimelineRoot,
+  TimelineItem as BaseTimelineItem,
+  TimelineTitle as BaseTimelineTitle,
+  TimelineTime as BaseTimelineTime,
+  TimelineDescription as BaseTimelineDescription,
+} from "../bisque/timeline/timeline.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-timeline-root {
+      --timeline-mark: var(--timeline-marker-size, calc(var(--spacing) * 3));
+      min-width: 0;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      overflow-wrap: anywhere;
+    }
+    /* The marker is `::before`, and the line to the next event `::after`. */
+    .glaze-timeline-item {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3);
+      padding-inline-start: calc(var(--timeline-mark) + var(--spacing) * 3);
+      border-radius: var(--radius-control);
+      &:global(:not(:last-child)) {
+        padding-bottom: calc(var(--spacing) * 6);
+        &::after {
+          content: "";
+          position: absolute;
+          inset-block-start: calc(1lh / 2 + var(--timeline-mark) / 2 + var(--spacing));
+          inset-block-end: calc(var(--timeline-mark) / 2 - 1lh / 2 + var(--spacing));
+          inset-inline-start: calc((var(--timeline-mark) - var(--ring-width)) / 2);
+          width: var(--ring-width);
+          border-radius: var(--radius-full);
+          background-color: var(--border);
+        }
+      }
+      &::before {
+        content: "";
+        position: absolute;
+        top: calc((1lh - var(--timeline-mark)) / 2);
+        inset-inline-start: 0;
+        box-sizing: border-box;
+        width: var(--timeline-mark);
+        height: var(--timeline-mark);
+        border: var(--ring-width) solid var(--input);
+        border-radius: var(--radius-full);
+      }
+      &[data-current]::before {
+        border-color: var(--primary);
+      }
+      &[data-complete]::before {
+        border-color: var(--primary);
+        background-color: var(--primary);
+        forced-color-adjust: none;
+      }
+      &[data-complete]:global(:not(:last-child))::after {
+        background-color: var(--primary);
+      }
+    }
+    .glaze-timeline-title {
+      flex: 1 1 var(--timeline-title-width, 10rem);
+      min-width: 0;
+      font-weight: var(--weight-medium);
+      :global([data-upcoming]) > & {
+        color: var(--muted-foreground);
+      }
+    }
+    .glaze-timeline-time {
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      font-variant-numeric: tabular-nums;
+    }
+    .glaze-timeline-description {
+      flex-basis: 100%;
+      color: var(--muted-foreground);
+    }
+  }
+</style>
+
+export component TimelineRoot(props: Parameters<typeof BaseTimelineRoot>[0]) {
+  <BaseTimelineRoot {...props} class={[styles["glaze-timeline-root"], props.class]}>{props.children}</BaseTimelineRoot>
+}
+
+// An event, with its marker and the line to the next one. Only sighted people see the marker, so say a status that
+// matters in the title or the description too.
+export component TimelineItem(props: Parameters<typeof BaseTimelineItem>[0]) {
+  <BaseTimelineItem {...props} class={[styles["glaze-timeline-item"], props.class]}>{props.children}</BaseTimelineItem>
+}
+
+export component TimelineTitle(props: Parameters<typeof BaseTimelineTitle>[0]) {
+  <BaseTimelineTitle {...props} class={[styles["glaze-timeline-title"], props.class]}>{props.children}</BaseTimelineTitle>
+}
+
+export component TimelineTime(props: Parameters<typeof BaseTimelineTime>[0]) {
+  <BaseTimelineTime {...props} class={[styles["glaze-timeline-time"], props.class]}>{props.children}</BaseTimelineTime>
+}
+
+export component TimelineDescription(props: Parameters<typeof BaseTimelineDescription>[0]) {
+  <BaseTimelineDescription {...props} class={[styles["glaze-timeline-description"], props.class]}>{props.children}</BaseTimelineDescription>
+}

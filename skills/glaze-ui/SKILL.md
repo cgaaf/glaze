@@ -27,7 +27,6 @@ ReactiveScript 0.4: trust the copied source over memory.
 | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
 | `Icon`                                                                                                                        | `icon.rx`                         | A decorative Lucide icon, chosen by `name`.                                              |
 | `InputGroup`                                                                                                                  | `input-group.rx`                  | Wraps a Combobox or Autocomplete input with its trigger or clear button.                 |
-| `SegmentedControlRoot`, `SegmentedControlItem`                                                                                | `segmented-control.rx`            | A radio group drawn as a segmented track. It picks a value; to switch panels, use Tabs.  |
 | `DialogFooter`, `AlertDialogFooter`, `DrawerFooter`, `PopoverFooter`                                                          | In each family's file             | The row of actions that ends a popup.                                                    |
 | `AlertRoot`, `AlertTitle`, `AlertDescription`, `AlertActions`                                                                 | `alert.rx`                        | A notice in the page, by `tone`. Warnings and failures are announced.                    |
 | `Badge`                                                                                                                       | `badge.rx`                        | A short label for a state, by `tone` and `variant`.                                      |
@@ -192,6 +191,11 @@ The same few rules hold in every family. Match them in the markup you write arou
   options write plain `<option>` and `<optgroup>`.
 - `<Button pending={saving}>` waits: a spinner stands in place of the words at the same size, the button keeps the focus
   and ignores presses. Don't change the label or build a spinner yourself.
+- Glaze draws what these need, so write no element for it: the raised segment of `SegmentedControlRoot`, the numbers,
+  checks and lines of a stepper, the markers of a timeline, the stars of a rating (`<RatingItem value={1} />`) and the
+  eye of `PasswordInputToggle`.
+- For a command palette put `CommandRoot` straight in a `DialogPopup`, which it fills to the edges, and open it with
+  `createShortcut("mod+k", …)` from `<copy>/bisque/primitives/shortcut.rx`. In the page it is a panel of its own.
 - `AvatarRoot` takes `size` (`"sm"`, `"default"`, `"lg"`), and `AvatarGroup` overlaps several.
 - Set the heading a `CardTitle` or `SectionTitle` renders with `level`, to fit the page's outline.
 

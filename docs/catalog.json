@@ -290,5 +290,25 @@
   "textarea": {
     "name": "Textarea",
     "description": "A text field for several lines, which grows with what is typed."
+  },
+  "command": {
+    "name": "Command",
+    "description": "A search over a list of actions, in the page or as a command palette."
+  },
+  "password-input": {
+    "name": "Password Input",
+    "description": "A password field with a button that shows what was typed."
+  },
+  "rating": {
+    "name": "Rating",
+    "description": "A score picked from a row of stars, whole or half."
+  },
+  "stepper": {
+    "name": "Stepper",
+    "description": "A task split into steps, each a button that goes back to it."
+  },
+  "timeline": {
+    "name": "Timeline",
+    "description": "Dated events in order, such as an activity feed or the progress of an order."
   }
 }

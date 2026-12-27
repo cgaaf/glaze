@@ -69,6 +69,9 @@
     --icon-rotate-cw: url("./icons/rotate-cw.svg");
     --icon-inbox: url("./icons/inbox.svg");
     --icon-users: url("./icons/users.svg");
+    --icon-eye-off: url("./icons/eye-off.svg");
+    /* The solid star of a Rating. */
+    --icon-star: url("./star.svg");
   }
 }
 @layer glaze.base {

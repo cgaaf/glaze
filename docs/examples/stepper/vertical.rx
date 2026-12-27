@@ -1,0 +1,40 @@
+import { StepperRoot, StepperList, StepperItem, StepperTrigger, StepperTitle, StepperDescription, StepperPanel, StepperPrevious } from "../../../src/glaze/stepper.rx"
+import { FieldRoot, FieldLabel, FieldError } from "../../../src/glaze/field.rx"
+import { Input } from "../../../src/glaze/input.rx"
+import { Button } from "../../../src/glaze/button.rx"
+
+export default component StepperVertical() {
+  source step := "name"
+  <style>
+    .panel { display: grid; justify-items: start; gap: var(--field-gap); font-size: var(--text-sm); }
+  </style>
+  <StepperRoot aria-label="New project" orientation="vertical" value={step} onValueChange={(next) => { step := next }} style="inline-size: 34rem; max-inline-size: 100%">
+    <StepperList>
+      <StepperItem value="name">
+        <StepperTrigger><StepperTitle>Name</StepperTitle><StepperDescription>What to call it</StepperDescription></StepperTrigger>
+      </StepperItem>
+      <StepperItem value="invite" disabled={step == "name"}>
+        <StepperTrigger><StepperTitle>Invite</StepperTitle><StepperDescription>Who works on it</StepperDescription></StepperTrigger>
+      </StepperItem>
+    </StepperList>
+    <StepperPanel value="name" keepMounted>
+      <form class="panel" onSubmit={(event) => {
+        event.preventDefault()
+        step := "invite"
+      }}>
+        <FieldRoot>
+          <FieldLabel>Project name</FieldLabel>
+          <Input required minlength={3} />
+          <FieldError />
+        </FieldRoot>
+        <Button type="submit">Next</Button>
+      </form>
+    </StepperPanel>
+    <StepperPanel value="invite">
+      <div class="panel">
+        <p>Everyone you invite can see the project.</p>
+        <StepperPrevious variant="outline">Back</StepperPrevious>
+      </div>
+    </StepperPanel>
+  </StepperRoot>
+}

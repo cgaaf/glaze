@@ -20,13 +20,18 @@ const additions = {
   popover: ["PopoverFooter"],
   table: ["TableRoot"],
 };
+// Bisque parts that a Glaze part draws by itself.
+/** @type {Record<string, string[]>} */
+const drawn = { "segmented-control": ["SegmentedControlIndicator"] };
 let count = 0;
 for (const file of families) {
   const family = basename(file, ".rx");
   const upstream = exportsOf(file);
   assert.deepEqual(
     exportsOf(`src/glaze/${family}.rx`),
-    [...upstream, ...(additions[family] ?? [])].sort(),
+    [...upstream, ...(additions[family] ?? [])]
+      .filter((part) => !drawn[family]?.includes(part))
+      .sort(),
     `Glaze parts for ${family}`,
   );
   assert.ok(catalog[family], family);
@@ -73,7 +78,6 @@ const composed = {
   ],
   "search-field": ["SearchField"],
   section: ["SectionActions", "SectionCount", "SectionHeader", "SectionRoot", "SectionTitle"],
-  "segmented-control": ["SegmentedControlItem", "SegmentedControlRoot"],
   skeleton: ["Skeleton"],
   spinner: ["Spinner"],
   "text-link": ["TextLink"],
