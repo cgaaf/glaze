@@ -48,9 +48,11 @@ export component SectionRoot(props: SectionProps) {
   source own: string | undefined := undefined
   titleId = own ?? generated
   action setTitleId(id: string | undefined) { own := id }
-  provide section = { titleId: titleId, setTitleId: setTitleId }
-  { children, ...rest } = props
-  <section aria-labelledby={titleId} {...rest} class={[styles["glaze-section-root"], rest.class]}>{children}</section>
+  {if true {
+    provide section = { titleId: titleId, setTitleId: setTitleId }
+    { children, ...rest } = props
+    <section aria-labelledby={titleId} {...rest} class={[styles["glaze-section-root"], rest.class]}>{children}</section>
+  }}
 }
 
 // The heading, with its count and help beside it and SectionActions at the end of the row.
