@@ -20,14 +20,16 @@ component Choices(props: { options: string[] }) {
 export default component Survey() {
   source came: string[] | undefined := undefined
   source heard: string[] | undefined := undefined
+  source other := ""
   source overall := ""
   source rated: Record<string, string> := {}
   source sent: boolean := false
   visited = came?.[0] == "Yes"
-  needed = [came?.[0] != undefined, heard?.[0] != undefined, ...(visited ? [overall != ""] : [])]
+  isOther = heard?.includes("Something else") ?? false
+  needed = [came?.[0] != undefined, heard?.[0] != undefined, ...(visited ? [overall != ""] : []), ...(isOther ? [other.trim() != ""] : [])]
   answered = needed.filter((each) => each).length
   action send() { sent := true }
-  action restart() { sent := false; came := undefined; heard := undefined; overall := ""; rated := {} }
+  action restart() { sent := false; came := undefined; heard := undefined; other := ""; overall := ""; rated := {} }
   <style>
     .questions {
       display: grid;
@@ -95,10 +97,10 @@ export default component Survey() {
               </QuestionRoot>
               <FieldError>Choose at least one.</FieldError>
             </FieldRoot>
-            {if heard?.includes("Something else") {
+            {if isOther {
               <FieldRoot name="heard-else">
                 <FieldLabel>What else?</FieldLabel>
-                <Input required />
+                <Input required value={other} onValueChange={(next) => { other := next }} />
                 <FieldError>Say where you heard about it.</FieldError>
               </FieldRoot>
             }}

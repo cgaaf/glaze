@@ -571,6 +571,8 @@ try {
   await overall.getByRole("radio", { name: "5, Excellent" }).check();
   const parade = survey.getByRole("radiogroup", { name: "Boat parade" });
   await parade.getByRole("radio", { name: "Not seen" }).check();
+  await survey.getByText("Something else", { exact: true }).click();
+  await survey.getByText("3 of 4 needed").waitFor();
   await survey.getByText("A poster", { exact: true }).click();
   await survey.getByText("I don't remember", { exact: true }).click();
   assert.equal(await survey.getByRole("checkbox", { name: "A poster" }).isChecked(), false);
@@ -607,8 +609,11 @@ try {
   );
   await quiz.getByText("Mercury", { exact: true }).click();
   assert.equal(await quiz.locator("[data-ruled-out]").count(), 0);
-  await quiz.getByRole("button", { name: "Check answer" }).click();
+  // The button that checks is the one that goes on, so the keyboard keeps its place.
+  await quiz.getByRole("button", { name: "Check answer" }).press("Enter");
   await quiz.getByText("Your answer, correct").waitFor();
+  await page.keyboard.press("Enter");
+  await quiz.getByText("Question 2 of 5").waitFor();
   // The report: the chart is read with the arrow keys, and a small group shows no figures.
   await visit("?page=report");
   const report = page.locator(".demo");

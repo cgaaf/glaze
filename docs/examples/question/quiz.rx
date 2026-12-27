@@ -24,8 +24,7 @@ export default component Quiz() {
   right = questions.filter((each) => matchesAnswer(answers?.find((one) => one.id == each.id)?.chosen ?? [], each.answer))
   action keep(next: string[], checked: boolean) { answers := [...(answers ?? []).filter((each) => each.id != current.id), { id: current.id, chosen: next, checked: checked }] }
   action choose(next: string[]) { keep(next, false) }
-  action check() { keep(chosen, true) }
-  action next() { if (at < questions.length - 1) { at := at + 1 } else { done := true } }
+  action goOn() { if (!isChecked) { keep(chosen, true) } else if (at < questions.length - 1) { at := at + 1 } else { done := true } }
   action back() { at := at - 1 }
   action review() { at := 0; done := false }
   action restart() { at := 0; answers := undefined; done := false }
@@ -111,8 +110,9 @@ export default component Quiz() {
         </div>
       </CardContent>
       <CardFooter>
-        {if at > 0 { <div class="back"><Button variant="ghost" onClick={back}>Back</Button></div> }}
-        {if isChecked { <Button onClick={next}>{at == questions.length - 1 ? "See your score" : "Next question"}</Button> } else { <Button disabled={chosen.length == 0} onClick={check}>Check answer</Button> }}
+        // One button for each place, never removed or natively disabled: the focus stays on it.
+        <div class="back"><Button variant="ghost" focusableWhenDisabled disabled={at == 0} onClick={back}>Back</Button></div>
+        <Button focusableWhenDisabled disabled={chosen.length == 0} onClick={goOn}>{!isChecked ? "Check answer" : at == questions.length - 1 ? "See your score" : "Next question"}</Button>
       </CardFooter>
     }}
   </CardRoot>

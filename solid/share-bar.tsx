@@ -12,7 +12,12 @@ export type SharePart = {
   color?: string;
 };
 
-type Drawn = { part: SharePart; share: string; look: Record<string, string | undefined> };
+type Drawn = {
+  part: SharePart;
+  percent: number;
+  share: string;
+  look: Record<string, string | undefined>;
+};
 
 function sumOf(parts: SharePart[]): number {
   return parts.reduce((sum, part) => sum + part.value, 0);
@@ -22,6 +27,7 @@ function sumOf(parts: SharePart[]): number {
 function drawn(parts: SharePart[], total: number): Drawn[] {
   return parts.map((part, index) => ({
     part: part,
+    percent: total === 0 ? 0 : (part.value / total) * 100,
     share: (total === 0 ? 0 : part.value / total).toLocaleString(undefined, { style: "percent" }),
     look: {
       "--step": `${parts.length < 2 ? 0.5 : index / (parts.length - 1)}`,
@@ -46,7 +52,7 @@ export function ShareBar(props: ShareBarProps) {
         {(each) => (
           <li
             class={styles["glaze-share-bar-part"]}
-            style={{ ...each.look, "flex-grow": each.part.value }}
+            style={{ ...each.look, "flex-grow": each.percent }}
             hidden={each.part.value === 0}
             title={`${each.part.label}: ${each.part.value} (${each.share})`}
           >

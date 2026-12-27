@@ -106,14 +106,14 @@ styles = <style>
       display: flex;
       align-items: center;
       > :global([data-step]) {
-        flex: none;
-        width: var(--scale-step-width, 2.75rem);
+        flex: 0 1 var(--scale-step-width, 2.75rem);
+        min-width: calc(var(--spacing) * 6);
       }
       > :global([data-step="apart"]) {
-        width: var(--scale-apart-width, 5.5rem);
+        flex-basis: var(--scale-apart-width, 5.5rem);
       }
       > :global(:first-child) {
-        flex: 1;
+        flex: 1 0 var(--scale-label-width, 8rem);
         min-width: 0;
       }
     }
@@ -184,6 +184,9 @@ styles = <style>
       }
       .glaze-scale-grid-label {
         padding-block: var(--spacing);
+      }
+      .glaze-scale-grid-cell {
+        align-content: start;
       }
       .glaze-scale-grid-step {
         display: block;

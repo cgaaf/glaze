@@ -52,21 +52,21 @@
     &:hover {
       background-color: var(--muted);
     }
+    /* What can't be pressed doesn't answer the pointer. */
+    &[data-disabled],
+    :global([data-readonly]) > & {
+      background-color: var(--surface);
+    }
+    &[data-disabled] {
+      color: var(--muted-foreground);
+    }
     &[data-checked] {
       border-color: var(--primary);
       background-color: var(--primary-soft);
     }
-    &[data-disabled] {
-      background-color: var(--surface);
-      color: var(--muted-foreground);
-    }
     &:global(:has(.glaze-question-control:focus-visible)) {
       outline: var(--ring-width) solid var(--ring);
       outline-offset: var(--ring-offset);
-    }
-    /* Once the answer is shown nothing can be pressed, and only what was right or chosen has a color. */
-    :global([data-readonly]) > & {
-      background-color: var(--surface);
     }
     &[data-verdict="correct"],
     &[data-verdict="missed"] {

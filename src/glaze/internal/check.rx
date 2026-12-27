@@ -21,7 +21,7 @@ export checkStyles = <style>
       cursor: pointer;
       /* A radio is :indeterminate too, while nothing in its group is chosen. */
       &:checked,
-      &[type="checkbox"]:indeterminate {
+      &:global(:where([type="checkbox"])):indeterminate {
         border-color: var(--primary);
         background-color: var(--primary);
       }

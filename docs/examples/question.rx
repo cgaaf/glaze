@@ -5,8 +5,10 @@ import { QuestionRoot, QuestionChoice, QuestionControl, QuestionLabel, QuestionR
 export default component Example() {
   source chosen: string[] := []
   source checked: boolean := false
-  action check() { checked := true }
-  action restart() { checked := false; chosen := [] }
+  action press() {
+    if (checked) { chosen := [] }
+    checked := !checked
+  }
   <style>
     .action {
       justify-self: start;
@@ -26,7 +28,7 @@ export default component Example() {
       }}
     </QuestionRoot>
     <div class="action">
-      {if checked { <Button variant="outline" onClick={restart}>Try again</Button> } else { <Button disabled={chosen.length == 0} onClick={check}>Check answer</Button> }}
+      <Button variant={checked ? "outline" : "default"} focusableWhenDisabled disabled={chosen.length == 0} onClick={press}>{checked ? "Try again" : "Check answer"}</Button>
     </div>
   </FieldRoot>
 }

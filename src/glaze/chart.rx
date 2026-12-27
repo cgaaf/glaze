@@ -139,7 +139,7 @@ styles = <style>
       gap: var(--spacing) calc(var(--spacing) * 2);
       margin-inline: calc(var(--spacing) * 3);
       padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
-      white-space: nowrap;
+      hyphens: auto;
     }
     .glaze-chart-when {
       grid-column: 1 / -1;
@@ -149,6 +149,7 @@ styles = <style>
       font-weight: var(--weight-semibold);
       font-variant-numeric: tabular-nums;
       text-align: end;
+      white-space: nowrap;
     }
     .glaze-chart-legend {
       display: flex;
