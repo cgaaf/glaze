@@ -11,6 +11,7 @@ styles = <style>
       padding: var(--empty-padding, calc(var(--spacing) * 12) calc(var(--spacing) * 6));
       text-align: center;
       text-wrap: balance;
+      overflow-wrap: anywhere;
     }
     .glaze-empty-media {
       display: grid;
@@ -24,12 +25,13 @@ styles = <style>
       font-size: calc(var(--icon-size) * 1.25);
     }
     .glaze-empty-title {
+      max-width: 100%;
       font-size: var(--text-base);
       line-height: var(--leading-base);
       font-weight: var(--weight-semibold);
     }
     .glaze-empty-description {
-      max-width: 26rem;
+      max-width: min(26rem, 100%);
       margin: 0;
       color: var(--muted-foreground);
       font-size: var(--text-sm);

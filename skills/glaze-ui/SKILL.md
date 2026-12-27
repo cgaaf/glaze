@@ -31,7 +31,7 @@ ReactiveScript 0.4: trust the copied source over memory.
 | `DialogFooter`, `AlertDialogFooter`, `DrawerFooter`, `PopoverFooter`                                                          | In each family's file             | The row of actions that ends a popup.                                                    |
 | `AlertRoot`, `AlertTitle`, `AlertDescription`, `AlertActions`                                                                 | `alert.rx`                        | A notice in the page, by `tone`. Warnings and failures are announced.                    |
 | `Badge`                                                                                                                       | `badge.rx`                        | A short label for a state, by `tone` and `variant`.                                      |
-| `Spinner`, `Skeleton`                                                                                                         | `spinner.rx`, `skeleton.rx`       | Waiting. `label` announces it; without one they are silent decoration.                   |
+| `Spinner`, `Skeleton`                                                                                                         | `spinner.rx`, `skeleton.rx`       | Waiting. `label` says what for; without one they are silent decoration.                  |
 | `EmptyRoot`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyActions`                                                   | `empty.rx`                        | Says that there is nothing to show, and what to do about it.                             |
 | `CardRoot`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`                           | `card.rx`                         | A panel that holds one thing.                                                            |
 | `ItemGroup`, `ItemRoot`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemLink`, `ItemActions`, `ItemChevron` | `item.rx`                         | Rows of people, tasks or files.                                                          |
@@ -183,8 +183,8 @@ The same few rules hold in every family. Match them in the markup you write arou
 - For a list of things, use `ItemGroup`. Use `variant="plain"` inside a `CardRoot`. To make a row open a page, wrap
   the words that name it in an `ItemLink`: the whole row becomes the target, and `ItemActions` stay their own
   controls above it. Don't wrap a row in an `<a>` or give it an `onClick`.
-- While a list loads, keep the group, set `aria-busy` on it, and put a `Skeleton shape="text"` where each line will
-  be, so nothing moves when the answer comes.
+- While a list loads, keep the group, set `aria-busy` on it, and put a `Skeleton shape="text"` inside the
+  `ItemTitle` or `ItemDescription` each line will be, so nothing moves when the answer comes.
 - `AlertRoot` is for a failure or a limit where it happened, with its retry in `AlertActions`. For an answer that is
   needed before going on, use AlertDialog; for a passing confirmation, Toast.
 - `NativeSelect` is the browser's select in a box: `class` and `style` go on the box, `size="sm"` fits it to a row. Use it

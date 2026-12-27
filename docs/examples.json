@@ -814,7 +814,7 @@
     {
       "id": "swap",
       "title": "Keeping rows still",
-      "description": "Give each line of text a `text` skeleton. The rows keep their height when the words arrive."
+      "description": "Put a `text` skeleton in the part that will hold each line, so it takes that part’s line height. The rows keep their height when the words arrive."
     }
   ],
   "spinner": [],

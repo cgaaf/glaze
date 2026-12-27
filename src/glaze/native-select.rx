@@ -21,15 +21,27 @@ styles = <style>
     }
     .glaze-native-select-control {
       width: 100%;
+      overflow: hidden;
       appearance: none;
       padding-inline-end: calc(var(--control-padding) + var(--icon-size) + var(--control-gap));
       text-overflow: ellipsis;
+      white-space: nowrap;
       cursor: pointer;
+      :global([data-size="sm"]) > & {
+        padding-block: 0;
+        font-size: var(--text-xs);
+        line-height: var(--leading-xs);
+      }
 
       /* Chrome and Safari let CSS draw the list as well. Firefox shows the system's. */
       @supports (appearance: base-select) {
         appearance: base-select;
         align-items: center;
+        /* Chrome has no ellipsis here: this ends a long option before the chevron. */
+        @supports (overflow-clip-margin: content-box) {
+          overflow: clip;
+          overflow-clip-margin: content-box;
+        }
 
         &::picker-icon {
           display: none;
@@ -45,6 +57,8 @@ styles = <style>
           backdrop-filter: var(--glass-filter);
           box-shadow: var(--glass-edge), var(--shadow);
           color: var(--foreground);
+          font-size: var(--text-sm);
+          white-space: normal;
           overscroll-behavior: contain;
           opacity: 0;
           transition:

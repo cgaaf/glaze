@@ -13,12 +13,14 @@ const report = (file, text, index, message) =>
   problems.push(`${file}:${text.slice(0, index).split("\n").length} ${message}`);
 
 const declared = new Set();
-for (const file of [
-  ...globSync("styles/*.css"),
-  ...globSync("src/glaze/internal/*.rx"),
-  ...globSync("src/bisque/**/*.{rx,js,ts}"),
-])
+for (const file of [...globSync("styles/*.css"), ...globSync("src/bisque/**/*.{rx,js,ts}")])
   for (const [name] of readFileSync(file, "utf8").matchAll(/--[a-z][\w-]*/g)) declared.add(name);
+
+// Declarations only: a recipe that reads a variable doesn't declare it.
+const declarations = (text) =>
+  Array.from(text.matchAll(/["\s;{](--[\w-]+)"?\s*:/g), (match) => match[1]);
+for (const file of globSync("src/glaze/internal/*.rx"))
+  for (const name of declarations(readFileSync(file, "utf8"))) declared.add(name);
 
 const files = globSync("src/glaze/**/*.rx", { exclude: ["**/*.d.rx"] });
 const all = files.map((file) => readFileSync(file, "utf8")).join();
@@ -28,7 +30,7 @@ for (const file of files) {
   const source = text.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, (comment) =>
     comment.replace(/[^\n]/g, " "),
   );
-  const own = new Set(Array.from(source.matchAll(/["\s;{](--[\w-]+)"?\s*:/g), (match) => match[1]));
+  const own = new Set(declarations(source));
   for (const match of source.matchAll(/var\((--[\w-]+)\s*\)/g))
     if (!declared.has(match[1]) && !own.has(match[1]))
       report(file, text, match.index, `${match[1]} is declared nowhere, and has no fallback`);

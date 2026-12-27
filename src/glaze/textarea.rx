@@ -16,6 +16,7 @@ styles = <style>
   }
 </style>
 
-export component Textarea(props: Parameters<typeof BaseTextarea>[0]) {
+// Its text is `value` or `defaultValue`, not children.
+export component Textarea(props: Omit<Parameters<typeof BaseTextarea>[0], "children">) {
   <BaseTextarea {...props} class={[inputStyles["glaze-input"], styles["glaze-textarea"], props.class]} />
 }

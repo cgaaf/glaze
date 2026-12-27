@@ -1,7 +1,7 @@
 import { Skeleton } from "../../src/glaze/skeleton.rx"
 
 export default component Example() {
-  <style>.row { display: flex; align-items: center; gap: 0.75rem; } .lines { flex: 1; }</style>
+  <style>.row { display: flex; align-items: center; gap: 0.75rem; inline-size: 20rem; max-inline-size: 100%; } .lines { flex: 1; }</style>
   <div class="row">
     <Skeleton shape="circle" label="Loading the profile" />
     <div class="lines">

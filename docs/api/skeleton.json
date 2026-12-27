@@ -18,7 +18,7 @@
           "type": "string",
           "default": null,
           "required": false,
-          "description": "Names what is loading and makes the skeleton a live region. Give it to one skeleton of a group."
+          "description": "Says what is loading to assistive technology. Give it to one skeleton of a group."
         }
       ],
       "dataAttributes": [],

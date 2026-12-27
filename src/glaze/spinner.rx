@@ -28,6 +28,13 @@ export spinnerStyles = <style>
         > :global(*) {
           opacity: 0;
         }
+        /* Forced colors would paint the text again, over the ring. */
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          border-color: ButtonBorder !important;
+          background: ButtonFace !important;
+          color: ButtonText !important;
+        }
       }
       &[data-pending]::after {
         position: absolute;
@@ -45,12 +52,12 @@ export spinnerStyles = <style>
 </style>
 
 export type SpinnerProps = {
-  // Names what is awaited for assistive technology, and announces it. Leave it out when text beside the spinner
-  // says the same thing.
+  // Says what is awaited to assistive technology. Leave it out when text beside the spinner says the same thing. To
+  // have it announced as the wait begins, put the spinner in a `role="status"` element that is always on the page.
   label?: string
 } & SpanProps
 
 // A ring that turns while something is awaited. It is the size of the text around it and takes its color.
 export component Spinner({ label, ...rest }: SpinnerProps) {
-  <span {...rest} class={[spinnerStyles["glaze-ring"], "glaze-spinner", rest.class]} role={label == undefined ? undefined : "status"} aria-label={label} aria-hidden={label == undefined ? "true" : undefined} />
+  <span {...rest} class={[spinnerStyles["glaze-ring"], "glaze-spinner", rest.class]} role={label == undefined ? undefined : "status"} aria-hidden={label == undefined ? "true" : undefined}>{if label != undefined { <span class="glaze-sr-only">{label}</span> }}</span>
 }

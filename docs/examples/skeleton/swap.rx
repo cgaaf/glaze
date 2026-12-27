@@ -16,8 +16,8 @@ export default component SkeletonSwap() {
         <ItemRoot>
           <ItemContent>
             {if waiting {
-              <Skeleton shape="text" style="inline-size: 8rem" />
-              <Skeleton shape="text" style="inline-size: 5rem" />
+              <ItemTitle><Skeleton shape="text" style="inline-size: 8rem" /></ItemTitle>
+              <ItemDescription><Skeleton shape="text" style="inline-size: 5rem" /></ItemDescription>
             } else {
               <ItemTitle>{person.name}</ItemTitle>
               <ItemDescription>{person.place}</ItemDescription>

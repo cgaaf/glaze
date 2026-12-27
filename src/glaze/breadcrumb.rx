@@ -8,8 +8,8 @@ styles = <style>
       font-size: var(--text-sm);
       line-height: var(--leading-sm);
       &[data-size="heading"] {
-        font-size: var(--section-title-size, 1.125rem);
-        line-height: var(--leading-base);
+        font-size: var(--page-title-size, 1.5rem);
+        line-height: 1.35;
         font-weight: var(--weight-medium);
       }
     }

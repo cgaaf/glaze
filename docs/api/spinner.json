@@ -11,7 +11,7 @@
           "type": "string",
           "default": null,
           "required": false,
-          "description": "Names what is awaited and makes the spinner a live region. Without it the spinner is hidden from assistive technology, for use beside text."
+          "description": "Says what is awaited to assistive technology. Without it the spinner is hidden from it, for use beside text. To have it announced as the wait begins, put the spinner in a `role=\"status\"` element that is always on the page."
         }
       ],
       "dataAttributes": [],
