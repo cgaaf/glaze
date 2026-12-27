@@ -476,4 +476,4 @@ export component DataTable({ table, window, resizable = false, rowHeader, select
 
 // `footer: true` shows the column's total; anything else is shown as it is.
 fn footerText(column: TableColumnInstance): string =>
-  column.def.footer != true ? `${column.def.footer ?? ""}` : (column.def.text == undefined ? `${column.total}` : column.def.text(column.total, undefined))
+  column.def.footer != true ? `${column.def.footer ?? ""}` : (column.def.text == undefined || column.total == undefined ? `${column.total ?? ""}` : column.def.text(column.total, undefined))
