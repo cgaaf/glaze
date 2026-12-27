@@ -1,0 +1,9 @@
+import { TextLink } from "../../src/glaze/text-link.rx"
+
+export default component Example() {
+  <style>.stack { display: grid; justify-items: start; gap: 0.75rem; }</style>
+  <div class="stack">
+    <TextLink href="#text-link">See all members</TextLink>
+    <p>Every firing is in the <TextLink href="#text-link">kiln log</TextLink>, newest first.</p>
+  </div>
+}

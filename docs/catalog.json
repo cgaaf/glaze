@@ -226,5 +226,89 @@
   "voice-ring": {
     "name": "Voice Ring",
     "description": "A ring of light that follows a voice while it listens, speaks or works."
+  },
+  "alert": {
+    "name": "Alert",
+    "description": "A notice in the page: a failure and its retry, a limit, a result."
+  },
+  "badge": {
+    "name": "Badge",
+    "description": "A short label for a state or a category."
+  },
+  "breadcrumb": {
+    "name": "Breadcrumb",
+    "description": "Where a page is, and the way back up."
+  },
+  "card": {
+    "name": "Card",
+    "description": "A panel that holds one thing."
+  },
+  "description-list": {
+    "name": "Description List",
+    "description": "What a record says, a label and a value on each line."
+  },
+  "empty": {
+    "name": "Empty",
+    "description": "Says that there is nothing to show, and how to change that."
+  },
+  "info-tip": {
+    "name": "Info Tip",
+    "description": "Help that isn’t needed at every visit, one press away."
+  },
+  "item": {
+    "name": "Item",
+    "description": "Rows of people, tasks or files, which can open a page and hold actions."
+  },
+  "page-header": {
+    "name": "Page Header",
+    "description": "A page’s title, a line about it, and its actions."
+  },
+  "search-field": {
+    "name": "Search Field",
+    "description": "A search box with a magnifier."
+  },
+  "section": {
+    "name": "Section",
+    "description": "A part of a page under its own heading."
+  },
+  "skeleton": {
+    "name": "Skeleton",
+    "description": "Holds the place of content that is loading."
+  },
+  "spinner": {
+    "name": "Spinner",
+    "description": "A ring that turns while something is awaited."
+  },
+  "text-link": {
+    "name": "Text Link",
+    "description": "A link on its own or in a sentence."
+  },
+  "native-select": {
+    "name": "Native Select",
+    "description": "The browser’s own select, in the theme’s colors."
+  },
+  "textarea": {
+    "name": "Textarea",
+    "description": "A text field for several lines, which grows with what is typed."
+  },
+  "command": {
+    "name": "Command",
+    "description": "A search over a list of actions, in the page or as a command palette."
+  },
+  "password-input": {
+    "name": "Password Input",
+    "description": "A password field with a button that shows what was typed."
+  },
+  "rating": {
+    "name": "Rating",
+    "description": "A score picked from a row of stars, whole or half."
+  },
+  "stepper": {
+    "name": "Stepper",
+    "description": "A task split into steps, each a button that goes back to it."
+  },
+  "timeline": {
+    "name": "Timeline",
+    "description": "Dated events in order, such as an activity feed or the progress of an order."
   }
 }

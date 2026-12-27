@@ -23,18 +23,29 @@ ReactiveScript 0.4: trust the copied source over memory.
    are in the adjacent Bisque source, `<copy>/bisque/<family>/<family>.rx`.
 4. Glaze adds only these, which have no Bisque counterpart:
 
-| Addition                                                             | File                              | What it is                                                                               |
-| -------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
-| `Icon`                                                               | `icon.rx`                         | A decorative Lucide icon, chosen by `name`.                                              |
-| `InputGroup`                                                         | `input-group.rx`                  | Wraps a Combobox or Autocomplete input with its trigger or clear button.                 |
-| `SegmentedControlRoot`, `SegmentedControlItem`                       | `segmented-control.rx`            | A radio group drawn as a segmented track. It picks a value; to switch panels, use Tabs.  |
-| `DialogFooter`, `AlertDialogFooter`, `DrawerFooter`, `PopoverFooter` | In each family's file             | The row of actions that ends a popup.                                                    |
-| `Textarea`                                                           | `input.rx`                        | A multi-line text field that grows with its content.                                     |
-| `TableRoot`                                                          | `table.rx`                        | The `<table>` in a frame that scrolls sideways. See [Table](#table).                     |
-| `ThinkingOrb`, `ThinkingStatus`                                      | `thinking-orb.rx`                 | A dot-sphere busy indicator for an assistant, and a pill with the orb and a status line. |
-| `VoiceRing`                                                          | `voice-ring.rx`                   | A ring of light that follows a voice level. See [AI and voice](#ai-and-voice).           |
-| `VoiceGlow`                                                          | `voice-glow.rx`                   | A surface whose bottom edge lights up with a voice level.                                |
-| `variant` and `size`                                                 | On every part that draws a button | The shared emphasis and size scale. See [Actions](#actions-variant-and-size).            |
+| Addition                                                                                                                      | File                              | What it is                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
+| `Icon`                                                                                                                        | `icon.rx`                         | A decorative Lucide icon, chosen by `name`.                                              |
+| `InputGroup`                                                                                                                  | `input-group.rx`                  | Wraps a Combobox or Autocomplete input with its trigger or clear button.                 |
+| `DialogFooter`, `AlertDialogFooter`, `DrawerFooter`, `PopoverFooter`                                                          | In each family's file             | The row of actions that ends a popup.                                                    |
+| `AlertRoot`, `AlertTitle`, `AlertDescription`, `AlertActions`                                                                 | `alert.rx`                        | A notice in the page, by `tone`. Warnings and failures are announced.                    |
+| `Badge`                                                                                                                       | `badge.rx`                        | A short label for a state, by `tone` and `variant`.                                      |
+| `Spinner`, `Skeleton`                                                                                                         | `spinner.rx`, `skeleton.rx`       | Waiting. `label` says what for; without one they are silent decoration.                  |
+| `EmptyRoot`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyActions`                                                   | `empty.rx`                        | Says that there is nothing to show, and what to do about it.                             |
+| `CardRoot`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`                           | `card.rx`                         | A panel that holds one thing.                                                            |
+| `ItemGroup`, `ItemRoot`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemLink`, `ItemActions`, `ItemChevron` | `item.rx`                         | Rows of people, tasks or files.                                                          |
+| `DescriptionListRoot`, `DescriptionListItem`, `DescriptionListTerm`, `DescriptionListDetails`                                 | `description-list.rx`             | What a record says: a label and a value per line.                                        |
+| `PageHeaderRoot`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions`                                             | `page-header.rx`                  | A page's `<h1>`, a line about it, and its actions.                                       |
+| `SectionRoot`, `SectionHeader`, `SectionTitle`, `SectionCount`, `SectionActions`                                              | `section.rx`                      | A part of a page, a region named by its heading.                                         |
+| `BreadcrumbRoot`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`                                                        | `breadcrumb.rx`                   | The way back up. `size="heading"` ends in the page's `<h1>`.                             |
+| `SearchField`                                                                                                                 | `search-field.rx`                 | An `Input` for searching, with a magnifier.                                              |
+| `InfoTip`                                                                                                                     | `info-tip.rx`                     | Help behind a quiet button. Give it `about`, the words it explains.                      |
+| `TextLink`                                                                                                                    | `text-link.rx`                    | A link, underlined inside a `<p>`.                                                       |
+| `TableRoot`                                                                                                                   | `table.rx`                        | The `<table>` in a frame that scrolls sideways. See [Table](#table).                     |
+| `ThinkingOrb`, `ThinkingStatus`                                                                                               | `thinking-orb.rx`                 | A dot-sphere busy indicator for an assistant, and a pill with the orb and a status line. |
+| `VoiceRing`                                                                                                                   | `voice-ring.rx`                   | A ring of light that follows a voice level. See [AI and voice](#ai-and-voice).           |
+| `VoiceGlow`                                                                                                                   | `voice-glow.rx`                   | A surface whose bottom edge lights up with a voice level.                                |
+| `variant` and `size`                                                                                                          | On every part that draws a button | The shared emphasis and size scale. See [Actions](#actions-variant-and-size).            |
 
 5. As in Bisque there is no Portal, Positioner, Backdrop or focus-trap part. The top layer, `::backdrop`, `inert`
    and CSS anchor positioning do that work.
@@ -163,6 +174,30 @@ The same few rules hold in every family. Match them in the markup you write arou
 - **Combobox and Autocomplete.** Put the input and its optional trigger or clear button directly inside
   `InputGroup`. It reserves room for the actions inside the field and keeps the popup aligned with the field.
   Keep the input full width: the popup is anchored to its border box.
+
+## Pages, lists and states
+
+- `tone` is one scale on `Badge` and `AlertRoot`: `"default"`, `"info"`, `"success"`, `"warning"` or
+  `"destructive"`. Say the state in words too; the color is never the only sign.
+- For a list of things, use `ItemGroup`. Use `variant="plain"` inside a `CardRoot`. To make a row open a page, wrap
+  the words that name it in an `ItemLink`: the whole row becomes the target, and `ItemActions` stay their own
+  controls above it. Don't wrap a row in an `<a>` or give it an `onClick`.
+- While a list loads, keep the group, set `aria-busy` on it, and put a `Skeleton shape="text"` inside the
+  `ItemTitle` or `ItemDescription` each line will be, so nothing moves when the answer comes.
+- `AlertRoot` is for a failure or a limit where it happened, with its retry in `AlertActions`. For an answer that is
+  needed before going on, use AlertDialog; for a passing confirmation, Toast.
+- `NativeSelect` is the browser's select in a box: `class` and `style` go on the box, `size="sm"` fits it to a row. Use it
+  for a short list of plain words, and `Select` or `Combobox` for options with pictures, search or loading. For its
+  options write plain `<option>` and `<optgroup>`.
+- `<Button pending={saving}>` waits: a spinner stands in place of the words at the same size, the button keeps the focus
+  and ignores presses. Don't change the label or build a spinner yourself.
+- Glaze draws what these need, so write no element for it: the raised segment of `SegmentedControlRoot`, the numbers,
+  checks and lines of a stepper, the markers of a timeline, the stars of a rating (`<RatingItem value={1} />`) and the
+  eye of `PasswordInputToggle`.
+- For a command palette put `CommandRoot` straight in a `DialogPopup`, which it fills to the edges, and open it with
+  `createShortcut("mod+k", …)` from `<copy>/bisque/primitives/shortcut.rx`. In the page it is a panel of its own.
+- `AvatarRoot` takes `size` (`"sm"`, `"default"`, `"lg"`), and `AvatarGroup` overlaps several.
+- Set the heading a `CardTitle` or `SectionTitle` renders with `level`, to fit the page's outline.
 
 ## AI and voice
 

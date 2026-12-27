@@ -1,0 +1,33 @@
+import { ItemGroup, ItemRoot, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemLink, ItemActions } from "../../../src/glaze/item.rx"
+import { AvatarRoot, AvatarFallback } from "../../../src/glaze/avatar.rx"
+import { MenuRoot, MenuTrigger, MenuPopup, MenuItem } from "../../../src/glaze/menu.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+
+export default component ItemPeople() {
+  source said := "Nobody chosen yet"
+  people = [{ name: "Sam Rivera", initials: "SR", detail: "Potter · Studio one" }, { name: "Lee Park", initials: "LP", detail: "Glazer · Kiln room" }]
+  <style>.stack { display: grid; gap: 0.75rem; }</style>
+  <div class="stack">
+    <ItemGroup>
+      {for person in people {
+        <ItemRoot>
+          <ItemMedia><AvatarRoot aria-hidden="true"><AvatarFallback>{person.initials}</AvatarFallback></AvatarRoot></ItemMedia>
+          <ItemContent>
+            <ItemTitle><ItemLink href="#people">{person.name}</ItemLink></ItemTitle>
+            <ItemDescription>{person.detail}</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <MenuRoot>
+              <MenuTrigger variant="ghost" size="icon" aria-label={"Actions for " + person.name}><Icon name="ellipsis" /></MenuTrigger>
+              <MenuPopup>
+                <MenuItem onClick={() => { said := "Message " + person.name }}>Message</MenuItem>
+                <MenuItem variant="destructive" onClick={() => { said := "Remove " + person.name }}>Remove</MenuItem>
+              </MenuPopup>
+            </MenuRoot>
+          </ItemActions>
+        </ItemRoot>
+      }}
+    </ItemGroup>
+    <output>{said}</output>
+  </div>
+}

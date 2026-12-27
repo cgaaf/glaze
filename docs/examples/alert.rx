@@ -1,0 +1,8 @@
+import { AlertRoot, AlertTitle, AlertDescription } from "../../src/glaze/alert.rx"
+
+export default component Example() {
+  <AlertRoot tone="warning">
+    <AlertTitle>Two shifts have nobody on them</AlertTitle>
+    <AlertDescription>Saturday evening and Sunday overnight still need a person before the schedule is published.</AlertDescription>
+  </AlertRoot>
+}

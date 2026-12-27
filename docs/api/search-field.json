@@ -1,0 +1,13 @@
+{
+  "family": "search-field",
+  "parts": [
+    {
+      "name": "SearchField",
+      "element": "span",
+      "description": "A search box: a native `<input type=\"search\">`, a FieldRoot's control like Input, with a magnifier inside its start. `class` and `style` go on the box; everything else goes on the input. Name it with a FieldLabel or `aria-label`.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

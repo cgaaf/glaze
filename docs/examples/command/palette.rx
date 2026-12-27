@@ -1,0 +1,61 @@
+import { DialogRoot, DialogTrigger, DialogPopup } from "../../../src/glaze/dialog.rx"
+import { CommandRoot, CommandInput, CommandEmpty, CommandList, CommandPage, CommandItem } from "../../../src/glaze/command.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+import { createShortcut } from "../../../src/bisque/primitives/shortcut.rx"
+
+styles = <style>
+  .popup { --dialog-width: min(32rem, 100vw - 2rem); margin-block-start: 15dvh; }
+  .keys { color: var(--muted-foreground); font-size: var(--text-xs); }
+</style>
+
+export default component CommandPalette() {
+  source open: boolean := false
+  source query := ""
+  source pages: string[] := []
+  source ran := ""
+  source menu: HTMLElement | undefined := undefined
+  // It starts over each time it opens.
+  action show(next: boolean) {
+    open := next
+    query := ""
+    pages := []
+  }
+  action setMenu(element: HTMLElement) { menu := element }
+  action start() { show(true) }
+  action stop() { show(false) }
+  action run(value: string) {
+    ran := value
+    show(false)
+  }
+  keys = createShortcut("mod+k", start, {})
+  // An open dialog rests the page's shortcuts. One that belongs to the menu runs in it.
+  _close = createShortcut(menu == undefined ? undefined : "mod+k", stop, { owner: menu })
+  <style>
+    .stack { display: grid; justify-items: center; gap: 0.75rem; }
+    .ran { min-block-size: 1lh; color: var(--muted-foreground); font-size: var(--text-sm); }
+  </style>
+  <div class="stack">
+    <DialogRoot open={open} onOpenChange={show}>
+      <DialogTrigger aria-keyshortcuts={keys.aria}><Icon name="search" />Find a command <kbd class={styles.keys}>{keys.text}</kbd></DialogTrigger>
+      <DialogPopup class={styles.popup} aria-label="Commands">
+        <CommandRoot ref={setMenu} query={query} onQueryChange={(next) => { query := next }} pages={pages} onPagesChange={(next) => { pages := next }} onAction={run}>
+          <CommandInput aria-label="Search commands" placeholder={pages.length == 0 ? "What do you need?" : "Choose a theme"} />
+          <CommandEmpty>Nothing found.</CommandEmpty>
+          <CommandList>
+            <CommandPage>
+              <CommandItem value="Inbox"><Icon name="inbox" />Go to inbox</CommandItem>
+              <CommandItem value="Settings"><Icon name="settings" />Go to settings</CommandItem>
+              <CommandItem value="theme" page="themes"><Icon name="palette" />Change theme…</CommandItem>
+            </CommandPage>
+            <CommandPage value="themes">
+              <CommandItem value="Light theme"><Icon name="sun" />Light</CommandItem>
+              <CommandItem value="Dark theme"><Icon name="moon" />Dark</CommandItem>
+              <CommandItem value="System theme"><Icon name="monitor" />System</CommandItem>
+            </CommandPage>
+          </CommandList>
+        </CommandRoot>
+      </DialogPopup>
+    </DialogRoot>
+    <p class="ran" role="status">{ran == "" ? "" : `Ran “${ran}”`}</p>
+  </div>
+}

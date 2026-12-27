@@ -1,0 +1,22 @@
+import { Textarea as BaseTextarea } from "../bisque/textarea/textarea.rx"
+import { inputStyles } from "./input.rx"
+
+styles = <style>
+  @layer glaze {
+    /* Three lines tall when empty. It grows with its text up to twelve, then scrolls. The width stays put. */
+    .glaze-textarea {
+      display: block;
+      width: 100%;
+      min-height: calc(var(--textarea-min-lines, 3) * 1lh + var(--spacing) * 4);
+      max-height: calc(var(--textarea-max-lines, 12) * 1lh + var(--spacing) * 4);
+      padding-block: calc(var(--spacing) * 2);
+      field-sizing: content;
+      resize: vertical;
+    }
+  }
+</style>
+
+// Its text is `value` or `defaultValue`, not children.
+export component Textarea(props: Omit<Parameters<typeof BaseTextarea>[0], "children">) {
+  <BaseTextarea {...props} class={[inputStyles["glaze-input"], styles["glaze-textarea"], props.class]} />
+}

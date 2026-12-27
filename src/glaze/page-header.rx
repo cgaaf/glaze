@@ -1,0 +1,69 @@
+import { DivProps, HeadingProps, ParagraphProps } from "../bisque/internal/types.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-page-header-root {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--spacing) calc(var(--spacing) * 4);
+    }
+    .glaze-page-header-title {
+      grid-column: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: calc(var(--spacing) * 2);
+      min-width: 0;
+      margin: 0;
+      font-size: var(--page-title-size, 1.5rem);
+      line-height: 1.35;
+      font-weight: var(--weight-semibold);
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+      > :global(*) {
+        letter-spacing: 0;
+      }
+    }
+    .glaze-page-header-description {
+      grid-column: 1;
+      max-width: 65ch;
+      margin: 0;
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      text-wrap: pretty;
+    }
+    .glaze-page-header-actions {
+      grid-area: 1 / 2 / span 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: end;
+      gap: var(--control-gap);
+      @media (width < 40rem) {
+        grid-area: auto / 1 / auto / -1;
+        justify-content: start;
+        margin-top: calc(var(--spacing) * 2);
+      }
+    }
+  }
+</style>
+
+// The top of a page: its title and a line about it, with what can be done to the whole page at the end of the row.
+export component PageHeaderRoot({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-page-header-root"], rest.class]}>{children}</div>
+}
+
+// The page's `<h1>`, with a Badge of its state beside the words. It can sit in a BreadcrumbPage.
+export component PageHeaderTitle({ children, ...rest }: HeadingProps) {
+  <h1 {...rest} class={[styles["glaze-page-header-title"], rest.class]}>{children}</h1>
+}
+
+export component PageHeaderDescription({ children, ...rest }: ParagraphProps) {
+  <p {...rest} class={[styles["glaze-page-header-description"], rest.class]}>{children}</p>
+}
+
+// The page's actions. On a narrow page they go under the title.
+export component PageHeaderActions({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-page-header-actions"], rest.class]}>{children}</div>
+}

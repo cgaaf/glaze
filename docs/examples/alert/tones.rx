@@ -1,0 +1,10 @@
+import { AlertRoot, AlertTitle } from "../../../src/glaze/alert.rx"
+
+export default component AlertTones() {
+  <style>.stack { display: grid; gap: 0.5rem; }</style>
+  <div class="stack">
+    <AlertRoot icon="bell"><AlertTitle>Reminders go out at 8 AM</AlertTitle></AlertRoot>
+    <AlertRoot tone="info"><AlertTitle>You are viewing last year's records</AlertTitle></AlertRoot>
+    <AlertRoot tone="success"><AlertTitle>Everybody has answered</AlertTitle></AlertRoot>
+  </div>
+}

@@ -1,0 +1,14 @@
+import { PageHeaderRoot, PageHeaderTitle, PageHeaderDescription, PageHeaderActions } from "../../src/glaze/page-header.rx"
+import { Badge } from "../../src/glaze/badge.rx"
+import { Button } from "../../src/glaze/button.rx"
+
+export default component Example() {
+  <PageHeaderRoot>
+    <PageHeaderTitle aria-level={2}>Workshops <Badge>Archived</Badge></PageHeaderTitle>
+    <PageHeaderDescription>What the studio teaches this season, and who has a place.</PageHeaderDescription>
+    <PageHeaderActions>
+      <Button variant="outline">Export</Button>
+      <Button>Add a workshop</Button>
+    </PageHeaderActions>
+  </PageHeaderRoot>
+}

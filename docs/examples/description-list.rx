@@ -1,0 +1,9 @@
+import { DescriptionListRoot, DescriptionListItem, DescriptionListTerm, DescriptionListDetails } from "../../src/glaze/description-list.rx"
+
+export default component Example() {
+  <DescriptionListRoot>
+    <DescriptionListItem><DescriptionListTerm>Clay</DescriptionListTerm><DescriptionListDetails>Porcelain</DescriptionListDetails></DescriptionListItem>
+    <DescriptionListItem><DescriptionListTerm>Fired</DescriptionListTerm><DescriptionListDetails>12 March, to 1,260 °C</DescriptionListDetails></DescriptionListItem>
+    <DescriptionListItem><DescriptionListTerm>Made by</DescriptionListTerm><DescriptionListDetails>Sam Rivera and Lee Park</DescriptionListDetails></DescriptionListItem>
+  </DescriptionListRoot>
+}

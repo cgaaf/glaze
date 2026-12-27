@@ -1,0 +1,65 @@
+import { SpanProps } from "../bisque/internal/types.rx"
+
+// A turning ring: a Spinner, or on a button with `data-pending`, in place of its content, which keeps its room and
+// its name.
+export spinnerStyles = <style>
+  @layer glaze.base {
+    .glaze-ring {
+      &:global(.glaze-spinner),
+      &[data-pending]::after {
+        content: "";
+        display: inline-block;
+        flex: none;
+        width: 1em;
+        height: 1em;
+        border: 0.125em solid color-mix(in oklab, currentColor 25%, transparent);
+        border-top-color: currentColor;
+        border-radius: var(--radius-full);
+        animation: turn var(--spinner-speed, 0.8s) linear infinite;
+        @media (prefers-reduced-motion: reduce) {
+          animation: none;
+        }
+      }
+      &[data-pending] {
+        position: relative;
+        -webkit-text-fill-color: transparent;
+        /* Waiting is not being disabled: it keeps its color. */
+        --disabled-opacity: 1;
+        > :global(*) {
+          opacity: 0;
+        }
+        /* Forced colors would paint the text again, over the ring. */
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          border-color: ButtonBorder !important;
+          background: ButtonFace !important;
+          color: ButtonText !important;
+          outline-color: Highlight !important;
+          box-shadow: none !important;
+        }
+      }
+      &[data-pending]::after {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        font-size: var(--icon-size);
+      }
+    }
+    @keyframes turn {
+      to {
+        rotate: 1turn;
+      }
+    }
+  }
+</style>
+
+export type SpinnerProps = {
+  // Says what is awaited to assistive technology. Leave it out when text beside the spinner says the same thing. To
+  // have it announced as the wait begins, put the spinner in a `role="status"` element that is always on the page.
+  label?: string
+} & SpanProps
+
+// A ring that turns while something is awaited. It is the size of the text around it and takes its color.
+export component Spinner({ label, ...rest }: SpinnerProps) {
+  <span {...rest} class={[spinnerStyles["glaze-ring"], "glaze-spinner", rest.class]} role={label == undefined ? undefined : "status"} aria-hidden={label == undefined ? "true" : undefined}>{if label != undefined { <span class="glaze-sr-only">{label}</span> }}</span>
+}

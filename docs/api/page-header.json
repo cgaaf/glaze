@@ -1,0 +1,37 @@
+{
+  "family": "page-header",
+  "parts": [
+    {
+      "name": "PageHeaderRoot",
+      "element": "div",
+      "description": "The top of a page: its title and a line about it, with what can be done to the whole page at the end of the row.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "PageHeaderTitle",
+      "element": "h1",
+      "description": "The page's `<h1>`, with a Badge of its state beside the words. It can sit in a BreadcrumbPage.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "PageHeaderDescription",
+      "element": "p",
+      "description": "A line about the page.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "PageHeaderActions",
+      "element": "div",
+      "description": "The page's actions. On a narrow page they go under the title.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

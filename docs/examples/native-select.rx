@@ -1,0 +1,21 @@
+import { FieldRoot, FieldLabel, FieldDescription, FieldError } from "../../src/glaze/field.rx"
+import { NativeSelect } from "../../src/glaze/native-select.rx"
+
+export default component Example() {
+  <FieldRoot name="clay">
+    <FieldLabel>Clay</FieldLabel>
+    <NativeSelect required defaultValue="">
+      <option value="" disabled>Choose a clay</option>
+      <optgroup label="Low fire">
+        <option value="earthenware">Earthenware</option>
+        <option value="terracotta">Terracotta</option>
+      </optgroup>
+      <optgroup label="High fire">
+        <option value="stoneware">Stoneware</option>
+        <option value="porcelain">Porcelain</option>
+      </optgroup>
+    </NativeSelect>
+    <FieldDescription>You can change it until the first firing.</FieldDescription>
+    <FieldError />
+  </FieldRoot>
+}

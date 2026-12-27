@@ -1,4 +1,5 @@
 import { Button as BaseButton } from "../bisque/button/button.rx"
+import { spinnerStyles } from "./spinner.rx"
 
 // The emphasis, tone and size shared by Button and every part that renders a button: triggers, close buttons,
 // toast actions. `variant` is how loud the action is; `tone` is what it does. `tone="destructive"` keeps the
@@ -10,7 +11,11 @@ export type ButtonStyle = {
   size?: "default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"
 }
 
-export type ButtonProps = Parameters<typeof BaseButton>[0] & ButtonStyle
+export type ButtonProps = {
+  // Waiting for what the button started. It shows a spinner in place of its content, at the same size, keeps its
+  // name and the focus, and ignores presses. `pending={pending? value}` lasts exactly as long as the request.
+  pending?: boolean
+} & Parameters<typeof BaseButton>[0] & ButtonStyle
 
 // The look of a button, for any part that renders one. Without the data attributes it is the outline variant.
 export buttonStyles = <style>
@@ -152,6 +157,7 @@ export buttonStyles = <style>
   }
 </style>
 
-export component Button({ variant = "default", tone = "default", size = "default", children, ...rest }: ButtonProps) {
-  <BaseButton {...rest} class={[buttonStyles["glaze-button"], rest.class]} data-variant={variant} data-tone={tone} data-size={size}>{children}</BaseButton>
+export component Button({ variant = "default", tone = "default", size = "default", pending = false, disabled = false, focusableWhenDisabled = false, children, ...rest }: ButtonProps) {
+  isPending = latest pending
+  <BaseButton {...rest} disabled={(latest disabled) || isPending} focusableWhenDisabled={(latest focusableWhenDisabled) || isPending} aria-busy={isPending ? "true" : rest["aria-busy"]} class={[buttonStyles["glaze-button"], spinnerStyles["glaze-ring"], rest.class]} data-variant={variant} data-tone={tone} data-size={size} data-pending={isPending ? "" : undefined}>{children}</BaseButton>
 }

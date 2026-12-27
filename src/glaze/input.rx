@@ -1,7 +1,6 @@
 import {
   Input as BaseInput,
 } from "../bisque/input/input.rx"
-import { TextareaProps } from "../bisque/internal/types.rx"
 
 // The look of a text field. `glaze-input` is for an <input> or a <textarea>. `glaze-input-frame` is for a box around
 // an input and what belongs to it, which shows the focus of the input inside.
@@ -59,27 +58,6 @@ export inputStyles = <style>
   }
 </style>
 
-styles = <style>
-  @layer glaze {
-    /* Three lines tall when empty, growing with its content up to twelve, then scrolling. The width stays put so a
-       long placeholder never resizes it. */
-    .glaze-textarea {
-      display: block;
-      width: 100%;
-      min-block-size: calc(3lh + var(--spacing) * 4);
-      max-block-size: calc(12lh + var(--spacing) * 4);
-      padding-block: calc(var(--spacing) * 2);
-      resize: vertical;
-      field-sizing: content;
-    }
-  }
-</style>
-
 export component Input(props: Parameters<typeof BaseInput>[0]) {
   <BaseInput {...props} class={[inputStyles["glaze-input"], props.class]}>{props.children}</BaseInput>
-}
-
-// A Glaze addition with no Bisque part: a multi-line text field that grows with what is typed.
-export component Textarea({ children, ...rest }: TextareaProps) {
-  <textarea {...rest} class={[inputStyles["glaze-input"], styles["glaze-textarea"], rest.class]}>{children}</textarea>
 }

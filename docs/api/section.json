@@ -1,0 +1,53 @@
+{
+  "family": "section",
+  "parts": [
+    {
+      "name": "SectionRoot",
+      "element": "section",
+      "description": "A part of a page under its own heading, which names it for assistive technology.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "SectionHeader",
+      "element": "div",
+      "description": "The heading, with its count and help beside it and SectionActions at the end of the row.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "SectionTitle",
+      "element": "h2",
+      "description": "The section’s heading, which names the section.",
+      "props": [
+        {
+          "name": "level",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "2",
+          "required": false,
+          "description": "The heading’s level in the page’s outline, from 2 to 6."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "SectionCount",
+      "element": "span",
+      "description": "How many there are, beside the heading they are under.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "SectionActions",
+      "element": "div",
+      "description": "What stands at the end of the heading’s row: a link to all of it, or an action.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

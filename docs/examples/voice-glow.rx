@@ -1,5 +1,5 @@
 import { VoiceGlow } from "../../src/glaze/voice-glow.rx"
-import { Textarea } from "../../src/glaze/input.rx"
+import { Textarea } from "../../src/glaze/textarea.rx"
 import { Button } from "../../src/glaze/button.rx"
 import { Icon } from "../../src/glaze/icon.rx"
 import { createDemoVoice } from "../lib/voice-demo.js"

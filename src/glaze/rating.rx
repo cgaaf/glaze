@@ -1,0 +1,67 @@
+import {
+  RatingRoot as BaseRatingRoot,
+  RatingItem as BaseRatingItem,
+} from "../bisque/rating/rating.rx"
+
+styles = <style>
+  @layer glaze {
+    /* No gap: a pointer between two stars would drop the preview. */
+    .glaze-rating-root {
+      display: inline-flex;
+      /* No wider than its stars in a field: the preview ends where they do. */
+      justify-self: start;
+      max-width: 100%;
+      font-size: var(--rating-size, calc(var(--spacing) * 6));
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+      }
+    }
+    .glaze-rating-item {
+      flex: none;
+      padding: calc(var(--spacing) * 0.5);
+      border-radius: var(--radius-mark);
+      cursor: pointer;
+      :global([data-readonly]) & {
+        cursor: default;
+      }
+      :global([data-disabled]) & {
+        cursor: not-allowed;
+      }
+      &::before {
+        content: "";
+        display: block;
+        width: 1em;
+        height: 1em;
+        background: linear-gradient(
+          var(--rating-direction, to right),
+          var(--rating-color, var(--accent)) calc(var(--rating-fill) * 100%),
+          var(--rating-empty-color, color-mix(in oklab, var(--foreground) 18%, transparent)) 0
+        );
+        mask: var(--rating-icon, var(--icon-star)) center / contain no-repeat;
+        transition: scale var(--duration-fast) var(--ease-enter);
+        forced-color-adjust: none;
+      }
+      &:dir(rtl) {
+        --rating-direction: to left;
+      }
+:global([role="radiogroup"]:not([data-readonly], [data-disabled])) > &:active::before {
+        scale: 0.85;
+      }
+      &:global(:has(:focus-visible)) {
+        outline: var(--ring-width) solid var(--ring);
+      }
+    }
+  }
+</style>
+
+export component RatingRoot(props: Parameters<typeof BaseRatingRoot>[0]) {
+  <BaseRatingRoot {...props} class={[styles["glaze-rating-root"], props.class]}>{props.children}</BaseRatingRoot>
+}
+
+export type RatingItemProps = Omit<Parameters<typeof BaseRatingItem>[0], "children">
+
+// One star, drawn by the theme. For another shape set `--rating-icon` on the RatingRoot to an image such as
+// `var(--icon-heart)`.
+export component RatingItem(props: RatingItemProps) {
+  <BaseRatingItem {...props} class={[styles["glaze-rating-item"], props.class]} />
+}

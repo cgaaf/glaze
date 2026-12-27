@@ -4,7 +4,7 @@
     {
       "name": "SegmentedControlRoot",
       "element": "div",
-      "description": "The track: a `<div role=\"radiogroup\">` built on Bisque's RadioGroup, holding which segment is chosen and giving its radios a shared name. Its segments share the width equally. To switch between panels of content, use Tabs instead.",
+      "description": "The track: a RadioGroup, whose props it takes. It draws the raised segment itself, which slides to the chosen one. Inside a FieldRoot it is the field's control. To switch between panels of content, use Tabs instead.",
       "props": [
         {
           "name": "value",
@@ -54,6 +54,20 @@
           "default": null,
           "required": false,
           "description": "The segments' shared name: they submit the checked value under it. Without one, the FieldRoot's name is used, else a generated one."
+        },
+        {
+          "name": "orientation",
+          "type": "SegmentedControlOrientation",
+          "default": "\"horizontal\"",
+          "required": false,
+          "description": "Which way the segments run, for your styles and for screen readers. The arrow keys of both axes move between them either way."
+        },
+        {
+          "name": "followHover",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "The indicator goes to the segment under the pointer, and back to the chosen one when the pointer leaves."
         }
       ],
       "dataAttributes": [
@@ -78,6 +92,10 @@
           "description": "Inside a FieldRoot: present when the field is invalid."
         },
         {
+          "name": "data-orientation",
+          "description": "The orientation: `horizontal` or `vertical`."
+        },
+        {
           "name": "data-readonly",
           "description": "Present when the group is read-only."
         },
@@ -95,7 +113,7 @@
     {
       "name": "SegmentedControlItem",
       "element": "label",
-      "description": "One segment: a `<label>` holding a visually hidden native `<input type=\"radio\">` (Bisque's RadioRoot) and its children, which are the visible label and the radio's accessible name. Style the chosen segment with `:has(:checked)`, focus with `:has(:focus-visible)`.",
+      "description": "One segment: a `<label>` around a native radio, named by its children.",
       "props": [
         {
           "name": "value",
@@ -109,20 +127,17 @@
           "type": "boolean",
           "default": "false",
           "required": false,
-          "description": "Disables this segment natively: the arrow keys skip it."
-        },
-        {
-          "name": "readOnly",
-          "type": "boolean",
-          "default": "false",
-          "required": false,
-          "description": "Keeps this segment focusable but cancels a press, so it can't be checked."
+          "description": "Disables the segment's radio natively: the arrow keys skip it."
         }
       ],
       "dataAttributes": [
         {
-          "name": "data-readonly",
-          "description": "Present when the radio or its group is read-only."
+          "name": "data-checked",
+          "description": "Present on the chosen segment."
+        },
+        {
+          "name": "data-disabled",
+          "description": "Present when the segment or the control is disabled."
         }
       ],
       "cssVariables": []

@@ -1,0 +1,9 @@
+import { InfoTip } from "../../src/glaze/info-tip.rx"
+
+export default component Example() {
+  <style>.row { display: flex; align-items: center; gap: 0.25rem; font-weight: 500; }</style>
+  <div class="row">
+    Cone rating
+    <InfoTip about="Cone rating">How much heat a glaze needs to melt. A higher number is hotter.</InfoTip>
+  </div>
+}

@@ -14,34 +14,18 @@ export default component ButtonRequest() {
     .problem {
       color: var(--destructive);
     }
-    .spinner {
-      width: calc(var(--spacing) * 4);
-      height: calc(var(--spacing) * 4);
-      border: 2px solid currentColor;
-      border-inline-end-color: transparent;
-      border-radius: var(--radius-full);
-      animation: spin 1s linear infinite;
-      @media (prefers-reduced-motion: reduce) {
-        animation: none;
-      }
-    }
     .note {
       color: var(--muted-foreground);
     }
     .room {
       margin-top: calc(var(--spacing) * 2);
     }
-    @keyframes spin {
-      to {
-        rotate: 1turn;
-      }
-    }
   </style>
   <div class="stack">
     {errored fallback(e) { <p class="problem">{messageOf(e)}</p> } {
-      // `pending? sent` is true from the press until the request ends (`affects sent`): the button is disabled
+      // `pending? sent` is true from the press until the request ends (`affects sent`): the button waits
       // for exactly that long, and a second press can't send twice.
-      <Button disabled={pending? sent} focusableWhenDisabled aria-busy={pending? sent ? "true" : undefined} onClick={() => {
+      <Button pending={pending? sent} onClick={() => {
         onFlush(() => { failure := "" })
         affects sent
         try {
@@ -51,8 +35,7 @@ export default component ButtonRequest() {
           failure := messageOf(error)
         }
       }}>
-        {if pending? sent { <span class="spinner" aria-hidden="true" /> }}
-        {pending? sent ? "Sending" : "Send reminder"}
+        Send reminder
       </Button>
       <span class="note" aria-live="polite">{failure != "" ? failure : sent == 0 ? "None sent yet" : `${sent} sent`}</span>
     }}

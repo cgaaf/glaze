@@ -1,5 +1,5 @@
 import { Icon } from "../../../src/glaze/icon.rx"
-import { Textarea } from "../../../src/glaze/input.rx"
+import { Textarea } from "../../../src/glaze/textarea.rx"
 import { DialogRoot, DialogTrigger, DialogPopup, DialogTitle, DialogClose } from "../../../src/glaze/dialog.rx"
 
 styles = <style>
@@ -52,7 +52,7 @@ export default component DialogNonModal() {
         <span class="label">draft.md</span>
         <DialogTrigger>Shortcuts</DialogTrigger>
       </div>
-      <Textarea aria-label="Draft">The page stays usable while the panel is open: keep typing here.</Textarea>
+      <Textarea aria-label="Draft" defaultValue="The page stays usable while the panel is open: keep typing here." />
       <DialogPopup class={styles["popup"]}>
         <div class="header">
           <DialogTitle>Shortcuts</DialogTitle>

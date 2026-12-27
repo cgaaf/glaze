@@ -1,0 +1,25 @@
+import { RatingRoot, RatingItem } from "../../../src/glaze/rating.rx"
+
+component Items() {
+  <>
+    {for score in [1, 2, 3, 4, 5] { <RatingItem value={score} /> }}
+  </>
+}
+
+export default component RatingHalves() {
+  source score: number | null := 2.5
+  <style>
+    .rows { display: grid; gap: 0.75rem; font-size: var(--text-sm); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  </style>
+  <div class="rows">
+    <div class="row">
+      <RatingRoot aria-label="Your rating" step={0.5} deselectable value={score} onValueChange={(next) => { score := next }}><Items /></RatingRoot>
+      {score == null ? "Not rated" : `${score} of 5`}
+    </div>
+    <div class="row">
+      <RatingRoot readOnly value={4.2} getValueLabel={(value) => `Rated ${value} out of 5`} style="--rating-icon: var(--icon-heart); --rating-size: 1.25rem"><Items /></RatingRoot>
+      <span aria-hidden="true">4.2, from 128 reviews</span>
+    </div>
+  </div>
+}

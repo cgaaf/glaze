@@ -206,7 +206,12 @@
       var(--tint) calc(var(--tint-strength) * 2%),
       light-dark(#eeefed, #303332)
     );
-    --muted-foreground: light-dark(#606660, #adb5ac);
+    /* It has to be read on --muted, so past the default tint it nears the text color. */
+    --muted-foreground: color-mix(
+      in oklab,
+      var(--foreground) clamp(0%, (var(--tint-strength) - 4) * 5%, 100%),
+      light-dark(#606660, #adb5ac)
+    );
     --border: color-mix(
       in oklab,
       var(--tint) calc(var(--tint-strength) * 2%),

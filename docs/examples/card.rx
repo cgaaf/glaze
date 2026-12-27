@@ -1,0 +1,18 @@
+import { CardRoot, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "../../src/glaze/card.rx"
+import { Badge } from "../../src/glaze/badge.rx"
+import { Button } from "../../src/glaze/button.rx"
+
+export default component Example() {
+  <CardRoot style="max-inline-size: 26rem">
+    <CardHeader>
+      <CardTitle>Spring kiln opening</CardTitle>
+      <CardDescription>Saturday 14 March · Main hall</CardDescription>
+      <CardAction><Badge tone="success">Open</Badge></CardAction>
+    </CardHeader>
+    <CardContent>Forty places, twelve of them left. Doors open half an hour before the first firing.</CardContent>
+    <CardFooter>
+      <Button variant="ghost">Details</Button>
+      <Button>Save a place</Button>
+    </CardFooter>
+  </CardRoot>
+}
