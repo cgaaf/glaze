@@ -39,7 +39,7 @@ styles = <style>
       &:global(:has(> table > :is(thead, tfoot, [data-side]):focus-within)) {
         scroll-padding-block: 0;
       }
-      &:global(:has([data-pinned]:focus-within)) {
+      &:global(:has(:is(th, td)[data-pinned]:focus-within)) {
         scroll-padding-inline: 0;
       }
     }
@@ -86,7 +86,7 @@ styles = <style>
           background-color: var(--cell-fill);
         }
         @media (forced-colors: active) {
-          background-color: SelectedItem;
+          --cell-fill: SelectedItem;
           color: SelectedItemText;
         }
       }

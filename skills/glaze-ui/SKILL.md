@@ -290,6 +290,8 @@ export component Orders(props: { orders: Order[] }) {
   `--table-row-hover`, `--table-row-selected`, and `--row-fill` on a row (stripes:
   `tbody tr:nth-child(even) { --row-fill: var(--muted) }`). To hide a column in a narrow place, use a container query:
   its cells in a data table all carry `data-column`.
+- A header taller than one line per level (wrapped text, a row of filters) with pinned rows: set
+  `--table-header-height` around the table, so they stick below it.
 - Never put a table, row or column in a `source` or a keyed equation (`x key id = …`).
 - The examples are `node_modules/glaze-ui/docs/examples/table.rx`, `node_modules/glaze-ui/docs/examples/data-table.rx`
   and the files in `node_modules/glaze-ui/docs/examples/data-table/`.

@@ -513,8 +513,14 @@ try {
   await readings.getByRole("cell", { name: "100000", exact: true }).waitFor();
   assert.ok((await readings.locator("tr[data-row]").count()) < 40);
   // The header stays in view, and each handle is on its own column.
-  const frame = await readings.locator(".glaze-table-frame").boundingBox();
-  assert.ok(Math.abs((await readings.locator("thead").boundingBox()).y - frame.y) < 2);
+  const headerAt = await readings
+    .locator("thead")
+    .evaluate(
+      (head) =>
+        head.getBoundingClientRect().y -
+        head.closest(".glaze-table-frame").getBoundingClientRect().y,
+    );
+  assert.ok(Math.abs(headerAt) < 2);
   const firings = page.locator("#demo-columns");
   const clay = await firings.getByRole("columnheader", { name: "Clay" }).boundingBox();
   const clayHandle = await firings.getByRole("separator", { name: "Resize Clay" }).boundingBox();

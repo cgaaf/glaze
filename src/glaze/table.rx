@@ -20,11 +20,9 @@ export tableStyles = <style>
       outline-offset: calc(-1 * var(--ring-width));
       /* What gets focus is scrolled clear of the header and the footer. They stay in view themselves, so what has focus
          in them would only scroll the rows on and on. */
-      --table-top: calc(var(--table-header-lines, 1) * (var(--row-height) - var(--spacing)));
-      --table-bottom: 0px;
       scroll-padding-block: var(--table-top) var(--table-bottom);
       &:global(:has(> table > tfoot)) {
-        --table-bottom: var(--row-height);
+        --table-footer-lines: 1;
       }
       &:global(:has(> table > :is(thead, tfoot):focus-within)) {
         scroll-padding-block: 0;
@@ -37,6 +35,15 @@ export tableStyles = <style>
         --row-height: calc(var(--spacing) * 8);
         --cell-padding: calc(var(--spacing) * 2);
       }
+    }
+    /* How high the header and the footer are. On the table too, for a `--row-height` that is set there. */
+    .glaze-table-frame,
+    .glaze-table {
+      --table-top: var(
+        --table-header-height,
+        calc(var(--table-header-lines, 1) * (var(--row-height) - var(--spacing)))
+      );
+      --table-bottom: calc(var(--table-footer-lines, 0) * var(--row-height));
     }
     /* Borders are drawn per cell, which a cell that sticks needs to keep its own. */
     .glaze-table {
