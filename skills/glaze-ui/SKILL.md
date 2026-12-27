@@ -1,6 +1,6 @@
 ---
 name: glaze-ui
-description: Build UI in a ReactiveScript (.rx) app with glaze-ui, the styled, themeable component library that wraps every Bisque part with scoped CSS and theme variables (Button, Dialog, Drawer, Popover, Menu, Select, Combobox, Field, Form, Tabs, Toast and more). Use when adding or composing Glaze parts, choosing a button variant or size, laying out a dialog or popover footer, showing that an assistant is thinking or a voice is active (thinking orb, voice ring, voice glow), choosing a palette or finish, theming or restyling components, writing CSS beside them, or when an app's code imports from a copied `glaze` folder.
+description: Build UI in a ReactiveScript (.rx) or SolidJS (.tsx) app with glaze-ui, the styled, themeable component library that wraps every Bisque part with scoped CSS and theme variables (Button, Dialog, Drawer, Popover, Menu, Select, Combobox, Field, Form, Tabs, Toast and more). Use when adding or composing Glaze parts, choosing a button variant or size, laying out a dialog or popover footer, showing that an assistant is thinking or a voice is active (thinking orb, voice ring, voice glow), choosing a palette or finish, theming or restyling components, writing CSS beside them, or when an app's code imports from `glaze-ui/solid` or a copied `glaze` folder.
 license: MIT
 ---
 
@@ -57,10 +57,29 @@ ReactiveScript 0.4: trust the copied source over memory.
    paths point into the package (`../../src/glaze/…`), so write yours to the app's copy, and the `docs/lib`
    modules some of them import are the docs' simulated servers, which the package doesn't ship.
 
-## Setup
+## In a SolidJS app
+
+The same parts are there as `.tsx`, generated from the `.rx`: same props, classes and variables. Nothing is copied and no
+ReactiveScript is installed. Install the Bisque commit that the `package.json` of `glaze-ui` names under `devDependencies`.
+
+```bash
+pnpm add github:cgaaf/glaze github:cgaaf/bisque#<commit> solid-js @solidjs/web
+```
+
+| In `.rx`                                 | In `.tsx`                              |
+| ---------------------------------------- | -------------------------------------- |
+| `./ui/glaze/dialog.rx`                   | `glaze-ui/solid/dialog`                |
+| `./ui/glaze/functions.js`                | `glaze-ui/solid/functions`             |
+| `./ui/bisque/functions.js`, `./types.rx` | `bisque-ui/solid/functions`, `…/types` |
+| `./ui/bisque/tree/tree.rx`               | `bisque-ui/solid/tree/tree`            |
+
+Solid is 2.0.5 or later. Import `glaze-ui/styles.css` once, and read an `.rx` example as SolidJS by
+`node_modules/bisque-ui/skills/bisque-ui/guides/solidjs.md`. The rest of this page holds for both.
+
+## Setup for ReactiveScript
 
 ReactiveScript 0.4 resolves an `.rx` import only by relative path, so the library is copied into the app. Glaze
-isn't on npm and currently installs from a local tarball made with `pnpm pack` in the Glaze repository. Never
+isn't on npm and currently installs from a local tarball made with `pnpm tarball` in the Glaze repository. Never
 `pnpm dlx glaze-ui`: that would run whatever the registry serves under the name.
 
 ```bash

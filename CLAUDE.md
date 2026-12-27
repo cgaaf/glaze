@@ -3,6 +3,15 @@
 Styled components for ReactiveScript (`.rx`), built on [Bisque](https://github.com/cgaaf/bisque)'s headless parts.
 README.md has the design rules; `styles/theme.css` has every theme variable.
 
+## The SolidJS version
+
+`solid/` is the library as plain SolidJS, for apps that can't use ReactiveScript yet. `.rx` is the only source: change it
+there, run `pnpm gen:solid` and commit both. Never edit `solid/`. Bisque's `scripts/solid` makes it, so a form it can't
+convert is added there. It imports `bisque-ui/solid/…`, and is type-checked on the Solid in `scripts/solid`.
+
+A function an app calls is exported from `src/glaze/functions.js`. A helper is TypeScript in `src/glaze/internal/impl`,
+with a `.js`, a `.d.rx` and a `.d.ts` that let `.rx` import it.
+
 ## Styling
 
 Vanilla CSS only: no Tailwind, no other CSS tool. `src/glaze/button.rx` is the component to copy from.

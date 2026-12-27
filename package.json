@@ -8,6 +8,7 @@
     "components",
     "reactivescript",
     "solid",
+    "solidjs",
     "theme"
   ],
   "license": "MIT",
@@ -50,7 +51,7 @@
     "lint": "pnpm prepare:source && oxlint --type-aware --deny-warnings && node scripts/lint-design.mjs",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm gen:solid --check && pnpm build:docs",
     "test:browser": "pnpm build:docs && node scripts/test-browser.mjs",
-    "prepack": "pnpm prepare:source",
+    "tarball": "pnpm prepare:source && pnpm pack",
     "bench": "pnpm prepare:source && node bench/run.mjs",
     "cf": "pnpm dlx cf@1.4.0",
     "deploy:docs": "pnpm build:docs && pnpm cf deploy dist/docs",

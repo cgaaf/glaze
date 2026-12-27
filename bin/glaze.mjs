@@ -15,6 +15,12 @@ if (existsSync(dest)) {
   );
   process.exit(1);
 }
+if (!existsSync(new URL("../src/bisque/", import.meta.url))) {
+  console.error(
+    "Only a tarball made with `pnpm tarball` in the Glaze repository has the .rx source of Bisque.",
+  );
+  process.exit(1);
+}
 mkdirSync(dirname(dest), { recursive: true });
 const stage = mkdtempSync(join(dirname(dest), "." + basename(dest) + "-"));
 try {
