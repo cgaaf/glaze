@@ -99,6 +99,10 @@ export default component EventCalendar() {
       padding-inline-start: calc(var(--spacing) * 1.5);
       background-color: var(--card);
     }
+    /* And clear of it when the arrow keys bring an event into view. */
+    .calendar :global([data-item]) {
+      scroll-margin-block-start: calc(var(--control-height) + var(--spacing) + var(--control-height-sm));
+    }
   </style>
   <div class="calendar" ref={meter}>
     <div class="bar">
@@ -108,7 +112,9 @@ export default component EventCalendar() {
       <Button variant="outline" size="icon-sm" aria-label="Next month" onClick={() => { month := addMonths(month, 1) }}><Icon name="chevron-right" /></Button>
     </div>
     <div class="bar">
-      <SearchField class="search" aria-label="Search events" placeholder="Search events and places" value={text} onValueChange={(next) => { text := next }} />
+      <div class="search">
+        <SearchField aria-label="Search events" placeholder="Search events and places" value={text} onValueChange={(next) => { text := next }} />
+      </div>
       <ToggleGroup multiple aria-label="Kinds of events" value={some} onValueChange={(next) => { some := next }}>
         {for kind in allKinds() { <Toggle value={kind.id}><i class="dot" style={`--dot: ${kind.color}`}></i>{kind.name}</Toggle> }}
       </ToggleGroup>

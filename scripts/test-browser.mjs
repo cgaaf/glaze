@@ -536,6 +536,17 @@ try {
     assert.ok((await day.locator("[data-item]").count()) > 10);
     await calendar.getByText("Expand all days", { exact: true }).click();
     assert.ok((await calendar.locator("[data-item]").count()) < 400);
+    // Up through a day, what has focus stays clear of the day's own label.
+    await calendar.locator(".glaze-schedule-root").evaluate((grid) => (grid.scrollTop = 3000));
+    await page.waitForTimeout(400);
+    await day.locator("[data-item]").nth(5).focus();
+    for (let up = 0; up < 12; up++) await page.keyboard.press("ArrowUp");
+    const covered = await page.evaluate(() => {
+      const item = document.activeElement;
+      const label = item.closest("[data-cell]").querySelector(".day");
+      return label.getBoundingClientRect().bottom - item.getBoundingClientRect().top;
+    });
+    assert.ok(covered <= 0, `${covered}px of it is under the label`);
     await calendar.getByRole("button", { name: "Music" }).click();
     await calendar.getByRole("searchbox").fill("jazz");
     assert.ok((await total()) < all / 10);
