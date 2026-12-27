@@ -53,7 +53,7 @@ styles = <style>
         /* Outside min and max: disabled, not hidden. */
         &[data-disabled] {
           background-color: transparent;
-          opacity: 0.4;
+          opacity: var(--disabled-opacity);
           cursor: default;
         }
       }

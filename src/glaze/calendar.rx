@@ -50,6 +50,9 @@ styles = <style>
       border: var(--border-width) solid var(--input);
       background-color: var(--card);
       font-weight: var(--weight-medium);
+      &:hover {
+        background-color: var(--muted);
+      }
     }
     /* Bisque renders the days, so they are styled from the grid. */
     .glaze-calendar-grid {
@@ -67,7 +70,7 @@ styles = <style>
         font-weight: var(--weight-medium);
       }
       :global(td) {
-        padding: 1px;
+        padding: var(--day-gap, 1px);
       }
       :global(button) {
         width: var(--day-size, calc(var(--spacing) * 8));
@@ -111,11 +114,12 @@ styles = <style>
           cursor: default;
           &:global(:not([data-outside-month])) {
             color: var(--muted-foreground);
-            opacity: 0.4;
+            opacity: var(--disabled-opacity);
           }
-          &:hover {
-            background-color: transparent;
-          }
+        }
+        &:disabled:hover,
+        &[data-unavailable]:hover {
+          background-color: transparent;
         }
         &[data-unavailable] {
           color: var(--muted-foreground);

@@ -45,6 +45,10 @@ const declarations = import.meta.glob<string>("./lib/*.d.rx", {
   import: "default",
 });
 const references = import.meta.glob<{ parts: Part[] }>("./api/*.json", { import: "default" });
+const measures = import.meta.glob<[string, string][]>("../src/glaze/*.rx", {
+  query: "?measures",
+  import: "default",
+});
 const query = new URLSearchParams(location.search);
 const component = query.get("component");
 const page = query.get("page") ?? "overview";
@@ -136,6 +140,20 @@ function api(parts: Part[]) {
     "</section>"
   );
 }
+function variables(list: [name: string, fallback: string][]) {
+  if (!list.length) return "";
+  return (
+    '<section class="api"><h2 id="css-variables" data-page-section>CSS variables</h2>' +
+    '<p>Measures of this component alone. Set one on the part or on any element around it. Everything else comes from <a href="?page=theming">the theme</a>.</p>' +
+    list
+      .map(
+        ([name, fallback]) =>
+          `<div class="api-row"><div><code translate="no">${escape(name)}</code></div><p>Default: <code translate="no">${escape(fallback)}</code></p></div>`,
+      )
+      .join("") +
+    "</section>"
+  );
+}
 async function mount(program: Program, root: Element) {
   if (typeof globalThis.Temporal === "undefined") await import("temporal-polyfill/full/global");
   const app = createApp({ root });
@@ -189,12 +207,13 @@ async function loadExample(family: string, example?: Example) {
 
 if (component && Object.hasOwn(families, component)) {
   const meta = families[component];
-  const [demos, reference] = await Promise.all([
+  const [demos, reference, own] = await Promise.all([
     Promise.all([
       loadExample(component),
       ...examples[component as keyof typeof examples].map((item) => loadExample(component, item)),
     ]),
     references["./api/" + component + ".json"](),
+    measures[`../src/glaze/${component}.rx`](),
   ]);
   main.classList.add("component-page");
   main.innerHTML =
@@ -204,6 +223,7 @@ if (component && Object.hasOwn(families, component)) {
     '<aside class="page-contents"><div id="contents"></div></aside>' +
     '<article class="component-article">' +
     demos.map((demo) => demo.html).join("") +
+    variables(own) +
     api(reference.parts) +
     "</article>";
   const loaded = demos.flatMap((demo) => (demo.program ? [demo.program] : []));

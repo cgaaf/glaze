@@ -31,10 +31,11 @@ Vanilla CSS only: no Tailwind, no other CSS tool. `src/glaze/button.rx` is the c
   component selects it by. A part with no styles of its own still gets it, as a plain string. There is no
   `data-glaze` attribute.
 - **Pass the caller's class on**, as above. Styles outside a layer beat every layer, so an app's class always wins.
-- **Layers**: `glaze.base` for a recipe several parts share, `glaze.parts` for one part's own rules. A part that
-  uses a recipe lists both classes: `[buttonStyles["glaze-button"], styles["glaze-select-trigger"], rest.class]`.
-  Shared recipes are exported by the module that owns them (`buttonStyles` in `button.rx`) or live in
-  `src/glaze/internal/*.rx`. Never repeat a recipe's declarations.
+- **Layers nest, so load order never matters**: a part's own rules go straight in `glaze`, a recipe several parts
+  share in `glaze.base`, and the first always wins. A part that uses a recipe lists both classes:
+  `[buttonStyles["glaze-button"], styles["glaze-select-trigger"], rest.class]`. Shared recipes are exported by the
+  module that owns them (`buttonStyles` in `button.rx`) or live in `src/glaze/internal/*.rx`. Never repeat a recipe's
+  declarations.
 - **No literal that a theme could want to change.** Colors, corners, sizes, gaps, type, shadows, durations, easings
   and opacities come from `styles/theme.css`. A measure only one component has is read with a fallback,
   `width: var(--dialog-width, 26rem)`, named after the part and never declared by Glaze: the docs list it from there.

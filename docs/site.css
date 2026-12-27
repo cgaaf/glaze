@@ -941,12 +941,7 @@ pre {
   width: min(100%, 30rem);
 }
 .example-stage
-  .demo:has(
-    .glaze-progress-root,
-    .glaze-slider-root,
-    .glaze-meter-root,
-    .glaze-collapsible-root
-  )
+  .demo:has(.glaze-progress-root, .glaze-slider-root, .glaze-meter-root, .glaze-collapsible-root)
   > * {
   width: min(100%, 18rem);
 }

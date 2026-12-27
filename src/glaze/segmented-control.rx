@@ -33,7 +33,7 @@ styles = <style>
       white-space: nowrap;
       cursor: pointer;
       transition: color var(--duration-fast);
-      &:hover {
+      &:global(:hover:not(:has(:disabled))) {
         color: var(--foreground);
       }
       &:global(:has(:checked)) {

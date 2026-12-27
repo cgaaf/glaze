@@ -33,7 +33,7 @@ export dateStyles = <style>
     }
     .glaze-date-segment {
       padding-inline: calc(var(--spacing) * 0.5);
-      border-radius: 0.25rem;
+      border-radius: var(--radius-mark);
       &[data-placeholder] {
         color: var(--muted-foreground);
       }

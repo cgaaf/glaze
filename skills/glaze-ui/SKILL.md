@@ -1,14 +1,14 @@
 ---
 name: glaze-ui
-description: Build UI in a ReactiveScript (.rx) app with glaze-ui, the styled, themeable component library that wraps every Bisque part with Tailwind CSS styles and semantic theme tokens (Button, Dialog, Drawer, Popover, Menu, Select, Combobox, Field, Form, Tabs, Toast and more). Use when adding or composing Glaze parts, choosing a button variant or size, laying out a dialog or popover footer, showing that an assistant is thinking or a voice is active (thinking orb, voice ring, voice glow), choosing a palette or finish, theming or restyling components, writing Tailwind classes beside them, or when an app's code imports from a copied `glaze` folder.
+description: Build UI in a ReactiveScript (.rx) app with glaze-ui, the styled, themeable component library that wraps every Bisque part with scoped CSS and theme variables (Button, Dialog, Drawer, Popover, Menu, Select, Combobox, Field, Form, Tabs, Toast and more). Use when adding or composing Glaze parts, choosing a button variant or size, laying out a dialog or popover footer, showing that an assistant is thinking or a voice is active (thinking orb, voice ring, voice glow), choosing a palette or finish, theming or restyling components, writing CSS beside them, or when an app's code imports from a copied `glaze` folder.
 license: MIT
 ---
 
 # Using Glaze in an app
 
 Glaze is Bisque with styles. Bisque is the headless layer: each part renders one native element with the right
-ARIA, keyboard and focus behavior. Glaze wraps every Bisque part under the same name and adds Tailwind CSS
-styles, semantic theme tokens, the Geist font and Lucide icons. So a Glaze app needs no component CSS of its own:
+ARIA, keyboard and focus behavior. Glaze wraps every Bisque part under the same name and adds scoped CSS,
+a theme made of CSS variables, the Geist font and Lucide icons. So a Glaze app needs no component CSS of its own:
 compose the parts, pick variants, and let the theme tokens do the coloring. Both are experimental, like
 ReactiveScript 0.4: trust the copied source over memory.
 
@@ -52,7 +52,7 @@ isn't on npm and currently installs from a local tarball made with `pnpm pack` i
 
 ```bash
 pnpm add /path/to/glaze-ui-0.1.0.tgz @reactivescript/runtime solid-js@2.0.4 @solidjs/web@2.0.4 @solidjs/signals@2.0.4
-pnpm add -D @reactivescript/compiler @reactivescript/language-server @solidjs/vite-plugin vite tailwindcss @tailwindcss/vite
+pnpm add -D @reactivescript/compiler @reactivescript/language-server @solidjs/vite-plugin vite
 pnpm exec glaze copy src/ui
 ```
 
@@ -66,14 +66,15 @@ pnpm exec glaze copy src/ui
   the Bisque tree only what Glaze doesn't wrap: contexts, types and the behavior (props) functions.
   `createTree`, which holds the state of a Tree, is one: `./ui/bisque/tree/tree.rx`. So are the primitives for a list
   of your own, `createSelection`, `createListFocus` and `createVirtualRows`, in `./ui/bisque/primitives`.
-- Enable both `tailwind()` from `@tailwindcss/vite` and `solid()` from `@solidjs/vite-plugin` in Vite, and import
-  a stylesheet from the app's entry that holds both lines, in this order:
+- Enable `solid()` from `@solidjs/vite-plugin` in Vite, and import a stylesheet with this line from the app's entry.
+  Each component brings its own CSS with it.
 
 ```css
-@import "tailwindcss";
 @import "glaze-ui/styles.css";
 ```
 
+- An app that also uses Tailwind puts `<style>@layer theme, base, glaze, components, utilities;</style>` at the top
+  of its HTML `<head>`, so Tailwind's reset stays below Glaze.
 - The tsconfig that `rx-tsc` reads must exclude the copy's `.d.rx` files: `"exclude": ["**/*.d.rx"]`.
 - Date and time families use `Temporal`. Load `temporal-polyfill/full/global` in browsers that lack it.
 - `glaze copy` refuses a directory that exists. To upgrade, copy to a fresh directory and compare or merge. The
@@ -251,28 +252,31 @@ export component People(props: { people: Person[] }) {
 
 ## Theme tokens
 
-Colors and radii are CSS variables, defined in `node_modules/glaze-ui/styles/theme.css`. Each color is a
-`light-dark()` pair, so one token serves both modes, and each is also a Tailwind color.
+Everything an app can restyle is a CSS variable, defined in `node_modules/glaze-ui/styles/theme.css`. Each color
+is a `light-dark()` pair, so one variable serves both modes.
 
-| Variable                                    | Utilities                                       | Used for                                             |
-| ------------------------------------------- | ----------------------------------------------- | ---------------------------------------------------- |
-| `--background`, `--foreground`              | `bg-background`, `text-foreground`              | The page and its text.                               |
-| `--card`                                    | `bg-card`                                       | The solid surface color the two below start from.    |
-| `--surface`                                 | `bg-surface`                                    | Controls and panels: the card, see-through in gloss. |
-| `--glass`                                   | `bg-glass`, `glass`                             | Floating layers: popups, menus, toasts.              |
-| `--accent`, `--accent-foreground`           | `bg-accent`, `text-accent-foreground`           | Status and secondary marks. Not for actions.         |
-| `--glow-1`, `--glow-2`, `--glow-3`          | `wash`                                          | The orb, the voice ring and glow, the page wash.     |
-| `--muted`, `--muted-foreground`             | `bg-muted`, `text-muted-foreground`             | Quiet fills, hover, secondary text.                  |
-| `--primary`, `--primary-foreground`         | `bg-primary`, `text-primary-foreground`         | The main action and selected state.                  |
-| `--destructive`, `--destructive-foreground` | `bg-destructive`, `text-destructive-foreground` | Deleting and errors.                                 |
-| `--border`, `--input`                       | `border-border`, `border-input`                 | Dividers and surface edges; control borders.         |
-| `--ring`                                    | `outline-ring`, `ring-ring`                     | Focus. Follows `--primary` by default.               |
-| `--radius`                                  | `rounded-control`, `rounded-panel`              | Control radius; panels add 0.3rem.                   |
-| `--scrollbar-thumb`, `--scrollbar-track`    | `scrollbar-thin`, `scrollbar-none`              | Scrollbar colors and the two scrollbar tiers.        |
-| `--glaze-font`, `--glaze-shadow`            | `font-sans`                                     | Geist, and the shadow under popups.                  |
+| Variable                                                          | Used for                                                                                                      |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `--background`, `--foreground`                                    | The page and its text.                                                                                        |
+| `--card`                                                          | The solid surface color the two below start from.                                                             |
+| `--surface`                                                       | Controls and panels: the card, see-through in gloss.                                                          |
+| `--glass`                                                         | Floating layers: popups, menus, toasts.                                                                       |
+| `--muted`, `--muted-foreground`                                   | Quiet fills, hover, secondary text.                                                                           |
+| `--primary`, `--primary-foreground`, `--primary-soft`             | The main action and selected state.                                                                           |
+| `--accent`, `--accent-foreground`                                 | Secondary marks. Not for actions.                                                                             |
+| `--destructive`, `--success`, `--warning`, `--info`               | Status. Each has a `-foreground` for text on it and a `-soft` fill for text in it.                            |
+| `--glow-1`, `--glow-2`, `--glow-3`                                | The orb, the voice ring and glow, the page wash.                                                              |
+| `--border`, `--input`, `--ring`                                   | Dividers and surface edges; control borders; focus.                                                           |
+| `--radius`                                                        | Every corner. `--radius-control`, `-panel`, `-mark` and `-full` follow it.                                    |
+| `--spacing`                                                       | Density. `--control-height`, `--item-height`, `--panel-padding`, `--field-gap` and the other sizes follow it. |
+| `--motion`                                                        | Speed. `--duration-fast`, `-base`, `-slow` and `-exit` follow it.                                             |
+| `--font`, `--text-sm`, `--leading-sm`, `--weight-medium`          | Type, with `xs` and `base` sizes and a `semibold` weight.                                                     |
+| `--shadow`, `--shadow-raised`, `--backdrop`, `--disabled-opacity` | Elevation, what a dialog puts over the page, and disabled controls.                                           |
+| `--scrollbar-thumb`, `--scrollbar-track`                          | Scrollbar colors.                                                                                             |
+| `--icon-<name>`                                                   | The image of each icon. Set one to replace it everywhere.                                                     |
 
 - That is the whole list of colors. There is no `secondary`, `popover` or `card-foreground` token:
-  `variant="secondary"` is drawn with `--muted`, and text on a card is `text-foreground`.
+  `variant="secondary"` is drawn with `--muted`, and text on a card is `--foreground`.
 - A theme is two independent choices. The palette, `data-glaze-theme`: `"porcelain"` (the default),
   `"celadon"`, `"terracotta"`, `"cobalt"`, `"raku"`, `"oxblood"`, `"majolica"` or `"kintsugi"`. The finish,
   `data-glaze-finish`: `"matte"` (the default, every surface solid), `"satin"` (floating layers are glass,
@@ -284,8 +288,8 @@ Colors and radii are CSS variables, defined in `node_modules/glaze-ui/styles/the
   0, satin 0.6, gloss 1) and works with any finish: for "matte, but with glassy menus" set
   `:root { --translucency: 0.3 }`. Don't set `--glass-opacity` or `--glass-blur` unless the dial can't make
   the mix; they follow it.
-- Give your own floating surface (a sticky header, a command bar) the `glass` utility and a border, and put
-  `wash` on the element that holds the page's background color. Don't write `backdrop-blur-*` or a gradient
+- Give your own floating surface (a sticky header, a command bar) the class `glaze-glass` and a border, and put
+  `glaze-wash` on the element that holds the page's background color. Don't write `backdrop-filter` or a gradient
   yourself: they ignore the finish.
 - The neutrals, `--surface` and `--glass` are mixed from the palette and the finish where those are set. So
   set palette tokens on `:root` or an element with `data-glaze-theme`, and finish tokens on `:root` or an
@@ -307,18 +311,20 @@ Colors and radii are CSS variables, defined in `node_modules/glaze-ui/styles/the
 
 ## Styling and the color rule
 
-- **Theme tokens only.** Never write a raw Tailwind palette color (`bg-blue-500`, `text-zinc-400`,
-  `border-red-600`) or an arbitrary value (`w-[37px]`, `bg-[#fafaf9]`, `text-[13px]`) in a class. Use a token
-  utility and Tailwind's own scale (`bg-primary`, `text-muted-foreground`, `gap-4`, `max-w-sm`). A raw color
-  ignores the theme and breaks in dark mode. Glaze's own source is held to this by lint (`@shadcn/lint`'s
-  `no-raw-colors` and `no-arbitrary-values`); hold the app's markup to the same.
-- If a design needs a color the tokens lack, add a variable beside the theme with a `light-dark()` pair and map
-  it in `@theme inline`, rather than reaching for the palette. Hex values belong in theme rules, nowhere else.
-- To adjust one part, pass it a `class`: Tailwind utilities override the component's defaults.
-- To restyle a part everywhere, write a rule on its stable selector after the library's import. A part that
-  renders an element marks it `data-glaze="<family>-<part>"` (`[data-glaze="dialog-popup"]`,
-  `[data-glaze="menu-item"]`), and action parts carry `data-variant` and `data-size`. A Root with no element of
-  its own, such as `DialogRoot`, has none.
+- **Theme variables only.** Write plain CSS, in a `<style>` of the view or a stylesheet, and take every color, corner,
+  gap, type size and duration from a variable: `color: var(--muted-foreground)`, `gap: calc(var(--spacing) * 3)`,
+  `border-radius: var(--radius-panel)`. A raw color ignores the theme and breaks in dark mode.
+- If a design needs a color the theme lacks, add a variable beside the theme with a `light-dark()` pair. Hex values
+  belong in theme rules, nowhere else.
+- To adjust one part, pass it a `class`. Glaze's rules are in a cascade layer, so any rule outside a layer wins. A
+  `<style>` in a view scopes its classes to that view's own elements, not to the parts it renders, so take the class
+  for a part from a class map: `styles = <style>.wide { width: 100% }</style>` at the top of the file, then
+  `<Button class={styles["wide"]}>`.
+- To adjust one measure, look for its variable first: `--dialog-width`, `--day-size`, `--avatar-size`. The part's
+  source reads it with a fallback, `var(--dialog-width, …)`. Set it on the part or any element around it.
+- To restyle a part everywhere, write a rule on its class. A part that renders an element has one,
+  `glaze-<family>-<part>` (`.glaze-dialog-popup`, `.glaze-menu-item`), and action parts carry `data-variant` and
+  `data-size`. A Root with no element of its own, such as `DialogRoot`, has none.
 - State selectors are Bisque's: the platform's where the browser holds the state (`[open]`, `:popover-open`,
   `:checked`, `:user-invalid`, `::backdrop`) and `data-*` where only the library knows (`[data-highlighted]`,
   `[data-popup-open]`, `[data-ending-style]`, `[data-disabled]`).
