@@ -52,6 +52,10 @@ export checkStyles = <style>
         opacity var(--duration-fast),
         scale var(--duration-fast),
         visibility var(--duration-fast) allow-discrete;
+      /* The box draws the mark then. Hidden, it doesn't animate either, which counts in a long table. */
+      &:empty {
+        display: none;
+      }
       :global(input:not(:checked, :indeterminate)) + & {
         visibility: hidden;
         opacity: 0;
