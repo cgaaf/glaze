@@ -3,7 +3,7 @@ import {
   RadioRoot as BaseRadioRoot,
   RadioIndicator as BaseRadioIndicator,
 } from "../bisque/radio/radio.rx"
-import { createSafeProps, guardProps } from "../bisque/internal/props.js"
+import { createSafeProps, guardProps } from "../bisque/functions.js"
 import { checkStyles } from "./internal/check.rx"
 
 styles = <style>

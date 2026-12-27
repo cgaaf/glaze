@@ -5,7 +5,7 @@ import { TimeFieldInput, TimeFieldSegment } from "../../../src/glaze/time-field.
 import { timeField } from "../../../src/bisque/time-field/time-field.rx"
 import { FieldRoot, FieldLabel, FieldDescription, FieldError } from "../../../src/glaze/field.rx"
 import { Form } from "../../../src/glaze/form.rx"
-import { parseTime } from "../../../src/bisque/internal/date.js"
+import { parseTime } from "../../../src/bisque/functions.js"
 
 component Segments() {
   c = use timeField

@@ -32,7 +32,7 @@ export default component SplitterSaving() {
     }
   </style>
   <div class="stack">
-    <SplitterRoot defaultSizes={[40, 60]} onSizesCommit={saveLayout}>
+    <SplitterRoot defaultSizes={[40, 60]} onSizesCommitted={saveLayout}>
       <SplitterPanel id="list">Inbox</SplitterPanel>
       <SplitterHandle aria-label="Resize inbox" />
       <SplitterPanel id="reader">Message</SplitterPanel>

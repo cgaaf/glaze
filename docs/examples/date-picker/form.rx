@@ -6,7 +6,7 @@ import { dateField } from "../../../src/bisque/date-field/date-field.rx"
 import { CalendarPreviousMonth, CalendarMonthLabel, CalendarNextMonth, CalendarGrid, CalendarGridHeader, CalendarGridBody } from "../../../src/glaze/calendar.rx"
 import { FieldRoot, FieldLabel, FieldDescription, FieldError } from "../../../src/glaze/field.rx"
 import { Form } from "../../../src/glaze/form.rx"
-import { today } from "../../../src/bisque/internal/date.js"
+import { today } from "../../../src/bisque/functions.js"
 
 // The segments come from the field's context, so they are rendered by a component inside the field.
 component Segments() {

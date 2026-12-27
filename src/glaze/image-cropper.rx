@@ -8,8 +8,7 @@ import {
   ImageCropperRotate as BaseImageCropperRotate,
   ImageCropperFlip as BaseImageCropperFlip,
 } from "../bisque/image-cropper/image-cropper.rx"
-import { CropHandlePosition } from "../bisque/internal/image-cropper.js"
-import { DivProps } from "../bisque/internal/types.rx"
+import { CropHandlePosition, DivProps } from "../bisque/types.rx"
 import { buttonStyles, ButtonStyle } from "./button.rx"
 import { rangeStyles } from "./internal/range.rx"
 

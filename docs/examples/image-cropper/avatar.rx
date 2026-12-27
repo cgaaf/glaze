@@ -1,6 +1,6 @@
 import { ImageCropperRoot, ImageCropperViewport, ImageCropperImage, ImageCropperSelection, ImageCropperTools, ImageCropperZoom, ImageCropperRotate } from "../../../src/glaze/image-cropper.rx"
-import { ImageCrop, cropImage } from "../../../src/bisque/internal/image-cropper.js"
-import { createObjectUrl } from "../../../src/bisque/internal/file-upload.js"
+import { ImageCrop, cropImage } from "../../../src/bisque/functions.js"
+import { createObjectUrl } from "../../../src/bisque/functions.js"
 import { AvatarRoot, AvatarImage, AvatarFallback } from "../../../src/glaze/avatar.rx"
 import { Button } from "../../../src/glaze/button.rx"
 

@@ -30,7 +30,7 @@ export default component SplitterControlled() {
     }
   </style>
   <div class="stack">
-    <SplitterRoot sizes={sizes} onSizesChange={(next) => { sizes := next }} onSizesCommit={(next) => { committed := next }}>
+    <SplitterRoot sizes={sizes} onSizesChange={(next) => { sizes := next }} onSizesCommitted={(next) => { committed := next }}>
       <SplitterPanel id="left">Left</SplitterPanel>
       <SplitterHandle aria-label="Resize" />
       <SplitterPanel id="right">Right</SplitterPanel>
@@ -41,7 +41,7 @@ export default component SplitterControlled() {
     </div>
     <dl class="facts">
       <div class="line"><dt class="term">onSizesChange</dt><dd class="detail">{sizes.map((size) => size.toFixed(1)).join(" / ")}</dd></div>
-      <div class="line"><dt class="term">onSizesCommit</dt><dd class="detail">{committed.map((size) => size.toFixed(1)).join(" / ")}</dd></div>
+      <div class="line"><dt class="term">onSizesCommitted</dt><dd class="detail">{committed.map((size) => size.toFixed(1)).join(" / ")}</dd></div>
     </dl>
   </div>
 }

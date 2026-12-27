@@ -1,4 +1,4 @@
-import { createTable } from "../../../src/bisque/internal/table.js"
+import { createTable } from "../../../src/bisque/functions.js"
 import { DataTable } from "../../../src/glaze/data-table.rx"
 import { TableToolbar } from "../../../src/glaze/data-table-tools.rx"
 import { SegmentedControlRoot, SegmentedControlItem } from "../../../src/glaze/segmented-control.rx"

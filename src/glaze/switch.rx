@@ -2,7 +2,7 @@ import {
   SwitchRoot as BaseSwitchRoot,
   SwitchThumb as BaseSwitchThumb,
 } from "../bisque/switch/switch.rx"
-import { createSafeProps, guardProps } from "../bisque/internal/props.js"
+import { createSafeProps, guardProps } from "../bisque/functions.js"
 import { checkStyles } from "./internal/check.rx"
 
 styles = <style>

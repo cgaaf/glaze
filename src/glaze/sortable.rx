@@ -4,7 +4,7 @@ import {
   SortableItem as BaseSortableItem,
   SortableHandle as BaseSortableHandle,
 } from "../bisque/sortable/sortable.rx"
-import { createSafeProps, guardProps } from "../bisque/internal/props.js"
+import { createSafeProps, guardProps } from "../bisque/functions.js"
 
 styles = <style>
   @layer glaze {

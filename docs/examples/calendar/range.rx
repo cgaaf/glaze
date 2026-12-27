@@ -1,6 +1,6 @@
 import { RangeCalendarRoot, CalendarPreviousMonth, CalendarMonthLabel, CalendarNextMonth, CalendarGrid, CalendarGridHeader, CalendarGridBody } from "../../../src/glaze/calendar.rx"
 import { calendar } from "../../../src/bisque/calendar/calendar.rx"
-import { DateRange } from "../../../src/bisque/internal/types.rx"
+import { DateRange } from "../../../src/bisque/types.rx"
 
 // Two months, one above the other, from the root's `months`.
 component Months() {

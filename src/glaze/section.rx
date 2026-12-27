@@ -1,5 +1,5 @@
-import { createId } from "../bisque/internal/props.js"
-import { DivProps, HeadingProps, SpanProps } from "../bisque/internal/types.rx"
+import { createId } from "../bisque/functions.js"
+import { DivProps, HeadingProps, SectionElementProps, SpanProps } from "../bisque/types.rx"
 
 styles = <style>
   @layer glaze {
@@ -38,7 +38,7 @@ styles = <style>
 </style>
 
 // No alias for <section> in Bisque's types.rx.
-export type SectionProps = import("../bisque/internal/impl/types.ts").ElementProps<"section">
+export type SectionProps = SectionElementProps
 
 export context section: { titleId: string; setTitleId: (id: string | undefined) => void }
 

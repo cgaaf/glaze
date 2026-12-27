@@ -1,4 +1,4 @@
-import { DivProps, HeadingProps, ParagraphProps } from "../bisque/internal/types.rx"
+import { DivProps, HeadingProps, ParagraphProps } from "../bisque/types.rx"
 
 styles = <style>
   @layer glaze {

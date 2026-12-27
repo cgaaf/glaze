@@ -7,7 +7,7 @@ import {
   DrawerDescription as BaseDrawerDescription,
   DrawerClose as BaseDrawerClose,
 } from "../bisque/drawer/drawer.rx"
-import { DivProps } from "../bisque/internal/types.rx"
+import { DivProps } from "../bisque/types.rx"
 import { buttonStyles, ButtonStyle } from "./button.rx"
 import { modalStyles } from "./internal/modal.rx"
 import { popupStyles } from "./internal/popup.rx"

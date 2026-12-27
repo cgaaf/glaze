@@ -76,7 +76,10 @@ pnpm exec glaze copy src/ui
   `import { DialogRoot, DialogTrigger, DialogPopup } from "./ui/glaze/dialog.rx"`. Glaze files are flat, one per
   family. Bisque's are nested, `./ui/bisque/dialog/dialog.rx`.
 - Import parts from `glaze`, never from `bisque`: a Bisque part is the same part without its styles. Import from
-  the Bisque tree only what Glaze doesn't wrap: contexts, types and the behavior (props) functions.
+  the Bisque tree only what Glaze doesn't wrap: contexts and the behavior (props) functions from the family's file, types
+  such as `ButtonProps` from `./ui/bisque/types.rx`, and functions such as `mergeProps`, `createTable` and
+  `searchItems` from `./ui/bisque/functions.js`, where a comment says what each is for. Nothing from
+  `./ui/bisque/internal`.
   `createTree`, which holds the state of a Tree, is one: `./ui/bisque/tree/tree.rx`. So are the primitives for a list
   of your own, `createSelection`, `createListFocus` and `createVirtualRows`, in `./ui/bisque/primitives`.
 - Enable `solid()` from `@solidjs/vite-plugin` in Vite, and import a stylesheet with this line from the app's entry.
@@ -208,7 +211,7 @@ The same few rules hold in every family. Match them in the markup you write arou
   draws a line at each tick and holds the `WaterfallMark`s. The rows come from `createWaterfall`, in
   `<copy>/bisque/waterfall/waterfall.rx`.
 - Under an `ImageCropperViewport`, `ImageCropperTools` holds the zoom and the buttons. `ImageCropperHandles` is all eight
-  handles. Make the picture with `cropImage`, from `<copy>/bisque/internal/image-cropper.js`.
+  handles. Make the picture with `cropImage`, from `<copy>/bisque/functions.js`.
 - `AvatarRoot` takes `size` (`"sm"`, `"default"`, `"lg"`), and `AvatarGroup` overlaps several.
 - Set the heading a `CardTitle` or `SectionTitle` renders with `level`, to fit the page's outline.
 
@@ -266,7 +269,7 @@ selects, groups, pages or scrolls through more than a few hundred rows.
 `DataTable` takes the table that `createTable` makes, and writes the header, the rows, the footer and the empty line:
 
 ```rx
-import { createTable } from "./ui/bisque/internal/table.js"
+import { createTable } from "./ui/bisque/functions.js"
 import { DataTable, TableSearch } from "./ui/glaze/data-table.rx"
 import { TableToolbar, TableColumnMenu, TablePagination } from "./ui/glaze/data-table-tools.rx"
 

@@ -2,7 +2,7 @@ import { Icon } from "../../src/glaze/icon.rx"
 import { SortableRoot, SortableItem, SortableHandle } from "../../src/glaze/sortable.rx"
 
 import { Button } from "../../src/glaze/button.rx"
-import { moveInOrder } from "../../src/bisque/internal/sortable.js"
+import { moveInOrder } from "../../src/bisque/functions.js"
 
 export default component Example() {
   source order: string[] := ["Water the plants", "Book the venue", "Reply to the survey", "Order paper", "Back up the laptop"]

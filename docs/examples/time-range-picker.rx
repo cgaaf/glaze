@@ -3,7 +3,7 @@ import { TimeRangePickerRoot, TimeRangePickerStart, TimeRangePickerEnd, TimeRang
 import { TimePickerField, TimePickerTrigger, TimePickerPopup, TimePickerHours, TimePickerMinutes, TimePickerDayPeriod } from "../../src/glaze/time-picker.rx"
 import { TimeFieldInput, TimeFieldSegment } from "../../src/glaze/time-field.rx"
 import { timeField } from "../../src/bisque/time-field/time-field.rx"
-import { parseTime } from "../../src/bisque/internal/date.js"
+import { parseTime } from "../../src/bisque/functions.js"
 
 component Segments() {
   c = use timeField

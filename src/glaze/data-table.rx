@@ -1,5 +1,5 @@
 // The table with something to sort, filter, select or scroll through. Bisque's `createTable` (from
-// ../bisque/internal/table.js) holds its state and works out its rows; the parts here show it. DataTable is the whole
+// ../bisque/functions.js) holds its state and works out its rows; the parts here show it. DataTable is the whole
 // table in one element, and the others are what it is made of, for a table laid out by hand.
 import {
   TableRoot as BaseTableRoot,
@@ -22,9 +22,8 @@ import {
   TableColumnInstance,
   TableWindowInstance,
 } from "../bisque/table/table.rx"
-import { TableProps, TableSectionProps } from "../bisque/internal/types.rx"
-import { isEmptyView } from "../bisque/internal/field.js"
-import { mergeProps } from "../bisque/internal/props.js"
+import { TableProps, TableSectionProps } from "../bisque/types.rx"
+import { isEmptyView, mergeProps } from "../bisque/functions.js"
 import { checkStyles, checkboxStyles } from "./internal/check.rx"
 import { inputStyles } from "./internal/input.rx"
 import { tableStyles, TableStyle } from "./table.rx"

@@ -6,7 +6,7 @@ import {
   SliderValue as BaseSliderValue,
   SliderThumb as BaseSliderThumb,
 } from "../bisque/slider/slider.rx"
-import { createSafeProps, guardProps } from "../bisque/internal/props.js"
+import { createSafeProps, guardProps } from "../bisque/functions.js"
 import { gaugeStyles } from "./internal/gauge.rx"
 
 styles = <style>

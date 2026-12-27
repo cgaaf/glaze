@@ -70,7 +70,7 @@
           "description": "Highlight the first matching suggestion as the user types."
         },
         {
-          "name": "loop",
+          "name": "loopFocus",
           "type": "boolean",
           "default": "true",
           "required": false,

@@ -35,7 +35,7 @@
           "description": "Whether the best match is highlighted, so that `Enter` or `Tab` inserts it."
         },
         {
-          "name": "loop",
+          "name": "loopFocus",
           "type": "boolean",
           "default": "true",
           "required": false,
