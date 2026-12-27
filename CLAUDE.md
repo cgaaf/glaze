@@ -56,3 +56,8 @@ on one. What works:
 - Inside `:is()`, `:where()`, `:not()` and `:has()`, wrap the whole pseudo-class: `&:global(:not(:disabled))`.
 - Wrap what is not a class of the same map: `> :global(svg)`, `:global([data-ending-style]) &`.
 - `@keyframes` names are scoped too.
+
+### Contexts
+
+Write a `provide`, and the markup after it, inside `{if true { … }}` (`src/glaze/section.rx`): without it, a production
+build of ReactiveScript 0.4 lets the component's later siblings read the context too.
