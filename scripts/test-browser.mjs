@@ -230,6 +230,27 @@ try {
   await page.locator("#demo [role=option]").first().waitFor();
   await mark("#demo [role=option]", "data-selected", "data-disabled");
   assert.notEqual(await style("#demo [role=option]", "backgroundColor"), clear);
+  await visit("?component=calendar");
+  await mark("#demo .glaze-calendar-grid button", "data-selected", "data-range-middle");
+  await page.waitForTimeout(300);
+  const chosen = await style("#demo .glaze-calendar-grid button", "backgroundColor");
+  await mark("#demo .glaze-calendar-grid button", "data-range-preview");
+  await page.waitForTimeout(300);
+  assert.notEqual(await style("#demo .glaze-calendar-grid button", "backgroundColor"), chosen);
+  await visit("?component=context-menu");
+  await mark("#demo .glaze-context-menu-trigger", "data-disabled");
+  assert.equal(await style("#demo .glaze-context-menu-trigger", "cursor"), "not-allowed");
+  await visit("?component=slider");
+  await mark("#demo .glaze-slider-thumb", "data-disabled");
+  assert.equal(await style("#demo .glaze-slider-thumb", "opacity"), "0.55");
+  await mark("#demo .glaze-slider-root", "data-disabled");
+  assert.equal(await style("#demo .glaze-slider-thumb", "opacity"), "1");
+  await visit("?component=button");
+  await page.locator("#demo").evaluate((demo) => {
+    demo.dataset.glazeTheme = "";
+    demo.style.setProperty("--font", "serif");
+  });
+  assert.equal(await style("#demo .glaze-button", "fontFamily"), "serif");
   // The thinking orb draws itself in colors it reads from CSS, in both tones, and the voice parts follow a level.
   await visit("?component=thinking-orb");
   for (const orb of ["#demo", "#demo-tones [data-tone=spectrum]"]) {

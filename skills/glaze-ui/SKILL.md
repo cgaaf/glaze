@@ -73,8 +73,8 @@ pnpm exec glaze copy src/ui
 @import "glaze-ui/styles.css";
 ```
 
-- An app that also uses Tailwind puts `<style>@layer theme, base, glaze, components, utilities;</style>` at the top
-  of its HTML `<head>`, so Tailwind's reset stays below Glaze.
+- An app that also uses Tailwind imports `glaze-ui/tailwind.css` after Tailwind, in place of `glaze-ui/styles.css`, and
+  puts `<style>@layer theme, base, glaze, components, utilities;</style>` at the top of its HTML `<head>`.
 - The tsconfig that `rx-tsc` reads must exclude the copy's `.d.rx` files: `"exclude": ["**/*.d.rx"]`.
 - Date and time families use `Temporal`. Load `temporal-polyfill/full/global` in browsers that lack it.
 - `glaze copy` refuses a directory that exists. To upgrade, copy to a fresh directory and compare or merge. The

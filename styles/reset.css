@@ -12,16 +12,9 @@
     border: 0 solid;
   }
   html {
-    font-family: var(--font);
     line-height: 1.5;
-    accent-color: var(--primary);
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-  }
-  /* One focus ring for everything. A part that draws its own replaces it. */
-  :focus-visible {
-    outline: var(--ring-width) solid var(--ring);
-    outline-offset: var(--ring-offset);
   }
   h1,
   h2,
@@ -91,10 +84,6 @@
   input:where([type="button"], [type="reset"], [type="submit"]),
   ::file-selector-button {
     appearance: button;
-  }
-  ::placeholder {
-    color: var(--muted-foreground);
-    opacity: 1;
   }
   textarea {
     resize: vertical;

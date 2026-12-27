@@ -23,6 +23,9 @@ styles = <style>
       gap: calc(var(--spacing) * 4);
       min-width: 0;
       border-color: var(--input);
+      :global(.glaze-bar-frame) & {
+        border-color: transparent;
+      }
       &[aria-invalid="true"],
       &[data-invalid] {
         border-color: var(--destructive);

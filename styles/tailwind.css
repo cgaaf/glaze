@@ -1,0 +1,7 @@
+/* Glaze's stylesheet for an app that uses Tailwind CSS, in place of index.css. Tailwind's Preflight is the reset, and
+   Glaze's variables go below the app's own `@theme`, which has some of the same names, such as --spacing. The page
+   fixes the order of the layers in its <head>: `@layer theme, base, glaze, components, utilities;`. */
+@import "@fontsource-variable/geist";
+@import "./theme.css" layer(theme);
+@import "./base.css";
+@import "./icons.css";

@@ -243,6 +243,7 @@
     --scrollbar-thumb: color-mix(in oklab, var(--muted-foreground) 80%, transparent);
     --scrollbar-track: transparent;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    font-family: var(--font);
 
     /* The color a state gives. Hover on a neutral part is --muted. */
     --primary-hover: color-mix(in oklab, var(--primary) 88%, var(--background));

@@ -137,7 +137,7 @@ The full list is in [styles/theme.css](styles/theme.css). A measure only one com
 
 Every part has one class to select it by, such as `glaze-dialog-popup`, and passes on the `class` you give it. Glaze's rules are in a cascade layer named `glaze`, so any rule of yours outside a layer wins.
 
-An app that uses Tailwind can keep it. Tailwind's reset would beat Glaze's layer if it came later, so fix the order at the top of the page's `<head>`, before any stylesheet:
+An app that uses Tailwind can keep it. Import `glaze-ui/tailwind.css` after Tailwind, in place of `glaze-ui/styles.css`: it leaves the reset to Tailwind, and your `@theme` wins where both name a variable, such as `--spacing`. Then fix the order of the layers at the top of the page's `<head>`, before any stylesheet:
 
 ```html
 <style>

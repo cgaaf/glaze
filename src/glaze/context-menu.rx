@@ -33,6 +33,10 @@ styles = <style>
       &[data-popup-open] {
         background-color: var(--muted);
       }
+      &[data-disabled] {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+      }
     }
     /* An arrow sits across the popup's edge, so a popup that has one can't clip it. */
     .glaze-context-menu-popup {

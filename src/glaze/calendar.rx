@@ -92,10 +92,6 @@ styles = <style>
           text-decoration-line: underline;
           text-underline-offset: 4px;
         }
-        /* While a range is under way, its preview is lighter than a chosen range. */
-        &[data-range-preview] {
-          background-color: color-mix(in oklab, var(--muted) 55%, transparent);
-        }
         /* Only the two ends of a range are filled. The days between them form a quieter band. */
         &[data-selected] {
           background-color: var(--primary);
@@ -104,6 +100,10 @@ styles = <style>
         &[data-range-middle] {
           background-color: var(--muted);
           color: var(--foreground);
+        }
+        /* While a range is under way, its preview is lighter than a chosen range. */
+        &[data-range-preview] {
+          background-color: color-mix(in oklab, var(--muted) 55%, transparent);
         }
         &[data-range-start],
         &[data-range-end] {
