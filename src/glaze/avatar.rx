@@ -59,7 +59,8 @@ styles = <style>
       place-items: center;
       width: 100%;
       height: 100%;
-      color: var(--primary);
+      /* Dark or light enough to read on the tinted neutrals of a glossy finish. */
+      color: color-mix(in oklab, var(--primary) 75%, var(--foreground));
       font-weight: var(--weight-medium);
     }
   }
