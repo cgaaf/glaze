@@ -1,0 +1,39 @@
+import { Button } from "../../../src/glaze/button.rx"
+import { CardRoot, CardContent, CardFooter } from "../../../src/glaze/card.rx"
+import { MotionRoot, MotionEffect } from "../../../src/glaze/motion.rx"
+
+export default component Example() {
+  steps = [
+    { title: "Pick a day", text: "The boat goes on Saturdays and Sundays, from May to October." },
+    { title: "Bring a coat", text: "It is colder on the water than on the pier. There are blankets on board, and the cabin is heated in spring." },
+    { title: "Come early", text: "Boarding ends five minutes before." },
+  ]
+  source at := 0
+  source direction: MotionEffect := "forward"
+  action go(by: number) {
+    direction := by > 0 ? "forward" : "back"
+    at := at + by
+  }
+  <style>
+    .title {
+      margin: 0 0 var(--spacing);
+      font-size: var(--text-base);
+      font-weight: var(--weight-semibold);
+    }
+    .text {
+      margin: 0;
+      color: var(--muted-foreground);
+    }
+  </style>
+  <CardRoot style="inline-size: min(100%, 22rem)">
+    <CardContent>
+      <MotionRoot change={at} effect={direction}>
+        {for step in [steps[at]] { <section><h3 class="title">{step.title}</h3><p class="text">{step.text}</p></section> }}
+      </MotionRoot>
+    </CardContent>
+    <CardFooter>
+      <Button variant="ghost" focusableWhenDisabled disabled={at == 0} onClick={() => { go(-1) }}>Back</Button>
+      <Button focusableWhenDisabled disabled={at == steps.length - 1} onClick={() => { go(1) }}>Next</Button>
+    </CardFooter>
+  </CardRoot>
+}

@@ -1,0 +1,50 @@
+import { Button } from "../../src/glaze/button.rx"
+import { Icon } from "../../src/glaze/icon.rx"
+import { MotionRoot } from "../../src/glaze/motion.rx"
+
+styles = <style>
+  .stops {
+    display: grid;
+    gap: calc(var(--spacing) * 2);
+  }
+</style>
+
+export default component Example() {
+  places = ["Bakery", "Harbor", "Library", "Market hall", "Old mill", "Swimming pool"]
+  source stops: string[] := ["Bakery", "Library", "Old mill"]
+  spare = places.find((name) => !stops.includes(name))
+  action add() { if (spare) { stops := [...stops.slice(0, 1), spare, ...stops.slice(1)] } }
+  action remove(name: string) { stops := stops.filter((each) => each != name) }
+  <style>
+    .route {
+      display: grid;
+      gap: calc(var(--spacing) * 3);
+      width: min(100%, 22rem);
+    }
+    .stop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing) var(--spacing) var(--spacing) var(--control-padding);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-control);
+      background-color: var(--surface);
+      font-size: var(--text-sm);
+    }
+    .actions {
+      display: flex;
+      gap: var(--control-gap);
+    }
+  </style>
+  <div class="route">
+    <MotionRoot class={styles["stops"]} change={stops}>
+      {for name in stops {
+        <div class="stop">{name}<Button variant="ghost" size="icon-sm" aria-label={`Remove ${name}`} onClick={() => { remove(name) }}><Icon name="x" /></Button></div>
+      }}
+    </MotionRoot>
+    <div class="actions">
+      <Button variant="outline" disabled={spare == undefined} onClick={add}><Icon name="plus" /> Add a stop</Button>
+      <Button variant="ghost" onClick={() => { stops := stops.toReversed() }}>Turn around</Button>
+    </div>
+  </div>
+}

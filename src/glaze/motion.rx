@@ -1,0 +1,106 @@
+import { MotionRoot as BaseMotionRoot, motionRoot as baseMotionRoot } from "../bisque/motion/motion.rx"
+import { mergeProps } from "../bisque/functions.js"
+import { PartProps } from "../bisque/types.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-motion-root {
+      --motion-time: var(--motion-duration, calc(var(--duration-slow) * 1.25));
+      transition: height var(--motion-time) var(--ease-enter);
+      /* Also where an app has set a time of its own. */
+      @media (prefers-reduced-motion: reduce) {
+        --motion-time: 0s;
+      }
+      /* In a list the room for a child opens and closes at the pace of what is below it, so the two never overlap. */
+      > :global([data-entering]) {
+        animation: open var(--motion-time) var(--ease-enter);
+      }
+      > :global([data-ending-style]) {
+        animation: close var(--motion-time) var(--ease-enter) forwards;
+      }
+      /* One thing in the place of another: the old one is out of the way before the new one can be read. */
+      &[data-effect="swap"],
+      &[data-effect="forward"],
+      &[data-effect="back"] {
+        > :global([data-entering]) {
+          animation: come var(--motion-time) calc(var(--duration-exit) * 0.6) var(--ease-enter) backwards;
+        }
+        > :global([data-ending-style]) {
+          animation: go var(--duration-exit) var(--ease-exit) forwards;
+        }
+      }
+      &[data-effect="swap"] {
+        --motion-from: 0 var(--enter-slide);
+        --motion-to: 0 0;
+      }
+      &[data-effect="forward"] {
+        --motion-from: calc(var(--enter-slide) * 1.5) 0;
+        --motion-to: calc(var(--enter-slide) * -1) 0;
+      }
+      &[data-effect="back"] {
+        --motion-from: calc(var(--enter-slide) * -1.5) 0;
+        --motion-to: var(--enter-slide) 0;
+      }
+      &[data-effect="forward"]:global(:dir(rtl)) {
+        --motion-from: calc(var(--enter-slide) * -1.5) 0;
+        --motion-to: var(--enter-slide) 0;
+      }
+      &[data-effect="back"]:global(:dir(rtl)) {
+        --motion-from: calc(var(--enter-slide) * 1.5) 0;
+        --motion-to: calc(var(--enter-slide) * -1) 0;
+      }
+    }
+    /* To the sides there is room for focus rings. */
+    @keyframes open {
+      from {
+        clip-path: inset(0 -1rem 100%);
+        opacity: 0;
+      }
+      to {
+        clip-path: inset(0 -1rem);
+      }
+    }
+    @keyframes close {
+      from {
+        clip-path: inset(0 -1rem);
+      }
+      to {
+        clip-path: inset(0 -1rem 100%);
+        opacity: 0;
+      }
+    }
+    @keyframes come {
+      from {
+        opacity: 0;
+        translate: var(--motion-from);
+      }
+    }
+    @keyframes go {
+      to {
+        opacity: 0;
+        translate: var(--motion-to);
+      }
+    }
+  }
+</style>
+
+// `list`: children open and close where they are. `swap`: one thing takes the place of another. `forward` and `back`: it
+// comes from the end, or from the start, as the next or the previous step does.
+export type MotionEffect = "list" | "swap" | "forward" | "back"
+
+export type MotionRootProps = {
+  // How a child enters and leaves. Default: `list`.
+  effect?: MotionEffect
+} & Parameters<typeof BaseMotionRoot>[0]
+
+// Children that enter, leave and change places in it do so smoothly, and its height goes along.
+export component MotionRoot(props: MotionRootProps) {
+  { effect = "list" } = props
+  <BaseMotionRoot {...props} class={[styles["glaze-motion-root"], props.class]} data-effect={effect}>{props.children}</BaseMotionRoot>
+}
+
+// The same for a part that holds the children itself, such as a CardRoot or a SortableRoot: spread it there.
+export fn motionRoot(ref change: unknown, ref effect: MotionEffect): PartProps {
+  own = baseMotionRoot(change)
+  mergeProps({ class: styles["glaze-motion-root"], "data-effect": effect }, own)
+}

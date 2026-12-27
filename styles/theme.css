@@ -68,9 +68,36 @@
     --enter-blur: 4px;
     --enter-distance: 3px;
     --enter-slide: 1rem;
+    --press-scale: 0.85; /* a mark while it is pressed */
     --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
     --ease-exit: ease-in;
     --ease-move: ease;
+    /* A mark that lands: a little too far, and back. */
+    --ease-spring: linear(
+      0,
+      0.075,
+      0.249,
+      0.458,
+      0.659,
+      0.827,
+      0.952,
+      1.034,
+      1.078,
+      1.094,
+      1.091,
+      1.076,
+      1.057,
+      1.037,
+      1.02,
+      1.007,
+      0.998,
+      0.993,
+      0.991,
+      0.991,
+      1
+    );
+    /* A shake of the head, for `rotate: 360deg`: it turns a little to each side and ends where it began. */
+    --ease-shake: linear(0, 0.035 15%, -0.035 38%, 0.02 60%, -0.01 80%, 0 100%, 1 100%);
   }
 
   /* Glass only where something floats: popups, menus, toasts. A soft wash and a light sheen. */
@@ -406,6 +433,7 @@
       --enter-blur: 0px !important;
       --enter-distance: 0px !important;
       --enter-slide: 0px !important;
+      --press-scale: 1 !important;
     }
   }
   [data-glaze-mode="dark"] {

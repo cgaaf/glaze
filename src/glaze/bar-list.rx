@@ -17,6 +17,8 @@ styles = <style>
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4);
+      /* One bar after the other, for the first few. */
+      transition-delay: calc(min(sibling-index() - 1, 6) * var(--duration-fast) / 2);
     }
     .glaze-bar-list-label {
       overflow-wrap: anywhere;
@@ -37,6 +39,7 @@ styles = <style>
       height: var(--bar-list-size, calc(var(--spacing) * 2));
       border-radius: var(--radius-full);
       background-color: var(--muted);
+      transition-delay: inherit;
     }
     .glaze-bar-list-bar {
       display: block;
@@ -45,6 +48,7 @@ styles = <style>
       background-color: var(--chart-color, var(--chart-1));
       transform-origin: 0 0;
       transition: scale calc(var(--duration-slow) * 2) var(--ease-enter);
+      transition-delay: inherit;
       @starting-style {
         scale: 0 1;
       }

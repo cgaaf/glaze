@@ -556,6 +556,9 @@ try {
     assert.notEqual(await calendar.getByRole("heading").textContent(), month);
   }
   // The survey: what is missing is said, a question that depends on another comes and goes, and it can be sent.
+  /** Nothing enters or leaves any more. */
+  const settled = () =>
+    page.waitForFunction(() => !document.querySelector("[data-entering], [data-ending-style]"));
   await visit("?page=survey");
   const survey = page.locator(".demo");
   const finish = survey.getByRole("button", { name: "Send answers" });
@@ -567,6 +570,7 @@ try {
   await finish.click();
   await survey.getByText("Choose yes or no.").waitFor();
   await survey.getByText("Yes", { exact: true }).click();
+  await settled();
   const overall = survey.getByRole("radiogroup", { name: "How was it, all in all?" });
   await overall.getByRole("radio", { name: "5, Excellent" }).check();
   const parade = survey.getByRole("radiogroup", { name: "Boat parade" });
@@ -587,6 +591,8 @@ try {
   await page.setViewportSize({ width: 1360, height: 960 });
   await finish.click();
   await survey.getByText("Thank you").waitFor();
+  await settled();
+  assert.equal(await survey.locator("form").count(), 0);
   // The builder: the caret stays while a question is written, and the preview follows.
   await visit("?page=survey-builder");
   const first = page.getByRole("textbox", { name: "Question 1" });
@@ -596,17 +602,24 @@ try {
   await page.getByRole("radiogroup", { name: /Or none\?$/ }).waitFor();
   await page.getByRole("button", { name: "Move question 1 down" }).click();
   assert.match(await page.getByRole("textbox", { name: "Question 2" }).inputValue(), /Or none\?$/);
+  // What is removed leaves both lists, and with reduced motion at once.
+  await page.getByRole("button", { name: "Remove question 1" }).click();
+  await settled();
+  assert.equal(await page.locator(".glaze-sortable-item").count(), 2);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "Remove question 1" }).click();
+  assert.equal(await page.locator("[data-ending-style]").count(), 0);
+  assert.equal(await page.locator(".demo .glaze-motion-root > *").count(), 2);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   // The quiz: an answer that is ruled out and chosen anyway, then checked.
   await visit("?page=quiz");
   const quiz = page.locator(".demo");
   await quiz.getByRole("button", { name: "Rule out" }).nth(1).click();
-  assert.match(
-    await style(
-      ".glaze-question-choice[data-ruled-out] .glaze-question-label",
-      "textDecorationLine",
-    ),
-    /line-through/,
-  );
+  await page.waitForFunction(() => {
+    const label = document.querySelector("[data-ruled-out] > .glaze-question-label");
+    const { color, textDecorationColor } = getComputedStyle(label);
+    return color === textDecorationColor;
+  });
   await quiz.getByText("Mercury", { exact: true }).click();
   assert.equal(await quiz.locator("[data-ruled-out]").count(), 0);
   // The button that checks is the one that goes on, so the keyboard keeps its place.
@@ -614,6 +627,9 @@ try {
   await quiz.getByText("Your answer, correct").waitFor();
   await page.keyboard.press("Enter");
   await quiz.getByText("Question 2 of 5").waitFor();
+  // The one before has left by the time the next one is there.
+  await settled();
+  assert.equal(await quiz.locator(".glaze-question-root").count(), 1);
   // The report: the chart is read with the arrow keys, and a small group shows no figures.
   await visit("?page=report");
   const report = page.locator(".demo");
