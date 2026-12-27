@@ -1,0 +1,46 @@
+// The page `pnpm bench` measures: a table of 200 rows, each with a checkbox, a tooltip and a menu, and a combobox of
+// 300 options.
+import { Button } from "../src/glaze/button.rx"
+import { CheckboxRoot, CheckboxIndicator } from "../src/glaze/checkbox.rx"
+import { DialogRoot, DialogPopup, DialogTitle, DialogDescription, DialogFooter } from "../src/glaze/dialog.rx"
+import { MenuRoot, MenuTrigger, MenuPopup, MenuItem } from "../src/glaze/menu.rx"
+import { TooltipRoot, TooltipTrigger, TooltipPopup } from "../src/glaze/tooltip.rx"
+import { ComboboxRoot, ComboboxInput, ComboboxTrigger, ComboboxPopup, ComboboxEmpty, ComboboxList, ComboboxItem, ComboboxItemIndicator } from "../src/glaze/combobox.rx"
+import { InputGroup } from "../src/glaze/input-group.rx"
+import { FieldRoot, FieldLabel } from "../src/glaze/field.rx"
+import { Input } from "../src/glaze/input.rx"
+import { people, options } from "./data.js"
+
+component Row(props: { p: { id: string, name: string, role: string }, on: boolean }) {
+  <tr>
+    <td><CheckboxRoot aria-label={props.p.name} checked={props.on}><CheckboxIndicator /></CheckboxRoot></td><th>{props.p.name}</th><td>{props.p.role}</td>
+    <td><TooltipRoot><TooltipTrigger>Edit</TooltipTrigger><TooltipPopup>Edit {props.p.name}</TooltipPopup></TooltipRoot></td>
+    <td><MenuRoot><MenuTrigger class="menu">More</MenuTrigger><MenuPopup><MenuItem>View</MenuItem><MenuItem>Move</MenuItem><MenuItem variant="destructive">Remove</MenuItem></MenuPopup></MenuRoot></td>
+  </tr>
+}
+
+export default component App() {
+  source open := false
+  source all := false
+  source pick := ""
+  source text := ""
+  source show := true
+  list = people(200)
+  opts = options(300)
+  <main>
+    <Button id="open" onClick={() => { open := true }}>Open</Button>
+    <Button id="toggle" onClick={() => { all := !all }}>Toggle all</Button>
+    <Button id="rows" onClick={() => { show := !show }}>Rows</Button>
+    <FieldRoot><FieldLabel>Pick</FieldLabel>
+      <ComboboxRoot value={pick} onValueChange={(v) => { pick := v ?? "" }} autoHighlight items={opts}>
+        <InputGroup><ComboboxInput placeholder="Search" /><ComboboxTrigger aria-label="Show options" /></InputGroup>
+        <ComboboxPopup><ComboboxEmpty>None</ComboboxEmpty><ComboboxList>
+          {for o in opts { <ComboboxItem value={o.value} label={o.label}>{o.label}<ComboboxItemIndicator /></ComboboxItem> }}
+        </ComboboxList></ComboboxPopup>
+      </ComboboxRoot>
+    </FieldRoot>
+    <table><tbody>{if show { {for p in list { <Row p={p} on={all} /> }} }}</tbody></table>
+    <DialogRoot open={open} onOpenChange={(v) => { open := v }}><DialogPopup><DialogTitle>Edit</DialogTitle><DialogDescription>Change it</DialogDescription>
+      <Input aria-label="Name" value={text} onValueChange={(v) => { text := v }} /><DialogFooter><Button variant="outline" onClick={() => { open := false }}>Cancel</Button><Button>Save</Button></DialogFooter></DialogPopup></DialogRoot>
+  </main>
+}
