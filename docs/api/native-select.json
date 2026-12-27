@@ -11,7 +11,7 @@
           "type": "\"default\" | \"sm\"",
           "default": "\"default\"",
           "required": false,
-          "description": "`sm` fits a table row or a toolbar, and is as wide as its options."
+          "description": "`sm` fits a table row or a toolbar, and is no wider than its words."
         },
         {
           "name": "value",

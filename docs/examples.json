@@ -823,7 +823,7 @@
     {
       "id": "rows",
       "title": "Choosing in a row",
-      "description": "At `size=\"sm\"` the select fits a row or a toolbar, and is as wide as its options."
+      "description": "At `size=\"sm\"` the select fits a row or a toolbar, and is no wider than its words."
     }
   ],
   "textarea": [

@@ -106,7 +106,7 @@ styles = <style>
 </style>
 
 export type NativeSelectProps = {
-  // `sm` fits a table row or a toolbar, and is as wide as its options.
+  // `sm` fits a table row or a toolbar, and is no wider than its words.
   size?: "default" | "sm"
 } & Omit<Parameters<typeof BaseNativeSelect>[0], "size">
 
