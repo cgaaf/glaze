@@ -25,6 +25,7 @@ export dateStyles = <style>
       }
       /* A field inside a picker's box has no box of its own. */
       & & {
+        min-height: 0;
         padding-inline: 0;
         border: 0;
         background-color: transparent;
@@ -57,6 +58,10 @@ export dateStyles = <style>
       font-size: var(--text-sm);
       line-height: var(--leading-sm);
       cursor: pointer;
+      /* In a field it is no higher than the field. */
+      .glaze-date-frame & {
+        min-height: calc(var(--control-height) - 2 * var(--border-width));
+      }
       &:hover,
       &[data-popup-open] {
         background-color: var(--muted);

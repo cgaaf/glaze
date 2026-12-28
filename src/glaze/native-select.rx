@@ -28,7 +28,6 @@ styles = <style>
       white-space: nowrap;
       cursor: pointer;
       :global([data-size="sm"]) > & {
-        padding-block: 0;
         font-size: var(--text-xs);
         line-height: var(--leading-xs);
       }

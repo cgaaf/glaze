@@ -30,7 +30,8 @@ export inputStyles = <style>
     .glaze-input {
       min-width: 0;
       min-height: var(--control-height);
-      padding: calc(var(--spacing) * 1.5) var(--control-padding);
+      /* Its height alone says how high it is, as a button's does. */
+      padding: 0 var(--control-padding);
       color: var(--foreground);
       font-size: var(--text-sm);
       line-height: var(--leading-sm);

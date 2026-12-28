@@ -30,9 +30,11 @@
     min-width: 0;
   }
   .glaze-number-field-group {
+    --icon-button-size: calc(var(--control-height) - 2 * var(--border-width));
     display: inline-flex;
     align-items: center;
     width: fit-content;
+    min-height: var(--control-height);
     overflow: clip;
     > :global(button:focus-visible) {
       outline-offset: calc(-1 * var(--ring-width));
@@ -42,6 +44,8 @@
   .glaze-number-field-input {
     min-inline-size: 4rem;
     max-inline-size: 100%;
+    align-self: stretch;
+    min-height: 0;
     border: 0;
     font-variant-numeric: tabular-nums;
     text-align: center;
