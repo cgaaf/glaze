@@ -172,6 +172,8 @@ export function theming() {
       "--wash, --sheen":
         "The strength of the page's ambient color, and of the highlight on the primary action.",
       "--ring, --ring-width, --ring-offset": "The color, width and distance of the focus ring.",
+      "--field-ring-width, --field-ring-opacity":
+        "The halo around a focused text field, in the color of the ring.",
       "--destructive, --success, --warning, --info":
         "Status. Each has a -foreground for text on it and a -soft fill for text in it.",
       "--primary-hover, --destructive-hover": "The color of a filled control under the pointer.",

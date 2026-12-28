@@ -16,6 +16,16 @@ export inputStyles = <style>
         opacity: var(--disabled-opacity);
         cursor: not-allowed;
       }
+      /* The border takes the ring's color, and a halo of it goes around. It takes no room. */
+      &:focus-visible,
+      &:global(:has(:is(input, textarea):focus-visible)) {
+        border-color: var(--ring);
+        outline: var(--field-ring-width) solid color-mix(in oklab, var(--ring) calc(var(--field-ring-opacity) * 100%), transparent);
+        outline-offset: 0;
+        @media (forced-colors: active) {
+          outline-color: Highlight;
+        }
+      }
     }
     .glaze-input {
       min-width: 0;
@@ -24,11 +34,6 @@ export inputStyles = <style>
       color: var(--foreground);
       font-size: var(--text-sm);
       line-height: var(--leading-sm);
-      /* A solid ring drawn over the border, so a focused field keeps its footprint. */
-      &:focus-visible {
-        border-color: var(--ring);
-        outline-offset: -1px;
-      }
       &:disabled {
         opacity: var(--disabled-opacity);
         cursor: not-allowed;
@@ -39,15 +44,7 @@ export inputStyles = <style>
         --ring: var(--destructive);
         border-color: var(--destructive);
       }
-      &:global(:has(input:focus-visible)) {
-        border-color: var(--ring);
-        outline: var(--ring-width) solid var(--ring);
-        outline-offset: -1px;
-        @media (forced-colors: active) {
-          outline-color: Highlight;
-        }
-      }
-      :global(input:focus-visible) {
+      :global(:is(input, textarea):focus-visible) {
         outline: none;
       }
     }

@@ -33,8 +33,10 @@
       outline: none;
     }
     &:global(:has(> .glaze-input:focus-visible)) {
-      outline: var(--ring-width) solid var(--ring);
-      outline-offset: -1px;
+      border-color: var(--ring);
+      outline: var(--field-ring-width) solid
+        color-mix(in oklab, var(--ring) calc(var(--field-ring-opacity) * 100%), transparent);
+      outline-offset: 0;
     }
   }
   .glaze-voice-glow-light {
