@@ -193,8 +193,8 @@ The same few rules hold in every family. Match them in the markup you write arou
   surfaces a slightly larger radius derived from it, `--radius-panel`.
 - **Spacing.** 0.5rem between a label and its control (`--field-gap`), 1rem between fields (`--form-gap`), 1.25rem
   above a footer (`--footer-gap`). The footer parts set their own space; don't add a margin to them.
-- **Focus.** Text fields draw a solid 2px `--ring` outline over their border, so they keep their footprint.
-  Everything else gets a 2px `--ring` outline, 2px away. Don't remove outlines or draw your own.
+- **Focus.** A text field's border takes the color of `--ring`, with a soft 3px halo of it around
+  (`--field-ring-width`, `--field-ring-opacity`). Everything else gets a 2px `--ring` outline, 2px away. Don't remove outlines or draw your own.
 - **Motion.** A dialog scales up slightly and sharpens as it opens while the page behind blurs and dims lightly.
   A drawer slides in from its edge. Anchored popups move a few pixels from their anchor. Under
   `prefers-reduced-motion` nothing moves. All of it is built in. For what the app itself adds, removes or

@@ -47,6 +47,9 @@
     --border-width: 1px;
     --ring-width: 2px;
     --ring-offset: 2px;
+    /* A text field has a halo instead, around a border in the ring's color. */
+    --field-ring-width: 3px;
+    --field-ring-opacity: 0.3;
 
     /* Transparency. */
     --disabled-opacity: 0.55;

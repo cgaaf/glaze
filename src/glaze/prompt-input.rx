@@ -24,11 +24,6 @@ styles = <style>
       border-radius: var(--radius-panel);
       font-size: var(--text-sm);
       line-height: var(--leading-sm);
-      &:global(:has(textarea:focus-visible)) {
-        border-color: var(--ring);
-        outline: var(--ring-width) solid var(--ring);
-        outline-offset: -1px;
-      }
     }
     .glaze-prompt-input-header,
     .glaze-prompt-input-footer {
