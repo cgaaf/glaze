@@ -1,0 +1,37 @@
+import { TraceRoot, TraceTrigger, TracePanel, TraceList, TraceStep, TraceTitle, TraceNote, TraceActions } from "../../../src/glaze/trace.rx"
+import { Button } from "../../../src/glaze/button.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+
+styles = <style>
+  .queue {
+    width: 26rem;
+    max-width: 100%;
+  }
+</style>
+
+type Task = { id: string; title: string; note: string }
+
+export default component Queue() {
+  source waiting: Task[] := [
+    { id: "glazes", title: "List the glazes that are running low", note: "" },
+    { id: "mail", title: "Write to the people whose firing moved", note: "After the kiln calendar is right" },
+    { id: "shelf", title: "Count the shelves in Old Faithful", note: "" },
+  ]
+  tasks key id = waiting
+  <TraceRoot variant="card" class={styles["queue"]} defaultOpen>
+    <TraceTrigger icon="list-todo">{`${waiting.length + 1} things to do`}</TraceTrigger>
+    <TracePanel>
+      <TraceList>
+        <TraceStep><TraceTitle>Look up who fires this week</TraceTitle></TraceStep>
+        <TraceStep status="running"><TraceTitle>Put Friday in the kiln calendar</TraceTitle></TraceStep>
+        {for task in tasks {
+          <TraceStep status="pending">
+            <TraceTitle>{task.title}</TraceTitle>
+            {if task.note != "" { <TraceNote>{task.note}</TraceNote> }}
+            <TraceActions><Button variant="ghost" size="icon-xs" aria-label={`Remove “${task.title}”`} onClick={() => { waiting := waiting.filter((other) => other.id != task.id) }}><Icon name="x" /></Button></TraceActions>
+          </TraceStep>
+        }}
+      </TraceList>
+    </TracePanel>
+  </TraceRoot>
+}

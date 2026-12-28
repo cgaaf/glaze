@@ -1,0 +1,268 @@
+/* Generated from src/glaze/trace.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-trace-root {
+  composes: glaze-trace-root from global;
+}
+.glaze-trace-trigger {
+  composes: glaze-trace-trigger from global;
+}
+.glaze-trace-panel {
+  composes: glaze-trace-panel from global;
+}
+.glaze-trace-content {
+  composes: glaze-trace-content from global;
+}
+.glaze-trace-step {
+  composes: glaze-trace-step from global;
+}
+.glaze-trace-list {
+  composes: glaze-trace-list from global;
+}
+.glaze-trace-mark {
+  composes: glaze-trace-mark from global;
+}
+.glaze-trace-actions {
+  composes: glaze-trace-actions from global;
+}
+.glaze-trace-title {
+  composes: glaze-trace-title from global;
+}
+.glaze-trace-status {
+  composes: glaze-trace-status from global;
+}
+.glaze-trace-note {
+  composes: glaze-trace-note from global;
+}
+
+@layer glaze {
+  .glaze-trace-root {
+    --trace-mark: var(--trace-mark-size, var(--icon-size));
+    --trace-gap: calc(var(--spacing) * 2.5);
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    /* A panel of its own, such as a tool call or a queue: the whole line presses it. */
+    &[data-variant="card"] {
+      > .glaze-trace-trigger {
+        width: auto;
+        padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3.5);
+        border-radius: 0;
+        color: var(--foreground);
+        outline-offset: calc(var(--ring-width) * -1);
+        &::after {
+          margin-inline-start: auto;
+          background-color: var(--muted-foreground);
+        }
+      }
+      > .glaze-trace-panel > .glaze-trace-content {
+        padding: calc(var(--spacing) * 3.5);
+        border-block-start: var(--border-width) solid var(--border);
+      }
+    }
+  }
+  .glaze-trace-trigger {
+    display: flex;
+    align-items: start;
+    gap: var(--trace-gap);
+    width: fit-content;
+    max-width: 100%;
+    border-radius: var(--radius-mark);
+    color: var(--muted-foreground);
+    font-weight: var(--weight-medium);
+    transition: color var(--duration-fast);
+    &::after {
+      content: "";
+      flex: none;
+      width: var(--icon-size);
+      height: 1lh;
+      margin-inline-start: calc(var(--spacing) * -1);
+      background-color: currentColor;
+      mask: var(--icon-chevron-down) center / var(--icon-size) no-repeat;
+      transition: rotate var(--duration-base);
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: CanvasText !important;
+      }
+    }
+    .glaze-trace-root[open] > &::after {
+      rotate: 180deg;
+    }
+    &:hover,
+    &[data-status="failed"],
+    &[data-status="waiting"] {
+      color: var(--foreground);
+    }
+  }
+  .glaze-trace-panel {
+    --panel-height: var(--collapsible-panel-height);
+  }
+  /* The room around the content folds away with the panel, which padding of its own would not. */
+  .glaze-trace-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--spacing) * 3);
+    padding-block-start: calc(var(--spacing) * 2);
+    padding-inline-start: calc(var(--trace-mark) + var(--trace-gap));
+    overflow-wrap: anywhere;
+    .glaze-trace-step > .glaze-trace-root[data-variant="plain"] > .glaze-trace-panel > & {
+      padding-inline-start: 0;
+    }
+  }
+  .glaze-trace-list {
+    --trace-mark: var(--trace-mark-size, var(--icon-size));
+    --trace-gap: calc(var(--spacing) * 2.5);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--trace-step-gap, calc(var(--spacing) * 3));
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--foreground);
+    counter-reset: glaze-trace-step;
+  }
+  /* The mark, the words with what is below them, and the actions. */
+  .glaze-trace-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--trace-mark) minmax(0, 1fr) auto;
+    column-gap: var(--trace-gap);
+    row-gap: calc(var(--spacing) * 0.5);
+    min-width: 0;
+    counter-increment: glaze-trace-step;
+    > :global(*) {
+      grid-column: 2;
+    }
+    > .glaze-trace-mark {
+      grid-area: 1 / 1;
+    }
+    > .glaze-trace-actions {
+      grid-area: 1 / 3 / span 2;
+    }
+    /* The line to the next step. */
+    .glaze-trace-list[data-variant="line"] > &:global(:not(:last-child))::after {
+      content: "";
+      position: absolute;
+      inset-block-start: calc(1lh + var(--spacing) * 0.5);
+      inset-block-end: calc(
+        var(--trace-step-gap, calc(var(--spacing) * 3)) * -1 + var(--spacing) * 0.5
+      );
+      inset-inline-start: calc((var(--trace-mark) - var(--border-width)) / 2);
+      width: var(--border-width);
+      background-color: var(--border);
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
+    }
+  }
+  .glaze-trace-mark {
+    flex: none;
+    width: var(--trace-mark);
+    height: 1lh;
+    background-color: currentColor;
+    mask: var(--icon) center / var(--trace-mark) no-repeat;
+    color: var(--muted-foreground);
+    forced-color-adjust: none;
+    transition: background-color var(--duration-base);
+    &[data-status="pending"] {
+      --icon: var(--icon-circle-dashed);
+    }
+    &[data-status="waiting"] {
+      --icon: var(--icon-hand);
+      color: var(--warning);
+    }
+    &[data-status="done"] {
+      --icon: var(--icon-circle-check);
+      color: var(--success);
+    }
+    &[data-status="failed"] {
+      --icon: var(--icon-circle-x);
+      color: var(--destructive);
+    }
+    &[data-status="canceled"] {
+      --icon: var(--icon-ban);
+    }
+    &[data-status="running"] {
+      color: var(--primary);
+    }
+    /* A ring that turns, where no icon of the step's own is given. */
+    &[data-status="running"]:global(:not([style])) {
+      display: grid;
+      place-items: center;
+      background-color: transparent;
+      mask: none;
+    }
+    .glaze-trace-list[data-numbered]
+      > .glaze-trace-step
+      > &[data-status="pending"]:global(:not([style])) {
+      display: grid;
+      place-items: center;
+      align-self: start;
+      height: var(--trace-mark);
+      margin-block-start: calc((1lh - var(--trace-mark)) / 2);
+      border-radius: var(--radius-full);
+      background-color: var(--muted);
+      mask: none;
+      @media (forced-colors: active) {
+        background-color: Canvas;
+      }
+      &::before {
+        content: counter(glaze-trace-step);
+        font-size: var(--text-xs);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+    /* An icon of the step's own is quiet once it is done. */
+    &:global([style][data-status="done"]) {
+      color: var(--muted-foreground);
+    }
+    @media (forced-colors: active) {
+      color: CanvasText !important;
+    }
+    /* In a step, the step has the mark. */
+    .glaze-trace-step > .glaze-trace-root > .glaze-trace-trigger > & {
+      display: none;
+    }
+  }
+  .glaze-trace-title {
+    /* The words that only a screen reader hears lie in it, and not outside a box that scrolls. */
+    position: relative;
+    min-width: 0;
+    font-weight: var(--weight-medium);
+    overflow-wrap: anywhere;
+    :global([data-status="pending"]) > &,
+    :global([data-status="canceled"]) > & {
+      color: var(--muted-foreground);
+    }
+    /* The steps of a plan are read before any of them starts. */
+    .glaze-trace-list[data-numbered] > .glaze-trace-step[data-status="pending"] > & {
+      color: var(--foreground);
+    }
+  }
+  .glaze-trace-status {
+    margin-inline-start: calc(var(--spacing) * 0.5);
+    font-size: var(--text-xs);
+    line-height: 1;
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    &[data-status="waiting"] {
+      color: var(--warning);
+    }
+    &[data-status="failed"] {
+      color: var(--destructive);
+    }
+  }
+  .glaze-trace-note {
+    min-width: 0;
+    color: var(--muted-foreground);
+    overflow-wrap: anywhere;
+  }
+  .glaze-trace-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing);
+    height: 1lh;
+  }
+}

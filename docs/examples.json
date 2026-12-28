@@ -1044,5 +1044,32 @@
       "description": "A whole conversation with a made-up pottery studio’s assistant: things to ask, replies with lists, a table and a choice, what it is doing, and a reply that can be stopped. The conversation is asked for again while a reply is written, and the rows are kept by their `key`."
     }
   ],
-  "message": []
+  "message": [],
+  "trace": [
+    {
+      "id": "reasoning",
+      "title": "Reasoning",
+      "description": "With `openWhileRunning` the details are open while its `status` is `running` and close after that, unless the person opened or closed them, or is using what is in them."
+    },
+    {
+      "id": "tool",
+      "title": "Tool calls",
+      "description": "A `card` for each, with an icon of its own. One that needs a person’s answer is `waiting`."
+    },
+    {
+      "id": "queue",
+      "title": "A queue",
+      "description": "Steps that are done, one that is worked on, and the rest, with `TraceActions` at the end of a line."
+    },
+    {
+      "id": "plan",
+      "title": "A plan to approve",
+      "description": "What will change, on a card with one button. `numbered` numbers the steps until they start. After that each says how it went, and what failed can be tried again."
+    },
+    {
+      "id": "receipt",
+      "title": "A receipt",
+      "description": "What was changed, and an undo for each change that can be undone."
+    }
+  ]
 }

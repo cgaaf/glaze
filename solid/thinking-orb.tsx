@@ -3,6 +3,7 @@
 import { action, createMemo, createSignal, omit } from "solid-js";
 import styles from "./thinking-orb.module.css";
 import { createOrb } from "../src/glaze/internal/impl/orb.ts";
+import { shimmerStyles } from "./internal/shimmer.tsx";
 import type { JSX } from "@solidjs/web";
 
 // What the assistant is doing. Each state moves the dots differently; `listening` also follows `level`.
@@ -86,7 +87,12 @@ export function ThinkingStatus(props: ThinkingStatusProps) {
         tone={props.tone === undefined ? "mono" : props.tone}
         size="sm"
       />
-      <span class={styles["glaze-thinking-status-label"]}>{props.children}</span>
+      <span
+        class={[shimmerStyles["glaze-shimmer"], styles["glaze-thinking-status-label"]]}
+        data-shimmer=""
+      >
+        {props.children}
+      </span>
     </span>
   );
 }

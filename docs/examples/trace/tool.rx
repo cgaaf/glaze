@@ -1,0 +1,49 @@
+import { TraceRoot, TraceTrigger, TracePanel, TraceStatusKind } from "../../../src/glaze/trace.rx"
+import { DescriptionListRoot, DescriptionListItem, DescriptionListTerm, DescriptionListDetails } from "../../../src/glaze/description-list.rx"
+import { Button } from "../../../src/glaze/button.rx"
+
+styles = <style>
+  .tools {
+    display: grid;
+    gap: calc(var(--spacing) * 2);
+    width: 26rem;
+    max-width: 100%;
+  }
+  .actions {
+    display: flex;
+    gap: var(--control-gap);
+  }
+</style>
+
+export default component Tools() {
+  source booking: TraceStatusKind := "waiting"
+  action refuse() { booking := "canceled" }
+  action allow() { booking := "done" }
+  <div class={styles["tools"]}>
+    <TraceRoot variant="card" status="done">
+      <TraceTrigger icon="search">Searched the glaze notes</TraceTrigger>
+      <TracePanel>
+        <DescriptionListRoot>
+          <DescriptionListItem><DescriptionListTerm>Searched for</DescriptionListTerm><DescriptionListDetails>celadon, cone 10</DescriptionListDetails></DescriptionListItem>
+          <DescriptionListItem><DescriptionListTerm>Found</DescriptionListTerm><DescriptionListDetails>3 notes</DescriptionListDetails></DescriptionListItem>
+        </DescriptionListRoot>
+      </TracePanel>
+    </TraceRoot>
+    <TraceRoot variant="card" status="failed">
+      <TraceTrigger icon="globe">Asked the clay supplier</TraceTrigger>
+      <TracePanel>Their site didn’t answer within 10 seconds. The price below is last week’s.</TracePanel>
+    </TraceRoot>
+    <TraceRoot variant="card" status={booking} openWhileRunning>
+      <TraceTrigger icon="calendar" statusLabel={booking == "done" ? "Booked" : booking == "canceled" ? "Refused" : undefined}>Book Old Faithful</TraceTrigger>
+      <TracePanel>
+        <div>Friday 14 March, 18:30, for the tea bowls.</div>
+        {if booking == "waiting" {
+          <div class={styles["actions"]}>
+            <Button size="sm" variant="outline" onClick={refuse}>Refuse</Button>
+            <Button size="sm" onClick={allow}>Allow</Button>
+          </div>
+        }}
+      </TracePanel>
+    </TraceRoot>
+  </div>
+}

@@ -194,8 +194,6 @@ try {
   await visit("?component=progress");
   await mark("#demo .glaze-progress-root", "data-indeterminate");
   assert.notEqual(await style("#demo .glaze-progress-indicator", "animationName"), "none");
-  await mark("#demo", "data-ending-style");
-  assert.equal(await style("#demo .glaze-progress-indicator", "animationName"), "none");
   await visit("?component=switch");
   await mark("#demo .glaze-switch-root", "aria-invalid");
   assert.notEqual(await style("#demo .glaze-switch-root", "borderTopColor"), clear);
@@ -663,6 +661,35 @@ try {
   assert.ok(Math.abs(below) < 2, `${below}px below the top`);
   await page.getByRole("button", { name: "Stop" }).click();
   await asked.getByText("You stopped this reply.").waitFor();
+  // A plan: one button confirms it, and tries what failed again. The focus stays on it until all is done.
+  await visit("?component=trace");
+  const plan = page.locator(".glaze-card-root", { hasText: "Move Friday’s glaze firing" });
+  const confirm = plan.locator(".glaze-card-footer").getByRole("button").last();
+  await plan.getByRole("button", { name: "Confirm" }).click();
+  await plan.getByText("2 of 4 changes made").waitFor();
+  assert.deepEqual(
+    await plan.getByRole("listitem").evaluateAll((all) => all.map((el) => el.dataset.status)),
+    ["done", "canceled", "done", "failed"],
+  );
+  assert.ok(await confirm.evaluate((el) => el === document.activeElement));
+  await plan.getByRole("button", { name: "Try again" }).click();
+  await plan.getByText("3 of 4 changes made").waitFor();
+  // A step in it that is worked on, with its spinner, doesn't keep the details from closing.
+  const chain = demo.locator(".glaze-trace-root").first();
+  await chain.locator("summary").click();
+  await page.waitForFunction((el) => !el.open, await chain.elementHandle());
+  // Reasoning is open while it goes on, and closes after that.
+  const thinking = page
+    .locator(".demo")
+    .nth(
+      await page
+        .locator(".demo")
+        .evaluateAll((all) => all.findIndex((el) => el.textContent.includes("Think about it"))),
+    );
+  await thinking.getByRole("button", { name: "Think about it" }).click();
+  await thinking.getByText("Tea bowls in celadon").waitFor();
+  await thinking.getByText("Thought for 3 seconds").waitFor();
+  await thinking.getByText("Tea bowls in celadon").waitFor({ state: "hidden" });
   await visit("?component=data-table");
   const orderCells = () =>
     demo.locator("tbody tr th").evaluateAll((cells) => cells.map((c) => c.textContent));

@@ -44,12 +44,12 @@
       translate: 0 calc(-1 * var(--enter-distance));
     }
   }
-  /* A disabled field dims its control; the text about it follows. */
+  /* A disabled field dims its control. The text about it is quieter, and can still be read. */
   .glaze-field-label,
   .glaze-field-description,
   .glaze-field-error {
     &[data-disabled] {
-      opacity: var(--disabled-opacity);
+      color: var(--muted-foreground);
       cursor: not-allowed;
     }
   }

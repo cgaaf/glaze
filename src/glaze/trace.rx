@@ -1,0 +1,343 @@
+import {
+  traceStep,
+  TraceRoot as BaseTraceRoot,
+  TraceTrigger as BaseTraceTrigger,
+  TracePanel as BaseTracePanel,
+  TraceList as BaseTraceList,
+  TraceStep as BaseTraceStep,
+  TraceStatus as BaseTraceStatus,
+  TraceStatusKind as StatusKind,
+} from "../bisque/trace/trace.rx"
+import { DivProps } from "../bisque/types.rx"
+import { createSafeProps, guardProps } from "../bisque/functions.js"
+import { IconName } from "./icon.rx"
+import { disclosureStyles } from "./internal/disclosure.rx"
+import { panelStyles } from "./internal/panel.rx"
+import { shimmerStyles } from "./internal/shimmer.rx"
+import { Spinner } from "./spinner.rx"
+
+styles = <style>
+  @layer glaze {
+    .glaze-trace-root {
+      --trace-mark: var(--trace-mark-size, var(--icon-size));
+      --trace-gap: calc(var(--spacing) * 2.5);
+      min-width: 0;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      /* A panel of its own, such as a tool call or a queue: the whole line presses it. */
+      &[data-variant="card"] {
+        > .glaze-trace-trigger {
+          width: auto;
+          padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3.5);
+          border-radius: 0;
+          color: var(--foreground);
+          outline-offset: calc(var(--ring-width) * -1);
+          &::after {
+            margin-inline-start: auto;
+            background-color: var(--muted-foreground);
+          }
+        }
+        > .glaze-trace-panel > .glaze-trace-content {
+          padding: calc(var(--spacing) * 3.5);
+          border-block-start: var(--border-width) solid var(--border);
+        }
+      }
+    }
+    .glaze-trace-trigger {
+      display: flex;
+      align-items: start;
+      gap: var(--trace-gap);
+      width: fit-content;
+      max-width: 100%;
+      border-radius: var(--radius-mark);
+      color: var(--muted-foreground);
+      font-weight: var(--weight-medium);
+      transition: color var(--duration-fast);
+      &::after {
+        content: "";
+        flex: none;
+        width: var(--icon-size);
+        height: 1lh;
+        margin-inline-start: calc(var(--spacing) * -1);
+        background-color: currentColor;
+        mask: var(--icon-chevron-down) center / var(--icon-size) no-repeat;
+        transition: rotate var(--duration-base);
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: CanvasText !important;
+        }
+      }
+      .glaze-trace-root[open] > &::after {
+        rotate: 180deg;
+      }
+      &:hover,
+      &[data-status="failed"],
+      &[data-status="waiting"] {
+        color: var(--foreground);
+      }
+    }
+    .glaze-trace-panel {
+      --panel-height: var(--collapsible-panel-height);
+    }
+    /* The room around the content folds away with the panel, which padding of its own would not. */
+    .glaze-trace-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(var(--spacing) * 3);
+      padding-block-start: calc(var(--spacing) * 2);
+      padding-inline-start: calc(var(--trace-mark) + var(--trace-gap));
+      overflow-wrap: anywhere;
+      .glaze-trace-step > .glaze-trace-root[data-variant="plain"] > .glaze-trace-panel > & {
+        padding-inline-start: 0;
+      }
+    }
+    .glaze-trace-list {
+      --trace-mark: var(--trace-mark-size, var(--icon-size));
+      --trace-gap: calc(var(--spacing) * 2.5);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--trace-step-gap, calc(var(--spacing) * 3));
+      min-width: 0;
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      color: var(--foreground);
+      counter-reset: glaze-trace-step;
+    }
+    /* The mark, the words with what is below them, and the actions. */
+    .glaze-trace-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--trace-mark) minmax(0, 1fr) auto;
+      column-gap: var(--trace-gap);
+      row-gap: calc(var(--spacing) * 0.5);
+      min-width: 0;
+      counter-increment: glaze-trace-step;
+      > :global(*) {
+        grid-column: 2;
+      }
+      > .glaze-trace-mark {
+        grid-area: 1 / 1;
+      }
+      > .glaze-trace-actions {
+        grid-area: 1 / 3 / span 2;
+      }
+      /* The line to the next step. */
+      .glaze-trace-list[data-variant="line"] > &:global(:not(:last-child))::after {
+        content: "";
+        position: absolute;
+        inset-block-start: calc(1lh + var(--spacing) * 0.5);
+        inset-block-end: calc(var(--trace-step-gap, calc(var(--spacing) * 3)) * -1 + var(--spacing) * 0.5);
+        inset-inline-start: calc((var(--trace-mark) - var(--border-width)) / 2);
+        width: var(--border-width);
+        background-color: var(--border);
+        @media (forced-colors: active) {
+          background-color: CanvasText;
+        }
+      }
+    }
+    .glaze-trace-mark {
+      flex: none;
+      width: var(--trace-mark);
+      height: 1lh;
+      background-color: currentColor;
+      mask: var(--icon) center / var(--trace-mark) no-repeat;
+      color: var(--muted-foreground);
+      forced-color-adjust: none;
+      transition: background-color var(--duration-base);
+      &[data-status="pending"] {
+        --icon: var(--icon-circle-dashed);
+      }
+      &[data-status="waiting"] {
+        --icon: var(--icon-hand);
+        color: var(--warning);
+      }
+      &[data-status="done"] {
+        --icon: var(--icon-circle-check);
+        color: var(--success);
+      }
+      &[data-status="failed"] {
+        --icon: var(--icon-circle-x);
+        color: var(--destructive);
+      }
+      &[data-status="canceled"] {
+        --icon: var(--icon-ban);
+      }
+      &[data-status="running"] {
+        color: var(--primary);
+      }
+      /* A ring that turns, where no icon of the step's own is given. */
+      &[data-status="running"]:global(:not([style])) {
+        display: grid;
+        place-items: center;
+        background-color: transparent;
+        mask: none;
+      }
+      .glaze-trace-list[data-numbered] > .glaze-trace-step > &[data-status="pending"]:global(:not([style])) {
+        display: grid;
+        place-items: center;
+        align-self: start;
+        height: var(--trace-mark);
+        margin-block-start: calc((1lh - var(--trace-mark)) / 2);
+        border-radius: var(--radius-full);
+        background-color: var(--muted);
+        mask: none;
+        @media (forced-colors: active) {
+          background-color: Canvas;
+        }
+        &::before {
+          content: counter(glaze-trace-step);
+          font-size: var(--text-xs);
+          line-height: 1;
+          font-variant-numeric: tabular-nums;
+        }
+      }
+      /* An icon of the step's own is quiet once it is done. */
+      &:global([style][data-status="done"]) {
+        color: var(--muted-foreground);
+      }
+      @media (forced-colors: active) {
+        color: CanvasText !important;
+      }
+      /* In a step, the step has the mark. */
+      .glaze-trace-step > .glaze-trace-root > .glaze-trace-trigger > & {
+        display: none;
+      }
+    }
+    .glaze-trace-title {
+      /* The words that only a screen reader hears lie in it, and not outside a box that scrolls. */
+      position: relative;
+      min-width: 0;
+      font-weight: var(--weight-medium);
+      overflow-wrap: anywhere;
+      :global([data-status="pending"]) > &,
+      :global([data-status="canceled"]) > & {
+        color: var(--muted-foreground);
+      }
+      /* The steps of a plan are read before any of them starts. */
+      .glaze-trace-list[data-numbered] > .glaze-trace-step[data-status="pending"] > & {
+        color: var(--foreground);
+      }
+    }
+    .glaze-trace-status {
+      margin-inline-start: calc(var(--spacing) * 0.5);
+      font-size: var(--text-xs);
+      line-height: 1;
+      font-weight: 400;
+      white-space: nowrap;
+      color: var(--muted-foreground);
+      &[data-status="waiting"] {
+        color: var(--warning);
+      }
+      &[data-status="failed"] {
+        color: var(--destructive);
+      }
+    }
+    .glaze-trace-note {
+      min-width: 0;
+      color: var(--muted-foreground);
+      overflow-wrap: anywhere;
+    }
+    .glaze-trace-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing);
+      height: 1lh;
+    }
+  }
+</style>
+
+export type TraceStatusKind = StatusKind
+
+export type TraceRootProps = {
+  // `card` draws the details as a panel, for a tool call or a queue. `plain` leaves them on what is behind. Default: "plain".
+  variant?: "plain" | "card"
+} & Parameters<typeof BaseTraceRoot>[0]
+
+export component TraceRoot(props: TraceRootProps) {
+  // The part guards the props that can fail. This passes them on as they are, without the compiler asking for a `catch`.
+  safe: TraceRootProps = createSafeProps()
+  _safe = guardProps(safe, props, [], [])
+  { variant = "plain", ...rest } = safe
+  <BaseTraceRoot {...rest} class={[variant == "card" ? panelStyles["glaze-panel"] : undefined, styles["glaze-trace-root"], rest.class]} data-variant={variant}>{props.children}</BaseTraceRoot>
+}
+
+export type TraceTitleProps = {
+  // An icon of its own, such as a tool's. Its color says how it went. The default is an icon for each status.
+  icon?: IconName
+  // The status in your own words, such as `Refused`. They are shown. The default words are shown only while it waits for a
+  // person, and when it failed or was canceled; a screen reader hears them always.
+  statusLabel?: string
+}
+
+// The line that opens the details, with a mark for the status.
+export component TraceTrigger(props: TraceTitleProps & Parameters<typeof BaseTraceTrigger>[0]) {
+  { icon, statusLabel, ...rest } = props
+  status = use traceStep
+  <BaseTraceTrigger {...rest} class={[disclosureStyles["glaze-disclosure-trigger"], styles["glaze-trace-trigger"], rest.class]}>
+    <Mark status={status} icon={icon} />
+    <span class={styles["glaze-trace-title"]}><Words status={status} statusLabel={statusLabel}>{props.children}</Words></span>
+  </BaseTraceTrigger>
+}
+
+export component TracePanel(props: Parameters<typeof BaseTracePanel>[0]) {
+  <BaseTracePanel {...props} class={[disclosureStyles["glaze-disclosure-panel"], styles["glaze-trace-panel"], props.class]}>
+    <div class={styles["glaze-trace-content"]}>{props.children}</div>
+  </BaseTracePanel>
+}
+
+export type TraceListProps = {
+  // `line` joins the steps with a line, for what happens one after the other. Default: "plain".
+  variant?: "plain" | "line"
+  // A step that has not started shows its number, for a plan. Default: false.
+  numbered?: boolean
+} & Parameters<typeof BaseTraceList>[0]
+
+export component TraceList({ variant = "plain", numbered = false, children, ...rest }: TraceListProps) {
+  <BaseTraceList {...rest} class={[styles["glaze-trace-list"], rest.class]} data-variant={variant} data-numbered={numbered ? "" : undefined}>{children}</BaseTraceList>
+}
+
+export type TraceStepProps = {
+  // An icon of its own. Its color says how it went. The default is an icon for each status.
+  icon?: IconName
+} & Parameters<typeof BaseTraceStep>[0]
+
+// One step: a TraceTitle, or a TraceRoot for one with details, then a TraceNote and TraceActions if it has them. The step
+// draws the mark, so its status and its icon go here and not on the details in it.
+export component TraceStep(props: TraceStepProps) {
+  { icon, ...rest } = props
+  <BaseTraceStep {...rest} class={[styles["glaze-trace-step"], rest.class]}>
+    <Mark status={(latest rest.status) ?? "done"} icon={icon} />
+    {props.children}
+  </BaseTraceStep>
+}
+
+// What a step does, or did.
+export component TraceTitle({ statusLabel, children, ...rest }: Omit<TraceTitleProps, "icon"> & DivProps) {
+  status = use traceStep
+  <div {...rest} class={[styles["glaze-trace-title"], rest.class]}><Words status={status} statusLabel={statusLabel}>{children}</Words></div>
+}
+
+// More about a step, on a line below its title.
+export component TraceNote({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-trace-note"], rest.class]}>{children}</div>
+}
+
+// Small buttons at the end of a step's line.
+export component TraceActions({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-trace-actions"], rest.class]}>{children}</div>
+}
+
+component Mark(props: { status: TraceStatusKind | undefined; icon: IconName | undefined }) {
+  {if props.status != undefined || props.icon != undefined {
+    <span class={styles["glaze-trace-mark"]} data-status={props.status} style={props.icon == undefined ? undefined : { "--icon": `var(--icon-${props.icon})` }} aria-hidden="true">
+      {if props.status == "running" && props.icon == undefined { <Spinner /> }}
+    </span>
+  }}
+}
+
+component Words(props: { status: TraceStatusKind | undefined; statusLabel: string | undefined; children?: View }) {
+  isShown = props.statusLabel != undefined || props.status == "waiting" || props.status == "failed" || props.status == "canceled"
+  <span class={shimmerStyles["glaze-shimmer"]} data-shimmer={props.status == "running" ? "" : undefined}>{props.children}</span>
+  {" "}
+  {if props.status != undefined { <BaseTraceStatus class={isShown ? styles["glaze-trace-status"] : "glaze-sr-only"} getStatusLabel={props.statusLabel == undefined ? undefined : () => props.statusLabel ?? ""} /> }}
+}

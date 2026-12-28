@@ -1,0 +1,137 @@
+{
+  "family": "trace",
+  "parts": [
+    {
+      "name": "TraceRoot",
+      "element": "details",
+      "description": "Details with a line that opens them: a TraceTrigger and a TracePanel. On its own, or in a TraceStep.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"plain\" | \"card\"",
+          "default": "plain",
+          "required": false,
+          "description": "`card` draws the details as a panel, for a tool call or a queue. `plain` leaves them on what is behind."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        {
+          "name": "--trace-mark-size",
+          "description": "The size of the icons. The default is `--icon-size`."
+        }
+      ]
+    },
+    {
+      "name": "TraceTrigger",
+      "element": "summary",
+      "description": "The line that opens the details, with a mark for the status.",
+      "props": [
+        {
+          "name": "icon",
+          "type": "IconName",
+          "default": null,
+          "required": false,
+          "description": "An icon of its own, such as a tool’s. Its color says how it went. The default is an icon for each status."
+        },
+        {
+          "name": "statusLabel",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The status in your own words, such as `Refused`. They are shown. The default words are shown only while it waits for a person, and when it failed or was canceled; a screen reader hears them always."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TracePanel",
+      "element": "div",
+      "description": "The details: text, or a TraceList.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TraceList",
+      "element": "div",
+      "description": "Steps, in order.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"plain\" | \"line\"",
+          "default": "plain",
+          "required": false,
+          "description": "`line` joins the steps with a line, for what happens one after the other."
+        },
+        {
+          "name": "numbered",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "A step that has not started shows its number, for a plan."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        {
+          "name": "--trace-mark-size",
+          "description": "The size of the icons. The default is `--icon-size`."
+        },
+        {
+          "name": "--trace-step-gap",
+          "description": "The room between two steps."
+        }
+      ]
+    },
+    {
+      "name": "TraceStep",
+      "element": "div",
+      "description": "One step: a TraceTitle, or a TraceRoot for one with details, then a TraceNote and TraceActions if it has them. The step draws the mark, so its status and its icon go here and not on the details in it.",
+      "props": [
+        {
+          "name": "icon",
+          "type": "IconName",
+          "default": null,
+          "required": false,
+          "description": "An icon of its own, such as a tool’s. Its color says how it went. The default is an icon for each status."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TraceTitle",
+      "element": "div",
+      "description": "What a step does, or did. It says the status in words too.",
+      "props": [
+        {
+          "name": "statusLabel",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The status in your own words, such as `Refused`. They are shown. The default words are shown only while it waits for a person, and when it failed or was canceled; a screen reader hears them always."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TraceNote",
+      "element": "div",
+      "description": "More about a step, on a line below its title.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "TraceActions",
+      "element": "div",
+      "description": "Small buttons at the end of a step’s line.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

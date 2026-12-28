@@ -24,6 +24,7 @@ const additions = {
   popover: ["PopoverFooter"],
   "prompt-input": ["PromptInputFooter", "PromptInputHeader", "PromptInputTag"],
   table: ["DataTable", "TableColumnMenu", "TableHead", "TablePagination", "TableToolbar"],
+  trace: ["TraceActions", "TraceNote", "TraceTitle"],
   waterfall: ["WaterfallLines"],
 };
 // Bisque's Table is Glaze's data table, in two files: `table` is the simple one.
@@ -31,7 +32,7 @@ const additions = {
 const files = { table: ["data-table", "data-table-tools"] };
 // Bisque parts that a Glaze part draws by itself.
 /** @type {Record<string, string[]>} */
-const drawn = { "segmented-control": ["SegmentedControlIndicator"] };
+const drawn = { "segmented-control": ["SegmentedControlIndicator"], trace: ["TraceStatus"] };
 let count = 0;
 for (const file of families) {
   const family = basename(file, ".rx");

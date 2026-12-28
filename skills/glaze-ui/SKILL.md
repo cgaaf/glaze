@@ -51,6 +51,7 @@ ReactiveScript 0.4: trust the copied source over memory.
 | `TableToolbar`, `TableColumnMenu`, `TablePagination`                                                                                        | `data-table-tools.rx`             | The line above a data table, a menu of its columns, and its row count and pages.                   |
 | `MessageRoot`, `MessageContent`, `MessageFooter`                                                                                            | `message.rx`                      | One message of a conversation: a person's in a bubble, an assistant's on the page.                 |
 | `PromptInputHeader`, `PromptInputTag`, `PromptInputFooter`                                                                                  | `prompt-input.rx`                 | What a prompt is about, above its field, and controls below it.                                    |
+| `TraceTitle`, `TraceNote`, `TraceActions`                                                                                                   | `trace.rx`                        | What a step of a Trace does, a line below it, and buttons at its end.                              |
 | `ThinkingOrb`, `ThinkingStatus`                                                                                                             | `thinking-orb.rx`                 | A dot-sphere busy indicator for an assistant, and a pill with the orb and a status line.           |
 | `VoiceRing`                                                                                                                                 | `voice-ring.rx`                   | A ring of light that follows a voice level. See [AI and voice](#ai-and-voice).                     |
 | `VoiceGlow`                                                                                                                                 | `voice-glow.rx`                   | A surface whose bottom edge lights up with a voice level.                                          |
@@ -246,7 +247,8 @@ The same few rules hold in every family. Match them in the markup you write arou
 ## AI and voice
 
 For an assistant or a voice interface. Read each family file for its props. A whole assistant to copy is
-`node_modules/glaze-ui/docs/examples/conversation/assistant.rx`.
+`node_modules/glaze-ui/docs/examples/conversation/assistant.rx`. `trace.rx` shows what an assistant does (a chain of thought,
+a tool call, a queue): `docs/examples/trace/` has each, a plan to approve and a receipt with undo.
 
 ```rx
 import { ThinkingStatus } from "./ui/glaze/thinking-orb.rx"

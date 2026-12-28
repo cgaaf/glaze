@@ -1,0 +1,29 @@
+import { TraceRoot, TraceTrigger, TracePanel, TraceList, TraceStep, TraceTitle, TraceNote } from "../../src/glaze/trace.rx"
+
+styles = <style>
+  .trace {
+    width: 26rem;
+    max-width: 100%;
+  }
+</style>
+
+// A chain of thought: what was done to get to an answer.
+export default component Example() {
+  <TraceRoot class={styles["trace"]} defaultOpen>
+    <TraceTrigger icon="brain">Looked for a kiln that fits</TraceTrigger>
+    <TracePanel>
+      <TraceList variant="line">
+        <TraceStep icon="search">
+          <TraceTitle>Read the kiln calendar</TraceTitle>
+          <TraceNote>Friday 14 March, 5 kilns</TraceNote>
+        </TraceStep>
+        <TraceStep icon="search">
+          <TraceTitle>Compared how hot each one gets</TraceTitle>
+          <TraceNote>Two of them reach cone 10.</TraceNote>
+        </TraceStep>
+        <TraceStep status="running"><TraceTitle>Checking who else asked for them</TraceTitle></TraceStep>
+        <TraceStep status="pending"><TraceTitle>Suggest a time</TraceTitle></TraceStep>
+      </TraceList>
+    </TracePanel>
+  </TraceRoot>
+}
