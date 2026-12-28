@@ -32,6 +32,13 @@ styles = <style>
         background-color: var(--muted);
         color: var(--primary);
       }
+      &[aria-current] {
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: Highlight;
+          color: HighlightText;
+        }
+      }
       &:disabled,
       &[data-disabled] {
         opacity: var(--disabled-opacity);
@@ -69,6 +76,9 @@ styles = <style>
           font-size: var(--text-xs);
           line-height: var(--leading-xs);
           font-weight: 400;
+          @media (forced-colors: active) {
+            color: inherit;
+          }
         }
       }
       /* Moving between items, the new content comes in from the side the last one was on. */

@@ -131,6 +131,25 @@
         text-decoration-line: line-through;
         cursor: not-allowed;
       }
+      @media (forced-colors: active) {
+        &[data-selected]:global(:not([data-range-middle])),
+        &[data-range-start],
+        &[data-range-end] {
+          forced-color-adjust: none;
+          background-color: Highlight;
+          /* Also on a day that is disabled. */
+          color: HighlightText !important;
+          outline-color: HighlightText;
+          outline-offset: calc(-2 * var(--ring-width));
+        }
+        &[data-range-middle],
+        &[data-range-preview] {
+          border: var(--border-width) solid Highlight;
+        }
+        &[data-range-preview] {
+          border-style: dashed;
+        }
+      }
     }
     @media (max-width: 24rem) {
       &:global(:has([data-week-number])) :global(button) {

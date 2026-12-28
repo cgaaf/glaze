@@ -49,6 +49,13 @@
       &[data-selected] {
         background-color: var(--primary);
         color: var(--primary-foreground);
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: Highlight;
+          color: HighlightText;
+          outline-color: HighlightText;
+          outline-offset: calc(-2 * var(--ring-width));
+        }
       }
       /* Outside min and max: disabled, not hidden. */
       &[data-disabled] {

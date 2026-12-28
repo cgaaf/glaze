@@ -14,10 +14,16 @@ export gaugeStyles = <style>
       overflow: hidden;
       border-radius: var(--radius-full);
       background-color: var(--muted);
+      @media (forced-colors: active) {
+        outline: var(--border-width) solid CanvasText;
+      }
     }
     .glaze-gauge-fill {
       border-radius: var(--radius-full);
       background-color: var(--primary);
+      @media (forced-colors: active) {
+        background-color: Highlight !important;
+      }
     }
     .glaze-gauge-value {
       color: var(--muted-foreground);

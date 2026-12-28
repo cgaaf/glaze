@@ -75,6 +75,9 @@
   .glaze-scroll-area-thumb {
     border-radius: var(--radius-full);
     background-color: var(--muted-foreground);
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
     &[data-orientation="vertical"] {
       width: 100%;
     }

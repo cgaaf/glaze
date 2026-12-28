@@ -711,6 +711,27 @@ try {
       }, pseudo);
     assert.equal(drawn, words, `${family} in forced colors`);
   }
+  // And what is selected is filled, also under the pointer: a background of the author's is taken away.
+  for (const [family, selected] of [
+    ["toggle-group", ".glaze-toggle[aria-pressed=true]"],
+    ["tabs", ".glaze-tabs-tab[data-active]"],
+    ["pagination", ".glaze-pagination-item[aria-current]"],
+    ["navigation-menu", ".glaze-navigation-menu-link[aria-current]"],
+    ["tree", ".glaze-tree-item[aria-selected=true]"],
+    ["calendar", ".glaze-calendar-root button[data-selected]"],
+  ]) {
+    await visit(`?component=${family}`);
+    if (family === "tree") await demo.getByText("Focaccia.md").click();
+    if (family === "calendar") await demo.getByText("15", { exact: true }).click();
+    await demo.locator(selected).hover();
+    const [look, expected] = await demo.locator(selected).evaluate((el) => {
+      const colors = ({ backgroundColor, color }) => `${color} on ${backgroundColor}`;
+      const probe = document.body.appendChild(document.createElement("i"));
+      probe.style = "forced-color-adjust: none; background: Highlight; color: HighlightText";
+      return [colors(getComputedStyle(el)), colors(getComputedStyle(probe))];
+    });
+    assert.equal(look, expected, `${family}: what is selected, in forced colors`);
+  }
   await page.emulateMedia({ forcedColors: null });
   await visit("?component=data-table");
   const orderCells = () =>

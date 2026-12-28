@@ -68,6 +68,12 @@ styles = <style>
         border-radius: var(--radius-full);
         background-color: var(--muted);
         appearance: none;
+        @media (forced-colors: active) {
+          --muted: Canvas;
+          --primary: Highlight;
+          outline: var(--border-width) solid CanvasText;
+          forced-color-adjust: none;
+        }
       }
       :global(progress)::-webkit-progress-bar {
         background-color: var(--muted);

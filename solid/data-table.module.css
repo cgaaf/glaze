@@ -93,8 +93,8 @@
         background-color: var(--cell-fill);
       }
       @media (forced-colors: active) {
+        /* The browser puts the page's color behind the text, so whatever a cell holds can be read. */
         --cell-fill: SelectedItem;
-        color: SelectedItemText;
       }
     }
   }

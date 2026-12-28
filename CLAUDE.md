@@ -53,6 +53,9 @@ Vanilla CSS only: no Tailwind, no other CSS tool. `src/glaze/button.rx` is the c
 - **Transition as few properties as possible** on what repeats in a list or table, and animate `transform`,
   `translate`, `scale` and `opacity` where you can. Under reduced motion the `--duration-*` are already 0, so only
   an endless animation needs its own media query.
+- **Forced colors take every background away.** What only a background shows (a selected state, a bar) needs a
+  `@media (forced-colors: active)` rule: `forced-color-adjust: none` with `Highlight` and `HighlightText`, as in
+  `toggle.rx`. A mask of `currentColor` needs the two lines of `styles/icons.css`.
 - Use what the current Chrome, Firefox and Safari all ship, with no fallback for older ones. In Bisque's repository
   `pnpm baseline <feature>` answers whether they do.
 

@@ -115,6 +115,14 @@
       }
       &[data-selected] {
         --row-state: var(--table-row-selected, var(--primary-soft));
+        @media (forced-colors: active) {
+          /* A pinned cell covers the row's. */
+          &,
+          > :global([data-pinned]) {
+            outline: var(--ring-width) solid Highlight;
+            outline-offset: calc(-1 * var(--ring-width));
+          }
+        }
       }
     }
     > :global(tbody[aria-busy="true"]),
