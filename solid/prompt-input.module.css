@@ -90,6 +90,11 @@
         border-radius: calc(var(--radius-mark) / 2);
       }
     }
+    /* The ring is drawn where the arrow was. */
+    &[data-pending]::after {
+      background-color: transparent;
+      mask: none;
+    }
   }
   .glaze-prompt-input-tag {
     max-width: 100%;

@@ -46,7 +46,7 @@ export default component Assistant() {
       <CardDescription>Knows the kilns, the glazes and your bookings</CardDescription>
     </CardHeader>
     {if turns.length == 0 {
-      <div class={styles["start"]}><Choices label="Things to ask" options={questions.map((question) => ({ label: question, detail: "" }))} onChoose={(text) => send(text, page)} /></div>
+      <div class={styles["start"]}><Choices label="Things to ask" options={questions.map((question) => ({ label: question, detail: "" }))} disabled={replying} onChoose={(text) => send(text, page)} /></div>
     } else {
       <ConversationRoot>
         <ConversationViewport aria-label="Conversation" busy={replying}>
@@ -54,7 +54,7 @@ export default component Assistant() {
             <ConversationTurn>
               <MessageRoot from="user"><MessageContent>{turn.text}</MessageContent></MessageRoot>
               <MessageRoot from="assistant">
-                {for part in turn.parts { <Reply part={part} onChoose={(text) => send(text, page)} /> }}
+                {for part in turn.parts { <Reply part={part} disabled={replying} onChoose={(text) => send(text, page)} /> }}
                 {if turn.state == "working" { <ThinkingStatus class={styles["status"]}>{turn.doing}</ThinkingStatus> }}
                 {if turn.state == "stopped" { <MessageFooter>You stopped this reply.</MessageFooter> }}
               </MessageRoot>
@@ -74,7 +74,7 @@ export default component Assistant() {
   </CardRoot>
 }
 
-component Reply({ part, onChoose }: { part: Part; onChoose: (text: string) => Promise<void> }) {
+component Reply({ part, disabled, onChoose }: { part: Part; disabled: boolean; onChoose: (text: string) => Promise<void> }) {
   {if part.kind == "text" {
     <Words text={part.text} />
   } else if part.kind == "table" {
@@ -84,7 +84,7 @@ component Reply({ part, onChoose }: { part: Part; onChoose: (text: string) => Pr
     </Table>
   } else {
     <MessageContent>{part.question}</MessageContent>
-    <Choices label={part.question} options={part.options} onChoose={onChoose} />
+    <Choices label={part.question} options={part.options} disabled={disabled} onChoose={onChoose} />
   }}
 }
 
@@ -108,12 +108,12 @@ component Line({ line }: { line: { text: string; strong: boolean }[] }) {
   <>{for run in line { {if run.strong { <strong>{run.text}</strong> } else { <>{run.text}</> }} }}</>
 }
 
-component Choices({ label, options, onChoose }: { label: string; options: { label: string; detail: string }[]; onChoose: (text: string) => Promise<void> }) {
+component Choices({ label, options, disabled, onChoose }: { label: string; options: { label: string; detail: string }[]; disabled: boolean; onChoose: (text: string) => Promise<void> }) {
   <ItemGroup aria-label={label}>
     {for option in options {
       <ItemRoot>
         <ItemContent>
-          <ItemTitle><ItemButton onClick={() => { let sent = onChoose(option.label) }}>{option.label}</ItemButton></ItemTitle>
+          <ItemTitle><ItemButton disabled={disabled} onClick={() => { let sent = onChoose(option.label) }}>{option.label}</ItemButton></ItemTitle>
           {if option.detail != "" { <ItemDescription>{option.detail}</ItemDescription> }}
         </ItemContent>
         <ItemChevron />

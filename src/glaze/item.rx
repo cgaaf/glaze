@@ -76,15 +76,15 @@ styles = <style>
     .glaze-item-button {
       padding: 0;
       font-weight: inherit;
-      &[aria-pressed="true"]::after {
-        background-color: var(--primary-soft);
-      }
       &:disabled {
         opacity: var(--disabled-opacity);
         cursor: not-allowed;
         &::after {
           background-color: transparent;
         }
+      }
+      &[aria-pressed="true"]::after {
+        background-color: var(--primary-soft);
       }
     }
     .glaze-item-actions {

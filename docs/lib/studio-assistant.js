@@ -41,6 +41,16 @@ const REPLIES = [
     parts: [{ kind: "text", text: CRAWLING }],
   },
   {
+    asks: /^the \w+ firing$/i,
+    steps: ["Looking at next week…"],
+    parts: [
+      {
+        kind: "text",
+        text: "There is room next **Tuesday at 10:00**. I asked the studio to move it there.",
+      },
+    ],
+  },
+  {
     asks: /move|firing/i,
     steps: ["Looking for your firings…"],
     parts: [
@@ -74,6 +84,7 @@ const REPLIES = [
 export function createStudioAssistant() {
   let messages = [];
   let timer;
+  let busy = false;
   const [conversation, setConversation] = createSignal([]);
   const publish = () => setConversation(structuredClone(messages));
   const change = (fields) => {
@@ -83,6 +94,8 @@ export function createStudioAssistant() {
   onCleanup(() => clearTimeout(timer));
 
   const send = async (text, about) => {
+    if (busy) return;
+    busy = true;
     await new Promise((resolve) => setTimeout(resolve, 250));
     const reply = REPLIES.find(({ asks }) => asks.test(text));
     const id = `message-${messages.length + 1}`;
@@ -107,13 +120,15 @@ export function createStudioAssistant() {
     const next = () => {
       timer = setTimeout(() => {
         change(moments.shift());
-        if (moments.length > 0) next();
+        busy = moments.length > 0;
+        if (busy) next();
       }, 700);
     };
     next();
   };
   const stop = () => {
     clearTimeout(timer);
+    busy = false;
     change({ state: "stopped", doing: "" });
   };
   return [conversation, send, stop];

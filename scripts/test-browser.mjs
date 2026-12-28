@@ -655,12 +655,12 @@ try {
   const opening = await asked.locator("p").first().elementHandle();
   await asked.locator("ul").waitFor();
   assert.ok(await opening.evaluate((el) => el.isConnected));
-  assert.ok(
-    await asked.evaluate(
-      (el) =>
-        Math.abs(el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top) < 2,
-    ),
-  );
+  const below = await asked.evaluate((el) => {
+    const view = el.parentElement;
+    const inset = parseFloat(getComputedStyle(view).paddingTop);
+    return el.getBoundingClientRect().top - view.getBoundingClientRect().top - inset;
+  });
+  assert.ok(Math.abs(below) < 2, `${below}px below the top`);
   await page.getByRole("button", { name: "Stop" }).click();
   await asked.getByText("You stopped this reply.").waitFor();
   await visit("?component=data-table");

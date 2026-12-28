@@ -67,7 +67,7 @@ export function PromptInputSend(props: PromptInputSendProps) {
       data-variant={props.variant === undefined ? "default" : props.variant}
       data-tone={props.tone === undefined ? "default" : props.tone}
       data-size={props.size === undefined ? "icon-sm" : props.size}
-      data-pending={c().sending ? "" : undefined}
+      data-pending={c().sending && !c().replying ? "" : undefined}
     >
       {props.children}
     </BasePromptInputSend>

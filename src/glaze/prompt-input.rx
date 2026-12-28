@@ -79,6 +79,11 @@ styles = <style>
           border-radius: calc(var(--radius-mark) / 2);
         }
       }
+      /* The ring is drawn where the arrow was. */
+      &[data-pending]::after {
+        background-color: transparent;
+        mask: none;
+      }
     }
     .glaze-prompt-input-tag {
       max-width: 100%;
@@ -111,7 +116,7 @@ export type PromptInputSendProps = {
 // An arrow that sends, and a square while it stops the reply.
 export component PromptInputSend({ variant = "default", tone = "default", size = "icon-sm", sendLabel = "Send", stopLabel = "Stop", children, ...rest }: PromptInputSendProps) {
   c = use promptInput
-  <BasePromptInputSend aria-label={c.replying ? stopLabel : sendLabel} {...rest} class={["glaze-glyph", buttonStyles["glaze-button"], spinnerStyles["glaze-ring"], styles["glaze-prompt-input-send"], rest.class]} data-variant={variant} data-tone={tone} data-size={size} data-pending={c.sending ? "" : undefined}>{children}</BasePromptInputSend>
+  <BasePromptInputSend aria-label={c.replying ? stopLabel : sendLabel} {...rest} class={["glaze-glyph", buttonStyles["glaze-button"], spinnerStyles["glaze-ring"], styles["glaze-prompt-input-send"], rest.class]} data-variant={variant} data-tone={tone} data-size={size} data-pending={c.sending && !c.replying ? "" : undefined}>{children}</BasePromptInputSend>
 }
 
 // A Glaze addition with no Bisque part: what the text is about, above the field. Tags go in it, or files.
