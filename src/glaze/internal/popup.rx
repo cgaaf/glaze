@@ -8,6 +8,10 @@ export popupStyles = <style>
       overflow: auto;
       overscroll-behavior: contain;
       scrollbar-width: thin;
+      /* Not what it was opened from: a table's cell or a heading. */
+      text-align: start;
+      white-space: normal;
+      overflow-wrap: normal;
     }
 
     /* Move a few pixels from the anchor. The settled box stays at native size. */
