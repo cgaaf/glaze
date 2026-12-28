@@ -22,7 +22,7 @@ export function Table(props: TableStyle & TableProps) {
     <div
       class={tableStyles["glaze-table-frame"]}
       data-size={props.size === undefined ? "default" : props.size}
-      role="region"
+      role="group"
       tabindex="0"
       aria-label={rest["aria-label"]}
       aria-labelledby={rest["aria-labelledby"]}

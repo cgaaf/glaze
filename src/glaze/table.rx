@@ -131,7 +131,7 @@ export type TableStyle = {
 // a keyboard scrolls it by its frame, which carries the label too. `class`, `style` and the rest go on the `<table>`; the
 // frame's own `--table-height` and `--table-overflow` are set around it.
 export component Table({ size = "default", children, ...rest }: TableStyle & TableProps) {
-  <div class={tableStyles["glaze-table-frame"]} data-size={size} role="region" tabindex="0" aria-label={rest["aria-label"]} aria-labelledby={rest["aria-labelledby"]}>
+  <div class={tableStyles["glaze-table-frame"]} data-size={size} role="group" tabindex="0" aria-label={rest["aria-label"]} aria-labelledby={rest["aria-labelledby"]}>
     <table {...rest} class={[tableStyles["glaze-table"], rest.class]}>{children}</table>
   </div>
 }
