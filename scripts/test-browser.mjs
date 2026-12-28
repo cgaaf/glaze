@@ -690,6 +690,28 @@ try {
   await thinking.getByText("Tea bowls in celadon").waitFor();
   await thinking.getByText("Thought for 3 seconds").waitFor();
   await thinking.getByText("Tea bowls in celadon").waitFor({ state: "hidden" });
+  // In forced colors an icon has the color of the words around it there: on a filled button, a pressed toggle, a menu.
+  await page.emulateMedia({ forcedColors: "active" });
+  for (const [family, icon, pseudo] of [
+    ["prompt-input", ".glaze-prompt-input-send", "::after"],
+    ["voice-ring", ".glaze-button .glaze-icon"],
+    ["toggle-group", ".glaze-toggle[aria-pressed=true] .glaze-icon"],
+    ["accordion", ".glaze-accordion-trigger", "::after"],
+    ["menu", ".glaze-item-check[aria-checked=true]", "::before"],
+  ]) {
+    await visit(`?component=${family}`);
+    await page.locator(".demo").first().waitFor();
+    if (family === "menu") await page.getByRole("button", { name: "View", exact: true }).click();
+    const [drawn, words] = await page
+      .locator(icon)
+      .first()
+      .evaluate((el, of) => {
+        const style = getComputedStyle(el, of);
+        return [style.backgroundColor, getComputedStyle(of ? el : el.parentElement).color];
+      }, pseudo);
+    assert.equal(drawn, words, `${family} in forced colors`);
+  }
+  await page.emulateMedia({ forcedColors: null });
   await visit("?component=data-table");
   const orderCells = () =>
     demo.locator("tbody tr th").evaluateAll((cells) => cells.map((c) => c.textContent));

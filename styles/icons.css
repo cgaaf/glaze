@@ -100,6 +100,9 @@
     height: 1em;
     background-color: currentColor;
     mask: var(--icon) center / contain no-repeat;
+    /* In forced colors, the color that the text around it has there. Firefox has it with `none`, and Chrome only with the
+       other value, which Firefox doesn't know. */
     forced-color-adjust: none;
+    forced-color-adjust: preserve-parent-color;
   }
 }
