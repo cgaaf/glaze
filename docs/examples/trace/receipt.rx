@@ -1,0 +1,46 @@
+import { TraceList, TraceStep, TraceTitle, TraceNote, TraceActions } from "../../../src/glaze/trace.rx"
+import { CardRoot, CardHeader, CardTitle, CardDescription, CardContent } from "../../../src/glaze/card.rx"
+import { Button } from "../../../src/glaze/button.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+import { createStudioWork, Step, Status } from "../../lib/studio-work.js"
+
+styles = <style>
+  .receipt {
+    width: 28rem;
+    max-width: 100%;
+  }
+</style>
+
+export default component Receipt() {
+  [steps, _run, set] = createStudioWork([
+    { id: "move", title: "Glaze firing moved", note: "Thursday 10:00, Big Bertha. It was Friday 9:00.", status: "done" },
+    { id: "shelves", title: "Two more shelves reserved", note: "Five in all. There were three.", status: "done" },
+    { id: "mail", title: "Three people told", note: "A letter can’t be taken back.", status: "done" },
+  ])
+  rows key id = steps
+  undone = steps.filter((step) => step.status == "canceled").length
+  <CardRoot size="sm" class={styles["receipt"]}>
+    <CardHeader>
+      <CardTitle>Friday’s glaze firing is moved</CardTitle>
+      <CardDescription role="status">{undone == 0 ? "3 changes, made today at 14:05" : `${3 - undone} of 3 changes left, ${undone} undone`}</CardDescription>
+    </CardHeader>
+    <CardContent>
+      <TraceList>
+        {for step in rows { <Change step={step} set={set} /> }}
+      </TraceList>
+    </CardContent>
+  </CardRoot>
+}
+
+component Change({ step, set }: { step: Step; set: (id: string, status: Status) => Promise<void> }) {
+  isUndone = step.status == "canceled"
+  <TraceStep status={step.status}>
+    <TraceTitle statusLabel={isUndone ? "Undone" : undefined}>{step.title}</TraceTitle>
+    <TraceNote>{step.note}</TraceNote>
+    {if step.id != "mail" {
+      <TraceActions>
+        <Button variant="ghost" size="xs" pending={step.status == "running"} onClick={() => { let changed = set(step.id, isUndone ? "done" : "canceled") }} aria-label={`${isUndone ? "Make again" : "Undo"}: ${step.title}`}>{if !isUndone { <Icon name="undo-2" /> }}{isUndone ? "Make again" : "Undo"}</Button>
+      </TraceActions>
+    }}
+  </TraceStep>
+}

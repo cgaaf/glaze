@@ -31,7 +31,9 @@ export const groups: Record<string, string[]> = {
     "alert avatar badge bar-list card carousel chart data-table description-list empty item meter motion page-header progress scroll-area section separator share-bar skeleton sortable spinner splitter stat table timeline toast waterfall".split(
       " ",
     ),
-  "AI & voice": "conversation message prompt-input thinking-orb voice-glow voice-ring".split(" "),
+  "AI & voice": "conversation message prompt-input thinking-orb trace voice-glow voice-ring".split(
+    " ",
+  ),
 };
 export function escape(text: string) {
   return text

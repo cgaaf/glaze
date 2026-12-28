@@ -74,7 +74,16 @@ export type IconName =
   | "pause"
   | "pipette"
   | "flip-horizontal"
-  | "message-circle";
+  | "message-circle"
+  | "brain"
+  | "wrench"
+  | "list-todo"
+  | "circle-dashed"
+  | "ban"
+  | "hand"
+  | "undo-2"
+  | "globe"
+  | "circle-x";
 
 // One of the theme's icons, by the name of its variable: `check` is `--icon-check` (styles/icons.css).
 // Decorative by design. Give an icon-only control its accessible name.

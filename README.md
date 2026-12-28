@@ -1,6 +1,6 @@
 # Glaze
 
-Glaze is a styled component library for ReactiveScript, with a [SolidJS version](#use-it-from-solidjs) made from the same source. It adds plain, scoped CSS, a theme made of CSS variables, Geist and Lucide icons to every Bisque component family. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning. For AI and voice interfaces there are a conversation, its messages, a prompt input, a thinking orb, a voice ring and a voice glow.
+Glaze is a styled component library for ReactiveScript, with a [SolidJS version](#use-it-from-solidjs) made from the same source. It adds plain, scoped CSS, a theme made of CSS variables, Geist and Lucide icons to every Bisque component family. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning. For AI and voice interfaces there are a conversation, its messages, a prompt input, steps with a status, a thinking orb, a voice ring and a voice glow.
 
 ## Documentation
 
@@ -50,7 +50,7 @@ There are two tables with one look. `Table` from `./ui/glaze/table.rx` is for ro
 
 For a month, a week or a timetable, where each cell holds any number of items, take `Schedule` from `./ui/glaze/schedule.rx`. It renders only what is in view, whatever the items' heights, and moves them into place when they become compact. With hundreds of buttons on a page, give them one popover or tooltip through `PopoverTriggerGroup` or `TooltipTriggerGroup`.
 
-Surveys, quizzes, reports and an assistant are examples to copy, not components: [a survey](docs/examples/question/survey.rx), [a survey builder](docs/examples/question/builder.rx), [a quiz](docs/examples/question/quiz.rx), [a report](docs/examples/chart/report.rx) and [an assistant](docs/examples/conversation/assistant.rx). Their parts are `Conversation`, `Message`, `PromptInput`, `Question`, `Scale`, `Chart`, `BarList`, `ShareBar` and `Stat`.
+Surveys, quizzes, reports and an assistant are examples to copy, not components: [a survey](docs/examples/question/survey.rx), [a survey builder](docs/examples/question/builder.rx), [a quiz](docs/examples/question/quiz.rx), [a report](docs/examples/chart/report.rx) and [an assistant](docs/examples/conversation/assistant.rx). So are [a plan to approve](docs/examples/trace/plan.rx) and [a receipt with undo](docs/examples/trace/receipt.rx). Their parts are `Conversation`, `Message`, `PromptInput`, `Question`, `Scale`, `Trace`, `Chart`, `BarList`, `ShareBar` and `Stat`.
 
 For Combobox and Autocomplete, place the input and its optional trigger or clear button directly inside `InputGroup` from `./ui/glaze/input-group.rx`. It reserves space for the actions inside the field and keeps the popup aligned with the field. The docs include a complete example for each.
 

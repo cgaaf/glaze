@@ -26,6 +26,8 @@
     height: var(--conversation-height, auto);
   }
   .glaze-conversation-viewport {
+    /* What is placed in a message, such as words for a screen reader, scrolls along. */
+    position: relative;
     --conversation-inset: var(--conversation-padding, var(--panel-padding));
     flex: 1 1 0;
     min-height: 0;

@@ -379,6 +379,10 @@
     "name": "Conversation",
     "description": "Messages that scroll. A new question goes to the top and its reply grows below it, without moving what is read."
   },
+  "trace": {
+    "name": "Trace",
+    "description": "What an assistant does, step by step: a chain of thought, a tool call, a queue, a plan."
+  },
   "message": {
     "name": "Message",
     "description": "One message of a conversation: a person’s in a bubble, an assistant’s on the page itself."

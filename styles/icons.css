@@ -78,6 +78,15 @@
     /* The solid star of a Rating. */
     --icon-star: url("./star.svg");
     --icon-message-circle: url("./icons/message-circle.svg");
+    --icon-brain: url("./icons/brain.svg");
+    --icon-wrench: url("./icons/wrench.svg");
+    --icon-list-todo: url("./icons/list-todo.svg");
+    --icon-circle-dashed: url("./icons/circle-dashed.svg");
+    --icon-ban: url("./icons/ban.svg");
+    --icon-hand: url("./icons/hand.svg");
+    --icon-undo-2: url("./icons/undo-2.svg");
+    --icon-globe: url("./icons/globe.svg");
+    --icon-circle-x: url("./icons/circle-x.svg");
   }
 }
 @layer glaze.base {

@@ -1,0 +1,35 @@
+import { TraceRoot, TraceTrigger, TracePanel } from "../../../src/glaze/trace.rx"
+import { Button } from "../../../src/glaze/button.rx"
+import { createStudioWork } from "../../lib/studio-work.js"
+
+styles = <style>
+  .reasoning {
+    display: grid;
+    justify-items: start;
+    gap: calc(var(--spacing) * 4);
+    width: 26rem;
+    max-width: 100%;
+    min-height: 11rem;
+    align-content: start;
+  }
+</style>
+
+export default component Reasoning() {
+  [thoughts, think] = createStudioWork([
+    { id: "ask", title: "Tea bowls in celadon need cone 10, so only a kiln that gets there will do.", note: "", status: "pending" },
+    { id: "kilns", title: "That leaves Old Faithful and Big Bertha. Big Bertha is taken until Saturday.", note: "", status: "pending" },
+    { id: "time", title: "Old Faithful is free on Friday from 18:30, which is after the class ends.", note: "", status: "pending" },
+  ])
+  isThinking = thoughts.some((thought) => thought.status == "running")
+  isDone = thoughts.every((thought) => thought.status == "done")
+  <div class={styles["reasoning"]}>
+    {if isThinking || isDone {
+      <TraceRoot status={isThinking ? "running" : "done"} openWhileRunning>
+        <TraceTrigger icon="brain">{isThinking ? "Thinking" : "Thought for 3 seconds"}</TraceTrigger>
+        <TracePanel>{for thought in thoughts { {if thought.status != "pending" { <div>{thought.title}</div> }} }}</TracePanel>
+      </TraceRoot>
+    } else {
+      <Button variant="outline" onClick={think}>Think about it</Button>
+    }}
+  </div>
+}

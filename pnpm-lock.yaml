@@ -196,8 +196,8 @@ importers:
         specifier: 26.6.12
         version: 26.6.12
       bisque-ui:
-        specifier: github:cgaaf/bisque#c7b9d3f89dd1fb7c42b9b61423f6c0cef0336341
-        version: https://codeload.github.com/cgaaf/bisque/tar.gz/c7b9d3f89dd1fb7c42b9b61423f6c0cef0336341(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        specifier: github:cgaaf/bisque#f5e2bd916e3b8f2337e3900dfde6f485031beffb
+        version: https://codeload.github.com/cgaaf/bisque/tar.gz/f5e2bd916e3b8f2337e3900dfde6f485031beffb(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
       lucide-static:
         specifier: 1.95.0
         version: 1.95.0
@@ -884,8 +884,8 @@ packages:
       typescript:
         optional: true
 
-  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/c7b9d3f89dd1fb7c42b9b61423f6c0cef0336341:
-    resolution: {gitHosted: true, integrity: sha512-JJrHNx7ysNNgxGoUPmMCc5aDpDEUYWD2lZFJFK1lqSuB6+CgNfk1tPCot7FY1rZ4xy7cx/rz2FD8C5tFFif0IQ==, tarball: https://codeload.github.com/cgaaf/bisque/tar.gz/c7b9d3f89dd1fb7c42b9b61423f6c0cef0336341}
+  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/f5e2bd916e3b8f2337e3900dfde6f485031beffb:
+    resolution: {gitHosted: true, integrity: sha512-v58Uo/IsfmlQ+Cjfp68iUaXz7JUvDiehnnplf96kOjcPR0lojL0dgekOOZ2kCjuuHSbHySHXxiDAPbQxG53eZg==, tarball: https://codeload.github.com/cgaaf/bisque/tar.gz/f5e2bd916e3b8f2337e3900dfde6f485031beffb}
     version: 0.0.0
     hasBin: true
     peerDependencies:
@@ -1780,7 +1780,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/c7b9d3f89dd1fb7c42b9b61423f6c0cef0336341(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4):
+  bisque-ui@https://codeload.github.com/cgaaf/bisque/tar.gz/f5e2bd916e3b8f2337e3900dfde6f485031beffb(@reactivescript/runtime@0.4.0(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4))(@solidjs/signals@2.0.4)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4):
     dependencies:
       '@solidjs/web': 2.0.4(solid-js@2.0.4)
       solid-js: 2.0.4
