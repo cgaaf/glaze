@@ -64,7 +64,8 @@ styles = <style>
         transition: rotate var(--duration-base);
         @media (forced-colors: active) {
           forced-color-adjust: none;
-          background-color: CanvasText !important;
+          forced-color-adjust: preserve-parent-color;
+          background-color: currentColor !important;
         }
       }
       .glaze-trace-root[open] > &::after {

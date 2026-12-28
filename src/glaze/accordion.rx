@@ -33,6 +33,11 @@ styles = <style>
         height: var(--icon-size);
         background-color: var(--muted-foreground);
         mask: var(--icon-chevron-down) center / contain no-repeat;
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          forced-color-adjust: preserve-parent-color;
+          background-color: currentColor;
+        }
         transition: rotate var(--duration-base);
       }
       .glaze-accordion-item[open] > &::after {

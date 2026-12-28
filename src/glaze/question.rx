@@ -206,6 +206,8 @@ styles = <style>
         width: var(--icon-size);
         height: var(--icon-size);
         background-color: currentcolor;
+        forced-color-adjust: none;
+        forced-color-adjust: preserve-parent-color;
         mask: var(--icon-check) center / contain no-repeat;
         transition: scale calc(var(--duration-slow) * 1.5) var(--reveal-delay, 0s) var(--ease-spring);
       }

@@ -154,6 +154,7 @@
       height: 0.875rem;
       background-color: currentColor;
       forced-color-adjust: none;
+      forced-color-adjust: preserve-parent-color;
       mask: var(--icon-chevrons-up-down) center / contain no-repeat;
       opacity: 0.5;
       transition: rotate var(--duration-base);
@@ -244,6 +245,7 @@
       height: var(--icon-size);
       background-color: currentColor;
       forced-color-adjust: none;
+      forced-color-adjust: preserve-parent-color;
       mask: var(--icon-chevron-right) center / contain no-repeat;
       opacity: 0.7;
       transition: rotate var(--duration-base);
