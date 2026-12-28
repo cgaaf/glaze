@@ -55,6 +55,7 @@ const showcases: Record<string, { name: string; icon: string; family: string; id
   survey: { name: "Survey", icon: "circle-check", family: "question", id: "survey" },
   "survey-builder": { name: "Survey builder", icon: "pencil", family: "question", id: "builder" },
   quiz: { name: "Quiz", icon: "circle-help", family: "question", id: "quiz" },
+  assistant: { name: "Assistant", icon: "message-circle", family: "conversation", id: "assistant" },
   report: { name: "Report", icon: "book-open", family: "chart", id: "report" },
 };
 const query = new URLSearchParams(location.search);

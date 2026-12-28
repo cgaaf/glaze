@@ -1,0 +1,34 @@
+import { MessageRoot, MessageContent, MessageFooter } from "../../src/glaze/message.rx"
+import { Button } from "../../src/glaze/button.rx"
+import { Icon } from "../../src/glaze/icon.rx"
+
+export default component Example() {
+  <style>
+    .talk {
+      display: grid;
+      gap: calc(var(--spacing) * 4);
+      width: min(100%, 32rem);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+    }
+  </style>
+  <div class="talk">
+    <MessageRoot from="user">
+      <MessageContent>Can I put a wet pot in the kiln?</MessageContent>
+    </MessageRoot>
+    <MessageRoot from="assistant">
+      <MessageContent>
+        <p>No. The water in it turns to steam, and <strong>the pot bursts</strong>. Before it goes in:</p>
+        <ol>
+          <li>Let it dry on an open shelf for a week.</li>
+          <li>Hold it to your cheek. If it feels cold, it is still wet.</li>
+        </ol>
+        <p>A thick pot can start with a slow <code>80 °C</code> hold overnight.</p>
+      </MessageContent>
+      <MessageFooter>
+        <Button variant="ghost" size="icon-xs" aria-label="Copy"><Icon name="copy" /></Button>
+        From the studio handbook
+      </MessageFooter>
+    </MessageRoot>
+  </div>
+}

@@ -22,6 +22,7 @@ const additions = {
   drawer: ["DrawerFooter"],
   "image-cropper": ["ImageCropperHandles", "ImageCropperTools"],
   popover: ["PopoverFooter"],
+  "prompt-input": ["PromptInputFooter", "PromptInputHeader", "PromptInputTag"],
   table: ["DataTable", "TableColumnMenu", "TableHead", "TablePagination", "TableToolbar"],
   waterfall: ["WaterfallLines"],
 };
@@ -71,6 +72,7 @@ const composed = {
   "info-tip": ["InfoTip"],
   item: [
     "ItemActions",
+    "ItemButton",
     "ItemChevron",
     "ItemContent",
     "ItemDescription",
@@ -80,6 +82,7 @@ const composed = {
     "ItemRoot",
     "ItemTitle",
   ],
+  message: ["MessageContent", "MessageFooter", "MessageRoot"],
   "page-header": [
     "PageHeaderActions",
     "PageHeaderDescription",

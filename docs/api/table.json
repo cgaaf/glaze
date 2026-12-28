@@ -12,6 +12,13 @@
           "default": "\"default\"",
           "required": false,
           "description": "How much room the rows have. For anything between, set `--row-height` and `--cell-padding`."
+        },
+        {
+          "name": "variant",
+          "type": "\"card\" | \"plain\"",
+          "default": "\"card\"",
+          "required": false,
+          "description": "`card` draws the table as a panel. `plain` leaves it on what is behind, such as a card or a message."
         }
       ],
       "dataAttributes": [],

@@ -73,7 +73,8 @@ export type IconName =
   | "play"
   | "pause"
   | "pipette"
-  | "flip-horizontal";
+  | "flip-horizontal"
+  | "message-circle";
 
 // One of the theme's icons, by the name of its variable: `check` is `--icon-check` (styles/icons.css).
 // Decorative by design. Give an icon-only control its accessible name.

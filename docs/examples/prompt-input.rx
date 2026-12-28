@@ -1,0 +1,19 @@
+import { PromptInputRoot, PromptInputField, PromptInputSend } from "../../src/glaze/prompt-input.rx"
+import { createStudioAssistant } from "../lib/studio-assistant.js"
+
+styles = <style>
+  .prompt {
+    width: 28rem;
+    max-width: 100%;
+  }
+</style>
+
+// Its button sends, then stops the reply.
+export default component Example() {
+  [messages, send, stop] = createStudioAssistant()
+  replying = messages.at(-1)?.state == "working"
+  <PromptInputRoot class={styles["prompt"]} replying={replying} onSend={(text) => send(text, "")} onStop={stop}>
+    <PromptInputField aria-label="Message" placeholder="Ask about the studio…" />
+    <PromptInputSend />
+  </PromptInputRoot>
+}

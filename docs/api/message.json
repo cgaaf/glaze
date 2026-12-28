@@ -1,0 +1,49 @@
+{
+  "family": "message",
+  "parts": [
+    {
+      "name": "MessageRoot",
+      "element": "div",
+      "description": "One message: a MessageContent, whatever else it holds, and a MessageFooter. It is an `article`.",
+      "props": [
+        {
+          "name": "from",
+          "type": "\"user\" | \"assistant\"",
+          "default": null,
+          "required": true,
+          "description": "Who wrote it. What a `user` wrote is a bubble at the end of the line; an `assistant` writes on the page itself."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The writer’s name for a screen reader, which can’t see the side it is on. The default is `You` or `Assistant`."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-from",
+          "description": "`user` or `assistant`."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "MessageContent",
+      "element": "div",
+      "description": "The words. Write paragraphs, lists, `<strong>` and `<code>` in it, and it sets them. Next to it in the MessageRoot goes what a reply has besides words: rows, a table, a picture.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "MessageFooter",
+      "element": "div",
+      "description": "One quiet line under a message: its actions, or that it was stopped.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}
