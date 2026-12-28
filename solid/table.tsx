@@ -28,7 +28,7 @@ export function Table(props: TableStyle & TableVariant & TableProps) {
       class={tableStyles["glaze-table-frame"]}
       data-size={props.size === undefined ? "default" : props.size}
       data-variant={props.variant === undefined ? "card" : props.variant}
-      role="region"
+      role="group"
       tabindex="0"
       aria-label={rest["aria-label"]}
       aria-labelledby={rest["aria-labelledby"]}

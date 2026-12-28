@@ -1,6 +1,7 @@
 // Generated from src/glaze/button.rx: change that.
 
-import { createMemo, latest, omit } from "solid-js";
+import { createMemo, omit } from "solid-js";
+import { latest } from "bisque-ui/solid/watch";
 import buttonStyles from "./button.module.css";
 import { Button as BaseButton } from "bisque-ui/solid/button/button";
 import { spinnerStyles } from "./spinner.tsx";
