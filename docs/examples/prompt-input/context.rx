@@ -1,0 +1,34 @@
+import { PromptInputRoot, PromptInputHeader, PromptInputTag, PromptInputField, PromptInputFooter, PromptInputSend } from "../../../src/glaze/prompt-input.rx"
+import { Button } from "../../../src/glaze/button.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+import { createStudioAssistant } from "../../lib/studio-assistant.js"
+
+styles = <style>
+  .prompt {
+    width: 28rem;
+    max-width: 100%;
+  }
+</style>
+
+export default component Context() {
+  pages: string[] = ["Kiln calendar", "Glaze notes"]
+  source about: string[] := ["Kiln calendar"]
+  [messages, send, stop] = createStudioAssistant()
+  replying = messages.at(-1)?.state == "working"
+  next = pages.find((page) => !about.includes(page))
+  action add() { if (next != undefined) { about := [...about, next] } }
+  <PromptInputRoot class={styles["prompt"]} replying={replying} onSend={(text) => send(text, about.join(", "))} onStop={stop}>
+    {if about.length > 0 {
+      <PromptInputHeader>
+        {for page in about {
+          <PromptInputTag removeLabel={`Don’t ask about ${page}`} onRemove={() => { about := about.filter((each) => each != page) }}>{page}</PromptInputTag>
+        }}
+      </PromptInputHeader>
+    }}
+    <PromptInputField aria-label="Message" placeholder="Ask about this page…" />
+    <PromptInputFooter>
+      <Button type="button" variant="ghost" size="sm" disabled={next == undefined} onClick={add}><Icon name="plus" />Add a page</Button>
+      <PromptInputSend />
+    </PromptInputFooter>
+  </PromptInputRoot>
+}

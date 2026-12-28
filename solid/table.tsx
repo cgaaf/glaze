@@ -11,17 +11,23 @@ export type TableStyle = {
   size?: "default" | "sm";
 };
 
+export type TableVariant = {
+  // `card` draws the table as a panel. `plain` leaves it on what is behind, such as a card or a message. Default: "card".
+  variant?: "card" | "plain";
+};
+
 // A Glaze addition with no Bisque part: a simple table, for rows that are only read. Write the elements in it:
 // `<caption>`, `<thead>`, `<tbody>`, `<tfoot>`, with a `<th scope="row">` for the cell that names a row and
 // `data-align="end"` on a column of numbers. Give it an `aria-label`, or the id of its `<caption>` as `aria-labelledby`:
 // a keyboard scrolls it by its frame, which carries the label too. `class`, `style` and the rest go on the `<table>`; the
 // frame's own `--table-height` and `--table-overflow` are set around it.
-export function Table(props: TableStyle & TableProps) {
-  const rest = omit(props, "size", "children");
+export function Table(props: TableStyle & TableVariant & TableProps) {
+  const rest = omit(props, "size", "variant", "children");
   return (
     <div
       class={tableStyles["glaze-table-frame"]}
       data-size={props.size === undefined ? "default" : props.size}
+      data-variant={props.variant === undefined ? "card" : props.variant}
       role="group"
       tabindex="0"
       aria-label={rest["aria-label"]}

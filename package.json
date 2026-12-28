@@ -68,7 +68,7 @@
     "@solidjs/vite-plugin": "3.0.1",
     "@solidjs/web": "2.0.4",
     "@types/node": "26.6.12",
-    "bisque-ui": "github:cgaaf/bisque#eb4e514f98a8846b73b22a951218e2d9aa648fcf",
+    "bisque-ui": "github:cgaaf/bisque#4c5b033b3263a2ca2e936f0a3592fc455b2f06bb",
     "lucide-static": "1.95.0",
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",

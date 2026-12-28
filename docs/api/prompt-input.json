@@ -1,0 +1,183 @@
+{
+  "family": "prompt-input",
+  "parts": [
+    {
+      "name": "PromptInputRoot",
+      "element": "form",
+      "description": "Holds the text and sends it. The text leaves the field when it is sent, and comes back if that fails.",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The text, when the app keeps it."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "description": "The text to start with, when the app doesn’t."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "default": null,
+          "required": false,
+          "description": "Called with the text when it changes."
+        },
+        {
+          "name": "onSend",
+          "type": "(text: string) => void | Promise<void>",
+          "default": null,
+          "required": false,
+          "description": "Called with the text, without space around it, when a person sends it. Return a promise, or be an action that awaits, and nothing more can be sent until it ends. If it rejects, the text is back in the field."
+        },
+        {
+          "name": "onSendError",
+          "type": "(error: unknown) => void",
+          "default": null,
+          "required": false,
+          "description": "Called when `onSend` fails. Without it the failure is reported to the page as an uncaught error."
+        },
+        {
+          "name": "replying",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "A reply is being written. The next text can be typed, and is sent once this is false."
+        },
+        {
+          "name": "onStop",
+          "type": "() => void",
+          "default": null,
+          "required": false,
+          "description": "Stops the reply. With it the button is a stop button while `replying`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether nothing can be typed or sent."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-replying",
+          "description": "Present while a reply is written."
+        },
+        {
+          "name": "data-sending",
+          "description": "Present while the text is on its way."
+        },
+        {
+          "name": "data-disabled",
+          "description": "Present while it is disabled."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "PromptInputField",
+      "element": "textarea",
+      "description": "The text: one line that grows, then scrolls. Enter sends and Shift+Enter starts a new line. On a touch screen, whose keyboard has no Shift+Enter, Enter starts a new line and the button sends. Name it with `aria-label`.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "PromptInputSend",
+      "element": "button",
+      "description": "Sends the text, and stops the reply while one is written. It is one button, so what has the focus stays.",
+      "props": [
+        {
+          "name": "sendLabel",
+          "type": "string",
+          "default": "Send",
+          "required": false,
+          "description": "Its name while it sends."
+        },
+        {
+          "name": "stopLabel",
+          "type": "string",
+          "default": "Stop",
+          "required": false,
+          "description": "Its name while it stops the reply."
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"",
+          "default": "default",
+          "required": false,
+          "description": "How much the button stands out."
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\"",
+          "default": "default",
+          "required": false,
+          "description": "What the action means."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\"",
+          "default": "icon-sm",
+          "required": false,
+          "description": "Its size."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "data-replying",
+          "description": "Present while it stops the reply."
+        },
+        {
+          "name": "data-disabled",
+          "description": "Present while a press does nothing."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "PromptInputHeader",
+      "element": "div",
+      "description": "A Glaze part with no Bisque equivalent: what the text is about, above the field. Tags go in it, or files.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "PromptInputTag",
+      "element": "span",
+      "description": "A Glaze part with no Bisque equivalent: one thing the text is about, such as the page a person is on.",
+      "props": [
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "default": null,
+          "required": false,
+          "description": "Takes it away. Without it there is no button to."
+        },
+        {
+          "name": "removeLabel",
+          "type": "string",
+          "default": "Remove",
+          "required": false,
+          "description": "The name of that button."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "PromptInputFooter",
+      "element": "div",
+      "description": "A Glaze part with no Bisque equivalent: controls below the field. The PromptInputSend goes last in it.",
+      "props": [],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

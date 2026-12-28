@@ -36,6 +36,13 @@
     &[data-windowed] {
       max-height: var(--table-height, min(36rem, 80dvh));
     }
+    /* On what is behind, which has a frame of its own. */
+    &[data-variant="plain"] {
+      --table-header-fill: transparent;
+      border-width: 0;
+      border-radius: 0;
+      background-color: transparent;
+    }
     &[data-size="sm"] {
       --row-height: calc(var(--spacing) * 8);
       --cell-padding: calc(var(--spacing) * 2);

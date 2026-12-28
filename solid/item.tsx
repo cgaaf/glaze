@@ -4,6 +4,7 @@ import { createMemo, omit } from "solid-js";
 import styles from "./item.module.css";
 import {
   type AnchorProps,
+  type ButtonProps,
   type DivProps,
   type ListProps,
   type ListItemProps,
@@ -96,7 +97,18 @@ export function ItemLink(props: AnchorProps) {
   );
 }
 
-// Controls of the row's own. In a row with an ItemLink they are above it, so pressing one doesn't open the page.
+// Makes the whole row a button, for a row that does something here: answers a question, asks for more, opens a dialog. It goes
+// in the ItemTitle like an ItemLink. With `aria-pressed` the row can be chosen and shows it.
+export function ItemButton(props: ButtonProps) {
+  const rest = omit(props, "children");
+  return (
+    <button type="button" {...rest} class={[styles["glaze-item-button"], rest.class]}>
+      {props.children}
+    </button>
+  );
+}
+
+// Controls of the row's own. In a row with an ItemLink or an ItemButton they are above it, so pressing one doesn't press the row.
 export function ItemActions(props: DivProps) {
   const rest = omit(props, "children");
   return (
