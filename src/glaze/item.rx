@@ -1,4 +1,4 @@
-import { AnchorProps, DivProps, ListProps, ListItemProps, SpanProps } from "../bisque/types.rx"
+import { AnchorProps, ButtonProps, DivProps, ListProps, ListItemProps, SpanProps } from "../bisque/types.rx"
 import { panelStyles } from "./internal/panel.rx"
 import { Icon } from "./icon.rx"
 
@@ -46,16 +46,24 @@ styles = <style>
       line-height: var(--leading-xs);
       font-variant-numeric: tabular-nums;
     }
-    .glaze-item-link {
+    /* The whole row presses it, and it is drawn on the row: it has no look of its own. */
+    .glaze-item-link,
+    .glaze-item-button {
       color: inherit;
+      text-align: start;
       text-decoration: none;
+      cursor: pointer;
       &::after {
         content: "";
         position: absolute;
         inset: 0;
+        transition: background-color var(--duration-fast);
       }
       &:hover::after {
         background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+      }
+      &:active::after {
+        background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
       }
       &:focus-visible {
         outline: none;
@@ -63,6 +71,20 @@ styles = <style>
       &:focus-visible::after {
         outline: var(--ring-width) solid var(--ring);
         outline-offset: calc(var(--ring-width) * -1);
+      }
+    }
+    .glaze-item-button {
+      padding: 0;
+      font-weight: inherit;
+      &[aria-pressed="true"]::after {
+        background-color: var(--primary-soft);
+      }
+      &:disabled {
+        opacity: var(--disabled-opacity);
+        cursor: not-allowed;
+        &::after {
+          background-color: transparent;
+        }
       }
     }
     .glaze-item-actions {
@@ -124,7 +146,13 @@ export component ItemLink({ children, ...rest }: AnchorProps) {
   <a {...rest} class={[styles["glaze-item-link"], rest.class]}>{children}</a>
 }
 
-// Controls of the row's own. In a row with an ItemLink they are above it, so pressing one doesn't open the page.
+// Makes the whole row a button, for a row that does something here: answers a question, asks for more, opens a dialog. It goes
+// in the ItemTitle like an ItemLink. With `aria-pressed` the row can be chosen and shows it.
+export component ItemButton({ children, ...rest }: ButtonProps) {
+  <button type="button" {...rest} class={[styles["glaze-item-button"], rest.class]}>{children}</button>
+}
+
+// Controls of the row's own. In a row with an ItemLink or an ItemButton they are above it, so pressing one doesn't press the row.
 export component ItemActions({ children, ...rest }: DivProps) {
   <div {...rest} class={[styles["glaze-item-actions"], rest.class]}>{children}</div>
 }

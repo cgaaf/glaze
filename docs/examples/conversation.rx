@@ -1,0 +1,59 @@
+import { ConversationRoot, ConversationViewport, ConversationTurn, ConversationScrollButton } from "../../src/glaze/conversation.rx"
+import { MessageRoot, MessageContent } from "../../src/glaze/message.rx"
+import { Button } from "../../src/glaze/button.rx"
+import { ThinkingStatus } from "../../src/glaze/thinking-orb.rx"
+import { createStudioAssistant, blocksOf } from "../lib/studio-assistant.js"
+
+styles = <style>
+  .panel {
+    --conversation-height: 22rem;
+    width: 30rem;
+    max-width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+  }
+  .status {
+    align-self: start;
+  }
+  .ask {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    margin-top: calc(var(--spacing) * 4);
+  }
+</style>
+
+export default component Example() {
+  [messages, send] = createStudioAssistant()
+  // The whole conversation is new each time. With a key, what was there stays in the page.
+  turns key id = messages
+  replying = messages.at(-1)?.state == "working"
+  questions: string[] = ["Which kilns are free?", "Why does my glaze crawl?", "What can you do?"]
+  <div>
+    <ConversationRoot class={styles["panel"]}>
+      <ConversationViewport aria-label="Conversation" busy={replying}>
+        {for turn in turns {
+          <ConversationTurn>
+            <MessageRoot from="user"><MessageContent>{turn.text}</MessageContent></MessageRoot>
+            <MessageRoot from="assistant">
+              {for part in turn.parts {
+                {if part.kind == "text" { <Words text={part.text} /> }}
+              }}
+              {if turn.state == "working" { <ThinkingStatus class={styles["status"]}>{turn.doing}</ThinkingStatus> }}
+            </MessageRoot>
+          </ConversationTurn>
+        }}
+      </ConversationViewport>
+      <ConversationScrollButton />
+    </ConversationRoot>
+    <div class={styles["ask"]}>
+      {for question in questions { <Button variant="outline" size="sm" disabled={replying} onClick={() => { let sent = send(question, "") }}>{question}</Button> }}
+    </div>
+  </div>
+}
+
+component Words({ text }: { text: string }) {
+  blocks key id = blocksOf(text)
+  <MessageContent>{for block in blocks { <p>{block.lines.map((line) => line.map((run) => run.text).join("")).join(" ")}</p> }}</MessageContent>
+}

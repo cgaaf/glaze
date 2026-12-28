@@ -1,0 +1,77 @@
+{
+  "family": "conversation",
+  "parts": [
+    {
+      "name": "ConversationRoot",
+      "element": "div",
+      "description": "Holds the viewport and the button over it. In a column that has a height it takes the room there is; anywhere else, set `--conversation-height`.",
+      "props": [],
+      "dataAttributes": [
+        {
+          "name": "data-at-end",
+          "description": "Present while the end is in view."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "ConversationViewport",
+      "element": "div",
+      "description": "What scrolls: a log, which screen readers follow. It opens at its end. Name it with `aria-label`. The turns are its children.",
+      "props": [
+        {
+          "name": "busy",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "A reply is being written: screen readers wait and read it when it is done."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
+      "name": "ConversationTurn",
+      "element": "div",
+      "description": "What a person asked and all that answers it. A turn that is added goes to the top, with room below it for the reply. Key the list, so that a turn stays in the page when the conversation is loaded again.",
+      "props": [],
+      "dataAttributes": [
+        {
+          "name": "data-current",
+          "description": "Present on the turn that was added last."
+        }
+      ],
+      "cssVariables": []
+    },
+    {
+      "name": "ConversationScrollButton",
+      "element": "button",
+      "description": "Goes to the end. It is hidden while the end is in view.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"",
+          "default": "outline",
+          "required": false,
+          "description": "How much the button stands out."
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\"",
+          "default": "default",
+          "required": false,
+          "description": "What the action means."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\"",
+          "default": "icon-sm",
+          "required": false,
+          "description": "Its size."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    }
+  ]
+}

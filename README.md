@@ -1,6 +1,6 @@
 # Glaze
 
-Glaze is a styled component library for ReactiveScript, with a [SolidJS version](#use-it-from-solidjs) made from the same source. It adds plain, scoped CSS, a theme made of CSS variables, Geist and Lucide icons to every Bisque component family. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning. Glaze also draws three families of its own for AI and voice interfaces: a thinking orb, a voice ring and a voice glow.
+Glaze is a styled component library for ReactiveScript, with a [SolidJS version](#use-it-from-solidjs) made from the same source. It adds plain, scoped CSS, a theme made of CSS variables, Geist and Lucide icons to every Bisque component family. Bisque supplies keyboard interaction, form behavior, accessibility attributes and native popup positioning. For AI and voice interfaces there are a conversation, its messages, a prompt input, a thinking orb, a voice ring and a voice glow.
 
 ## Documentation
 
@@ -50,7 +50,7 @@ There are two tables with one look. `Table` from `./ui/glaze/table.rx` is for ro
 
 For a month, a week or a timetable, where each cell holds any number of items, take `Schedule` from `./ui/glaze/schedule.rx`. It renders only what is in view, whatever the items' heights, and moves them into place when they become compact. With hundreds of buttons on a page, give them one popover or tooltip through `PopoverTriggerGroup` or `TooltipTriggerGroup`.
 
-Surveys, quizzes and reports are examples to copy, not components: [a survey](docs/examples/question/survey.rx), [a survey builder](docs/examples/question/builder.rx), [a quiz](docs/examples/question/quiz.rx) and [a report](docs/examples/chart/report.rx). Their parts are `Question`, `Scale`, `Chart`, `BarList`, `ShareBar` and `Stat`.
+Surveys, quizzes, reports and an assistant are examples to copy, not components: [a survey](docs/examples/question/survey.rx), [a survey builder](docs/examples/question/builder.rx), [a quiz](docs/examples/question/quiz.rx), [a report](docs/examples/chart/report.rx) and [an assistant](docs/examples/conversation/assistant.rx). Their parts are `Conversation`, `Message`, `PromptInput`, `Question`, `Scale`, `Chart`, `BarList`, `ShareBar` and `Stat`.
 
 For Combobox and Autocomplete, place the input and its optional trigger or clear button directly inside `InputGroup` from `./ui/glaze/input-group.rx`. It reserves space for the actions inside the field and keeps the popup aligned with the field. The docs include a complete example for each.
 
@@ -85,7 +85,7 @@ Choose `glaze-ui`. pnpm records the approval under `permissions` in `pnpm-worksp
 
 ## Design rules
 
-Every part keeps its Bisque name, so `DialogTrigger` in Bisque is `DialogTrigger` in Glaze. Glaze adds only what a styled library needs: `Icon`, `InputGroup`, `Table`, `DataTable` and the parts it is laid out with (`TableHead`, `TableToolbar`, `TableColumnMenu`, `TablePagination`), the pieces that pages are made of (`Alert`, `Badge`, `Breadcrumb`, `Card`, `DescriptionList`, `Empty`, `InfoTip`, `Item`, `PageHeader`, `SearchField`, `Section`, `Skeleton`, `Spinner`, `TextLink`), the footer parts `DialogFooter`, `AlertDialogFooter`, `DrawerFooter` and `PopoverFooter`, and the AI and voice parts `ThinkingOrb`, `ThinkingStatus`, `VoiceRing` and `VoiceGlow`. The same few rules apply to every family.
+Every part keeps its Bisque name, so `DialogTrigger` in Bisque is `DialogTrigger` in Glaze. Glaze adds only what a styled library needs: `Icon`, `InputGroup`, `Table`, `DataTable` and the parts it is laid out with (`TableHead`, `TableToolbar`, `TableColumnMenu`, `TablePagination`), the pieces that pages are made of (`Alert`, `Badge`, `Breadcrumb`, `Card`, `DescriptionList`, `Empty`, `InfoTip`, `Item`, `PageHeader`, `SearchField`, `Section`, `Skeleton`, `Spinner`, `TextLink`), the footer parts `DialogFooter`, `AlertDialogFooter`, `DrawerFooter` and `PopoverFooter`, `PromptInputHeader`, `PromptInputTag` and `PromptInputFooter`, and the AI and voice parts `Message`, `ThinkingOrb`, `ThinkingStatus`, `VoiceRing` and `VoiceGlow`. The same few rules apply to every family.
 
 - **Actions.** `Button` and every part that renders a button (dialog, alert dialog, drawer and popover triggers and close buttons, `MenuTrigger`, `FileUploadTrigger`, `ToastAction`) take the same `variant`, `tone` and `size`. Triggers and close buttons default to `outline`. Give a view one `default` action and put it last in the footer. Use `ghost` for Cancel and `destructive` to confirm a deletion. For a quieter removal, keep the variant and add `tone="destructive"`: `<Button variant="ghost" tone="destructive">`. `MenuItem` and `ContextMenuItem` take `variant="destructive"` too.
 - **Size and shape.** Controls are 2.25rem tall: 1.5rem at `size="xs"`, 1.75rem at `size="sm"` and 2.75rem at `size="lg"`, each with an icon-only square (`icon-xs`, `icon-sm`, `icon`, `icon-lg`). Controls use `--radius` and surfaces use a slightly larger radius derived from it.

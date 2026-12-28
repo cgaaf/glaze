@@ -370,5 +370,17 @@
   "stat": {
     "name": "Stat",
     "description": "The few numbers a report starts with."
+  },
+  "prompt-input": {
+    "name": "Prompt Input",
+    "description": "What a person writes to an assistant: a field that grows, and one button that sends and then stops the reply."
+  },
+  "conversation": {
+    "name": "Conversation",
+    "description": "Messages that scroll. A new question goes to the top and its reply grows below it, without moving what is read."
+  },
+  "message": {
+    "name": "Message",
+    "description": "One message of a conversation: a person’s in a bubble, an assistant’s on the page itself."
   }
 }

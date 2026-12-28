@@ -1,6 +1,6 @@
 ---
 name: glaze-ui
-description: Build UI in a ReactiveScript (.rx) or SolidJS (.tsx) app with glaze-ui, the styled, themeable component library that wraps every Bisque part with scoped CSS and theme variables (Button, Dialog, Drawer, Popover, Menu, Select, Combobox, Field, Form, Tabs, Toast and more). Use when adding or composing Glaze parts, choosing a button variant or size, laying out a dialog or popover footer, showing that an assistant is thinking or a voice is active (thinking orb, voice ring, voice glow), choosing a palette or finish, theming or restyling components, writing CSS beside them, or when an app's code imports from `glaze-ui/solid` or a copied `glaze` folder.
+description: Build UI in a ReactiveScript (.rx) or SolidJS (.tsx) app with glaze-ui, the styled, themeable component library that wraps every Bisque part with scoped CSS and theme variables (Button, Dialog, Drawer, Popover, Menu, Select, Combobox, Field, Form, Tabs, Toast and more). Use when adding or composing Glaze parts, choosing a button variant or size, laying out a dialog or popover footer, building an assistant (conversation, messages, prompt input), showing that it is thinking or a voice is active (thinking orb, voice ring, voice glow), choosing a palette or finish, theming or restyling components, writing CSS beside them, or when an app's code imports from `glaze-ui/solid` or a copied `glaze` folder.
 license: MIT
 ---
 
@@ -23,36 +23,38 @@ ReactiveScript 0.4: trust the copied source over memory.
    are in the adjacent Bisque source, `<copy>/bisque/<family>/<family>.rx`.
 4. Glaze adds only these, which have no Bisque counterpart:
 
-| Addition                                                                                                                      | File                              | What it is                                                                                         |
-| ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `Icon`                                                                                                                        | `icon.rx`                         | A decorative Lucide icon, chosen by `name`.                                                        |
-| `InputGroup`                                                                                                                  | `input-group.rx`                  | Wraps a Combobox or Autocomplete input with its trigger or clear button.                           |
-| `DialogFooter`, `AlertDialogFooter`, `DrawerFooter`, `PopoverFooter`                                                          | In each family's file             | The row of actions that ends a popup.                                                              |
-| `AlertRoot`, `AlertTitle`, `AlertDescription`, `AlertActions`                                                                 | `alert.rx`                        | A notice in the page, by `tone`. Warnings and failures are announced.                              |
-| `Badge`                                                                                                                       | `badge.rx`                        | A short label for a state, by `tone` and `variant`.                                                |
-| `Spinner`, `Skeleton`                                                                                                         | `spinner.rx`, `skeleton.rx`       | Waiting. `label` says what for; without one they are silent decoration.                            |
-| `EmptyRoot`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyActions`                                                   | `empty.rx`                        | Says that there is nothing to show, and what to do about it.                                       |
-| `CardRoot`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`                           | `card.rx`                         | A panel that holds one thing.                                                                      |
-| `ItemGroup`, `ItemRoot`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemLink`, `ItemActions`, `ItemChevron` | `item.rx`                         | Rows of people, tasks or files.                                                                    |
-| `DescriptionListRoot`, `DescriptionListItem`, `DescriptionListTerm`, `DescriptionListDetails`                                 | `description-list.rx`             | What a record says: a label and a value per line.                                                  |
-| `PageHeaderRoot`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions`                                             | `page-header.rx`                  | A page's `<h1>`, a line about it, and its actions.                                                 |
-| `SectionRoot`, `SectionHeader`, `SectionTitle`, `SectionCount`, `SectionActions`                                              | `section.rx`                      | A part of a page, a region named by its heading.                                                   |
-| `BreadcrumbRoot`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`                                                        | `breadcrumb.rx`                   | The way back up. `size="heading"` ends in the page's `<h1>`.                                       |
-| `SearchField`                                                                                                                 | `search-field.rx`                 | An `Input` for searching, with a magnifier.                                                        |
-| `Scale`, `ScaleGridRoot`, `ScaleGridRow`                                                                                      | `scale.rx`                        | An answer from 1 to 5 or on steps of your own, for one thing or for several in a grid.             |
-| `ChartLegend`                                                                                                                 | `chart.rx`                        | What the colors of a chart mean. See [Surveys, quizzes and reports](#surveys-quizzes-and-reports). |
-| `BarListRoot`, `BarListItem`                                                                                                  | `bar-list.rx`                     | Flat bars with names and numbers, such as how many gave each answer.                               |
-| `ShareBar`, `ShareBarLegend`                                                                                                  | `share-bar.rx`                    | One bar that shows how a whole is split, such as answers over a scale.                             |
-| `StatRoot`, `StatItem`, `StatLabel`, `StatValue`, `StatNote`                                                                  | `stat.rx`                         | The few numbers a report starts with.                                                              |
-| `InfoTip`                                                                                                                     | `info-tip.rx`                     | Help behind a quiet button. Give it `about`, the words it explains.                                |
-| `TextLink`                                                                                                                    | `text-link.rx`                    | A link, underlined inside a `<p>`.                                                                 |
-| `Table`                                                                                                                       | `table.rx`                        | A simple table: a styled `<table>` that you write plain elements in. See [Tables](#tables).        |
-| `DataTable`, `TableHead`                                                                                                      | `data-table.rx`                   | A whole data table, and its header alone. Bisque's Table parts are in this file too.               |
-| `TableToolbar`, `TableColumnMenu`, `TablePagination`                                                                          | `data-table-tools.rx`             | The line above a data table, a menu of its columns, and its row count and pages.                   |
-| `ThinkingOrb`, `ThinkingStatus`                                                                                               | `thinking-orb.rx`                 | A dot-sphere busy indicator for an assistant, and a pill with the orb and a status line.           |
-| `VoiceRing`                                                                                                                   | `voice-ring.rx`                   | A ring of light that follows a voice level. See [AI and voice](#ai-and-voice).                     |
-| `VoiceGlow`                                                                                                                   | `voice-glow.rx`                   | A surface whose bottom edge lights up with a voice level.                                          |
-| `variant` and `size`                                                                                                          | On every part that draws a button | The shared emphasis and size scale. See [Actions](#actions-variant-and-size).                      |
+| Addition                                                                                                                                    | File                              | What it is                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `Icon`                                                                                                                                      | `icon.rx`                         | A decorative Lucide icon, chosen by `name`.                                                        |
+| `InputGroup`                                                                                                                                | `input-group.rx`                  | Wraps a Combobox or Autocomplete input with its trigger or clear button.                           |
+| `DialogFooter`, `AlertDialogFooter`, `DrawerFooter`, `PopoverFooter`                                                                        | In each family's file             | The row of actions that ends a popup.                                                              |
+| `AlertRoot`, `AlertTitle`, `AlertDescription`, `AlertActions`                                                                               | `alert.rx`                        | A notice in the page, by `tone`. Warnings and failures are announced.                              |
+| `Badge`                                                                                                                                     | `badge.rx`                        | A short label for a state, by `tone` and `variant`.                                                |
+| `Spinner`, `Skeleton`                                                                                                                       | `spinner.rx`, `skeleton.rx`       | Waiting. `label` says what for; without one they are silent decoration.                            |
+| `EmptyRoot`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyActions`                                                                 | `empty.rx`                        | Says that there is nothing to show, and what to do about it.                                       |
+| `CardRoot`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`                                         | `card.rx`                         | A panel that holds one thing.                                                                      |
+| `ItemGroup`, `ItemRoot`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemLink`, `ItemButton`, `ItemActions`, `ItemChevron` | `item.rx`                         | Rows of people, tasks or files.                                                                    |
+| `DescriptionListRoot`, `DescriptionListItem`, `DescriptionListTerm`, `DescriptionListDetails`                                               | `description-list.rx`             | What a record says: a label and a value per line.                                                  |
+| `PageHeaderRoot`, `PageHeaderTitle`, `PageHeaderDescription`, `PageHeaderActions`                                                           | `page-header.rx`                  | A page's `<h1>`, a line about it, and its actions.                                                 |
+| `SectionRoot`, `SectionHeader`, `SectionTitle`, `SectionCount`, `SectionActions`                                                            | `section.rx`                      | A part of a page, a region named by its heading.                                                   |
+| `BreadcrumbRoot`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`                                                                      | `breadcrumb.rx`                   | The way back up. `size="heading"` ends in the page's `<h1>`.                                       |
+| `SearchField`                                                                                                                               | `search-field.rx`                 | An `Input` for searching, with a magnifier.                                                        |
+| `Scale`, `ScaleGridRoot`, `ScaleGridRow`                                                                                                    | `scale.rx`                        | An answer from 1 to 5 or on steps of your own, for one thing or for several in a grid.             |
+| `ChartLegend`                                                                                                                               | `chart.rx`                        | What the colors of a chart mean. See [Surveys, quizzes and reports](#surveys-quizzes-and-reports). |
+| `BarListRoot`, `BarListItem`                                                                                                                | `bar-list.rx`                     | Flat bars with names and numbers, such as how many gave each answer.                               |
+| `ShareBar`, `ShareBarLegend`                                                                                                                | `share-bar.rx`                    | One bar that shows how a whole is split, such as answers over a scale.                             |
+| `StatRoot`, `StatItem`, `StatLabel`, `StatValue`, `StatNote`                                                                                | `stat.rx`                         | The few numbers a report starts with.                                                              |
+| `InfoTip`                                                                                                                                   | `info-tip.rx`                     | Help behind a quiet button. Give it `about`, the words it explains.                                |
+| `TextLink`                                                                                                                                  | `text-link.rx`                    | A link, underlined inside a `<p>`.                                                                 |
+| `Table`                                                                                                                                     | `table.rx`                        | A simple table: a styled `<table>` that you write plain elements in. See [Tables](#tables).        |
+| `DataTable`, `TableHead`                                                                                                                    | `data-table.rx`                   | A whole data table, and its header alone. Bisque's Table parts are in this file too.               |
+| `TableToolbar`, `TableColumnMenu`, `TablePagination`                                                                                        | `data-table-tools.rx`             | The line above a data table, a menu of its columns, and its row count and pages.                   |
+| `MessageRoot`, `MessageContent`, `MessageFooter`                                                                                            | `message.rx`                      | One message of a conversation: a person's in a bubble, an assistant's on the page.                 |
+| `PromptInputHeader`, `PromptInputTag`, `PromptInputFooter`                                                                                  | `prompt-input.rx`                 | What a prompt is about, above its field, and controls below it.                                    |
+| `ThinkingOrb`, `ThinkingStatus`                                                                                                             | `thinking-orb.rx`                 | A dot-sphere busy indicator for an assistant, and a pill with the orb and a status line.           |
+| `VoiceRing`                                                                                                                                 | `voice-ring.rx`                   | A ring of light that follows a voice level. See [AI and voice](#ai-and-voice).                     |
+| `VoiceGlow`                                                                                                                                 | `voice-glow.rx`                   | A surface whose bottom edge lights up with a voice level.                                          |
+| `variant` and `size`                                                                                                                        | On every part that draws a button | The shared emphasis and size scale. See [Actions](#actions-variant-and-size).                      |
 
 5. As in Bisque there is no Portal, Positioner, Backdrop or focus-trap part. The top layer, `::backdrop`, `inert`
    and CSS anchor positioning do that work.
@@ -211,7 +213,8 @@ The same few rules hold in every family. Match them in the markup you write arou
   `"destructive"`. Say the state in words too; the color is never the only sign.
 - For a list of things, use `ItemGroup`. Use `variant="plain"` inside a `CardRoot`. To make a row open a page, wrap
   the words that name it in an `ItemLink`: the whole row becomes the target, and `ItemActions` stay their own
-  controls above it. Don't wrap a row in an `<a>` or give it an `onClick`.
+  controls above it. For a row that does something here use `ItemButton`, with `aria-pressed` if it can be chosen. Don't
+  wrap a row in an `<a>` or give it an `onClick`.
 - While a list loads, keep the group, set `aria-busy` on it, and put a `Skeleton shape="text"` inside the
   `ItemTitle` or `ItemDescription` each line will be, so nothing moves when the answer comes.
 - `AlertRoot` is for a failure or a limit where it happened, with its retry in `AlertActions`. For an answer that is
@@ -242,7 +245,8 @@ The same few rules hold in every family. Match them in the markup you write arou
 
 ## AI and voice
 
-Three families Glaze draws itself, for an assistant or a voice interface. Read each family file for its props.
+For an assistant or a voice interface. Read each family file for its props. A whole assistant to copy is
+`node_modules/glaze-ui/docs/examples/conversation/assistant.rx`.
 
 ```rx
 import { ThinkingStatus } from "./ui/glaze/thinking-orb.rx"
@@ -259,6 +263,11 @@ export default component Assistant() {
 }
 ```
 
+- `ConversationTurn` holds a question and all that answers it: a `MessageRoot from="user"`, then one `from="assistant"`
+  with `MessageContent` for words and rows, tables or pictures beside it. Loop over a keyed list
+  (`turns key id = …`), so that what is there stays when the conversation is loaded again.
+- Return the request's promise from `PromptInputRoot`'s `onSend`: the text comes back if it fails. `replying` and `onStop`
+  turn Send into Stop.
 - `ThinkingOrb` takes `state` (`"thinking"`, `"working"`, `"searching"`, `"listening"`, `"composing"`), `tone`
   (`"mono"` draws in the text color, `"spectrum"` in the theme's glow hues) and `size` (`"sm"`, `"default"`,
   `"lg"`, or set `--orb-size` on the part itself). Use `ThinkingStatus` when there is text to show: it is the live
@@ -270,7 +279,7 @@ export default component Assistant() {
 - `VoiceGlow` draws the card itself. Put a `Textarea` or `Input` directly inside it and it drops the field's
   own border and background and shows the field's focus ring on the card.
 - These are decoration beside text that says the same thing. Pass `label` only when no such text is shown.
-- All three take their colors from the theme. Don't set colors on them except through `color`
+- The orb and the voice parts take their colors from the theme. Don't set colors on them except through `color`
   with `tone="mono"`, or the `--glow-1`, `--glow-2` and `--glow-3` tokens.
 
 ## Tables
@@ -278,7 +287,7 @@ export default component Assistant() {
 Two tables with one look. Take `Table` for rows that are only read, and `DataTable` once something sorts, filters,
 selects, groups, pages or scrolls through more than a few hundred rows.
 
-`Table` styles the elements inside it, so there are no parts for a row or a cell:
+`Table` styles the elements inside it, so there are no parts for a row or a cell. On a card, `variant="plain"`:
 
 ```rx
 <Table aria-label="Orders">

@@ -948,7 +948,9 @@ pre {
   > * {
   width: min(100%, 18rem);
 }
-.example-stage .demo:has(.glaze-voice-glow, .glaze-thinking-status) > * {
+.example-stage
+  .demo:has(.glaze-voice-glow, .glaze-thinking-status):not(:has(.glaze-conversation-root))
+  > * {
   width: min(100%, 24rem);
 }
 /* The preview and its source read as one card. */

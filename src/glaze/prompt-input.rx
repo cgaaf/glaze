@@ -1,0 +1,145 @@
+import {
+  promptInput,
+  PromptInputRoot as BasePromptInputRoot,
+  PromptInputField as BasePromptInputField,
+  PromptInputSend as BasePromptInputSend,
+} from "../bisque/prompt-input/prompt-input.rx"
+import { DivProps } from "../bisque/types.rx"
+import { buttonStyles, ButtonStyle } from "./button.rx"
+import { iconButtonStyles } from "./internal/icon-button.rx"
+import { inputStyles } from "./internal/input.rx"
+import { tagStyles } from "./internal/tag.rx"
+import { spinnerStyles } from "./spinner.rx"
+
+styles = <style>
+  @layer glaze {
+    /* One frame: a header, the field with the button at its end, and a footer. With a footer, the button goes in it. */
+    .glaze-prompt-input-root {
+      --prompt-inset: var(--prompt-input-padding, calc(var(--spacing) * 1.5));
+      display: grid;
+      grid-template: "header header" auto "field send" auto "footer footer" auto / minmax(0, 1fr) auto;
+      align-items: end;
+      min-width: 0;
+      padding: var(--prompt-inset);
+      border-radius: var(--radius-panel);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+      &:global(:has(textarea:focus-visible)) {
+        border-color: var(--ring);
+        outline: var(--ring-width) solid var(--ring);
+        outline-offset: -1px;
+      }
+    }
+    .glaze-prompt-input-header,
+    .glaze-prompt-input-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing);
+      min-width: 0;
+    }
+    .glaze-prompt-input-header {
+      grid-area: header;
+      padding-block-end: var(--spacing);
+    }
+    .glaze-prompt-input-footer {
+      grid-area: footer;
+      padding-block-start: var(--spacing);
+    }
+    /* One line tall while it is empty. It grows with its text, then scrolls. */
+    .glaze-prompt-input-field {
+      grid-area: field;
+      width: 100%;
+      min-height: var(--control-height-sm);
+      max-height: calc(var(--prompt-input-max-lines, 10) * 1lh + var(--control-height-sm) - 1lh);
+      padding: calc((var(--control-height-sm) - 1lh) / 2) calc(var(--spacing) * 1.5);
+      field-sizing: content;
+      resize: none;
+      outline: none;
+      background-color: transparent;
+      color: var(--foreground);
+      /* Safari zooms in on a field with smaller text than this when it is touched. */
+      @media (pointer: coarse) {
+        font-size: var(--text-base);
+        line-height: var(--leading-base);
+      }
+    }
+    .glaze-prompt-input-send {
+      --icon: var(--icon-arrow-up);
+      grid-area: send;
+      margin-inline-start: auto;
+      transition:
+        background-color var(--duration-fast),
+        opacity var(--duration-fast);
+      &[data-replying] {
+        --icon: linear-gradient(currentColor, currentColor);
+        &::after {
+          width: 0.7em;
+          height: 0.7em;
+          border-radius: calc(var(--radius-mark) / 2);
+        }
+      }
+    }
+    .glaze-prompt-input-tag {
+      max-width: 100%;
+      min-height: var(--control-height-xs);
+      color: var(--muted-foreground);
+    }
+    .glaze-prompt-input-tag-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+</style>
+
+export component PromptInputRoot(props: Parameters<typeof BasePromptInputRoot>[0]) {
+  <BasePromptInputRoot {...props} class={[inputStyles["glaze-input-frame"], styles["glaze-prompt-input-root"], props.class]}>{props.children}</BasePromptInputRoot>
+}
+
+export component PromptInputField(props: Parameters<typeof BasePromptInputField>[0]) {
+  <BasePromptInputField {...props} class={[styles["glaze-prompt-input-field"], props.class]} />
+}
+
+export type PromptInputSendProps = {
+  // Its name while it sends. Default: "Send".
+  sendLabel?: string
+  // Its name while it stops the reply. Default: "Stop".
+  stopLabel?: string
+} & Parameters<typeof BasePromptInputSend>[0] & ButtonStyle
+
+// An arrow that sends, and a square while it stops the reply.
+export component PromptInputSend({ variant = "default", tone = "default", size = "icon-sm", sendLabel = "Send", stopLabel = "Stop", children, ...rest }: PromptInputSendProps) {
+  c = use promptInput
+  <BasePromptInputSend aria-label={c.replying ? stopLabel : sendLabel} {...rest} class={["glaze-glyph", buttonStyles["glaze-button"], spinnerStyles["glaze-ring"], styles["glaze-prompt-input-send"], rest.class]} data-variant={variant} data-tone={tone} data-size={size} data-pending={c.sending ? "" : undefined}>{children}</BasePromptInputSend>
+}
+
+// A Glaze addition with no Bisque part: what the text is about, above the field. Tags go in it, or files.
+export component PromptInputHeader({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-prompt-input-header"], rest.class]}>{children}</div>
+}
+
+// A Glaze addition with no Bisque part: controls below the field, with the PromptInputSend last.
+export component PromptInputFooter({ children, ...rest }: DivProps) {
+  <div {...rest} class={[styles["glaze-prompt-input-footer"], rest.class]}>{children}</div>
+}
+
+export type PromptInputTagProps = {
+  // Takes it away. Without it there is no button to.
+  onRemove?: () => void
+  // The name of that button. Default: "Remove".
+  removeLabel?: string
+  children: View
+  class?: string
+  id?: string
+}
+
+// A Glaze addition with no Bisque part: one thing the text is about, such as the page a person is on.
+export component PromptInputTag({ onRemove, removeLabel = "Remove", children, ...rest }: PromptInputTagProps) {
+  <span {...rest} class={[tagStyles["glaze-tag"], styles["glaze-prompt-input-tag"], rest.class]}>
+    <span class={styles["glaze-prompt-input-tag-text"]}>{children}</span>
+    {if onRemove {
+      <button type="button" class={["glaze-glyph", iconButtonStyles["glaze-icon-button"]]} aria-label={removeLabel} onClick={() => { if (onRemove) { onRemove() } }} />
+    }}
+  </span>
+}

@@ -1,0 +1,22 @@
+import { ItemGroup, ItemRoot, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemButton } from "../../../src/glaze/item.rx"
+import { Icon } from "../../../src/glaze/icon.rx"
+
+export default component Choices() {
+  classes: { name: string; when: string }[] = [
+    { name: "Throwing for beginners", when: "Mondays, 18:00" },
+    { name: "Hand building", when: "Wednesdays, 10:00" },
+    { name: "Glazing", when: "Saturdays, 14:00" },
+  ]
+  source chosen: string := ""
+  <ItemGroup>
+    {for each in classes {
+      <ItemRoot>
+        <ItemContent>
+          <ItemTitle><ItemButton aria-pressed={chosen == each.name ? "true" : "false"} onClick={() => { chosen := each.name }}>{each.name}</ItemButton></ItemTitle>
+          <ItemDescription>{each.when}</ItemDescription>
+        </ItemContent>
+        {if chosen == each.name { <ItemMedia><Icon name="check" /></ItemMedia> }}
+      </ItemRoot>
+    }}
+  </ItemGroup>
+}

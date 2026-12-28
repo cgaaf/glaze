@@ -641,6 +641,28 @@ try {
   await report.getByText("Rowing clubs", { exact: true }).click();
   await report.getByText("Too few answers to show").waitFor();
   assert.equal(await report.locator(".glaze-stat-root").count(), 0);
+  // A question goes to the top, what is there stays while the reply grows, and the one button stops it.
+  await visit("?page=assistant");
+  const talk = page.getByRole("log", { name: "Conversation" });
+  const message = page.getByRole("textbox", { name: "Message" });
+  await page.getByRole("button", { name: "Which kilns are free on Friday?" }).click();
+  await talk.getByRole("table").waitFor();
+  await page.getByRole("button", { name: "Send" }).waitFor();
+  await message.fill("Why does my glaze crawl?");
+  await message.press("Enter");
+  const asked = talk.locator(".glaze-conversation-turn").nth(1);
+  await asked.getByRole("list").first().waitFor();
+  const opening = await asked.locator("p").first().elementHandle();
+  await asked.locator("ul").waitFor();
+  assert.ok(await opening.evaluate((el) => el.isConnected));
+  assert.ok(
+    await asked.evaluate(
+      (el) =>
+        Math.abs(el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top) < 2,
+    ),
+  );
+  await page.getByRole("button", { name: "Stop" }).click();
+  await asked.getByText("You stopped this reply.").waitFor();
   await visit("?component=data-table");
   const orderCells = () =>
     demo.locator("tbody tr th").evaluateAll((cells) => cells.map((c) => c.textContent));

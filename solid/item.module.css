@@ -22,6 +22,9 @@
 .glaze-item-link {
   composes: glaze-item-link from global;
 }
+.glaze-item-button {
+  composes: glaze-item-button from global;
+}
 .glaze-item-actions {
   composes: glaze-item-actions from global;
 }
@@ -72,16 +75,24 @@
     line-height: var(--leading-xs);
     font-variant-numeric: tabular-nums;
   }
-  .glaze-item-link {
+  /* The whole row presses it, and it is drawn on the row: it has no look of its own. */
+  .glaze-item-link,
+  .glaze-item-button {
     color: inherit;
+    text-align: start;
     text-decoration: none;
+    cursor: pointer;
     &::after {
       content: "";
       position: absolute;
       inset: 0;
+      transition: background-color var(--duration-fast);
     }
     &:hover::after {
       background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+    }
+    &:active::after {
+      background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
     }
     &:focus-visible {
       outline: none;
@@ -89,6 +100,20 @@
     &:focus-visible::after {
       outline: var(--ring-width) solid var(--ring);
       outline-offset: calc(var(--ring-width) * -1);
+    }
+  }
+  .glaze-item-button {
+    padding: 0;
+    font-weight: inherit;
+    &[aria-pressed="true"]::after {
+      background-color: var(--primary-soft);
+    }
+    &:disabled {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+      &::after {
+        background-color: transparent;
+      }
     }
   }
   .glaze-item-actions {

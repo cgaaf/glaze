@@ -5,5 +5,8 @@ import { type TableProps } from "bisque-ui/solid/types";
 export type TableStyle = {
     size?: "default" | "sm";
 };
-export declare function Table(props: TableStyle & TableProps): import("@solidjs/web").JSX.Element;
+export type TableVariant = {
+    variant?: "card" | "plain";
+};
+export declare function Table(props: TableStyle & TableVariant & TableProps): import("@solidjs/web").JSX.Element;
 export { tableStyles };

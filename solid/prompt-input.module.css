@@ -1,0 +1,104 @@
+/* Generated from src/glaze/prompt-input.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-prompt-input-root {
+  composes: glaze-prompt-input-root from global;
+}
+.glaze-prompt-input-header {
+  composes: glaze-prompt-input-header from global;
+}
+.glaze-prompt-input-footer {
+  composes: glaze-prompt-input-footer from global;
+}
+.glaze-prompt-input-field {
+  composes: glaze-prompt-input-field from global;
+}
+.glaze-prompt-input-send {
+  composes: glaze-prompt-input-send from global;
+}
+.glaze-prompt-input-tag {
+  composes: glaze-prompt-input-tag from global;
+}
+.glaze-prompt-input-tag-text {
+  composes: glaze-prompt-input-tag-text from global;
+}
+
+@layer glaze {
+  /* One frame: a header, the field with the button at its end, and a footer. With a footer, the button goes in it. */
+  .glaze-prompt-input-root {
+    --prompt-inset: var(--prompt-input-padding, calc(var(--spacing) * 1.5));
+    display: grid;
+    grid-template: "header header" auto "field send" auto "footer footer" auto / minmax(0, 1fr) auto;
+    align-items: end;
+    min-width: 0;
+    padding: var(--prompt-inset);
+    border-radius: var(--radius-panel);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    &:global(:has(textarea:focus-visible)) {
+      border-color: var(--ring);
+      outline: var(--ring-width) solid var(--ring);
+      outline-offset: -1px;
+    }
+  }
+  .glaze-prompt-input-header,
+  .glaze-prompt-input-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing);
+    min-width: 0;
+  }
+  .glaze-prompt-input-header {
+    grid-area: header;
+    padding-block-end: var(--spacing);
+  }
+  .glaze-prompt-input-footer {
+    grid-area: footer;
+    padding-block-start: var(--spacing);
+  }
+  /* One line tall while it is empty. It grows with its text, then scrolls. */
+  .glaze-prompt-input-field {
+    grid-area: field;
+    width: 100%;
+    min-height: var(--control-height-sm);
+    max-height: calc(var(--prompt-input-max-lines, 10) * 1lh + var(--control-height-sm) - 1lh);
+    padding: calc((var(--control-height-sm) - 1lh) / 2) calc(var(--spacing) * 1.5);
+    field-sizing: content;
+    resize: none;
+    outline: none;
+    background-color: transparent;
+    color: var(--foreground);
+    /* Safari zooms in on a field with smaller text than this when it is touched. */
+    @media (pointer: coarse) {
+      font-size: var(--text-base);
+      line-height: var(--leading-base);
+    }
+  }
+  .glaze-prompt-input-send {
+    --icon: var(--icon-arrow-up);
+    grid-area: send;
+    margin-inline-start: auto;
+    transition:
+      background-color var(--duration-fast),
+      opacity var(--duration-fast);
+    &[data-replying] {
+      --icon: linear-gradient(currentColor, currentColor);
+      &::after {
+        width: 0.7em;
+        height: 0.7em;
+        border-radius: calc(var(--radius-mark) / 2);
+      }
+    }
+  }
+  .glaze-prompt-input-tag {
+    max-width: 100%;
+    min-height: var(--control-height-xs);
+    color: var(--muted-foreground);
+  }
+  .glaze-prompt-input-tag-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

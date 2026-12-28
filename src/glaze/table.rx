@@ -31,6 +31,13 @@ export tableStyles = <style>
       &[data-windowed] {
         max-height: var(--table-height, min(36rem, 80dvh));
       }
+      /* On what is behind, which has a frame of its own. */
+      &[data-variant="plain"] {
+        --table-header-fill: transparent;
+        border-width: 0;
+        border-radius: 0;
+        background-color: transparent;
+      }
       &[data-size="sm"] {
         --row-height: calc(var(--spacing) * 8);
         --cell-padding: calc(var(--spacing) * 2);
@@ -125,13 +132,18 @@ export type TableStyle = {
   size?: "default" | "sm"
 }
 
+export type TableVariant = {
+  // `card` draws the table as a panel. `plain` leaves it on what is behind, such as a card or a message. Default: "card".
+  variant?: "card" | "plain"
+}
+
 // A Glaze addition with no Bisque part: a simple table, for rows that are only read. Write the elements in it:
 // `<caption>`, `<thead>`, `<tbody>`, `<tfoot>`, with a `<th scope="row">` for the cell that names a row and
 // `data-align="end"` on a column of numbers. Give it an `aria-label`, or the id of its `<caption>` as `aria-labelledby`:
 // a keyboard scrolls it by its frame, which carries the label too. `class`, `style` and the rest go on the `<table>`; the
 // frame's own `--table-height` and `--table-overflow` are set around it.
-export component Table({ size = "default", children, ...rest }: TableStyle & TableProps) {
-  <div class={tableStyles["glaze-table-frame"]} data-size={size} role="region" tabindex="0" aria-label={rest["aria-label"]} aria-labelledby={rest["aria-labelledby"]}>
+export component Table({ size = "default", variant = "card", children, ...rest }: TableStyle & TableVariant & TableProps) {
+  <div class={tableStyles["glaze-table-frame"]} data-size={size} data-variant={variant} role="region" tabindex="0" aria-label={rest["aria-label"]} aria-labelledby={rest["aria-labelledby"]}>
     <table {...rest} class={[tableStyles["glaze-table"], rest.class]}>{children}</table>
   </div>
 }

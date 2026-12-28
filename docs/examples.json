@@ -644,6 +644,11 @@
       "id": "narrow",
       "title": "Fewer columns when narrow",
       "description": "A container query hides the columns that can be missed. The rest scrolls sideways when there still isn't room."
+    },
+    {
+      "id": "plain",
+      "title": "On a card",
+      "description": "`variant=\"plain\"` leaves out the table’s own panel, for a card, a dialog or a message that has one."
     }
   ],
   "tabs": [
@@ -861,6 +866,11 @@
       "id": "people",
       "title": "Adding actions to a row",
       "description": "The whole row opens the person’s page. Controls in `ItemActions` stay their own."
+    },
+    {
+      "id": "choices",
+      "title": "Rows that are pressed",
+      "description": "An `ItemButton` makes the whole row a button. With `aria-pressed` it shows which one is chosen."
     }
   ],
   "page-header": [],
@@ -1019,5 +1029,20 @@
     }
   ],
   "share-bar": [],
-  "stat": []
+  "stat": [],
+  "prompt-input": [
+    {
+      "id": "context",
+      "title": "Saying what it is about",
+      "description": "Tags in a `PromptInputHeader` name what goes along with the text, and each can be taken away. With a `PromptInputFooter` the button is in the last line, after controls of your own."
+    }
+  ],
+  "conversation": [
+    {
+      "id": "assistant",
+      "title": "An assistant",
+      "description": "A whole conversation with a made-up pottery studio’s assistant: things to ask, replies with lists, a table and a choice, what it is doing, and a reply that can be stopped. The conversation is asked for again while a reply is written, and the rows are kept by their `key`."
+    }
+  ],
+  "message": []
 }

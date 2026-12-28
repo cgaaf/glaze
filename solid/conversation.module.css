@@ -1,0 +1,82 @@
+/* Generated from src/glaze/conversation.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-conversation-root {
+  composes: glaze-conversation-root from global;
+}
+.glaze-conversation-viewport {
+  composes: glaze-conversation-viewport from global;
+}
+.glaze-conversation-turn {
+  composes: glaze-conversation-turn from global;
+}
+.glaze-conversation-scroll-button {
+  composes: glaze-conversation-scroll-button from global;
+}
+
+@layer glaze {
+  /* It takes the room there is: in a column that has a height, or the --conversation-height it is given. */
+  .glaze-conversation-root {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: var(--conversation-height, auto);
+  }
+  .glaze-conversation-viewport {
+    --conversation-inset: var(--conversation-padding, var(--panel-padding));
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: var(--conversation-inset);
+    outline-offset: calc(var(--ring-width) * -1);
+    font-size: var(--text-sm);
+    line-height: var(--conversation-leading, 1.6);
+  }
+  .glaze-conversation-turn {
+    display: flex;
+    flex-direction: column;
+    gap: var(--conversation-gap, calc(var(--spacing) * 4));
+    min-width: 0;
+    > :global(*) {
+      flex: none;
+    }
+    & + & {
+      margin-top: calc(var(--conversation-gap, calc(var(--spacing) * 4)) * 1.5);
+    }
+    /* Only what is asked while the conversation is open comes in. */
+    &[data-current] {
+      transition: opacity var(--duration-slow) var(--ease-enter);
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+  .glaze-conversation-scroll-button {
+    --icon: var(--icon-arrow-down);
+    position: absolute;
+    inset-block-end: calc(var(--spacing) * 3);
+    inset-inline: 0;
+    margin-inline: auto;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow);
+    transition:
+      opacity var(--duration-base),
+      translate var(--duration-base) var(--ease-enter),
+      background-color var(--duration-fast),
+      display var(--duration-base) allow-discrete;
+    @starting-style {
+      opacity: 0;
+      translate: 0 var(--enter-distance);
+    }
+    &[hidden] {
+      display: none;
+      opacity: 0;
+      translate: 0 var(--enter-distance);
+    }
+  }
+}

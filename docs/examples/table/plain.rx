@@ -1,0 +1,29 @@
+import { CardRoot, CardHeader, CardTitle, CardDescription, CardContent } from "../../../src/glaze/card.rx"
+import { Table } from "../../../src/glaze/table.rx"
+
+styles = <style>
+  .card {
+    width: 28rem;
+    max-width: 100%;
+  }
+</style>
+
+export default component Plain() {
+  kilns: string[][] = [["Big Bertha", "Fri 9:00", "Cone 6"], ["The Toaster", "Fri 13:00", "Cone 04"], ["Old Faithful", "Fri 18:30", "Cone 10"]]
+  <CardRoot class={styles["card"]}>
+    <CardHeader>
+      <CardTitle>Free kilns</CardTitle>
+      <CardDescription>Friday, for a full load</CardDescription>
+    </CardHeader>
+    <CardContent>
+      <Table variant="plain" size="sm" aria-label="Free kilns on Friday">
+        <thead><tr><th scope="col">Kiln</th><th scope="col">Free from</th><th scope="col">Up to</th></tr></thead>
+        <tbody>
+          {for kiln in kilns {
+            <tr><th scope="row">{kiln[0]}</th><td>{kiln[1]}</td><td>{kiln[2]}</td></tr>
+          }}
+        </tbody>
+      </Table>
+    </CardContent>
+  </CardRoot>
+}

@@ -1,0 +1,101 @@
+/* Generated from src/glaze/message.rx: change that. */
+
+/* Each part also has its plain class, for an app or a test to find it by. */
+.glaze-message-root {
+  composes: glaze-message-root from global;
+}
+.glaze-message-content {
+  composes: glaze-message-content from global;
+}
+.glaze-message-footer {
+  composes: glaze-message-footer from global;
+}
+
+@layer glaze {
+  .glaze-message-root {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(var(--spacing) * 2);
+    min-width: 0;
+    &[data-from="user"] {
+      align-items: end;
+    }
+  }
+  /* The text of a message, written in plain elements. A gap goes between any two of them. */
+  .glaze-message-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    > :global(*) {
+      margin-block: 0;
+    }
+    > :global(* + *) {
+      margin-block-start: calc(var(--spacing) * 3);
+    }
+    :global(:is(ul, ol)) {
+      padding-inline-start: calc(var(--spacing) * 5);
+    }
+    :global(ul) {
+      list-style: disc;
+    }
+    :global(ol) {
+      list-style: decimal;
+    }
+    :global(li + li) {
+      margin-block-start: var(--spacing);
+    }
+    :global(li::marker) {
+      color: var(--muted-foreground);
+    }
+    :global(:is(strong, b, h1, h2, h3, h4, h5, h6)) {
+      font-size: inherit;
+      font-weight: var(--weight-semibold);
+    }
+    :global(a) {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    :global(code) {
+      padding: 0.1em 0.35em;
+      border-radius: var(--radius-mark);
+      background-color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+    :global(pre) {
+      overflow-x: auto;
+      padding: calc(var(--spacing) * 3);
+      border-radius: var(--radius-control);
+      background-color: var(--muted);
+    }
+    :global(pre code) {
+      padding: 0;
+      background-color: transparent;
+    }
+    :global(blockquote) {
+      padding-inline-start: calc(var(--spacing) * 3);
+      border-inline-start: var(--ring-width) solid var(--border);
+      color: var(--muted-foreground);
+    }
+    /* What the person wrote is a bubble, and keeps their line breaks. */
+    [data-from="user"] > & {
+      max-width: var(--message-width, 85%);
+      padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3.5);
+      border-radius: calc(var(--radius-panel) * 1.4);
+      background-color: var(--message-fill, var(--muted));
+      color: var(--message-color, var(--foreground));
+      white-space: pre-wrap;
+    }
+  }
+  .glaze-message-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing);
+    min-width: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+}

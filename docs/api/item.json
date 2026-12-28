@@ -66,6 +66,22 @@
       "cssVariables": []
     },
     {
+      "name": "ItemButton",
+      "element": "button",
+      "description": "Makes the whole row a button, for a row that does something here: answers a question, asks for more, opens a dialog. It goes in the ItemTitle. It takes the native button attributes.",
+      "props": [
+        {
+          "name": "aria-pressed",
+          "type": "\"true\" | \"false\"",
+          "default": null,
+          "required": false,
+          "description": "Whether the row is chosen, for rows that can be. A chosen row is tinted."
+        }
+      ],
+      "dataAttributes": [],
+      "cssVariables": []
+    },
+    {
       "name": "ItemActions",
       "element": "div",
       "description": "Controls of the row's own. In a row with an ItemLink they are above it, so pressing one doesn't open the page.",

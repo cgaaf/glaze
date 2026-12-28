@@ -1,0 +1,123 @@
+import { ConversationRoot, ConversationViewport, ConversationTurn, ConversationScrollButton } from "../../../src/glaze/conversation.rx"
+import { MessageRoot, MessageContent, MessageFooter } from "../../../src/glaze/message.rx"
+import { PromptInputRoot, PromptInputHeader, PromptInputTag, PromptInputField, PromptInputSend } from "../../../src/glaze/prompt-input.rx"
+import { CardRoot, CardHeader, CardTitle, CardDescription } from "../../../src/glaze/card.rx"
+import { ItemGroup, ItemRoot, ItemContent, ItemTitle, ItemDescription, ItemButton, ItemChevron } from "../../../src/glaze/item.rx"
+import { Table } from "../../../src/glaze/table.rx"
+import { ThinkingStatus } from "../../../src/glaze/thinking-orb.rx"
+import { createStudioAssistant, blocksOf, Part } from "../../lib/studio-assistant.js"
+
+styles = <style>
+  .assistant {
+    --conversation-padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5);
+    display: flex;
+    flex-direction: column;
+    width: 34rem;
+    max-width: 100%;
+    height: min(44rem, 80dvh);
+    gap: 0;
+    padding-block-end: 0;
+  }
+  .start {
+    flex: 1;
+    display: grid;
+    align-content: end;
+    padding: 0 calc(var(--spacing) * 5) calc(var(--spacing) * 4);
+  }
+  .status {
+    align-self: start;
+  }
+  .prompt {
+    margin: calc(var(--spacing) * 3);
+    margin-block-start: 0;
+  }
+</style>
+
+export default component Assistant() {
+  [messages, send, stop] = createStudioAssistant()
+  // Each time a reply grows, the whole conversation comes again. With a key, all that was there stays in the page.
+  turns key id = messages
+  replying = messages.at(-1)?.state == "working"
+  source page: string := "Kiln calendar"
+  questions: string[] = ["Which kilns are free on Friday?", "Why does my glaze crawl?", "Move my firing to next week"]
+  <CardRoot class={styles["assistant"]}>
+    <CardHeader>
+      <CardTitle>Studio assistant</CardTitle>
+      <CardDescription>Knows the kilns, the glazes and your bookings</CardDescription>
+    </CardHeader>
+    {if turns.length == 0 {
+      <div class={styles["start"]}><Choices label="Things to ask" options={questions.map((question) => ({ label: question, detail: "" }))} onChoose={(text) => send(text, page)} /></div>
+    } else {
+      <ConversationRoot>
+        <ConversationViewport aria-label="Conversation" busy={replying}>
+          {for turn in turns {
+            <ConversationTurn>
+              <MessageRoot from="user"><MessageContent>{turn.text}</MessageContent></MessageRoot>
+              <MessageRoot from="assistant">
+                {for part in turn.parts { <Reply part={part} onChoose={(text) => send(text, page)} /> }}
+                {if turn.state == "working" { <ThinkingStatus class={styles["status"]}>{turn.doing}</ThinkingStatus> }}
+                {if turn.state == "stopped" { <MessageFooter>You stopped this reply.</MessageFooter> }}
+              </MessageRoot>
+            </ConversationTurn>
+          }}
+        </ConversationViewport>
+        <ConversationScrollButton />
+      </ConversationRoot>
+    }}
+    <PromptInputRoot class={styles["prompt"]} replying={replying} onSend={(text) => send(text, page)} onStop={stop}>
+      {if page != "" {
+        <PromptInputHeader><PromptInputTag removeLabel="Don’t ask about this page" onRemove={() => { page := "" }}>{page}</PromptInputTag></PromptInputHeader>
+      }}
+      <PromptInputField aria-label="Message" placeholder="Ask about the studio…" />
+      <PromptInputSend />
+    </PromptInputRoot>
+  </CardRoot>
+}
+
+component Reply({ part, onChoose }: { part: Part; onChoose: (text: string) => Promise<void> }) {
+  {if part.kind == "text" {
+    <Words text={part.text} />
+  } else if part.kind == "table" {
+    <Table variant="plain" size="sm" aria-label={part.more}>
+      <thead><tr>{for column in part.columns { <th scope="col">{column}</th> }}</tr></thead>
+      <tbody>{for row in part.rows { <tr>{for cell in row { <td>{cell}</td> }}</tr> }}</tbody>
+    </Table>
+  } else {
+    <MessageContent>{part.question}</MessageContent>
+    <Choices label={part.question} options={part.options} onChoose={onChoose} />
+  }}
+}
+
+component Words({ text }: { text: string }) {
+  // More text comes at the end. With a key, what was there stays, and with it what the reader has selected.
+  blocks key id = blocksOf(text)
+  <MessageContent>
+    {for block in blocks {
+      {if block.kind == "bullets" {
+        <ul>{for line in block.lines { <li><Line line={line} /></li> }}</ul>
+      } else if block.kind == "numbers" {
+        <ol>{for line in block.lines { <li><Line line={line} /></li> }}</ol>
+      } else {
+        <p>{for line in block.lines { <Line line={line} /> }}</p>
+      }}
+    }}
+  </MessageContent>
+}
+
+component Line({ line }: { line: { text: string; strong: boolean }[] }) {
+  <>{for run in line { {if run.strong { <strong>{run.text}</strong> } else { <>{run.text}</> }} }}</>
+}
+
+component Choices({ label, options, onChoose }: { label: string; options: { label: string; detail: string }[]; onChoose: (text: string) => Promise<void> }) {
+  <ItemGroup aria-label={label}>
+    {for option in options {
+      <ItemRoot>
+        <ItemContent>
+          <ItemTitle><ItemButton onClick={() => { let sent = onChoose(option.label) }}>{option.label}</ItemButton></ItemTitle>
+          {if option.detail != "" { <ItemDescription>{option.detail}</ItemDescription> }}
+        </ItemContent>
+        <ItemChevron />
+      </ItemRoot>
+    }}
+  </ItemGroup>
+}
