@@ -48,6 +48,11 @@
       background-color: var(--card);
       box-shadow: var(--shadow-raised);
       color: var(--foreground);
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: Highlight !important;
+        color: HighlightText !important;
+      }
     }
     /* The indicator is the raised pill itself, sliding between tabs. With one present the active tab drops its own
        fill so the tab is marked once. */

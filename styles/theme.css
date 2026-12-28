@@ -418,6 +418,8 @@
     [data-glaze-theme],
     [data-glaze-finish] {
       scrollbar-color: auto;
+      /* For what opts out of them, such as a filled toggle. */
+      --ring: CanvasText;
     }
   }
   /* Motion is a preference too. `!important` keeps it over an app's own durations. */

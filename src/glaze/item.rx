@@ -85,6 +85,10 @@ styles = <style>
       }
       &[aria-pressed="true"]::after {
         background-color: var(--primary-soft);
+        /* The focus ring goes around the row, so in forced colors its edge says it is chosen. */
+        @media (forced-colors: active) {
+          border-inline-start: calc(var(--spacing) * 1.5) solid Highlight;
+        }
       }
     }
     .glaze-item-actions {

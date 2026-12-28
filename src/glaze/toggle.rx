@@ -13,6 +13,11 @@ styles = <style>
         &:global(:hover:not(:disabled, [data-disabled])) {
           background-color: var(--primary-hover);
         }
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: Highlight !important;
+          color: HighlightText;
+        }
       }
     }
   }

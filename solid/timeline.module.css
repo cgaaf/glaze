@@ -60,6 +60,9 @@
     }
     &[data-current]::before {
       border-color: var(--primary);
+      @media (forced-colors: active) {
+        border-color: Highlight;
+      }
     }
     &[data-complete]::before {
       border-color: var(--primary);

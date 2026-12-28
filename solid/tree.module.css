@@ -26,6 +26,13 @@
     /* Without a check, a selected item needs a fill that hover and focus don't override. */
     &[aria-selected="true"] {
       background-color: var(--primary-soft);
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: Highlight;
+        color: HighlightText;
+        outline-color: HighlightText;
+        outline-offset: calc(-2 * var(--ring-width));
+      }
     }
   }
   /* An item with nothing to open keeps the space, so labels line up. */
@@ -40,6 +47,9 @@
     color: var(--muted-foreground);
     visibility: hidden;
     transition: rotate var(--duration-base);
+    @media (forced-colors: active) {
+      color: inherit;
+    }
     &[data-branch] {
       visibility: visible;
     }

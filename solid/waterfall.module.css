@@ -139,6 +139,13 @@
     );
     text-overflow: ellipsis;
     white-space: nowrap;
+    .glaze-waterfall-row[data-selected] > & {
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: Highlight;
+        color: HighlightText;
+      }
+    }
   }
   .glaze-waterfall-toggle {
     margin-inline: calc(var(--spacing) * -1) var(--spacing);

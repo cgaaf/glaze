@@ -29,6 +29,11 @@
     /* Color only: a heavier weight would rewrap long links as the current section changes. */
     &[aria-current] {
       color: var(--primary);
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: Highlight;
+        color: HighlightText;
+      }
     }
   }
   .glaze-table-of-contents-indicator {
